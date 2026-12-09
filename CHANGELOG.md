@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: visible keyboard focus on buttons
+
+The primary brass button had a brass focus ring, nearly invisible on itself. Buttons now get a white-and-dark double focus ring that stands out on any background, for keyboard users.
+
 ## 2026-12-09: polish: brass check marks on the what-every-knife-gets list
 
 The checklist on the home page now uses a small brass check mark instead of a round bullet, which suits a list of things done and ties to the brand.

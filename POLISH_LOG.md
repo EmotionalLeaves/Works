@@ -7,3 +7,4 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 | # | area | change | before→after | kept? |
 |---|------|--------|--------------|-------|
 | 1 | Details | transition on .btn + a hover (fade, 0.12–0.15s) | details 8→9 | kept |
+| 2 | Typography | ul.checks → brass check marks (was discs) | typography 8→9 | kept |
