@@ -67,7 +67,7 @@
       work += n * it.price;
       lines.push(n + ' x ' + it.name + ' (+' + money(it.price) + ' each)');
     });
-    var t = { knives: knives, work: work, lines: lines, adjust: [], notes: [] };
+    var t = { knives: knives, work: work, lines: lines, adjust: [], notes: [], tips: [] };
     if (knives >= d.bundle.knives) {
       t.adjust.push(['Bundle, ' + d.bundle.knives + ' or more knives (' + d.bundle.percent + '% off)', -work * d.bundle.percent / 100]);
     }
@@ -80,6 +80,11 @@
       if (knives && knives < d.mailIn.minimum) t.notes.push('Mail-in orders need at least ' + d.mailIn.minimum + ' knives.');
     }
     t.total = work + t.adjust.reduce(function (a, b) { return a + b[1]; }, 0);
+    // Gentle nudges toward the discounts, only when close.
+    var toBundle = d.bundle.knives - knives;
+    if (knives > 0 && toBundle > 0 && toBundle <= 2) t.tips.push('Add ' + toBundle + ' more ' + (toBundle === 1 ? 'knife' : 'knives') + ' and the whole order is ' + d.bundle.percent + '% off.');
+    var toFree = d.pickup.freeFrom - knives;
+    if (method === 'pickup' && knives > 0 && toFree > 0 && toFree <= 3) t.tips.push('Add ' + toFree + ' more ' + (toFree === 1 ? 'knife' : 'knives') + ' and pickup is free.');
     return t;
   }
 
@@ -133,6 +138,12 @@
       var tax = document.createElement('p'); tax.className = 'order-tax'; tax.textContent = 'Plus sales tax. Final price is confirmed after inspection.';
       sum.appendChild(tax);
       t.notes.forEach(function (n) { var p = document.createElement('p'); p.className = 'order-warn'; p.textContent = n; sum.appendChild(p); });
+      t.tips.forEach(function (n) { var p = document.createElement('p'); p.className = 'order-tip'; p.textContent = n; sum.appendChild(p); });
+      if (!field('od-name') || !field('od-reach')) {
+        var p2 = document.createElement('p'); p2.className = 'order-tip';
+        p2.textContent = 'Add your name and a phone or email below so I can reply.';
+        sum.appendChild(p2);
+      }
     }
     root.querySelectorAll('[data-show]').forEach(function (el) {
       el.hidden = el.getAttribute('data-show').split(' ').indexOf(method) < 0;

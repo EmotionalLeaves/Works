@@ -366,3 +366,4 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 3.5rem; }
 .price-tables .prices { max-width: none; }
 .ruler figcaption { max-width: 40rem; }
+.order-tip { font-size: 0.92rem; margin: 0.6rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--temper); color: #2f3439; }

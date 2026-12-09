@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Order builder points out savings
+
+When an order is one or two knives short of the 10% bundle, or a few knives short of free pickup, the order summary says so. It also reminds people to add their name and contact before sending.
+
 ## 2026-12-09: Price tables side by side
 
 On a computer screen the Prices page now shows blade-length prices and other work side by side, so every price is visible at once without scrolling.
