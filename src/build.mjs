@@ -120,8 +120,8 @@ ${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a kni
 <link rel="icon" href="${root}assets/favicon.ico" sizes="any">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
-${OFFLINE ? '' : `<link rel="preload" href="${root}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>`}
+${OFFLINE ? '' : `<link rel="preload" href="${root}assets/fonts/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${root}assets/styles.css">
 ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 ${page.redirect && page.redirect(site) ? `<meta http-equiv="refresh" content="0; url=${esc(page.redirect(site))}">` : ''}

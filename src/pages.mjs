@@ -578,8 +578,8 @@ export const pages = [
     pageCss: `@page { size: letter; margin: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2pt solid #000; padding-bottom: 0.15in; }
 .head img { height: 0.55in; width: auto; }
-h1 { font: 500 26pt/1 'Bodoni Moda', Georgia, serif; margin: 0.3in 0 0.08in; }
-h2 { font: 700 11pt/1.2 'Archivo', sans-serif; font-stretch: 112%; margin: 0.22in 0 0.08in; }
+h1 { font: 300 28pt/1 'Spectral', Georgia, serif; margin: 0.3in 0 0.08in; }
+h2 { font: 600 10.5pt/1.2 'Hanken Grotesk', sans-serif; margin: 0.22in 0 0.08in; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in 0.35in; }
 .grid .full { grid-column: 1 / -1; }
 ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
@@ -656,7 +656,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     pageCss: `@page { size: letter; margin: 0; }
 .sheet { padding: 0.5in 0.75in; display: grid; grid-template-columns: repeat(2, 3.5in); grid-template-rows: repeat(5, 2in); }
 .rc { border: 1px dashed #999; padding: 0.2in 0.22in; display: grid; grid-template-columns: 1fr 1.05in; gap: 0.15in; align-items: center; }
-.rc h2 { font: 500 15pt/1.05 'Bodoni Moda', Georgia, serif; margin: 0 0 0.08in; }
+.rc h2 { font: 400 15pt/1.05 'Spectral', Georgia, serif; margin: 0 0 0.08in; }
 .rc p { margin: 0; font-size: 8pt; line-height: 1.35; }
 .rc img.qr { width: 1.05in; height: 1.05in; }
 .rc .url { font-size: 7pt; margin-top: 0.06in; }`,

@@ -58,4 +58,4 @@ node src/build.mjs
 
 Output goes to `dist/`.
 
-Fonts: Bodoni Moda and Archivo, both under the SIL Open Font License (see `src/assets/fonts`).
+Fonts: Spectral and Hanken Grotesk, both under the SIL Open Font License (see `src/assets/fonts`).
