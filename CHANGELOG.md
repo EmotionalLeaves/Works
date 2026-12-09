@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Printing any page gives real type too
+
+The fix for the printables now covers ordinary pages as well, so saving the prices page as a PDF produces proper embedded text. Visitors who never print download nothing extra.
+
 ## 2026-12-09: Keep the printables from quietly losing their fonts
 
 The build now checks each printable PDF for the rasterised-font problem that was just fixed, so it cannot come back unnoticed.
