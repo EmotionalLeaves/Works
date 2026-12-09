@@ -117,9 +117,13 @@ const contentDate = (() => {
 
 const THEME_COLOR = '#16171b', BG_COLOR = '#faf8f4';   // used by the <meta> tag and the web manifest alike
 
+// X0 is where the ruler's zero sits, and the handle fills everything to its left.
+// It is placed so the handle is about as long as a real one next to an 8 in blade
+// (roughly 1 to 1.8); with the zero hard against the left edge the handle came out
+// a fifth of its proper size and the knife read as a surfboard.
 const GEOM = {
-  wide: { W: 1000, X0: 110, PX: 62, price: 40, label: 16, num: 17, hx: 22, hw: 88, rivets: [44, 66, 88] },
-  narrow: { W: 620, X0: 70, PX: 38, price: 44, label: 0, num: 22, hx: 8, hw: 62, rivets: [24, 39, 54] },
+  wide: { W: 1000, X0: 255, PX: 52, price: 40, label: 16, num: 17, hx: 22 },
+  narrow: { W: 620, X0: 154, PX: 32, price: 44, label: 0, num: 22, hx: 8 },
 };
 const X0 = GEOM.wide.X0, PX = GEOM.wide.PX;
 
@@ -127,16 +131,20 @@ function rulerSvg(g, cls, start, firstI) {
   const x = (inch) => g.X0 + inch * g.PX;
   const hs = handleShapes(g.hx, g.X0, start, g.PX);
   let ticks = '';
-  for (let q = 0; q <= MAX_IN * 4; q++) {
+  // Quarter-inch ticks are 8px apart on the phone drawing, which reads as hatching
+  // rather than a scale, so that one is marked in half inches.
+  const step = cls === 'narrow' ? 2 : 1;
+  for (let q = 0; q <= MAX_IN * 4; q += step) {
     const inch = q / 4;
     const len = q % 4 === 0 ? 30 : q % 2 === 0 ? 20 : 11;
-    ticks += `<line x1="${x(inch)}" y1="212" x2="${x(inch)}" y2="${212 + len}"/>`;
+    ticks += `<line x1="${x(inch)}" y1="228" x2="${x(inch)}" y2="${228 + len}"/>`;
     const every = cls === 'narrow' ? 2 : 1;
-    if (q % 4 === 0 && inch > 0 && inch < MAX_IN && inch % every === 0) ticks += `<text x="${x(inch)}" y="268" class="r-num">${inch}</text>`;
+    if (q % 4 === 0 && inch > 0 && inch < MAX_IN && inch % every === 0) ticks += `<text x="${x(inch)}" y="284" class="r-num">${inch}</text>`;
   }
   let from = 0;
+  const lastBand = site.lengthBands.length - 1;
   const bands = site.lengthBands.map((b, i) => {
-    const x1 = x(from), x2 = x(b.to), mid = (x1 + x2) / 2;
+    const x1 = i === 0 ? 2 : x(from), x2 = i === lastBand ? g.W - 2 : x(b.to), mid = (x1 + x2) / 2;
     from = b.to;
     return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
         <rect x="${x1 + 2}" y="18" width="${x2 - x1 - 4}" height="78"/>
@@ -144,7 +152,7 @@ function rulerSvg(g, cls, start, firstI) {
         ${g.label ? `<text x="${mid}" y="84" class="r-label">${esc(b.label)}</text>` : ''}
       </g>`;
   }).join('');
-  return `<svg class="r-svg r-${cls}" viewBox="0 0 ${g.W} 280" data-x0="${g.X0}" data-px="${g.PX}" data-hx="${g.hx}" aria-hidden="true" focusable="false">
+  return `<svg class="r-svg r-${cls}" viewBox="0 0 ${g.W} 296" data-x0="${g.X0}" data-px="${g.PX}" data-hx="${g.hx}" aria-hidden="true" focusable="false">
     <defs>
       <filter id="r-soft-${cls}" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="2"/></filter>
     </defs>
@@ -158,8 +166,8 @@ function rulerSvg(g, cls, start, firstI) {
       <path class="r-edgeglow" filter="url(#r-soft-${cls})" d="${edgePath(start, g.X0, g.PX)}"/>
       <path class="r-edge" d="${edgePath(start, g.X0, g.PX)}"/>
     </g>
-    <line class="r-tip" x1="${x(start)}" y1="${tipY(start, g.PX)}" x2="${x(start)}" y2="212"/>
-    <rect class="r-body" x="${g.X0 - 6}" y="206" width="${MAX_IN * g.PX + 12}" height="68"/>
+    <line class="r-tip" x1="${x(start)}" y1="${tipY(start, g.PX)}" x2="${x(start)}" y2="228"/>
+    <rect class="r-body" x="${g.X0 - 6}" y="222" width="${MAX_IN * g.PX + 12}" height="68"/>
     <g class="r-ticks">${ticks}</g>
   </svg>`;
 }
@@ -169,14 +177,23 @@ function ruler(id, root) {
   const firstI = site.lengthBands.findIndex((b) => start <= b.to);
   const bandsJson = esc(JSON.stringify(site.lengthBands.map((b) => ({ to: b.to, price: b.price, label: b.label, examples: b.examples }))));
   const first = site.lengthBands[firstI];
+  // Where the blade tip sits at the shortest and longest setting, as a fraction of each
+  // drawing's width. The stylesheet turns these into the slider's offsets, so moving the
+  // ruler's zero or changing its scale keeps the handle under the tip with no re-measuring.
+  const SLIDER_MIN = 2;
+  const frac = (g, inches) => ((g.X0 + inches * g.PX) / g.W).toFixed(6);
+  const vars = [
+    `--r-wf2:${frac(GEOM.wide, SLIDER_MIN)}`, `--r-wf14:${frac(GEOM.wide, MAX_IN)}`,
+    `--r-nf2:${frac(GEOM.narrow, SLIDER_MIN)}`, `--r-nf14:${frac(GEOM.narrow, MAX_IN)}`,
+  ].join(';');
   return `
-<figure class="ruler" id="${id}" data-bands="${bandsJson}">
+<figure class="ruler" id="${id}" data-bands="${bandsJson}" style="${vars}">
   ${rulerSvg(GEOM.wide, 'wide', start, firstI)}
   ${rulerSvg(GEOM.narrow, 'narrow', start, firstI)}
   <figcaption>
     <div class="r-control">
       <label for="${id}-len">Blade length, heel to tip</label>
-      <input id="${id}-len" type="range" min="2" max="${MAX_IN}" step="0.5" value="${start}">
+      <input id="${id}-len" type="range" min="${SLIDER_MIN}" max="${MAX_IN}" step="0.5" value="${start}">
     </div>
     <div class="r-result">
       <output for="${id}-len" aria-live="polite"><strong>${start} in blade: $${first.price}</strong> <span>${esc(first.examples)}</span></output>

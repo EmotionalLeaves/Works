@@ -9,28 +9,28 @@
 //
 // Each exported function is self-contained, including the depth formula: the build
 // stringifies them into assets/ruler.js, where module scope doesn't come along.
-export const EDGE_Y = 199;
+export const EDGE_Y = 215;
 
 export function bladePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
-  const edgeY = 199, H = Math.min(91, Math.max(30, len * PX * 0.2)), spineY = r(edgeY - H);
-  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.39);
-  return `M${X0},${spineY} H${x(0.68)} C${x(0.84)},${r(spineY + H * 0.03)} ${x(0.95)},${r(spineY + H * 0.16)} ${x(1)},${tipY}`
-    + ` C${x(0.92)},${r(edgeY - H * 0.1)} ${x(0.75)},${edgeY} ${x(0.49)},${edgeY} H${X0}Z`;
+  const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.225)), spineY = r(edgeY - H);
+  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.28);
+  return `M${X0},${spineY} H${x(0.68)} C${x(0.86)},${r(spineY + H * 0.02)} ${x(0.96)},${r(spineY + H * 0.12)} ${x(1)},${tipY}`
+    + ` C${x(0.92)},${r(edgeY - H * 0.1)} ${x(0.74)},${edgeY} ${x(0.45)},${edgeY} H${X0}Z`;
 }
 
 // The cutting edge on its own, so it can carry the copper edge-light.
 export function edgePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
-  const edgeY = 199, H = Math.min(91, Math.max(30, len * PX * 0.2)), spineY = r(edgeY - H);
-  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.39);
-  return `M${X0},${edgeY} H${x(0.49)} C${x(0.75)},${edgeY} ${x(0.92)},${r(edgeY - H * 0.1)} ${x(1)},${tipY}`;
+  const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.225)), spineY = r(edgeY - H);
+  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.28);
+  return `M${X0},${edgeY} H${x(0.45)} C${x(0.74)},${edgeY} ${x(0.92)},${r(edgeY - H * 0.1)} ${x(1)},${tipY}`;
 }
 
 // The grind line just above the edge.
 export function bevelPath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
-  const edgeY = 199, H = Math.min(91, Math.max(30, len * PX * 0.2)), spineY = r(edgeY - H);
+  const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.225)), spineY = r(edgeY - H);
   const L = len * PX, x = (f) => r(X0 + L * f);
   return `M${r(X0 + 3)},${r(edgeY - H * 0.2)} H${x(0.47)} C${x(0.72)},${r(edgeY - H * 0.22)} ${x(0.88)},${r(edgeY - H * 0.34)} ${x(0.96)},${r(spineY + H * 0.5)}`;
 }
@@ -39,7 +39,7 @@ export function bevelPath(len, X0, PX) {
 // Shape is the hero knife's handle mapped into the box the ruler leaves it.
 export function handleShapes(hx, X0, len, PX) {
   const r = (n) => Math.round(n * 10) / 10;
-  const edgeY = 199, H = Math.min(91, Math.max(30, len * PX * 0.2)), spineY = r(edgeY - H);
+  const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.225)), spineY = r(edgeY - H);
   const hh = r(Math.min(55, Math.max(24, H * 0.6)));
   const topY = r(spineY + (H - hh) / 2), botY = r(topY + hh);
   const bolsterW = r((X0 - hx) * 0.12), hw = X0 - hx - bolsterW;
@@ -57,7 +57,7 @@ export function handleShapes(hx, X0, len, PX) {
 // Soft highlight down the flat of the blade, like the hero knife's sheen.
 export function sheenPath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
-  const edgeY = 199, H = Math.min(91, Math.max(30, len * PX * 0.2)), spineY = r(edgeY - H);
+  const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.225)), spineY = r(edgeY - H);
   const L = len * PX, x = (f) => r(X0 + L * f);
   return `M${x(0.05)},${r(spineY + H * 0.17)} H${x(0.6)} C${x(0.79)},${r(spineY + H * 0.23)} ${x(0.9)},${r(spineY + H * 0.31)} ${x(0.96)},${r(spineY + H * 0.43)}`;
 }
@@ -65,6 +65,6 @@ export function sheenPath(len, X0, PX) {
 // Where the tip sits, so the marker line can start at the point and not cross the blade.
 export function tipY(len, PX) {
   const r = (n) => Math.round(n * 10) / 10;
-  const edgeY = 199, H = Math.min(91, Math.max(30, len * PX * 0.2));
-  return r(edgeY - H + H * 0.39);
+  const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.225));
+  return r(edgeY - H + H * 0.28);
 }

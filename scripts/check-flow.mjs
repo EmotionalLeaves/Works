@@ -30,6 +30,26 @@ check('ruler at 3 in', (await pg.innerText('#ruler-prices output')).includes('$1
 await setLen(12);
 check('ruler at 12 in', (await pg.innerText('#ruler-prices output')).includes('$18'), await pg.innerText('#ruler-prices output'));
 
+// --- the slider handle sits under the blade tip, on a phone and on a laptop ---
+// The offsets come from the ruler's geometry through CSS variables; if either side of
+// that drifts the handle stops pointing at the tip it is supposed to move, which is the
+// one thing that makes the figure misleading rather than merely ugly.
+for (const [w, which] of [[390, 'narrow'], [1280, 'wide']]) {
+  await pg.setViewportSize({ width: w, height: 900 });
+  for (const len of [2, 8, 14]) {
+    await setLen(len);
+    const off = await pg.evaluate(({ which, len }) => {
+      const svg = document.querySelector(`#ruler-prices .r-svg.r-${which}`);
+      const t = svg.querySelector('.r-tip').getBoundingClientRect();
+      const s = document.querySelector('#ruler-prices-len').getBoundingClientRect();
+      const f = (len - 2) / 12;
+      return (s.left + 8 + (s.width - 16) * f) - (t.left + t.right) / 2;
+    }, { which, len });
+    check(`slider handle under the tip at ${len} in, ${which}`, Math.abs(off) < 3, `${off.toFixed(1)}px off`);
+  }
+}
+await pg.setViewportSize({ width: 390, height: 844 });
+
 // --- the ruler hands a knife to the order builder ---
 await pg.click('.r-add');
 await pg.waitForTimeout(400);

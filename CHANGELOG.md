@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Redraw the knife on the price ruler
+
+The knife beside the ruler now has the proportions of a real chef's knife — the old one was too flat and its handle was a fifth of the right size. The slider handle still tracks the blade tip exactly, at every window size.
+
 ## 2026-12-09: Make the offline download smaller
 
 The offline copy was carrying every font twice — once inside its stylesheet and once as a loose file nothing used. It is about 15% smaller now and looks identical.
