@@ -31,9 +31,11 @@ function helpers(root) {
   // Where "Book a drop-off" goes: the Square booking page once it exists, the site's Book page until then.
   const bookHref = site.bookingUrl || link('book');
   const mailInHref = site.mailInUrl || `${link('book')}#mail-in`;
+  // Opens the drop-off spot in the phone's map app (Google Maps on Android, the browser elsewhere).
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.dropOffPlace + ', NE')}`;
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
-  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, work, ruler: (id) => ruler(id, root), orderData };
+  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), orderData };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -117,7 +119,6 @@ function layout(page, h) {
     ['business', 'Restaurants'],
     ['care', 'Knife care'],
     ['faq', 'Questions'],
-    ['contact', 'Contact'],
   ]
     .map(([s, label]) => `<li><a href="${link(s)}"${page.slug === s ? ' aria-current="page"' : ''}>${label}</a></li>`)
     .join('');
@@ -177,6 +178,7 @@ ${page.body(site, h)}
       ${h.contact.text ? `<p>Text ${h.contact.text}</p>` : ''}
       ${h.contact.email ? `<p>${h.contact.email}</p>` : ''}
       ${site.instagram ? `<p><a href="https://instagram.com/${esc(site.instagram)}">Instagram</a></p>` : ''}
+      <p><a href="${link('contact')}">Contact</a></p>
       <p><a href="${h.bookHref}">Book sharpening</a></p>
     </div>
     <div>
@@ -198,6 +200,7 @@ ${page.body(site, h)}
 ${page.ruler ? `<script src="${root}assets/ruler.js" defer></script>` : ''}
 ${page.order ? `<script src="${root}assets/order.js" defer></script>` : ''}
 ${page.script ? `<script>${page.script}</script>` : ''}
+<script src="${root}assets/site.js" defer></script>
 </body>
 </html>
 `;
@@ -245,6 +248,7 @@ const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
   .replace('/*GEOMETRY*/', `const X0 = ${X0}, PX = ${PX};`);
 fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
+fs.copyFileSync(path.join(ROOT, 'src/site-client.js'), path.join(OUT, 'assets/site.js'));
 
 const urls = [];
 let built = 0;

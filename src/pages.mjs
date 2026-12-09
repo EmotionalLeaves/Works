@@ -15,7 +15,8 @@ const otherRows = (s, h) =>
 const contactLines = (s, h) => {
   const lines = [];
   if (h.contact.text) lines.push(`<p class="contact-line"><span>Text</span> ${h.contact.text}</p>`);
-  if (h.contact.email) lines.push(`<p class="contact-line"><span>Email</span> ${h.contact.email}</p>`);
+  if (h.contact.email) lines.push(`<p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" data-copy="${h.esc(s.email)}">Copy</button></p>`);
+  lines.push(`<p class="contact-line"><span>Drop-off</span> Outside ${h.esc(s.dropOffPlace)} <a class="map-link" href="${h.mapsHref}">Open in Maps</a></p>`);
   return lines.join('');
 };
 
@@ -25,7 +26,7 @@ const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
 const dropOffSteps = (s, h) => `
 <ol class="steps">
   <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time that works.</li>
-  <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)}. Wrap each blade in a towel or cardboard, or bring them in their sheaths.</li>
+  <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring them in their sheaths.</li>
   <li><strong>I text you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
 </ol>`;
@@ -171,6 +172,15 @@ export const pages = [
   {
     slug: 'sharpening',
     title: 'Knife sharpening prices',
+    head: (s) => `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'OfferCatalog',
+      name: 'Knife sharpening prices',
+      itemListElement: [
+        ...s.lengthBands.map((b) => ({ '@type': 'Offer', name: `Knife sharpening, ${b.label}`, price: b.price, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: `Knife sharpening, ${b.label}`, description: b.examples } })),
+        ...s.otherServices.filter((o) => !o.price.trim().startsWith('+')).map((o) => ({ '@type': 'Offer', name: o.name, price: Number(o.price.replace(/[^0-9.]/g, '')), priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: o.name } })),
+      ],
+    })}</script>`,
     description: `Knife sharpening prices in Lincoln, NE: ${money(10)} to ${money(18)} a knife by blade length, plus serrated knives, shears and small repairs.`,
     ruler: true,
     body: (s, h) => `
@@ -388,7 +398,7 @@ export const pages = [
       <h3>Drop off in Lincoln</h3>
       ${s.bookingUrl
         ? `<p>Pick a time that suits you, then meet me outside ${h.esc(s.dropOffPlace)}.</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
-        : `<p>Tell me how many knives you have and two or three times that suit you, and I'll reply with a time. Meet me outside ${h.esc(s.dropOffPlace)}.</p>
+        : `<p>Tell me how many knives you have and two or three times that suit you, and I'll reply with a time. Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>).</p>
            ${s.email ? `<p class="actions"><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Knife drop-off')}&amp;body=${encodeURIComponent('Number of knives:\nTimes that suit me:\n')}">Email to book</a></p>` : ''}
            ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}`}
       <p class="small">Pay at pickup, by card or cash. Usually ready in ${h.esc(s.turnaround)}.</p>

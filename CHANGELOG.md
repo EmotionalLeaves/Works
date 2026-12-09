@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Simpler menu, map link and one-tap email copy
+
+The menu is down to five items plus Book; Contact moved to the footer. The drop-off address now has a map link wherever it appears, and the Contact page has a Copy button for the email address, for phones where email links don't open an app. Prices are now marked up so Google can show them in search results.
+
 ## 2026-12-09: A drawn chef's knife on the home page
 
 The top of the home page now has a fine-line drawing of a chef's knife in the same black, white and steel as the logo. A single glint of light runs along the edge when the page opens; it stays still for people who turn off motion on their phone.
