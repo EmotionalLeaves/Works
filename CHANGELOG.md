@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Cleaner hand-over choices on phones
+
+On phones the three ways to hand knives over (drop off, weekend pickup, mail in) are now full-width rows with the detail on the right, instead of an uneven two-and-one grid. Also checked the whole site in Safari's engine as an iPhone: everything works.
+
 ## 2026-12-09: Richer business details for Google
 
 The business information Google reads now lists both Lincoln and nationwide mail-in as the service area, links to the price list, and will include Instagram once a handle is added.
