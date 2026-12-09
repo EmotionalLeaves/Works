@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Hero figures read as one set
+
+The three facts under the headline now share one shape: the number large, the unit small beside it.
+
 ## 2026-12-09: Full address in the structured data
 
 Search engines now see the street address and ZIP for the drop-off spot, not just the city, which is what local search results key off.

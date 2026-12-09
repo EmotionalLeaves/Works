@@ -72,6 +72,13 @@ const faqItems = (s) => [
   ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
 ];
 
+// In the hero's facts, the number carries the weight and the unit word sits small beside it.
+// turnaround comes from settings as one string ("2 to 4 days"), so split the trailing unit off.
+const unitSplit = (value, h) => {
+  const m = String(value).match(/^(.*\S)\s+(business days|days?|weeks?|hours?)$/i);
+  return m ? `${h.esc(m[1])} <span>${h.esc(m[2])}</span>` : h.esc(value);
+};
+
 const PRINT_ORDER = ['business-card', 'flyer', 'price-list', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
 
 export const pages = [
@@ -109,7 +116,7 @@ export const pages = [
       <p class="lead">I'm a cook in ${h.esc(s.city)}. I sharpen kitchen knives so they bite into a tomato on the first pass and hold that edge through a long shift. Drop them off, have me pick them up on a weekend, or mail them in.</p>
       <dl class="hero-facts">
         <div><dt>From</dt><dd>${money(h.minPrice)} <span>a knife</span></dd></div>
-        <div><dt>Back in</dt><dd>${h.esc(s.turnaround)}</dd></div>
+        <div><dt>Back in</dt><dd>${unitSplit(s.turnaround, h)}</dd></div>
         <div><dt>Free redo</dt><dd>${s.retouchDays} <span>days</span></dd></div>
       </dl>
       <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
