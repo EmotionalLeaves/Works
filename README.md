@@ -1,6 +1,6 @@
 # Sotera Works website
 
-**Running the site from your phone:** see [OWNER-GUIDE.md](OWNER-GUIDE.md).
+**Running the site from your phone:** see [OWNER-GUIDE.md](OWNER-GUIDE.md). **Replying to customers:** see [REPLY-TEMPLATES.md](REPLY-TEMPLATES.md).
 
 The site for Sotera Works LLC, knife sharpening in Lincoln, Nebraska: [soteraworksllc.com](https://soteraworksllc.com).
 

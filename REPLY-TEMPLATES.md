@@ -1,0 +1,39 @@
+# Reply templates
+
+Copy, paste, and fill in the bits in [brackets]. They match the voice of the website. Keep them in your phone's notes or text-replacement shortcuts for speed.
+
+## Confirm a drop-off
+
+> Hi [name], thanks for the order. Let's do [day] at [time], outside 7110 Van Dorn St. Text or email me if that stops working for you. See you then.
+
+## Confirm a weekend pickup
+
+> Hi [name], I'll collect your knives on [Saturday/Sunday] between [time] and [time] from [mailbox / mail room / you in person]. Please have every blade wrapped and in a bag or box with your name and phone number on it. Pickup is $15, or free for 10 or more knives.
+
+## Mail-in: address and payment
+
+> Hi [name], thanks! Here's the payment link for [number] knives plus $25 insured return shipping: [link]. Once that's paid, ship them to:
+>
+> [your shipping address]
+>
+> Cover every edge, tape it, pad the box so nothing moves, and put a note inside with your name and order number. There's a printable packing sheet at soteraworksllc.com/print/mail-in-sheet/.
+
+## Something extra came up during the check
+
+> Hi [name], before I start: your [knife] has [a chip near the tip / a bent tip / ...]. Fixing it is $8 on top of the sharpening. Want me to go ahead, or just sharpen it as it is?
+
+## Your knives are ready
+
+> Hi [name], your knives are ready. [Drop-off: Same spot, outside 7110 Van Dorn St; when suits you to pick them up?] [Pickup: I'll bring them back on [day].] [Mail-in: They ship today by insured USPS Priority; tracking: [number].] The total is $[amount] plus tax.
+
+## After pickup: ask for a review
+
+> Thanks again, [name]. If the edge is what you hoped for, a short review helps a small shop more than anything: soteraworksllc.com/review. And if anything isn't right, bring it back within 30 days and I'll redo it free.
+
+## Restaurant quote
+
+> Hi [name], thanks for asking. For about [number] knives every [week / two weeks / month], I can do $[price] per knife, collected and returned on [day] each round, billed once a month. Want to try a first round on [date]?
+
+## Away or busy
+
+> Hi [name], thanks for reaching out. I'm away until [date], so the soonest I can have knives back is [date]. Happy to book you in for then.

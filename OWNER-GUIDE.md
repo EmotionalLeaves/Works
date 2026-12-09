@@ -1,5 +1,7 @@
 # Running the Sotera Works site from your phone
 
+Replying to orders? Copy-and-paste replies are in [REPLY-TEMPLATES.md](REPLY-TEMPLATES.md).
+
 Everything here works in a phone browser at github.com, signed in as EmotionalLeaves. Every change you save is checked automatically (the **Check site** run in the Actions tab); a green tick means it's fine.
 
 ## Check these before going live
