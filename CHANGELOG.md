@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Readable price ruler on phones
+
+Phones now get their own tighter drawing of the blade ruler, so the three prices and the inch marks are about twice as large and easy to read at a glance.
+
 ## 2026-12-09: Email address no longer breaks in the phone footer
 
 On phones the footer's contact block now spans the full width, so the email address stays on one line instead of splitting mid-word.

@@ -6,18 +6,20 @@
     var bands = JSON.parse(fig.getAttribute('data-bands'));
     var input = fig.querySelector('input');
     var out = fig.querySelector('output');
-    var blade = fig.querySelector('.r-blade');
-    var tip = fig.querySelector('.r-tip');
+    var svgs = fig.querySelectorAll('.r-svg');
     var groups = fig.querySelectorAll('.r-band');
     function fmt(n) { return (n % 1 ? Math.floor(n) + '½' : String(n)); }
     function update() {
       var len = parseFloat(input.value);
       var i = bands.findIndex(function (b) { return len <= b.to; });
       if (i < 0) i = bands.length - 1;
-      blade.setAttribute('d', bladePath(len, X0, PX));
-      var xTip = X0 + len * PX;
-      tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip);
-      groups.forEach(function (g, j) { g.classList.toggle('is-on', j === i); });
+      svgs.forEach(function (svg) {
+        var X0 = Number(svg.getAttribute('data-x0')), PX = Number(svg.getAttribute('data-px'));
+        svg.querySelector('.r-blade').setAttribute('d', bladePath(len, X0, PX));
+        var tip = svg.querySelector('.r-tip'), xTip = X0 + len * PX;
+        tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip);
+      });
+      groups.forEach(function (g) { g.classList.toggle('is-on', Number(g.getAttribute('data-i')) === i); });
       out.innerHTML = '<strong>' + fmt(len) + ' in blade: $' + bands[i].price + '</strong> <span>' + bands[i].examples + '</span>';
       current = i;
     }

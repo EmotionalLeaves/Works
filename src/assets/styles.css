@@ -154,11 +154,13 @@ p { margin: 0 0 1rem; }
 /* ---------- the blade ruler ---------- */
 .ruler { margin: 2rem 0 0; }
 .ruler svg { width: 100%; max-width: 62rem; }
+.r-narrow { display: none; }
+@media (max-width: 640px) { .r-wide { display: none; } .r-narrow { display: block; } }
 .r-band rect { fill: transparent; stroke: var(--line); stroke-width: 1; transition: fill 0.15s; }
 .r-band text { fill: var(--ink); text-anchor: middle; transition: fill 0.15s; }
 .r-band.is-on rect { fill: var(--ink); stroke: var(--ink); }
 .r-band.is-on text { fill: var(--paper); }
-.r-price { font: 400 38px var(--serif); }
+.r-price { font-family: var(--serif); font-weight: 400; }
 .r-label { font: 400 15px var(--sans); letter-spacing: 0.02em; }
 .r-blade { fill: #eceef0; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
 .r-handle rect { fill: #c3c7cb; stroke: var(--ink); stroke-width: 1.25; }
@@ -166,7 +168,7 @@ p { margin: 0 0 1rem; }
 .r-tip { stroke: var(--temper); stroke-width: 1.25; stroke-dasharray: 3 5; }
 .r-body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
 .r-ticks line { stroke: var(--ink); stroke-width: 1; }
-.r-num { font: 400 16px var(--sans); text-anchor: middle; fill: var(--ink); }
+.r-num { font-family: var(--sans); font-weight: 400; text-anchor: middle; fill: var(--ink); }
 .ruler figcaption { max-width: 62rem; margin-top: 1rem; }
 .ruler label { display: block; font-weight: 500; font-size: 0.95rem; margin-bottom: 0.4rem; }
 .ruler input[type=range] { width: 100%; accent-color: var(--ink); height: 2.25rem; margin: 0; }
@@ -175,10 +177,7 @@ p { margin: 0 0 1rem; }
 .ruler output span { color: #4a4f54; }
 .ruler:not(.is-live) label, .ruler:not(.is-live) input { display: none; }
 @media (max-width: 640px) {
-  .r-label { display: none; }
-  .r-price { font-size: 52px; }
-  .ruler svg { margin-left: -0.75rem; width: calc(100% + 1.5rem); max-width: none; }
-  .r-num { font-size: 26px; }
+  .ruler svg { margin-left: -0.5rem; width: calc(100% + 1rem); max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .r-band rect, .r-band text { transition: none; }

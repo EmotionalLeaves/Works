@@ -60,51 +60,62 @@ function orderData() {
 }
 
 // ---------- the blade-length ruler (the price guide) ----------
-const X0 = 110, PX = 62, MAX_IN = 14;
-const x = (inch) => X0 + inch * PX;
+// Two drawings of the same ruler: a wide one for computers and a tighter one for phones, where the
+// wide one would shrink its lettering to about a third. CSS shows one; the script updates both.
+const MAX_IN = 14;
+const GEOM = {
+  wide: { W: 1000, X0: 110, PX: 62, price: 40, label: 16, num: 17, hx: 22, hw: 88, rivets: [44, 66, 88] },
+  narrow: { W: 620, X0: 70, PX: 38, price: 44, label: 0, num: 22, hx: 8, hw: 62, rivets: [24, 39, 54] },
+};
+const X0 = GEOM.wide.X0, PX = GEOM.wide.PX;
 
-function ruler(id, root) {
-  const start = 8;
+function rulerSvg(g, cls, start, firstI) {
+  const x = (inch) => g.X0 + inch * g.PX;
   let ticks = '';
   for (let q = 0; q <= MAX_IN * 4; q++) {
     const inch = q / 4;
     const len = q % 4 === 0 ? 30 : q % 2 === 0 ? 20 : 11;
     ticks += `<line x1="${x(inch)}" y1="212" x2="${x(inch)}" y2="${212 + len}"/>`;
-    if (q % 4 === 0 && inch > 0 && inch < MAX_IN) ticks += `<text x="${x(inch)}" y="266" class="r-num">${inch}</text>`;
+    const every = cls === 'narrow' ? 2 : 1;
+    if (q % 4 === 0 && inch > 0 && inch < MAX_IN && inch % every === 0) ticks += `<text x="${x(inch)}" y="268" class="r-num" style="font-size:${g.num}px">${inch}</text>`;
   }
   let from = 0;
-  const firstI = site.lengthBands.findIndex((b) => start <= b.to);
-  const bands = site.lengthBands
-    .map((b, i) => {
-      const x1 = x(from), x2 = x(b.to), mid = (x1 + x2) / 2;
-      from = b.to;
-      return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
+  const bands = site.lengthBands.map((b, i) => {
+    const x1 = x(from), x2 = x(b.to), mid = (x1 + x2) / 2;
+    from = b.to;
+    return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
         <rect x="${x1 + 2}" y="18" width="${x2 - x1 - 4}" height="78"/>
-        <text x="${mid}" y="62" class="r-price">$${b.price}</text>
-        <text x="${mid}" y="84" class="r-label">${esc(b.label)}</text>
+        <text x="${mid}" y="${g.label ? 62 : 72}" class="r-price" style="font-size:${g.price}px">$${b.price}</text>
+        ${g.label ? `<text x="${mid}" y="84" class="r-label">${esc(b.label)}</text>` : ''}
       </g>`;
-    })
-    .join('');
-  const bandsJson = esc(JSON.stringify(site.lengthBands.map((b) => ({ to: b.to, price: b.price, label: b.label, examples: b.examples }))));
-  const first = site.lengthBands.find((b) => start <= b.to);
-  return `
-<figure class="ruler" id="${id}" data-bands="${bandsJson}">
-  <svg viewBox="0 0 1000 280" aria-hidden="true" focusable="false">
+  }).join('');
+  return `<svg class="r-svg r-${cls}" viewBox="0 0 ${g.W} 280" data-x0="${g.X0}" data-px="${g.PX}" aria-hidden="true" focusable="false">
     ${bands}
     <g class="r-handle">
-      <rect x="22" y="128" width="88" height="40" rx="6"/>
-      <circle cx="44" cy="148" r="4"/><circle cx="66" cy="148" r="4"/><circle cx="88" cy="148" r="4"/>
+      <rect x="${g.hx}" y="128" width="${g.hw}" height="40" rx="6"/>
+      ${g.rivets.map((c) => `<circle cx="${c}" cy="148" r="4"/>`).join('')}
     </g>
-    <path class="r-blade" d="${bladePath(start, X0, PX)}"/>
+    <path class="r-blade" d="${bladePath(start, g.X0, g.PX)}"/>
     <line class="r-tip" x1="${x(start)}" y1="104" x2="${x(start)}" y2="212"/>
-    <rect class="r-body" x="${X0 - 6}" y="206" width="${MAX_IN * PX + 12}" height="66"/>
+    <rect class="r-body" x="${g.X0 - 6}" y="206" width="${MAX_IN * g.PX + 12}" height="68"/>
     <g class="r-ticks">${ticks}</g>
-  </svg>
+  </svg>`;
+}
+
+function ruler(id, root) {
+  const start = 8;
+  const firstI = site.lengthBands.findIndex((b) => start <= b.to);
+  const bandsJson = esc(JSON.stringify(site.lengthBands.map((b) => ({ to: b.to, price: b.price, label: b.label, examples: b.examples }))));
+  const first = site.lengthBands[firstI];
+  return `
+<figure class="ruler" id="${id}" data-bands="${bandsJson}">
+  ${rulerSvg(GEOM.wide, 'wide', start, firstI)}
+  ${rulerSvg(GEOM.narrow, 'narrow', start, firstI)}
   <figcaption>
     <label for="${id}-len">Blade length, heel to tip</label>
     <input id="${id}-len" type="range" min="2" max="${MAX_IN}" step="0.5" value="${start}">
     <output for="${id}-len" aria-live="polite"><strong>${start} in blade: $${first.price}</strong> <span>${esc(first.examples)}</span></output>
-    <a class="r-add btn btn-ghost" href="${site.bookingUrl ? root + 'book/' + (OFFLINE ? 'index.html' : '') : (OFFLINE ? root + 'book/index.html' : root + 'book/')}#order">Add to my order</a>
+    <a class="r-add btn btn-ghost" href="${OFFLINE ? root + 'book/index.html' : root + 'book/'}#order">Add to my order</a>
   </figcaption>
 </figure>`;
 }
@@ -246,7 +257,7 @@ if (OFFLINE) {
 // The browser script reuses the exact blade drawing the build uses.
 const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
   .replace('/*BLADE_PATH*/', `const bladePath = ${bladePath.toString()};`)
-  .replace('/*GEOMETRY*/', `const X0 = ${X0}, PX = ${PX};`);
+  .replace('/*GEOMETRY*/', '');
 fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
 fs.copyFileSync(path.join(ROOT, 'src/site-client.js'), path.join(OUT, 'assets/site.js'));
