@@ -273,7 +273,7 @@ ${h.work.length ? `
   {
     slug: 'how-it-works',
     title: 'How knife sharpening works: drop-off, pickup or mail-in',
-    description: 'Drop off your knives in Lincoln or mail them in from anywhere in Nebraska. Steps, packing rules and turnaround.',
+    description: 'Drop off your knives in Lincoln, have them picked up on a weekend in Lincoln, or mail them in from anywhere in the US. Steps, packing and turnaround.',
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -371,7 +371,7 @@ ${h.work.length ? `
   {
     slug: 'contact',
     title: 'Contact',
-    description: 'Contact Sotera Works, knife sharpening in Lincoln, Nebraska.',
+    description: 'Email Sotera Works, ask a question about knife sharpening, or find the drop-off spot in Lincoln, Nebraska.',
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">

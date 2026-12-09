@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Correct search summary for How it works
+
+The How it works page's search-result summary wrongly said mail-in was Nebraska only. It now says anywhere in the US and mentions weekend pickup in Lincoln. The Contact page summary is more useful too.
+
 ## 2026-12-09: Easier-to-sort order emails
 
 Order emails from the Book page now have a subject like "Sharpening order: 3 knives, weekend pickup (Sam Lee)", so you can see what's coming and from whom at a glance in your inbox. Single items no longer say "each".
