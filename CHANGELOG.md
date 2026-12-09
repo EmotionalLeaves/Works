@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Not-found page stays out of search
+
+The page-not-found screen now tells search engines not to list it, and no longer claims an address of its own.
+
 ## 2026-12-09: Pickup wording matches everywhere
 
 The About page now says weekend pickup is for Lincoln, the pickup steps say card or cash if you meet in person (matching the questions page), and the restaurant quote step reads more naturally.

@@ -184,13 +184,13 @@ function layout(page, h) {
 <title>${esc(title)}</title>
 ${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a knife sharpening shop in Lincoln, Nebraska. Visitors check prices with a blade-length slider over a drawn ruler, read how drop-off and mail-in work, and find knife care tips. Black and white design with a large serif headline, like a printed price list.">' : ''}
 <meta name="description" content="${esc(page.description)}">
-<link rel="canonical" href="${canonical}">
-<meta property="og:type" content="website">
+${page.slug === '404' ? '' : `<link rel="canonical" href="${canonical}">
+`}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(page.description)}">
-<meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${site.url}/assets/og-image.png">
+${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
+`}<meta property="og:image" content="${site.url}/assets/og-image.png">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="${root}assets/favicon.ico" sizes="any">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
@@ -198,7 +198,7 @@ ${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a kni
 ${OFFLINE ? '' : `<link rel="preload" href="${root}assets/fonts/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${root}assets/styles.css">
-${page.noindex ? '<meta name="robots" content="noindex">' : ''}
+${page.noindex || page.slug === '404' ? '<meta name="robots" content="noindex">' : ''}
 ${page.redirect && page.redirect(site) ? `<meta http-equiv="refresh" content="0; url=${esc(page.redirect(site))}">` : ''}
 <link rel="manifest" href="${root}manifest.webmanifest">
 ${page.head ? page.head(site, h) : ''}
