@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: a subtitle on the Questions page
+
+The Questions page header was just the title over a bare band; it now has a one-line subtitle like every other page, and invites people to ask if their question isn't listed.
+
 ## 2026-12-09: polish: full reduced-motion support
 
 For visitors who ask their device to reduce motion, the site now stills every animation and transition — the knife glint, the question chevrons and the hover fades — not just a few of them.

@@ -378,7 +378,7 @@ ${h.work.length ? `
       const qa = faqItems(s);
       return `
 <section class="page-head">
-  <div class="wrap"><h1>Questions</h1></div>
+  <div class="wrap"><h1>Questions</h1><p class="lead">Prices, timing, what I take and how to pay. If yours isn't here, just ask.</p></div>
 </section>
 <section class="band">
   <div class="wrap narrow">
