@@ -28,6 +28,11 @@ for (const file of files) {
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]+"/.test(m[0])) errors.push(`${where}: image without alt: ${m[0].slice(0, 80)}`);
   if (/TODO|lorem ipsum|undefined|NaN|\[object Object\]/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errors.push(`${where}: placeholder or broken text`);
 
+  // The business is in Nebraska: American spelling throughout.
+  const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
+  const uk = text.match(/\b(colour|favourite|centre|organis\w+|realis\w+|recognis\w+|honour|labour|neighbour\w*|grey(?!-)|metre|cheque|aluminium|travell\w+|cancell(ed|ing))\b/gi);
+  if (uk) errors.push(`${where}: British spelling: ${[...new Set(uk)].join(', ')}`);
+
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dup = ids.filter((v, i) => ids.indexOf(v) !== i);
   if (dup.length) errors.push(`${where}: duplicate ids ${[...new Set(dup)].join(', ')}`);

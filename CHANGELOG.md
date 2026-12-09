@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: American spelling throughout
+
+Fixed a few British spellings (colour, grey, favourite) and added an automatic check so they can't creep back in.
+
 ## 2026-12-09: Order emails arrive complete
 
 The order builder now asks for name, phone or email, address (for pickups and mail-in) and times that suit, plus an optional note, and only shows the fields that apply to the chosen way. The email it writes is complete, so there's no back-and-forth for basic details.

@@ -551,7 +551,7 @@ export const pages = [
     <p>A block, a magnetic strip, or a guard on each blade. Loose in a drawer, edges chip against each other and against your fingers.</p>
 
     <h2 id="carbon">Carbon steel knives</h2>
-    <p>Carbon steel rusts if left wet. Dry it as soon as you're done and wipe on a thin film of food-safe oil now and then. A grey or blue patina is normal and protects the blade.</p>
+    <p>Carbon steel rusts if left wet. Dry it as soon as you're done and wipe on a thin film of food-safe oil now and then. A gray or blue patina is normal and protects the blade.</p>
 
     <h2 id="how-often">How often to sharpen</h2>
     <p>For most home cooks, two to four times a year, with regular honing in between. Professional kitchens need it far more often.</p>
@@ -615,7 +615,7 @@ export const pages = [
 <section class="page-head"><div class="wrap"><h1>Accessibility</h1></div></section>
 <section class="band">
   <div class="wrap narrow prose">
-    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It works with screen readers and keyboards, keeps text readable at large sizes, and doesn't rely on colour alone.</p>
+    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It works with screen readers and keyboards, keeps text readable at large sizes, and doesn't rely on color alone.</p>
     <p>If something on the site is hard to use, or you'd rather book another way, contact ${h.contact.email || 'us through the contact page'} and it will be sorted out.</p>
   </div>
 </section>`,
