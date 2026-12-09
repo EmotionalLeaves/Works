@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Neater question-and-answer emails
+
+The restaurant quote and contact forms were sending lines like 'How often?: Every two weeks'. The stray question mark before the colon is gone.
+
 ## 2026-12-09: The calendar reminder links to the real site
 
 The three-month reminder on the knife care page was writing a broken link into people's calendars when the page was opened from the offline copy. It now always carries the real booking address.

@@ -87,7 +87,9 @@
         if (!el.value || el.disabled) return;
         if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
         if (!el.labels || !el.labels[0]) return;
-        lines.push(el.labels[0].textContent.replace(/\s+/g, ' ').trim() + ': ' + el.value);
+        // A label that already ends in a question mark would read "How often?: Weekly".
+        var label = el.labels[0].textContent.replace(/\s+/g, ' ').trim().replace(/[?:\s]+$/, '');
+        lines.push(label + ': ' + el.value);
       });
       var to = f.getAttribute('data-mailto');
       var first = f.querySelector('input');
