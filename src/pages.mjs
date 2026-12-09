@@ -404,10 +404,10 @@ export const pages = [
         <fieldset class="order-details">
           <legend>Your details</legend>
           <div class="od-grid">
-            <div><label for="od-name">Name</label><input id="od-name" name="name" autocomplete="name"></div>
-            <div><label for="od-reach">Phone or email</label><input id="od-reach" name="reach" autocomplete="tel"></div>
-            <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to collect from</span><span class="od-why" data-for="mail-in">for the return</span></label><input id="od-address" name="address" autocomplete="street-address"></div>
-            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input id="od-times" name="times" placeholder="e.g. Thursday after 5, Saturday morning"></div>
+            <div><label for="od-name">Name</label><input type="text" id="od-name" name="name" autocomplete="name"></div>
+            <div><label for="od-reach">Phone or email</label><input type="text" id="od-reach" name="reach" autocomplete="tel"></div>
+            <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to collect from</span><span class="od-why" data-for="mail-in">for the return</span></label><input type="text" id="od-address" name="address" autocomplete="address-line1"></div>
+            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input type="text" id="od-times" name="times" placeholder="e.g. Thursday after 5, Saturday morning"></div>
             <div class="od-wide"><label for="od-notes">Anything I should know?</label><textarea id="od-notes" name="notes" rows="3" placeholder="A chip, a favorite knife, a finish you prefer"></textarea></div>
           </div>
         </fieldset>
@@ -496,13 +496,13 @@ export const pages = [
       ${s.email ? `
       <form class="quote" data-mailto="${h.esc(s.email)}">
         <label for="q-business">Business name</label>
-        <input id="q-business" name="business" autocomplete="organization" required>
+        <input type="text" id="q-business" name="business" autocomplete="organization" required>
         <label for="q-name">Your name</label>
-        <input id="q-name" name="name" autocomplete="name">
+        <input type="text" id="q-name" name="name" autocomplete="name">
         <label for="q-contact">Phone or email</label>
-        <input id="q-contact" name="contact" required>
+        <input type="text" id="q-contact" name="contact" required>
         <label for="q-knives">About how many knives?</label>
-        <input id="q-knives" name="knives" inputmode="numeric">
+        <input type="text" id="q-knives" name="knives" inputmode="numeric">
         <label for="q-often">How often?</label>
         <select id="q-often" name="often">
           <option value="">Choose one</option>

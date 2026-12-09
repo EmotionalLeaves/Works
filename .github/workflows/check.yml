@@ -19,3 +19,5 @@ jobs:
       - run: OFFLINE=1 node src/build.mjs
       - run: node scripts/check.mjs dist
       - run: node scripts/check.mjs dist-offline
+      - name: Validate HTML
+        run: npx --yes html-validate@9 "dist/**/*.html"

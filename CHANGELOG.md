@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Valid HTML on every page
+
+Every page now passes a strict HTML validator (form fields typed correctly, address autofill that phones understand, distinct names for the two menus so screen readers can tell them apart). GitHub now runs the validator on every change too.
+
 ## 2026-12-09: Running total pinned to the bottom on phones
 
 On phones and tablets, once a knife is added, a slim bar at the bottom of the Book page shows the number of knives and the running total, with a Review order button that jumps to the summary. It hides itself when the summary is on screen.

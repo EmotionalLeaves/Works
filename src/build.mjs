@@ -158,7 +158,7 @@ ${page.head ? page.head(site, h) : ''}
     <a class="brand" href="${link('')}"><img src="${root}assets/logo-header.png" width="200" height="121" alt="${esc(site.name)} home"></a>
     <details class="menu">
       <summary>Menu</summary>
-      <nav aria-label="Main"><ul>${nav}</ul></nav>
+      <nav aria-label="Menu"><ul>${nav}</ul></nav>
     </details>
     <nav class="nav-wide" aria-label="Main"><ul>${nav}</ul></nav>
     <a class="btn btn-light header-book" href="${h.bookHref}">Book sharpening</a>
