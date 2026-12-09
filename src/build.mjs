@@ -6,7 +6,9 @@ import { pages } from './pages.mjs';
 import { bladePath } from './ruler-geometry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'dist');
+// OFFLINE=1 builds a copy whose links point at index.html files, so it works opened straight from a folder.
+const OFFLINE = process.env.OFFLINE === '1';
+const OUT = path.join(ROOT, OFFLINE ? 'dist-offline' : 'dist');
 // The 404 page is served at any depth, so it needs absolute links. GitHub sets BASE_PATH in the deploy workflow.
 const BASE = ((process.env.BASE_PATH || '/').replace(/\/?$/, '/'));
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
@@ -18,7 +20,9 @@ export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function helpers(root) {
-  const link = (slug) => (slug ? `${root}${slug}/` : root || './');
+  const link = (slug) => OFFLINE
+    ? `${root}${slug ? slug + '/' : ''}index.html`
+    : (slug ? `${root}${slug}/` : root || './');
   const tel = site.phone.replace(/[^0-9+]/g, '');
   const contact = {
     email: site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : '',
@@ -103,6 +107,7 @@ function layout(page, h) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a knife sharpening shop in Lincoln, Nebraska. Visitors check prices with a blade-length slider over a drawn ruler, read how drop-off and mail-in work, and find knife care tips. Black and white design with a large serif headline, like a printed price list.">' : ''}
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website">
@@ -115,8 +120,8 @@ function layout(page, h) {
 <link rel="icon" href="${root}assets/favicon.ico" sizes="any">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
-<link rel="preload" href="${root}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+${OFFLINE ? '' : `<link rel="preload" href="${root}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>`}
 <link rel="stylesheet" href="${root}assets/styles.css">
 ${page.noindex ? '<meta name="robots" content="noindex">' : ''}
 ${page.redirect && page.redirect(site) ? `<meta http-equiv="refresh" content="0; url=${esc(page.redirect(site))}">` : ''}
@@ -200,6 +205,15 @@ ${page.body(site, h)}
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'src/assets'), path.join(OUT, 'assets'), { recursive: true });
+// Browsers refuse to load font files from a plain folder, so the offline copy carries the fonts inside its CSS.
+if (OFFLINE) {
+  for (const css of ['styles.css', 'print.css']) {
+    const f = path.join(OUT, 'assets', css);
+    const inlined = fs.readFileSync(f, 'utf8').replace(/url\((fonts\/[^)]+\.woff2)\)/g, (m, rel) =>
+      `url(data:font/woff2;base64,${fs.readFileSync(path.join(OUT, 'assets', rel)).toString('base64')})`);
+    fs.writeFileSync(f, inlined);
+  }
+}
 // The browser script reuses the exact blade drawing the build uses.
 const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
   .replace('/*BLADE_PATH*/', `const bladePath = ${bladePath.toString()};`)
@@ -211,7 +225,7 @@ let built = 0;
 for (const page of pages) {
   if (page.when && !page.when(site, work)) continue;
   const depth = page.slug ? page.slug.split('/').length : 0;
-  const root = page.slug === '404' ? BASE : depth ? '../'.repeat(depth) : './';
+  const root = page.slug === '404' ? (OFFLINE ? './' : BASE) : depth ? '../'.repeat(depth) : './';
   const h = helpers(root);
   const html = page.print ? printLayout(page, h) : layout(page, h);
   built++;
@@ -237,4 +251,4 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
     { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' },
   ],
 }, null, 2));
-console.log(`Built ${built} pages into dist/`);
+console.log(`Built ${built} pages into ${path.basename(OUT)}/`);
