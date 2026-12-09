@@ -408,3 +408,7 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* ---------- optional notice (away, holiday hours) under the menu bar ---------- */
 .notice { background: var(--steel-soft); border-bottom: 1px solid var(--line); }
 .notice p { margin: 0; padding: 0.75rem 0; font-size: 0.95rem; color: var(--ink); }
+
+/* ---------- tablet and small laptop fixes ---------- */
+@media (min-width: 901px) and (max-width: 1240px) { .hero-knife { width: 100%; transform: rotate(-11deg); } }
+.price-tables { grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr)); }

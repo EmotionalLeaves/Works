@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tablet and small-laptop layout fixes
+
+On tablets and smaller laptops the knife drawing at the top of the home page no longer gets its tip cut off, and the two price tables stack instead of squeezing their descriptions into narrow columns.
+
 ## 2026-12-09: Flyer with tear-off tabs, and a printable price list
 
 Two new printables: a Letter-size flyer for bulletin boards (your building, laundry rooms, coffee shops, the staff room) with prices, the three ways to hand knives over, a QR code to the Book page and eight tear-off tabs; and a one-page price list with every price and the key terms. Both update automatically when prices change.
