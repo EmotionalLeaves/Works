@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A cleaner order email
+
+Blank fields no longer arrive as empty labels with a dangling colon, and the order lines in the email now read the same way they do on screen.
+
 ## 2026-12-09: See what's in your order before you send it
 
 The order box showed only a count and a total. It now lists each kind of knife with its line total, then any discount or fee, then the estimate — so you can check it before anything leaves your phone.

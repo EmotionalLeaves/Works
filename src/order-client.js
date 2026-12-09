@@ -64,14 +64,14 @@
       var n = counts[it.id] || 0;
       if (!n) return;
       knives += n; work += n * it.price;
-      lines.push(n + ' x ' + it.name + ' (' + money(it.price) + (n > 1 ? ' each)' : ')'));
+      lines.push(n + ' \u00d7 ' + it.name + ' (' + money(it.price) + (n > 1 ? ' each)' : ')'));
       detail.push([n + ' \u00d7 ' + it.name, n * it.price]);
     });
     d.addons.forEach(function (it) {
       var n = counts[it.id] || 0;
       if (!n) return;
       work += n * it.price;
-      lines.push(n + ' x ' + it.name + ' (+' + money(it.price) + (n > 1 ? ' each)' : ')'));
+      lines.push(n + ' \u00d7 ' + it.name + ' (+' + money(it.price) + (n > 1 ? ' each)' : ')'));
       detail.push([n + ' \u00d7 ' + it.name, n * it.price]);
     });
     var t = { knives: knives, work: work, lines: lines, detail: detail, adjust: [], notes: [], tips: [] };
@@ -117,9 +117,11 @@
     t.adjust.forEach(function (a) { out.push('- ' + a[0] + ': ' + (a[1] < 0 ? '-' : '') + money(Math.abs(a[1]))); });
     out.push('', 'Estimated total: ' + money(t.total) + ' plus sales tax', 'How: ' + methodName[method], '');
     out.push('Name: ' + field('od-name'), 'Phone or email: ' + field('od-reach'));
-    if (method === 'pickup') out.push('Pickup address (and mailbox, mail room or in person): ' + field('od-address'));
-    if (method === 'mail-in') out.push('Return address: ' + field('od-address'));
-    if (method !== 'mail-in') out.push((method === 'pickup' ? 'Weekend times' : 'Times') + ' that suit me: ' + field('od-times'));
+    // An empty field would arrive as a label and a dangling colon, so leave it out.
+    var line = function (label, value) { if (value) out.push(label + ': ' + value); };
+    if (method === 'pickup') line('Pickup address (and mailbox, mail room or in person)', field('od-address'));
+    if (method === 'mail-in') line('Return address', field('od-address'));
+    if (method !== 'mail-in') line((method === 'pickup' ? 'Weekend times' : 'Times') + ' that suit me', field('od-times'));
     if (field('od-notes')) out.push('', 'Notes: ' + field('od-notes'));
     return out.join('\n');
   }
