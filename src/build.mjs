@@ -33,7 +33,28 @@ function helpers(root) {
   const mailInHref = site.mailInUrl || `${link('book')}#mail-in`;
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
-  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, work, ruler: (id) => ruler(id, root) };
+  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, work, ruler: (id) => ruler(id, root), orderData };
+}
+
+// ---------- data for the order builder on the Book page ----------
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const num = (t) => Number(String(t).replace(/[^0-9.]/g, ''));
+function orderData() {
+  const items = site.lengthBands.map((b, i) => ({ id: `blade-${i}`, name: `Knife, ${b.label.toLowerCase()}`, note: b.examples, price: b.price }));
+  const addons = [];
+  for (const o of site.otherServices) {
+    const entry = { id: slug(o.name), name: o.name, note: o.detail, price: num(o.price) };
+    if (o.price.trim().startsWith('+')) addons.push({ ...entry, addon: true });
+    else items.push(entry);
+  }
+  return JSON.stringify({
+    items, addons,
+    email: site.email,
+    bundle: { knives: site.bundle.knives, percent: num(site.bundle.discount) },
+    pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives },
+    mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },
+    dropOffLabel: `Drop-off at ${site.dropOffPlace}`,
+  });
 }
 
 // ---------- the blade-length ruler (the price guide) ----------
@@ -138,7 +159,7 @@ ${page.head ? page.head(site, h) : ''}
       <nav aria-label="Main"><ul>${nav}</ul></nav>
     </details>
     <nav class="nav-wide" aria-label="Main"><ul>${nav}</ul></nav>
-    <a class="btn btn-light header-book" href="${h.bookHref}">Book a drop-off</a>
+    <a class="btn btn-light header-book" href="${h.bookHref}">Book sharpening</a>
   </div>
 </header>
 <main id="main">
@@ -156,7 +177,7 @@ ${page.body(site, h)}
       ${h.contact.text ? `<p>Text ${h.contact.text}</p>` : ''}
       ${h.contact.email ? `<p>${h.contact.email}</p>` : ''}
       ${site.instagram ? `<p><a href="https://instagram.com/${esc(site.instagram)}">Instagram</a></p>` : ''}
-      <p><a href="${h.bookHref}">Book a drop-off</a></p>
+      <p><a href="${h.bookHref}">Book sharpening</a></p>
     </div>
     <div>
       <p class="footer-head">More</p>
@@ -175,6 +196,7 @@ ${page.body(site, h)}
   <div class="wrap footer-legal"><p>&copy; ${year} ${esc(site.legalName)}, ${esc(site.city)}, Nebraska.</p></div>
 </footer>
 ${page.ruler ? `<script src="${root}assets/ruler.js" defer></script>` : ''}
+${page.order ? `<script src="${root}assets/order.js" defer></script>` : ''}
 ${page.script ? `<script>${page.script}</script>` : ''}
 </body>
 </html>
@@ -222,6 +244,7 @@ const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
   .replace('/*BLADE_PATH*/', `const bladePath = ${bladePath.toString()};`)
   .replace('/*GEOMETRY*/', `const X0 = ${X0}, PX = ${PX};`);
 fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
+fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
 
 const urls = [];
 let built = 0;

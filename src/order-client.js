@@ -1,0 +1,151 @@
+// Order builder on the Book page: pick knives and a hand-over method, see the total, then email or copy it.
+(function () {
+  var root = document.getElementById('order');
+  if (!root) return;
+  var d = JSON.parse(root.getAttribute('data-order'));
+  var counts = {};
+  var method = 'drop-off';
+  var STORE = 'sotera-order-v1';
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (saved) { counts = saved.counts || {}; method = saved.method || method; }
+  } catch (e) {}
+
+  var money = function (n) { return '$' + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0); };
+  var rows = root.querySelector('.order-rows');
+  var items = d.items.concat(d.addons);
+
+  items.forEach(function (it) {
+    if (it === d.addons[0]) {
+      var sub = document.createElement('p'); sub.className = 'order-sub';
+      sub.textContent = 'Extras, per knife';
+      rows.appendChild(sub);
+    }
+    var row = document.createElement('div');
+    row.className = 'order-row' + (it.addon ? ' is-addon' : '');
+    var text = document.createElement('div');
+    var name = document.createElement('span'); name.className = 'order-name'; name.textContent = it.name;
+    var note = document.createElement('span'); note.className = 'order-note'; note.textContent = it.note;
+    text.appendChild(name); text.appendChild(note);
+    var price = document.createElement('span'); price.className = 'order-price';
+    price.textContent = (it.addon ? '+' : '') + money(it.price);
+    var step = document.createElement('div'); step.className = 'stepper';
+    var minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−';
+    minus.setAttribute('aria-label', 'One fewer: ' + it.name);
+    var out = document.createElement('output'); out.setAttribute('aria-live', 'polite');
+    out.setAttribute('aria-label', it.name + ' count');
+    var plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+';
+    plus.setAttribute('aria-label', 'One more: ' + it.name);
+    minus.addEventListener('click', function () { counts[it.id] = Math.max(0, (counts[it.id] || 0) - 1); render(); });
+    plus.addEventListener('click', function () { counts[it.id] = Math.min(99, (counts[it.id] || 0) + 1); render(); });
+    step.appendChild(minus); step.appendChild(out); step.appendChild(plus);
+    row.appendChild(text); row.appendChild(price); row.appendChild(step);
+    rows.appendChild(row);
+    it.out = out; it.row = row;
+  });
+
+  root.querySelectorAll('input[name="method"]').forEach(function (r) {
+    r.checked = r.value === method;
+    r.addEventListener('change', function () { method = r.value; render(); });
+  });
+
+  function totals() {
+    var knives = 0, work = 0, lines = [];
+    d.items.forEach(function (it) {
+      var n = counts[it.id] || 0;
+      if (!n) return;
+      knives += n; work += n * it.price;
+      lines.push(n + ' x ' + it.name + ' (' + money(it.price) + ' each)');
+    });
+    d.addons.forEach(function (it) {
+      var n = counts[it.id] || 0;
+      if (!n) return;
+      work += n * it.price;
+      lines.push(n + ' x ' + it.name + ' (+' + money(it.price) + ' each)');
+    });
+    var t = { knives: knives, work: work, lines: lines, adjust: [], notes: [] };
+    if (knives >= d.bundle.knives) {
+      t.adjust.push(['Bundle, ' + d.bundle.knives + ' or more knives (' + d.bundle.percent + '% off)', -work * d.bundle.percent / 100]);
+    }
+    if (method === 'pickup') {
+      if (knives >= d.pickup.freeFrom) t.adjust.push(['Weekend pickup and return (free for ' + d.pickup.freeFrom + '+ knives)', 0]);
+      else t.adjust.push(['Weekend pickup and return', d.pickup.fee]);
+    }
+    if (method === 'mail-in') {
+      t.adjust.push(['Insured return shipping', d.mailIn.shipping]);
+      if (knives && knives < d.mailIn.minimum) t.notes.push('Mail-in orders need at least ' + d.mailIn.minimum + ' knives.');
+    }
+    t.total = work + t.adjust.reduce(function (a, b) { return a + b[1]; }, 0);
+    return t;
+  }
+
+  var sum = root.querySelector('.order-summary');
+  var emailBtn = root.querySelector('[data-act="email"]');
+  var copyBtn = root.querySelector('[data-act="copy"]');
+  var status = root.querySelector('.order-status');
+  var methodName = { 'drop-off': 'Drop-off at 7110 Van Dorn St', 'pickup': 'Weekend pickup', 'mail-in': 'Mail-in' };
+  methodName['drop-off'] = d.dropOffLabel;
+
+  function orderText(t) {
+    var out = ['Hello, I\'d like to book this order:', ''].concat(t.lines.map(function (l) { return '- ' + l; }));
+    t.adjust.forEach(function (a) { out.push('- ' + a[0] + ': ' + (a[1] < 0 ? '-' : '') + money(Math.abs(a[1]))); });
+    out.push('', 'Estimated total: ' + money(t.total) + ' plus sales tax', 'How: ' + methodName[method], '');
+    if (method === 'drop-off') out.push('Times that suit me:', '');
+    if (method === 'pickup') out.push('Pickup address:', 'Mailbox, mail room or in person:', 'Weekend times that suit me:', '');
+    if (method === 'mail-in') out.push('My return address:', '');
+    out.push('My name:', 'My phone:');
+    return out.join('\n');
+  }
+
+  function render() {
+    items.forEach(function (it) {
+      var n = counts[it.id] || 0;
+      it.out.textContent = n;
+      it.row.classList.toggle('is-on', n > 0);
+    });
+    var t = totals();
+    sum.textContent = '';
+    if (!t.lines.length) {
+      var p = document.createElement('p'); p.className = 'order-empty';
+      p.textContent = 'Add knives above to see your total.';
+      sum.appendChild(p);
+    } else {
+      var dl = document.createElement('dl');
+      var add = function (k, v, cls) {
+        var dt = document.createElement('dt'); dt.textContent = k;
+        var dd = document.createElement('dd'); dd.textContent = v;
+        if (cls) { dt.className = cls; dd.className = cls; }
+        dl.appendChild(dt); dl.appendChild(dd);
+      };
+      add(t.knives + (t.knives === 1 ? ' knife' : ' knives') + (t.work > 0 && d.addons.some(function (a) { return counts[a.id]; }) ? ', with extras' : ''), money(t.work));
+      t.adjust.forEach(function (a) { add(a[0], a[1] === 0 ? 'Free' : (a[1] < 0 ? '−' : '') + money(Math.abs(a[1]))); });
+      add('Estimated total', money(t.total), 'total');
+      sum.appendChild(dl);
+      var tax = document.createElement('p'); tax.className = 'order-tax'; tax.textContent = 'Plus sales tax. Final price is confirmed after inspection.';
+      sum.appendChild(tax);
+      t.notes.forEach(function (n) { var p = document.createElement('p'); p.className = 'order-warn'; p.textContent = n; sum.appendChild(p); });
+    }
+    var ready = t.lines.length > 0;
+    emailBtn.toggleAttribute('aria-disabled', !ready);
+    copyBtn.toggleAttribute('aria-disabled', !ready);
+    emailBtn.href = ready ? 'mailto:' + d.email + '?subject=' + encodeURIComponent('Order: ' + methodName[method]) + '&body=' + encodeURIComponent(orderText(t)) : '#order';
+    try { localStorage.setItem(STORE, JSON.stringify({ counts: counts, method: method })); } catch (e) {}
+  }
+
+  emailBtn.addEventListener('click', function (e) {
+    if (emailBtn.hasAttribute('aria-disabled')) { e.preventDefault(); status.textContent = 'Add at least one knife first.'; return; }
+    status.textContent = 'Your email app should open with the order filled in. If it doesn\'t, use Copy order and email ' + d.email + '.';
+  });
+  copyBtn.addEventListener('click', function () {
+    if (copyBtn.hasAttribute('aria-disabled')) { status.textContent = 'Add at least one knife first.'; return; }
+    var text = orderText(totals());
+    var done = function () { status.textContent = 'Order copied. Paste it into an email to ' + d.email + ' or a text.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Copy didn\'t work here. Email ' + d.email + ' instead.'; });
+    } else { status.textContent = 'Copy isn\'t available here. Email ' + d.email + ' instead.'; }
+  });
+  root.querySelector('[data-act="clear"]').addEventListener('click', function () { counts = {}; render(); status.textContent = 'Order cleared.'; });
+
+  root.classList.add('is-live');
+  render();
+})();

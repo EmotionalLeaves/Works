@@ -20,7 +20,7 @@ const contactLines = (s, h) => {
 };
 
 const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
-  `<p class="actions"><a class="btn" href="${h.bookHref}">Book a drop-off</a> <a class="btn btn-ghost" href="${h.link(second[0])}">${second[1]}</a></p>`;
+  `<p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost" href="${h.link(second[0])}">${second[1]}</a></p>`;
 
 const dropOffSteps = (s, h) => `
 <ol class="steps">
@@ -95,7 +95,7 @@ export const pages = [
   <div class="wrap">
     <h1>Knife sharpening in Lincoln.</h1>
     <p class="lead">Drop your knives off, have them picked up on a weekend, or mail them in. They come back sharp in ${h.esc(s.turnaround)}, from ${money(h.minPrice)} a knife.</p>
-    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book a drop-off</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
+    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
   </div>
 </section>
 
@@ -300,7 +300,7 @@ export const pages = [
     <div>
       <h2>Ready to send knives?</h2>
       <p>Drop off in Lincoln, ask for a weekend pickup, or mail them in from anywhere in the US.</p>
-      <p class="actions"><a class="btn" href="${h.bookHref}">Book a drop-off</a> <a class="btn btn-ghost" href="${h.mailInHref}">Mail-in order</a></p>
+      <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost" href="${h.mailInHref}">Mail-in order</a></p>
       <h2 class="gap">Restaurants and businesses</h2>
       <p>Regular pickup and volume pricing. <a href="${h.link('business')}">Ask for a quote</a>.</p>
     </div>
@@ -311,19 +311,48 @@ export const pages = [
   // ---------------------------------------------------------------- book
   {
     slug: 'book',
-    title: 'Book a drop-off or mail-in',
-    description: 'Book a knife sharpening drop-off in Lincoln, Nebraska, or start a mail-in order.',
+    title: 'Book knife sharpening',
+    description: 'Build your knife sharpening order, see the total, and book a drop-off in Lincoln, a weekend pickup, or a mail-in.',
+    order: true,
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
     <h1>Book</h1>
-    <p class="lead">Drop off in Lincoln, ask for a weekend pickup, or mail your knives in. Prices are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
+    <p class="lead">Add your knives, pick how to hand them over, and see the total before you send anything.</p>
   </div>
 </section>
 <section class="band">
+  <div class="wrap">
+    <div class="order" id="order" data-order="${h.esc(h.orderData())}">
+      <div class="order-main">
+        <fieldset class="order-method">
+          <legend>How you'll hand them over</legend>
+          <label><input type="radio" name="method" value="drop-off" checked><span>Drop off<small>${h.esc(s.dropOffPlace.split(',')[0])}</small></span></label>
+          <label><input type="radio" name="method" value="pickup"><span>Weekend pickup<small>$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
+          <label><input type="radio" name="method" value="mail-in"><span>Mail in<small>From anywhere in the US</small></span></label>
+        </fieldset>
+        <div class="order-rows" role="group" aria-label="Knives and extras"></div>
+        <p class="small order-measure">Not sure of a length? Measure the edge from heel to tip, or use the <a href="${h.link('sharpening')}">blade ruler</a>.</p>
+      </div>
+      <aside class="order-side" aria-label="Your order">
+        <h2>Your order</h2>
+        <div class="order-summary"><p class="order-empty">Add knives to see your total.</p></div>
+        <div class="order-actions">
+          <a class="btn" data-act="email" href="#order">Email this order</a>
+          <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
+        </div>
+        <button class="link-btn" data-act="clear" type="button">Clear order</button>
+        <p class="order-status small" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <noscript><p>The order builder needs JavaScript. Prices are on the <a href="${h.link('sharpening')}">prices page</a>; email ${h.esc(s.email)} to book.</p></noscript>
+  </div>
+</section>
+<section class="band band-grey">
+  <div class="wrap"><h2>The three ways, in detail</h2></div>
   <div class="wrap three-col">
     <div id="drop-off">
-      <h2>Drop off in Lincoln</h2>
+      <h3>Drop off in Lincoln</h3>
       ${s.bookingUrl
         ? `<p>Pick a time that suits you. ${h.esc(s.dropOff)}</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
         : `<p>Send a message with how many knives you have and two or three times that suit you. You'll get a time back. ${h.esc(s.dropOff.replace(', at the time you book', ''))}</p>
@@ -332,14 +361,14 @@ export const pages = [
       <p class="small">Pay at pickup, by card or cash. Usually ready in ${h.esc(s.turnaround)}.</p>
     </div>
     <div id="pickup">
-      <h2>Weekend pickup</h2>
+      <h3>Weekend pickup</h3>
       <p>On ${h.esc(s.pickup.days)}, knives can be collected from ${h.esc(s.pickup.from)}, and returned the same way. Send a message with how many knives and where to collect them.</p>
       ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Weekend pickup')}&amp;body=${encodeURIComponent('Number of knives:\nPickup address:\nMailbox, mail room or in person:\n')}">Email about pickup</a></p>` : ''}
       ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}
       <p class="small">${pickupFee(s)}.</p>
     </div>
     <div id="mail-in">
-      <h2>Mail them in</h2>
+      <h3>Mail them in</h3>
       ${s.mailInUrl
         ? `<p>Pay online for your knives and the ${money(s.mailIn.returnShipping)} return shipping, then pack and post them.</p><p class="actions"><a class="btn" href="${h.esc(s.mailInUrl)}">Start a mail-in order</a></p>`
         : `<p>Send a message with how many knives you'd like to mail. You'll get a payment link and the shipping address back.</p>
