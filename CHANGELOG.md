@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Owner checklist up to date
+
+The go-live checklist in OWNER-GUIDE.md now lists the promises added overnight (wrapping, honing and cut test, insured Priority Mail returns) and explains how to find order emails.
+
 ## 2026-12-09: Checked with your future details filled in
 
 The site is now also checked as it will look once you add a phone number, Square links, Instagram, a review link and a notice, so those parts are tested before you ever turn them on.

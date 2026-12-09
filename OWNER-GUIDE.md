@@ -19,6 +19,10 @@ The site states these as facts. Each one was a reasonable guess; change any that
 - [ ] Terms of service: $150 per-item liability cap, unclaimed items kept 90 days. Worth one look from a lawyer (`src/pages.mjs`, search "Liability")
 - [ ] About page: "run by a cook" and "most of my day is spent at a cutting board"
 - [ ] Restaurants page: collect on a schedule, one monthly invoice, paid by card or bank transfer
+- [ ] What every knife gets: "honing and a cut test" and "a wrapped edge for the trip home" (home page), and the questions page answer on wrapping knives to bring them
+- [ ] Mail-in return by "insured USPS Priority Mail" with tracking
+
+Order emails from the Book page arrive with a subject like "Sharpening order: 3 knives, weekend pickup (Sam Lee)", so you can search your inbox for "Sharpening order".
 
 ## Change a price, the turnaround, or contact details
 
