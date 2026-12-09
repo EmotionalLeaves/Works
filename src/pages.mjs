@@ -928,13 +928,17 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .fl-book { margin-top: 0.3in; font-size: 12pt; }
 .fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.18in; }
 .tabs { display: grid; grid-template-columns: repeat(8, 1fr); height: 2.3in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
-.tab { border-right: 0.75pt dashed #666; display: flex; align-items: center; justify-content: center; }
+.tab { border-right: 0.75pt dashed #666; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.08in; padding-bottom: 0.1in; }
+.tab-qr { width: 0.63in; height: 0.63in; padding: 0.045in; background: #fff; }
 .tab:last-child { border-right: 0; }
 .tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: 9pt; line-height: 1.25; text-align: center; white-space: nowrap; }
 .tab p b { font: 400 11pt 'Spectral', Georgia, serif; }`,
     body: (s, h) => {
       const host = h.host;
-      const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>${h.esc(host)}/book</p></div>`;
+      // A torn-off tab is useless if it has to be typed out later, so each one carries the
+      // booking code as well as the address. The padding around it is the quiet zone a
+      // scanner needs; without it a code this small often will not read.
+      const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>${h.esc(host)}/book</p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
       return `<div class="sheet fl">
   <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>
   <p class="fl-title">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>

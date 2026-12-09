@@ -31,7 +31,11 @@ for (const file of files) {
   if (!isPrint && titleText.length > 60) errors.push(`${where}: title is ${titleText.length} characters, over the 60 that search results show — "${titleText}"`);
   if (!isPrint && !/<meta name="description" content="[^"]{30,}"/.test(html)) errors.push(`${where}: missing or short description`);
   if (!isPrint && count(/<h1[\s>]/g) !== 1) errors.push(`${where}: expected one h1, found ${count(/<h1[\s>]/g)}`);
-  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]+"/.test(m[0])) errors.push(`${where}: image without alt: ${m[0].slice(0, 80)}`);
+  // Every image needs alt text, except a decorative one, which is written alt="" — that is
+  // the spec's way of saying "skip this, it adds nothing a screen reader has not heard".
+  // alt="" already gives the image a presentational role, so adding aria-hidden on top is
+  // invalid; a missing alt attribute is the real fault, and that is what this catches.
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(m[0])) errors.push(`${where}: image with no alt attribute: ${m[0].slice(0, 80)}`);
   if (/TODO|lorem ipsum|undefined|NaN|\[object Object\]/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) errors.push(`${where}: placeholder or broken text`);
 
   // The business is in Nebraska: American spelling throughout.

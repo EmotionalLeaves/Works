@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put a scannable code on every tear-off tab
+
+The tabs people tear off the flyer now carry the booking QR code, not just a web address to type. Checked by decoding all eight from the printed sheet.
+
 ## 2026-12-09: Put the knife on the flyer
 
 The flyer had an empty band above the tear-off tabs. It now carries the same knife drawing the site uses, as line art that prints cleanly in black and white.
