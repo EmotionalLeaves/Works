@@ -72,7 +72,7 @@ function helpers(root) {
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
-  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), orderData };
+  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, orderData };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -169,6 +169,25 @@ function rulerSvg(g, cls, start, firstI) {
     <line class="r-tip" x1="${x(start)}" y1="${tipY(start, g.PX)}" x2="${x(start)}" y2="228"/>
     <rect class="r-body" x="${g.X0 - 6}" y="222" width="${MAX_IN * g.PX + 12}" height="68"/>
     <g class="r-ticks">${ticks}</g>
+  </svg>`;
+}
+
+// The same knife as the ruler's, drawn once for paper: line art only, so it costs nothing
+// to print and holds up in black and white on a copier. Reuses the ruler's geometry so the
+// flyer and the site show the same knife rather than two different ones.
+function printKnife() {
+  const PX = 52, X0 = 255, len = 8, hx = 22;
+  const hs = handleShapes(hx, X0, len, PX);
+  const H = Math.min(114, Math.max(30, len * PX * 0.225));
+  const top = Math.round(EDGE_Y - H - 7), bot = EDGE_Y + 7;
+  const x1 = hx - 7, x2 = Math.round(X0 + len * PX + 7);
+  return `<svg class="fl-knife" viewBox="${x1} ${top} ${x2 - x1} ${bot - top}" aria-hidden="true" focusable="false">
+    <path d="${hs.handle}" fill="#111" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
+    ${hs.rivets.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${hs.r}" fill="#fff"/>`).join('')}
+    <path d="${hs.bolster}" fill="#8e8e8e" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="${bladePath(len, X0, PX)}" fill="#fff" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="${bevelPath(len, X0, PX)}" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+    <path d="${edgePath(len, X0, PX)}" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
 }
 

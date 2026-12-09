@@ -926,7 +926,8 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.3in; font-size: 10.5pt; line-height: 1.4; }
 .fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
 .fl-book { margin-top: 0.3in; font-size: 12pt; }
-.tabs { margin-top: auto; display: grid; grid-template-columns: repeat(8, 1fr); height: 2.3in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
+.fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.18in; }
+.tabs { display: grid; grid-template-columns: repeat(8, 1fr); height: 2.3in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
 .tab { border-right: 0.75pt dashed #666; display: flex; align-items: center; justify-content: center; }
 .tab:last-child { border-right: 0; }
 .tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: 9pt; line-height: 1.25; text-align: center; white-space: nowrap; }
@@ -945,6 +946,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <div><strong>Mail in</strong>From anywhere in the US, insured on the way back.</div>
   </div>
   <p class="fl-book">${h.esc(host)} &nbsp; ${h.esc(s.email)}${s.phone ? ` &nbsp; Text ${h.esc(s.phone)}` : ''}</p>
+  ${h.printKnife()}
   <div class="tabs">${tab.repeat(8)}</div>
 </div>`;
     },

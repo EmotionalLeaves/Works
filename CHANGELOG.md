@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the knife on the flyer
+
+The flyer had an empty band above the tear-off tabs. It now carries the same knife drawing the site uses, as line art that prints cleanly in black and white.
+
 ## 2026-12-09: Point people the right way in the order box
 
 The order box told you to fill in your details "below" when on a phone they are above it. It now names the section instead of guessing a direction.
