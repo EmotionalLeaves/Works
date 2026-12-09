@@ -15,7 +15,7 @@ const home = fs.readFileSync(path.join(ROOT, 'dist/index.html'), 'utf8');
 const m = home.match(/<svg class="hero-knife"[\s\S]*?<\/svg>/);
 if (!m) { console.error('No hero knife found in dist/index.html — build the site first.'); process.exit(1); }
 // static card: the animated glint would be caught mid-sweep, so the lit edge carries it
-const knife = m[0].replace(/<path class="hk-glint"[\s\S]*?\/>/g, '');
+const knife = m[0].replace(/<path class="hk-glint[^"]*"[\s\S]*?\/>/g, '');
 
 // the knife's own rules, straight from the stylesheet
 const css = fs.readFileSync(path.join(A, 'styles.css'), 'utf8');

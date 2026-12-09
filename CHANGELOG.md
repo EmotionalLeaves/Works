@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Keep the sweep out of the share card
+
+The link preview is a still image, so the animated light has to be left out of it. The generator was only removing one of its two layers.
+
 ## 2026-12-09: Make the gleam actually gleam
 
 The light travelling along the knife's edge on the home page was so faint you couldn't see it. It is now a single bright sweep from heel to tip when the page loads, and still switched off for anyone who asks for reduced motion.
