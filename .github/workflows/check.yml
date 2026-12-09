@@ -24,5 +24,7 @@ jobs:
         run: node scripts/pdfs.mjs dist && node scripts/pdfs.mjs dist-offline
       - run: node scripts/check.mjs dist
       - run: node scripts/check.mjs dist-offline
+      - name: Every price comes from data/site.json
+        run: node scripts/check-settings.mjs
       - name: Validate HTML
         run: npx --yes html-validate@9 "dist/**/*.html"

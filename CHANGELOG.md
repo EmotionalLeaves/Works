@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A check that prices are never typed in twice
+
+A new automatic check rebuilds the site with every price, fee and promise changed and fails if any old value is still on a page. Every change on GitHub now runs it, so when you edit data/site.json the whole site, printables and search data follow.
+
 ## 2026-12-09: Search summaries follow your prices
 
 The home and prices pages' search-result summaries now take their prices and turnaround from data/site.json, so changing a price there updates what Google shows too.

@@ -1,0 +1,69 @@
+// Proves every price, fee and promise on the site comes from data/site.json and none is typed into a page.
+// Builds a throwaway copy with every number changed, then fails if any of the real values still shows up.
+// Run: `node scripts/check-settings.mjs`
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+const fake = structuredClone(real);
+// Big jumps, so a changed value can never land on another real one ($8 + 7 would be the $15 pickup fee).
+const bump = (n) => n + 100;
+const bumpPrice = (p) => p.replace(/\d+/, (n) => String(bump(Number(n))));
+
+fake.lengthBands.forEach((b) => { b.price = bump(b.price); });
+fake.otherServices.forEach((o) => { o.price = bumpPrice(o.price); });
+fake.pickup.fee = bump(real.pickup.fee);
+fake.pickup.freeFromKnives = bump(real.pickup.freeFromKnives);
+fake.mailIn.returnShipping = bump(real.mailIn.returnShipping);
+fake.mailIn.minimumKnives = bump(real.mailIn.minimumKnives);
+fake.bundle.knives = bump(real.bundle.knives);
+fake.bundle.discount = bumpPrice(real.bundle.discount);
+fake.retouchDays = bump(real.retouchDays);
+fake.turnaround = 'Q to Z days';
+
+// What must not appear once the settings change: each real value in the forms the pages use.
+const money = (n) => new RegExp(`\\$${n}(?![0-9])`);
+const stale = [
+  ...real.lengthBands.map((b) => money(b.price)),
+  ...real.otherServices.map((o) => money(o.price.replace(/\D/g, ''))),
+  money(real.pickup.fee),
+  money(real.mailIn.returnShipping),
+  new RegExp(`\\b${real.pickup.freeFromKnives}(\\+| or more)`),
+  new RegExp(`\\b${real.mailIn.minimumKnives}[- ]knife|minimum ${real.mailIn.minimumKnives}\\b|at least ${real.mailIn.minimumKnives}\\b`),
+  new RegExp(`\\b${real.bundle.knives}(\\+| or more) knives`),
+  new RegExp(`(?<![0-9])${real.bundle.discount}`),
+  new RegExp(`\\b${real.retouchDays} days`),
+  new RegExp(real.turnaround),
+];
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sotera-settings-'));
+const json = path.join(tmp, 'site.json');
+const out = path.join(tmp, 'out');
+fs.writeFileSync(json, JSON.stringify(fake, null, 2));
+execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, SITE_JSON: json, OUT_DIR: out }, stdio: 'ignore' });
+
+const problems = [];
+(function walk(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) { walk(p); continue; }
+    if (!/\.(html|js)$/.test(p)) continue;
+    // Map links and the like can contain anything; check what people read.
+    const text = fs.readFileSync(p, 'utf8').replace(/https?:\/\/[^\s"'<>]+/g, '');
+    for (const re of stale) {
+      const m = text.match(re);
+      if (m) problems.push(`${path.relative(out, p)}: still says "${text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 20).replace(/\s+/g, ' ')}"`);
+    }
+  }
+})(out);
+fs.rmSync(tmp, { recursive: true, force: true });
+
+if (problems.length) {
+  console.error(`${problems.length} fact(s) typed into pages instead of coming from data/site.json:\n  - ${problems.join('\n  - ')}`);
+  process.exit(1);
+}
+console.log('OK: every price, fee and promise follows data/site.json');

@@ -8,7 +8,8 @@ import { bladePath } from './ruler-geometry.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // OFFLINE=1 builds a copy whose links point at index.html files, so it works opened straight from a folder.
 const OFFLINE = process.env.OFFLINE === '1';
-const OUT = path.join(ROOT, OFFLINE ? 'dist-offline' : 'dist');
+// OUT_DIR and SITE_JSON are for scripts/check-settings.mjs, which builds with changed settings to catch hard-coded facts.
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, OFFLINE ? 'dist-offline' : 'dist');
 // The 404 page is served at any depth, so it needs absolute links. GitHub sets BASE_PATH in the deploy workflow.
 const BASE = ((process.env.BASE_PATH || '/').replace(/\/?$/, '/'));
 // Read the settings, and explain plainly if an edit (often made on a phone) broke them.
@@ -18,7 +19,7 @@ function fail(msg) {
 }
 let site;
 try {
-  site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+  site = JSON.parse(fs.readFileSync(process.env.SITE_JSON ? path.resolve(process.env.SITE_JSON) : path.join(ROOT, 'data/site.json'), 'utf8'));
 } catch (e) {
   fail(`the file isn't valid. Usually a missing or extra comma, quote or bracket. Details: ${e.message}`);
 }

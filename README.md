@@ -76,6 +76,8 @@ node src/build.mjs
 
 Output goes to `dist/`. `OFFLINE=1 node src/build.mjs` builds `dist-offline/`, a copy that opens straight from a folder with no server.
 
+Checks: `node scripts/check.mjs dist` (links, titles, alt text, structured data) and `node scripts/check-settings.mjs`, which rebuilds with every price changed and fails if any old value is still typed into a page.
+
 Printable PDFs: `npm ci && npx playwright install chromium` once, then `node scripts/pdfs.mjs dist` after building. GitHub does this on every run.
 
 Fonts: Spectral and Hanken Grotesk, both under the SIL Open Font License (see `src/assets/fonts`).
