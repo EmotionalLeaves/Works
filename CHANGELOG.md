@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Shared links preview properly everywhere
+
+Added the tags that make the link show as a big image card on X, LinkedIn, iMessage and the rest, with alt text and the right dimensions, and matched the mobile browser bar colour to the new charcoal.
+
 ## 2026-12-09: Brass runs through the price guide too
 
 The selected price on the blade-length guide is now brass to match the brand, and the guide's knife has a light brushed-steel finish. The whole site reads as one piece.

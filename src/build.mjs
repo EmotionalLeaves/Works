@@ -193,7 +193,14 @@ ${page.slug === '404' ? '' : `<link rel="canonical" href="${canonical}">
 <meta property="og:description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
 ${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
 `}<meta property="og:image" content="${site.url}/assets/og-image.png">
-<meta name="theme-color" content="#000000">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)} — knife sharpening in ${esc(site.city)}, ${esc(site.region === 'NE' ? 'Nebraska' : site.region)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
+<meta name="twitter:image" content="${site.url}/assets/og-image.png">
+<meta name="theme-color" content="#16171b">
 <link rel="icon" href="${root}assets/favicon.ico" sizes="any">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
