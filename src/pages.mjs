@@ -44,9 +44,7 @@ const pickupSteps = (s, h) => `
 
 const mailInSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Send your order.</strong> ${s.mailInUrl
-    ? `<a href="${h.mailInHref}">Pay online</a> for your knives and the ${money(s.mailIn.returnShipping)} return shipping.`
-    : `<a href="${h.bookHref}">Build it here</a> and I'll reply with a payment link and my shipping address.`} Minimum ${s.mailIn.minimumKnives} knives.</li>
+  <li><strong>Send your order.</strong> <a href="${h.mailInHref}">Build it here</a>${s.mailInUrl ? ', pay online,' : ''} and I'll reply with my shipping address${s.mailInUrl ? '' : ' and a payment link'}. Minimum ${s.mailIn.minimumKnives} knives.</li>
   <li><strong>Pack them safely.</strong> Cover every edge, tape it, and pad the box so nothing moves.</li>
   <li><strong>Ship them.</strong> Keep your tracking number.</li>
   <li><strong>Get them back.</strong> Insured USPS Priority Mail, ${money(s.mailIn.returnShipping)}, with tracking sent to you.</li>
@@ -439,6 +437,8 @@ ${h.work.length ? `
           ${s.phone ? `<a class="btn btn-ghost" data-act="text" href="#order">Text this order</a>` : ''}
           <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
         </div>
+        ${s.bookingUrl ? `<p class="order-square" data-for="drop-off pickup"><a class="btn btn-ghost" href="${h.esc(s.bookingUrl)}">Pick a time on the booking page</a></p>` : ''}
+        ${s.mailInUrl ? `<p class="order-square" data-for="mail-in"><a class="btn btn-ghost" href="${h.esc(s.mailInUrl)}">Pay for mail-in online</a></p>` : ''}
         <button class="link-btn" data-act="clear" type="button">Clear order</button>
         <p class="order-status small" role="status" aria-live="polite"></p>
         <p class="remind order-remind" hidden data-after-send><button class="link-btn" type="button" data-remind="90">Remind me to sharpen again in 3 months</button></p>

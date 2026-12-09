@@ -149,6 +149,9 @@
     root.querySelectorAll('[data-show]').forEach(function (el) {
       el.hidden = el.getAttribute('data-show').split(' ').indexOf(method) < 0;
     });
+    root.querySelectorAll('.order-square').forEach(function (el) {
+      el.hidden = el.getAttribute('data-for').split(' ').indexOf(method) < 0;
+    });
     root.querySelectorAll('.od-why').forEach(function (el) { el.hidden = el.getAttribute('data-for') !== method; });
     var ready = t.lines.length > 0;
     emailBtn.toggleAttribute('aria-disabled', !ready);

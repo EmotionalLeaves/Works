@@ -29,8 +29,9 @@ function helpers(root) {
     text: site.phone ? `<a href="sms:${tel}">${esc(site.phone)}</a>` : '',
   };
   // Where "Book a drop-off" goes: the Square booking page once it exists, the site's Book page until then.
-  const bookHref = site.bookingUrl || link('book');
-  const mailInHref = site.mailInUrl || `${link('book')}#mail-in`;
+  // Every Book button opens the order builder; Square links (once added) are offered from there.
+  const bookHref = link('book');
+  const mailInHref = `${link('book')}#mail-in`;
   // Opens the drop-off spot in the phone's map app (Google Maps on Android, the browser elsewhere).
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.dropOffPlace + ', NE')}`;
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
@@ -53,6 +54,8 @@ function orderData() {
     items, addons,
     email: site.email,
     phone: site.phone,
+    bookingUrl: site.bookingUrl,
+    mailInUrl: site.mailInUrl,
     bundle: { knives: site.bundle.knives, percent: num(site.bundle.discount) },
     pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: site.pickup.area },
     mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Square links will live inside the order builder
+
+Book buttons now always open the order builder, so customers see prices and totals first. Once Square links are added to the settings, the builder offers a Pick a time button for drop-off and pickup and a Pay for mail-in online button for mail-in, instead of skipping the builder.
+
 ## 2026-12-09: Photos will show on the home page too
 
 Once photos are added, the home page shows the three newest in a Recent work section (with a link to the rest), and every photo can be tapped to open full size.

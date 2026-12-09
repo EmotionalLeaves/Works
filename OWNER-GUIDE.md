@@ -55,8 +55,8 @@ The **Recent work** page and its footer link appear automatically.
 
 Paste the links into `data/site.json`:
 
-- `bookingUrl`: your Square booking page. **Book sharpening** buttons will go straight there.
-- `mailInUrl`: a Square payment link for mail-in orders.
+- `bookingUrl`: your Square booking page. The order builder shows a **Pick a time** button for drop-off and pickup orders.
+- `mailInUrl`: a Square payment link for mail-in orders. The order builder shows a **Pay for mail-in online** button.
 - `googleReviewUrl`: your Google review link. The QR code on the review cards starts working.
 
 ## Going live on soteraworksllc.com
