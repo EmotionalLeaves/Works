@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A note to myself, and a tidier stylesheet
+
+The printables page now tells me which two settings still need filling in before those sheets are worth printing, and disappears once they are. The stylesheet lost three unused blocks and a rule that never applied.
+
 ## 2026-12-09: Printables that print properly
 
 The flyer's tear-off tabs now sit inside the printable area of an ordinary printer instead of running off the paper edge, and each tab carries the booking address. Every printable has one proper heading, and the knife-repair note no longer promises a text message.

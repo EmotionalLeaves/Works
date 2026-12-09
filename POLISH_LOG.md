@@ -27,3 +27,5 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 - Flyer tear-off tabs pulled 0.3in back from the paper edge so ordinary printers don't clip them, hairline rules in `pt` not `px`, and each tab now carries soteraworksllc.com/book (F-21). Flyer PDF regenerated.
 - Deleted the unused `assets/logo.png` (F-23).
 - Add-on detail no longer promises "I text you" — no phone is published (F-07 follow-up, caught in the price-list PDF).
+- Printables page now carries a short owner-only note naming the two settings that change what the sheets say (review link, phone); it removes itself once they're filled (F-22). The /review/ page already handled both states.
+- CSS cleanup (F-16): deleted three blocks no page uses (.btn-light, .gallery, .notice), removed a `.ruler figcaption` max-width that a later rule always overrode, and merged two selectors that were split across consecutive rules. 33.0KB to 32.2KB. Pixel-diffed six pages at 390 and 1440: identical within the animation's own frame noise.

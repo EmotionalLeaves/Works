@@ -70,8 +70,6 @@ p { margin: 0 0 1rem; }
 .btn:hover { background: #8a4a18; border-color: #8a4a18; color: #fff; }
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.btn-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.btn-light:hover { background: var(--steel-soft); border-color: var(--steel-soft); color: var(--ink); }
 .btn-ghost-light { background: transparent; color: var(--paper); border-color: var(--paper); }
 .btn-ghost-light:hover { background: var(--paper); color: var(--ink); }
 
@@ -82,8 +80,7 @@ p { margin: 0 0 1rem; }
 .brand { margin-right: auto; }
 .site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.9rem; }
 .site-header nav a { color: #d9dcdf; text-decoration: none; font-weight: 400; font-size: 0.95rem; letter-spacing: 0.01em; }
-.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--paper); }
-.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--paper); text-decoration: underline; text-underline-offset: 0.35em; }
 .header-book { padding: 0.65rem 1.05rem; font-size: 0.88rem; }
 .site-header :focus-visible { outline-color: var(--paper); }
 
@@ -219,10 +216,6 @@ p { margin: 0 0 1rem; }
 .quote .small { margin-top: 0.5rem; }
 
 /* ---------- work gallery ---------- */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 2rem; }
-.gallery figure { margin: 0; }
-.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--steel-soft); }
-.gallery figcaption { margin-top: 0.6rem; font-size: 0.98rem; }
 
 .three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(1.5rem, 3.5vw, 3rem); }
 .three-col .steps li { padding-left: 2.6rem; }
@@ -254,8 +247,7 @@ p { margin: 0 0 1rem; }
 .order-side { position: sticky; top: 1.5rem; border: 1px solid var(--ink); padding: 1.5rem 1.5rem 1.25rem; }
 .order-side h2 { font-size: 1.5rem; margin-bottom: 1rem; }
 .order-summary dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.55rem; margin: 0; }
-.order-summary dt { padding-right: 1rem; }
-.order-summary dt { color: #3d4247; }
+.order-summary dt { padding-right: 1rem; color: #3d4247; }
 .order-summary dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .order-summary .total { border-top: 1px solid var(--ink); padding-top: 0.75rem; margin-top: 0.3rem; font-weight: 600; color: var(--ink); }
 .order-summary dd.total { font: 400 1.6rem/1 var(--serif); }
@@ -378,7 +370,6 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 /* ---------- prices: the two tables side by side on wide screens ---------- */
 .price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 3.5rem; }
 .price-tables .prices { max-width: none; }
-.ruler figcaption { max-width: 40rem; }
 .order-tip { font-size: 0.92rem; margin: 0.6rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--edge); color: #2f3439; }
 
 /* ---------- order builder: running total pinned to the bottom on small screens ---------- */
@@ -388,7 +379,6 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .order-bar .btn { padding: 0.7rem 1.1rem; }
 
 /* ---------- ruler: the slider sits under the ruler, from the 2 in mark to the 14 in mark ---------- */
-.ruler figcaption { max-width: 62rem; }
 .ruler .r-control input[type=range] { margin-left: 22.6%; width: 75.4%; }
 .ruler .r-control label { margin-left: 22.6%; }
 .ruler .r-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
@@ -419,8 +409,6 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 .order-square { margin: 0.6rem 0 0; } .order-square .btn { width: 100%; text-align: center; }
 
 /* ---------- optional notice (away, holiday hours) under the menu bar ---------- */
-.notice { background: var(--steel-soft); border-bottom: 1px solid var(--line); }
-.notice p { margin: 0; padding: 0.75rem 0; font-size: 0.95rem; color: var(--ink); }
 
 /* ---------- tablet and small laptop fixes ---------- */
 @media (min-width: 901px) and (max-width: 1240px) { .hero-knife { width: 100%; transform: rotate(-11deg); } }
@@ -503,3 +491,10 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 .r-wide .r-num { font-size: 17px; }
 .r-narrow .r-price { font-size: 44px; }
 .r-narrow .r-num { font-size: 22px; }
+
+/* A note on the printables page for the owner only: settings that change what the sheets say. */
+.owner-note { border: 1px solid var(--line); border-left: 3px solid var(--edge); background: #fff; padding: 1.1rem 1.25rem; border-radius: 2px; }
+.owner-note h2 { font: 600 1rem/1.3 var(--sans); margin: 0 0 0.5rem; }
+.owner-note ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
+.owner-note li { margin-bottom: 0.4rem; line-height: 1.5; }
+.owner-note .fine { margin: 0; }
