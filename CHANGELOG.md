@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Share image on the new look
+
+The link-preview image (shown when the site is shared on messages or social) was still plain black. It now matches the brand: warm charcoal, the logo, a brass edge-light, and the tagline. Regenerate it anytime with scripts/og.mjs.
+
 ## 2026-12-09: A bolder identity, and the maker's name on it
 
 The site moves off plain black-and-white to a warm charcoal and paper with a brass 'edge-light' accent — the colour of a sharpened edge catching the light. The chef's knife on the home page now has a glowing brass edge, the primary buttons are brass, and the About and home pages are signed by J. Ledbetter instead of an anonymous 'cook.'
