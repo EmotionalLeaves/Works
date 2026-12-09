@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: All printables on one page
+
+A new owner's page at /print/ lists every printable with a Download PDF button and a preview link, so you can bookmark one page and print anything from your phone. It isn't linked for customers or shown to search engines.
+
 ## 2026-12-09: Download each printable as a PDF
 
 Every printable (business card, flyer, price list, tags, cards, packing sheet, intake log) now has a Download the PDF button, so it can be printed from a phone or sent straight to a print shop. The PDFs are remade automatically whenever prices or details change.

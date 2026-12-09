@@ -986,6 +986,31 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     },
   },
 
+  // ---------------------------------------------------------------- printables index (owner's page, not linked for customers)
+  {
+    slug: 'print',
+    title: 'Printables',
+    description: 'Every printable for Sotera Works in one place: business cards, flyers, price list, tags, cards and sheets, each as a PDF.',
+    noindex: true,
+    body: (s, h) => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>Printables</h1>
+    <p class="lead">Everything to print, in one place. Tap a PDF to print it from your phone or send it to a print shop. They update on their own when a price or detail changes.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <ul class="print-index">
+      ${pages.filter((p) => p.print).map((p) => {
+        const name = p.slug.split('/').pop();
+        return `<li><h2>${h.esc(p.title)}</h2><p>${h.esc(p.hint || '')}</p><p class="print-index-links"><a class="btn" href="${h.root}${p.slug}/sotera-works-${name}.pdf" download>Download PDF</a> <a href="${h.link(p.slug)}">See it first</a></p></li>`;
+      }).join('')}
+    </ul>
+  </div>
+</section>`,
+  },
+
   // ---------------------------------------------------------------- 404
   {
     slug: '404',
