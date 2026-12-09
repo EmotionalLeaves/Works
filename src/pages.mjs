@@ -924,6 +924,39 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 </div>`,
   },
 
+  {
+    slug: 'print/care-card',
+    title: 'Care cards',
+    print: true,
+    hint: 'Four cards per Letter sheet. Print on card stock, cut on the dashed lines, and put one in with every finished order.',
+    pageCss: `@page { size: letter; margin: 0; }
+.sheet { padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.cc { border-right: 1px dashed #999; border-bottom: 1px dashed #999; padding: 0.45in 0.45in 0.4in; display: flex; flex-direction: column; }
+.cc:nth-child(2n) { border-right: 0; }
+.cc:nth-child(n+3) { border-bottom: 0; }
+.cc img.logo { height: 0.42in; width: auto; align-self: flex-start; }
+.cc h2 { font: 300 21pt/1.05 'Spectral', Georgia, serif; margin: 0.22in 0 0.12in; }
+.cc ul { margin: 0; padding-left: 0.18in; font-size: 11pt; line-height: 1.45; }
+.cc li { margin-bottom: 0.08in; }
+.cc .next { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 0.2in; font-size: 9pt; }
+.cc .next .line { width: 1.6in; height: 0.3in; }
+.cc img.qr { width: 0.85in; height: 0.85in; }`,
+    body: (s, h) => {
+      const card = `<div class="cc">
+  <img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}">
+  <h2>Keep that edge.</h2>
+  <ul>
+    <li>Cut on wood or plastic, never glass, stone or plates.</li>
+    <li>Wash by hand and dry straight away. No dishwasher.</li>
+    <li>Store it in a block, on a magnet or in a guard, not loose in a drawer.</li>
+    <li>A few light strokes on a honing rod before cooking keeps it sharp for longer.</li>
+  </ul>
+  <div class="next"><div><div class="line"></div><span class="label">Next sharpening, around</span></div><div style="text-align:right"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for soteraworksllc.com/book"><br>soteraworksllc.com</div></div>
+</div>`;
+      return `<div class="sheet">${card.repeat(4)}</div>`;
+    },
+  },
+
   // ---------------------------------------------------------------- 404
   {
     slug: '404',

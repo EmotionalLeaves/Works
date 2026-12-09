@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Care cards to include with finished orders
+
+New printable: four 'Keep that edge' cards per sheet, with four quick care tips, a blank for the next sharpening date, and a QR code to the Book page. Tuck one in with every order to keep edges sharp longer and bring customers back.
+
 ## 2026-12-09: Packing sheet points to the right address
 
 The packing sheet now says to ship to the address sent with the payment link, matching how mail-in actually works.
