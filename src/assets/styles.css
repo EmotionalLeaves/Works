@@ -497,3 +497,9 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 
 /* Brighter focus ring for links on the dark panels, where the darker brass was dim on charcoal. */
 .site-header a:focus-visible, .site-footer a:focus-visible, .hero a:focus-visible, .page-head a:focus-visible, .closer a:focus-visible, .order-bar a:focus-visible { outline-color: var(--edge-bright); }
+
+/* Ruler text sizes live here, not inline on 25 SVG nodes per page. */
+.r-wide .r-price { font-size: 40px; }
+.r-wide .r-num { font-size: 17px; }
+.r-narrow .r-price { font-size: 44px; }
+.r-narrow .r-num { font-size: 22px; }

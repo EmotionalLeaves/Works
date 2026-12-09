@@ -22,3 +22,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 | 13 | (verify) | 404 + review pages: clean at 390/1280, no overflow, no console errors, on-brand | — | no change |
 | 14 | (verify) | three-ways icon optical sizes measured (pin 73w, van 96w, env 97w) — natural shape variance, forcing equal bounds would look worse; left as-is | — | no change |
 | 15 | Details/Color | header logo PNG (opaque BLACK box on charcoal) → transparent SVG; accent mustard #9c6a12 → copper #a6612a; blade edge line softened | professionalism | kept |
+- Printables: toolbar keeps the only `<h1>`; flyer and price-list sheet titles became styled paragraphs (F-20). Axe 0.
+- Ruler SVG: 25 inline `font-size` attributes per page moved into `styles.css` (F-19). Render verified identical.
+- Flyer tear-off tabs pulled 0.3in back from the paper edge so ordinary printers don't clip them, hairline rules in `pt` not `px`, and each tab now carries soteraworksllc.com/book (F-21). Flyer PDF regenerated.
+- Deleted the unused `assets/logo.png` (F-23).
+- Add-on detail no longer promises "I text you" — no phone is published (F-07 follow-up, caught in the price-list PDF).

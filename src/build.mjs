@@ -115,7 +115,7 @@ function rulerSvg(g, cls, start, firstI) {
     const len = q % 4 === 0 ? 30 : q % 2 === 0 ? 20 : 11;
     ticks += `<line x1="${x(inch)}" y1="212" x2="${x(inch)}" y2="${212 + len}"/>`;
     const every = cls === 'narrow' ? 2 : 1;
-    if (q % 4 === 0 && inch > 0 && inch < MAX_IN && inch % every === 0) ticks += `<text x="${x(inch)}" y="268" class="r-num" style="font-size:${g.num}px">${inch}</text>`;
+    if (q % 4 === 0 && inch > 0 && inch < MAX_IN && inch % every === 0) ticks += `<text x="${x(inch)}" y="268" class="r-num">${inch}</text>`;
   }
   let from = 0;
   const bands = site.lengthBands.map((b, i) => {
@@ -123,7 +123,7 @@ function rulerSvg(g, cls, start, firstI) {
     from = b.to;
     return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
         <rect x="${x1 + 2}" y="18" width="${x2 - x1 - 4}" height="78"/>
-        <text x="${mid}" y="${g.label ? 62 : 72}" class="r-price" style="font-size:${g.price}px">$${b.price}</text>
+        <text x="${mid}" y="${g.label ? 62 : 72}" class="r-price">$${b.price}</text>
         ${g.label ? `<text x="${mid}" y="84" class="r-label">${esc(b.label)}</text>` : ''}
       </g>`;
   }).join('');

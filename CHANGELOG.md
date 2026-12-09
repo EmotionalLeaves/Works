@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Printables that print properly
+
+The flyer's tear-off tabs now sit inside the printable area of an ordinary printer instead of running off the paper edge, and each tab carries the booking address. Every printable has one proper heading, and the knife-repair note no longer promises a text message.
+
 ## 2026-12-09: Honest promises and a safer order form
 
 The site promised "I text you" though no phone number is published and the contact box takes a phone or an email, so it now says I text or email you, and that box no longer autofills as a phone. Mail-in payment is explained without contradicting itself: you pay sharpening and return shipping before posting, and any repair beyond sharpening is agreed with you first and billed separately. The order form now asks for a missing name or contact before it sends, and the pinned total bar can no longer break the builder if it is absent.
