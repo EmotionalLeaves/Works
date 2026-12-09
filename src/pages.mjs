@@ -470,7 +470,7 @@ ${h.work.length ? `
   <div class="wrap">
     <h1>Book</h1>
     <p class="lead">Add your knives, pick how to hand them over, and see the total before you send anything.</p>
-    ${(() => { const ds = (s.turnaround.match(/\d+/g) || []).map(Number); const a = ds.length ? ` data-readyby="${Math.max(...ds)}"` : ''; return `<p class="readyby">Drop knives off today and they're usually sharp again <time${a}>in a few days</time>. Weekend pickup and mail-in add a little travel time.</p>`; })()}
+    ${(() => { const ds = /\bdays?\b/i.test(s.turnaround) ? (s.turnaround.match(/\d+/g) || []).map(Number) : []; const a = ds.length ? ` data-readyby="${Math.max(...ds)}"` : ''; return `<p class="readyby">Drop knives off today and they're usually sharp again <time${a}>in ${h.esc(s.turnaround)}</time>. Weekend pickup and mail-in add a little travel time.</p>`; })()}
   </div>
 </section>
 <section class="band">

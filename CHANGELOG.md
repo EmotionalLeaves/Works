@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Don't promise a date the setting doesn't support
+
+The booking page works out when knives will be ready from the turnaround setting. If that were ever changed to weeks it would have promised a date a few days away instead. It now only gives a date when the setting is in days.
+
 ## 2026-12-09: One price list behind both catalogs
 
 The structured price data was built twice by two near-identical pieces of code. It is built once now, so the home page and the prices page cannot disagree.
