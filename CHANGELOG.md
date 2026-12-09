@@ -1,5 +1,17 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Fix the offline copy of the site
+
+The downloadable offline copy had quietly stopped being refreshed — the release was writing it into the wrong place. It is rebuilt with every release now, and the release stops with an error rather than leaving an old download sitting there.
+
+## 2026-12-09: Fix the offline copy the release makes
+
+Every release today had been writing the downloadable offline copy into the wrong place, so that download had gone stale. It is written properly now, and the release refuses to finish quietly if it is missing.
+
+## 2026-12-09: Make a bad offline copy impossible to miss
+
+The release now refuses to finish quietly if the downloadable offline copy did not get written, and tells me its size and how many files are in it.
+
 ## 2026-12-09: Fix the offline copy the release makes
 
 Every release today wrote the downloadable offline copy into the wrong place — a file inside the build folder rather than the zip itself — so that zip had gone stale. It is written properly now, and the script says where it put it.
