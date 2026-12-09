@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Fix: Copy button showing too early on the quote form
+
+The restaurant quote form's Copy the details button now only appears after the form is used, as intended.
+
 ## 2026-12-09: Phone menu closes the expected ways
 
 The phone menu now closes with the Escape key or a tap anywhere outside it, and keyboard focus returns to the Menu button.
