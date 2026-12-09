@@ -94,7 +94,7 @@ export const pages = [
         areaServed: [{ '@type': 'City', name: 'Lincoln, Nebraska' }, { '@type': 'Country', name: 'United States' }],
         ...(s.instagram ? { sameAs: [`https://instagram.com/${s.instagram}`] } : {}),
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/` },
-        address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
+        address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), ...(s.dropOffPostalCode ? { postalCode: s.dropOffPostalCode } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
         priceRange: `$${h.minPrice}–$${h.maxPrice}`,
         ...(s.email ? { email: s.email } : {}),
         ...(s.phone ? { telephone: s.phone } : {}),

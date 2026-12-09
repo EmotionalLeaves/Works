@@ -17,6 +17,7 @@
   "dropOff": "Meet me outside 7110 Van Dorn St, Lincoln, at the time we agree.",
   "dropOffPlace": "7110 Van Dorn St, Lincoln",
   "dropOffStreet": "7110 Van Dorn St",
+  "dropOffPostalCode": "68506",
   "retouchDays": 30,
   "lengthBands": [
     {

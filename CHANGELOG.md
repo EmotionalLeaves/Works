@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Full address in the structured data
+
+Search engines now see the street address and ZIP for the drop-off spot, not just the city, which is what local search results key off.
+
 ## 2026-12-09: A note to myself, and a tidier stylesheet
 
 The printables page now tells me which two settings still need filling in before those sheets are worth printing, and disappears once they are. The stylesheet lost three unused blocks and a rule that never applied.
