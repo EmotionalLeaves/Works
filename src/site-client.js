@@ -52,7 +52,7 @@
     var site = SITE_URL;
     var ics = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sotera Works//Reminder//EN',
-      'BEGIN:VEVENT', 'UID:' + stamp + '-reminder@soteraworksllc.com', 'DTSTAMP:' + stamp,
+      'BEGIN:VEVENT', 'UID:' + stamp + '-reminder@' + site.replace(/^https?:\/\//, ''), 'DTSTAMP:' + stamp,
       'DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + dayEnd,
       'SUMMARY:Get your knives sharpened', 'DESCRIPTION:Book at ' + site + '/book/',
       'END:VEVENT', 'END:VCALENDAR'

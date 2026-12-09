@@ -24,6 +24,8 @@ fake.bundle.knives = bump(real.bundle.knives);
 fake.bundle.discount = bumpPrice(real.bundle.discount);
 fake.retouchDays = bump(real.retouchDays);
 fake.turnaround = 'Q to Z days';
+fake.url = 'https://example.invalid';
+fake.email = 'nobody@example.invalid';
 
 // What must not appear once the settings change: each real value in the forms the pages use.
 const money = (n) => new RegExp(`\\$${n}(?![0-9])`);
@@ -38,6 +40,9 @@ const stale = [
   new RegExp(`(?<![-0-9])${real.bundle.discount}`),   // not a negative like -10% in an SVG filter
   new RegExp(`\\b${real.retouchDays} days`),
   new RegExp(real.turnaround),
+  new RegExp(String(real.email).replace(/[.@+]/g, (c) => '\\' + c)),
+  // a domain typed into a page instead of read from settings (bare text; hrefs are stripped below)
+  new RegExp(String(real.url).replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/\./g, '\\.')),
 ];
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sotera-settings-'));

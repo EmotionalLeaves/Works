@@ -818,7 +818,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent with your payment link.'}
     Keep your tracking number. Your knives come back by insured USPS Priority Mail.
   </div>
-  <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>soteraworksllc.com</span></div>
+  <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>${h.esc(h.host)}</span></div>
 </div>`,
   },
 
@@ -863,7 +863,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .rc img.qr { width: 1.05in; height: 1.05in; }
 .rc .url { font-size: 7pt; margin-top: 0.06in; }`,
     body: (s, h) => {
-      const card = `<div class="rc"><div><h2>Your knives are sharp.</h2><p>If you're happy with the edge, a short review helps a small shop more than anything. Scan the code.</p><p class="url">soteraworksllc.com/review</p></div><img class="qr" src="${h.root}assets/qr/review.svg" alt="QR code for soteraworksllc.com/review"></div>`;
+      const card = `<div class="rc"><div><h2>Your knives are sharp.</h2><p>If you're happy with the edge, a short review helps a small shop more than anything. Scan the code.</p><p class="url">${h.esc(h.host)}/review</p></div><img class="qr" src="${h.root}assets/qr/review.svg" alt="QR code for ${h.esc(h.host)}/review"></div>`;
       return `<div class="sheet">${card.repeat(10)}</div>`;
     },
   },
@@ -889,9 +889,9 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <p class="what">Knife sharpening in ${h.esc(s.city)}, Nebraska</p>
     ${s.phone ? `<p>Text ${h.esc(s.phone)}</p>` : ''}
     <p>${h.esc(s.email)}</p>
-    <p>${h.esc(s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</p>
+    <p>${h.esc(h.host)}</p>
   </div>
-  <img src="${h.root}assets/qr/site.svg" alt="QR code for soteraworksllc.com">
+  <img src="${h.root}assets/qr/site.svg" alt="QR code for ${h.esc(h.host)}">
 </div>`,
   },
 
@@ -920,10 +920,10 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: 9pt; line-height: 1.25; text-align: center; white-space: nowrap; }
 .tab p b { font: 400 11pt 'Spectral', Georgia, serif; }`,
     body: (s, h) => {
-      const host = s.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      const host = h.host;
       const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>${h.esc(host)}/book</p></div>`;
       return `<div class="sheet fl">
-  <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for soteraworksllc.com/book"></div>
+  <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>
   <p class="fl-title">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>
   <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Scan the code to see your total and book.</p>
   <div class="fl-prices">${s.lengthBands.map((b) => `<div><b>$${b.price}</b><span>${h.esc(b.label)}</span></div>`).join('')}</div>
@@ -973,7 +973,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <li>Mail-in from anywhere in the US: $${s.mailIn.returnShipping} insured return shipping, ${s.mailIn.minimumKnives}-knife minimum.</li>
     <li>Free redo within ${s.retouchDays} days if an edge isn't right.</li>
   </ul>
-  <div class="pl-foot"><span>soteraworksllc.com<br>${h.esc(s.email)}${s.phone ? `<br>Text ${h.esc(s.phone)}` : ''}</span><img src="${h.root}assets/qr/book.svg" alt="QR code for soteraworksllc.com/book"></div>
+  <div class="pl-foot"><span>${h.esc(h.host)}<br>${h.esc(s.email)}${s.phone ? `<br>Text ${h.esc(s.phone)}` : ''}</span><img src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>
 </div>`,
   },
 
@@ -1004,7 +1004,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <li>Store it in a block, on a magnet or in a guard, not loose in a drawer.</li>
     <li>A few light strokes on a honing rod before cooking keeps it sharp for longer.</li>
   </ul>
-  <div class="next"><div><div class="line"></div><span class="label">Next sharpening, around</span></div><div style="text-align:right"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for soteraworksllc.com/book"><br>soteraworksllc.com</div></div>
+  <div class="next"><div><div class="line"></div><span class="label">Next sharpening, around</span></div><div style="text-align:right"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"><br>${h.esc(h.host)}</div></div>
 </div>`;
       return `<div class="sheet">${card.repeat(4)}</div>`;
     },

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: One source for the domain
+
+The web address was typed by hand into eight places in the printables. It now comes from settings everywhere, and the build fails if anyone types it in again — which is how I found a ninth, hidden in the calendar reminder.
+
 ## 2026-12-09: A check for drawings that run off the edge
 
 Added a build check that opens the site at eighteen widths and fails if a knife or the ruler is cut off. The existing checks could not see this, which is how the tip-clipping bug survived.

@@ -71,7 +71,8 @@ function helpers(root) {
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.dropOffPlace + ', NE')}`;
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
-  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), orderData };
+  const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
+  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), orderData };
 }
 
 // ---------- data for the order builder on the Book page ----------
