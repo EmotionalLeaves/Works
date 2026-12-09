@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Pre-launch checklist in the owner guide
+
+OWNER-GUIDE.md now starts with a checklist of every assumption the site states as fact (prices, turnaround, pickup and mail-in terms, guarantees, payment methods, terms of service), each with where to change it.
+
 ## 2026-12-09: Easier-to-read order rows on small phones
 
 On narrow phones each knife's name and description now get the full width, with the price and the + and - buttons on the line beneath, instead of squeezing the name into a thin column.

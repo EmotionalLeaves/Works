@@ -2,6 +2,22 @@
 
 Everything here works in a phone browser at github.com, signed in as EmotionalLeaves. Every change you save is checked automatically (the **Check site** run in the Actions tab); a green tick means it's fine.
 
+## Check these before going live
+
+The site states these as facts. Each one was a reasonable guess; change any that aren't right.
+
+- [ ] Prices: $10 / $14 / $18 by blade length, serrated $16, shears $12, extras +$10 and +$8 (`data/site.json`)
+- [ ] Turnaround: "2 to 4 days" (`turnaround`)
+- [ ] Weekend pickup: $15 per order, free for 10 or more knives, Lincoln only (`pickup`)
+- [ ] Mail-in: $25 insured return shipping, 3-knife minimum (`mailIn`)
+- [ ] 10% off for 5 or more knives (`bundle`)
+- [ ] Free redo within 30 days (`retouchDays`)
+- [ ] Not taken: ceramic, regrinds, swords, axes, garden tools (`notTaken`)
+- [ ] Payment "by card or cash": you'll need a card reader (Square's free app with a reader, for example) to take cards
+- [ ] Terms of service: $150 per-item liability cap, unclaimed items kept 90 days. Worth one look from a lawyer (`src/pages.mjs`, search "Liability")
+- [ ] About page: "run by a cook" and "most of my day is spent at a cutting board"
+- [ ] Restaurants page: collect on a schedule, one monthly invoice, paid by card or bank transfer
+
 ## Change a price, the turnaround, or contact details
 
 1. Open the repo, then `data/site.json`.
