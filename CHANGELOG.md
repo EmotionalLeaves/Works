@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Booking options fit a small phone
+
+On the narrowest phones the weekend pickup option was cramming its details into four ragged lines beside the label. They now sit underneath it and read normally.
+
 ## 2026-12-09: A cleaner order email
 
 Blank fields no longer arrive as empty labels with a dangling colon, and the order lines in the email now read the same way they do on screen.

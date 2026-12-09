@@ -414,6 +414,12 @@ body.has-order-bar { padding-bottom: 4.5rem; }
   .order-method span { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.8rem 1rem; }
   .order-method small { margin: 0; text-align: right; }
 }
+/* Below about 380px the side-by-side row squeezes the longest detail into four
+   ragged lines, so the detail drops under the label and reads left to right. */
+@media (max-width: 379px) {
+  .order-method span { display: block; }
+  .order-method small { text-align: left; margin-top: 0.3rem; padding-left: 1.6rem; }
+}
 .order-method b { font-weight: 500; white-space: nowrap; }
 .order-square { margin: 0.6rem 0 0; } .order-square .btn { width: 100%; text-align: center; }
 
