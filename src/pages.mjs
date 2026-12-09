@@ -476,7 +476,7 @@ ${h.work.length ? `
     <div>
       <h2>Good to know</h2>
       <ul class="plain">
-        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Pay at pickup, card or cash.</li>
+        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Pay by card or cash when you collect them.</li>
         <li>Pickups and returns are for ${h.esc(s.pickup.area)}, on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
         <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</li>
         <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>
@@ -676,7 +676,7 @@ ${h.work.length ? `
 <section class="page-head"><div class="wrap"><h1>Terms of service</h1></div></section>
 <section class="band">
   <div class="wrap narrow prose">
-    <p>These terms apply to every knife or tool left with ${h.esc(s.legalName)} ("Sotera Works") for sharpening, whether dropped off or mailed in.</p>
+    <p>These terms apply to every knife or tool left with ${h.esc(s.legalName)} ("Sotera Works") for sharpening, whether it's dropped off, collected on a weekend pickup, or mailed in.</p>
     <h2>Inspection</h2>
     <p>Every item is inspected before work starts. Existing damage, such as chips, cracks, bends, rust or loose handles, is noted. If an item needs more work than was booked, you are contacted first and nothing extra is done or charged without your approval.</p>
     <h2>The work</h2>
@@ -688,9 +688,9 @@ ${h.work.length ? `
     <h2>Weekend pickup</h2>
     <p>Pickup is available for ${h.esc(s.pickup.area)} only. Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
-    <p>Drop-off orders are paid at pickup. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped to us. Prices are shown before sales tax, which is added at payment.</p>
+    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped to us. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
-    <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of pickup or delivery for a free redo. Refunds are given only for work that wasn't done.</p>
+    <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
     <p>If finished work isn't picked up within 60 days, we will contact you at least twice using the details you gave us. Items unclaimed 90 days after completion may be disposed of or sold to cover the cost of the work.</p>
     <h2>Contact</h2>

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Clearer terms
+
+The terms now cover weekend pickup orders in their opening line, and say plainly when drop-off orders are paid (when you collect them) and when the 30-day redo window starts (when you get the knife back). The Book page uses the same wording.
+
 ## 2026-12-09: Tidier reminder button and printables order
 
 On Knife care, the note under Remind me in 3 months sits on its own line on phones. The printables page lists the most-used items first: business card, flyer, price list.
