@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Slider lines up with the ruler
+
+On a computer, the blade-length slider now sits directly under the drawn ruler, so the handle lines up with the inch mark it's set to. The price and the Add to my order button sit on one line beneath it.
+
 ## 2026-12-09: Fix: Copy button showing too early on the quote form
 
 The restaurant quote form's Copy the details button now only appears after the form is used, as intended.

@@ -112,10 +112,14 @@ function ruler(id, root) {
   ${rulerSvg(GEOM.wide, 'wide', start, firstI)}
   ${rulerSvg(GEOM.narrow, 'narrow', start, firstI)}
   <figcaption>
-    <label for="${id}-len">Blade length, heel to tip</label>
-    <input id="${id}-len" type="range" min="2" max="${MAX_IN}" step="0.5" value="${start}">
-    <output for="${id}-len" aria-live="polite"><strong>${start} in blade: $${first.price}</strong> <span>${esc(first.examples)}</span></output>
-    <a class="r-add btn btn-ghost" href="${OFFLINE ? root + 'book/index.html' : root + 'book/'}#order">Add to my order</a>
+    <div class="r-control">
+      <label for="${id}-len">Blade length, heel to tip</label>
+      <input id="${id}-len" type="range" min="2" max="${MAX_IN}" step="0.5" value="${start}">
+    </div>
+    <div class="r-result">
+      <output for="${id}-len" aria-live="polite"><strong>${start} in blade: $${first.price}</strong> <span>${esc(first.examples)}</span></output>
+      <a class="r-add btn btn-ghost" href="${OFFLINE ? root + 'book/index.html' : root + 'book/'}#order">Add to my order</a>
+    </div>
   </figcaption>
 </figure>`;
 }
