@@ -19,7 +19,7 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 | `instagram` | Instagram handle, without the @ |
 | `turnaround` | e.g. "2 to 4 days" |
 | `dropOff` | One line on where drop-off happens |
-| `mailInArea` | Where mail-in is open, e.g. "Nebraska" |
+| `pickup` | Weekend pickup: fee, knife count where it becomes free, days, and where you collect from |
 | `retouchDays` | Days for a free redo |
 | `lengthBands` | Prices by blade length. `to` is the longest blade (inches) in that band |
 | `otherServices` | Serrated, shears, add-ons |

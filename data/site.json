@@ -13,8 +13,7 @@
   "instagram": "",
   "googleReviewUrl": "",
   "turnaround": "2 to 4 days",
-  "dropOff": "By appointment in Lincoln. The drop-off spot is sent with your booking confirmation.",
-  "mailInArea": "Nebraska",
+  "dropOff": "Meet outside 7110 Van Dorn St, Lincoln, at the time you book.",
   "retouchDays": 30,
   "lengthBands": [
     {
@@ -61,6 +60,12 @@
   "mailIn": {
     "returnShipping": 25,
     "minimumKnives": 3
+  },
+  "pickup": {
+    "fee": 15,
+    "freeFromKnives": 10,
+    "days": "weekends",
+    "from": "your mailbox, your building's mail room, or you in person"
   },
   "bundle": {
     "knives": 5,

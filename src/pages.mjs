@@ -27,8 +27,19 @@ const dropOffSteps = (s, h) => `
   <li><strong>Book a time.</strong> Pick a drop-off slot <a href="${h.bookHref}">online</a>. ${h.esc(s.dropOff)}</li>
   <li><strong>Bring your knives.</strong> Wrap each blade in a towel or cardboard, or bring them in their sheaths.</li>
   <li><strong>Get a text when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
-  <li><strong>Pick up and pay.</strong> Card or cash.</li>
+  <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
 </ol>`;
+
+const pickupFee = (s) => `$${s.pickup.fee} per order on top of the sharpening, free for ${s.pickup.freeFromKnives} or more knives`;
+
+const pickupSteps = (s, h) => `
+<ol class="steps">
+  <li><strong>Ask for a pickup.</strong> <a href="${h.link('book')}#pickup">Send a message</a> with how many knives and where to collect them: ${h.esc(s.pickup.from)}.</li>
+  <li><strong>Leave them ready.</strong> Every blade wrapped, in a bag or box with your name and phone number on it.</li>
+  <li><strong>Collected on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
+  <li><strong>Returned the same way.</strong> Back to the same spot or to you, and paid by card.</li>
+</ol>
+<p class="small">${pickupFee(s)}.</p>`;
 
 const mailInSteps = (s, h) => `
 <ol class="steps">
@@ -45,6 +56,8 @@ const faqItems = (s) => [
         ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'listed on the prices page'}.`],
         ['Do you sharpen Japanese knives?', 'Yes, both double-bevel and single-bevel. Single-bevel knives take more time and are priced a little higher.'],
         ['What don\'t you take?', s.notTaken.join('. ') + '.'],
+        ['Can you pick up my knives?', `Yes, on ${s.pickup.days}. They can be collected from ${s.pickup.from}, and returned the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
+        ['Where do I drop knives off?', s.dropOff],
         ['How long does it take?', `Usually ${s.turnaround} from drop-off. Mail-in orders add shipping time both ways.`],
         ['How do I pay?', 'Drop-off orders are paid at pickup, by card or cash. Mail-in orders are paid online when you order.'],
         ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
@@ -81,7 +94,7 @@ export const pages = [
 <section class="hero">
   <div class="wrap">
     <h1>Knife sharpening in Lincoln.</h1>
-    <p class="lead">Drop your knives off or mail them in. They come back sharp in ${h.esc(s.turnaround)}, from ${money(h.minPrice)} a knife.</p>
+    <p class="lead">Drop your knives off, have them picked up on a weekend, or mail them in. They come back sharp in ${h.esc(s.turnaround)}, from ${money(h.minPrice)} a knife.</p>
     <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book a drop-off</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
   </div>
 </section>
@@ -97,10 +110,11 @@ export const pages = [
 
 <section class="band band-grey">
   <div class="wrap">
-    <h2>Two ways to hand them over</h2>
-    <div class="two-col">
+    <h2>Three ways to hand them over</h2>
+    <div class="three-col">
       <div><h3>Drop off in Lincoln</h3>${dropOffSteps(s, h)}</div>
-      <div><h3>Mail them in</h3>${mailInSteps(s, h)}<p class="small">Mail-in is open to ${h.esc(s.mailInArea)} addresses for now.</p></div>
+      <div><h3>Weekend pickup</h3>${pickupSteps(s, h)}</div>
+      <div><h3>Mail them in</h3>${mailInSteps(s, h)}<p class="small">From anywhere in the US.</p></div>
     </div>
   </div>
 </section>
@@ -155,6 +169,7 @@ export const pages = [
       <h2>Good to know</h2>
       <ul class="plain">
         <li>Bring ${s.bundle.knives} or more knives and the whole order is ${h.esc(s.bundle.discount)} off.</li>
+        <li>Weekend pickup and return: ${pickupFee(s)}.</li>
         <li>Every knife is inspected first. If it needs more than you booked, you get a text before any extra work.</li>
         <li>Mail-in orders add ${money(s.mailIn.returnShipping)} return shipping per box, with a ${s.mailIn.minimumKnives}-knife minimum.</li>
         <li>Not happy with an edge? Bring it back within ${s.retouchDays} days for a free redo.</li>
@@ -178,13 +193,14 @@ export const pages = [
 <section class="page-head">
   <div class="wrap">
     <h1>How it works</h1>
-    <p class="lead">Two ways in, the same work on every knife, back in ${h.esc(s.turnaround)}.</p>
+    <p class="lead">Three ways in, the same work on every knife.</p>
   </div>
 </section>
 <section class="band">
-  <div class="wrap two-col">
+  <div class="wrap three-col">
     <div id="drop-off"><h2>Drop off in Lincoln</h2>${dropOffSteps(s, h)}</div>
-    <div id="mail-in"><h2>Mail them in</h2>${mailInSteps(s, h)}<p class="small">Open to ${h.esc(s.mailInArea)} addresses for now.</p></div>
+    <div id="pickup"><h2>Weekend pickup</h2>${pickupSteps(s, h)}</div>
+    <div id="mail-in"><h2>Mail them in</h2>${mailInSteps(s, h)}<p class="small">From anywhere in the US.</p></div>
   </div>
 </section>
 <section class="band band-grey">
@@ -283,7 +299,7 @@ export const pages = [
     </div>
     <div>
       <h2>Ready to send knives?</h2>
-      <p>Book a drop-off time in Lincoln, or start a mail-in order from anywhere in ${h.esc(s.mailInArea)}.</p>
+      <p>Drop off in Lincoln, ask for a weekend pickup, or mail them in from anywhere in the US.</p>
       <p class="actions"><a class="btn" href="${h.bookHref}">Book a drop-off</a> <a class="btn btn-ghost" href="${h.mailInHref}">Mail-in order</a></p>
       <h2 class="gap">Restaurants and businesses</h2>
       <p>Regular pickup and volume pricing. <a href="${h.link('business')}">Ask for a quote</a>.</p>
@@ -301,19 +317,26 @@ export const pages = [
 <section class="page-head">
   <div class="wrap">
     <h1>Book</h1>
-    <p class="lead">Drop off in Lincoln, or mail your knives in. Prices are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
+    <p class="lead">Drop off in Lincoln, ask for a weekend pickup, or mail your knives in. Prices are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
   </div>
 </section>
 <section class="band">
-  <div class="wrap two-col">
+  <div class="wrap three-col">
     <div id="drop-off">
       <h2>Drop off in Lincoln</h2>
       ${s.bookingUrl
         ? `<p>Pick a time that suits you. ${h.esc(s.dropOff)}</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
-        : `<p>Send a message with how many knives you have and two or three times that suit you. You'll get a drop-off time and place back.</p>
+        : `<p>Send a message with how many knives you have and two or three times that suit you. You'll get a time back. ${h.esc(s.dropOff.replace(' at the time you book', ''))}</p>
            ${s.email ? `<p class="actions"><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Knife drop-off')}&amp;body=${encodeURIComponent('Number of knives:\nTimes that suit me:\n')}">Email to book</a></p>` : ''}
            ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}`}
       <p class="small">Pay at pickup, by card or cash. Usually ready in ${h.esc(s.turnaround)}.</p>
+    </div>
+    <div id="pickup">
+      <h2>Weekend pickup</h2>
+      <p>On ${h.esc(s.pickup.days)}, knives can be collected from ${h.esc(s.pickup.from)}, and returned the same way. Send a message with how many knives and where to collect them.</p>
+      ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Weekend pickup')}&amp;body=${encodeURIComponent('Number of knives:\nPickup address:\nMailbox, mail room or in person:\n')}">Email about pickup</a></p>` : ''}
+      ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}
+      <p class="small">${pickupFee(s)}.</p>
     </div>
     <div id="mail-in">
       <h2>Mail them in</h2>
@@ -321,7 +344,7 @@ export const pages = [
         ? `<p>Pay online for your knives and the ${money(s.mailIn.returnShipping)} return shipping, then pack and post them.</p><p class="actions"><a class="btn" href="${h.esc(s.mailInUrl)}">Start a mail-in order</a></p>`
         : `<p>Send a message with how many knives you'd like to mail. You'll get a payment link and the shipping address back.</p>
            ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Mail-in order')}&amp;body=${encodeURIComponent('Number of knives:\nMy address (for the return):\n')}">Email about mail-in</a></p>` : ''}`}
-      <p class="small">Minimum ${s.mailIn.minimumKnives} knives. ${h.esc(s.mailInArea)} addresses only for now. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</p>
+      <p class="small">Minimum ${s.mailIn.minimumKnives} knives, from anywhere in the US. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</p>
     </div>
   </div>
 </section>`,
@@ -509,7 +532,9 @@ export const pages = [
     <h2>Liability</h2>
     <p>Sotera Works takes care with every item. If an item is damaged through our fault, our liability is limited to the cost of repair or a replacement of similar make and condition, up to $150 per item, unless a higher value was declared and accepted in writing before work started. We are not responsible for damage existing before drop-off, or for sentimental value.</p>
     <h2>Mail-in orders</h2>
-    <p>You are responsible for packing and insuring knives sent to us. Return shipping is by insured USPS Priority Mail. Mail-in is available to ${h.esc(s.mailInArea)} addresses.</p>
+    <p>You are responsible for packing and insuring knives sent to us. Return shipping is by insured USPS Priority Mail. Mail-in is available from anywhere in the US.</p>
+    <h2>Weekend pickup</h2>
+    <p>Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
     <p>Drop-off orders are paid at pickup. Mail-in orders are paid when ordered. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
