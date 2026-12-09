@@ -1,3 +1,4 @@
+/*SITE_URL*/
 // Small helpers used on every page: copy buttons (an email address, an order) that say what happened.
 (function () {
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
@@ -45,7 +46,10 @@
     var dayEnd = next.getFullYear() + pad(next.getMonth() + 1) + pad(next.getDate());
     var now = new Date();
     var stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + '00Z';
-    var site = location.origin && location.origin !== 'null' ? location.origin : 'https://soteraworksllc.com';
+    // A calendar entry is read outside the browser, long after this page is closed,
+    // so it always carries the real site address — not location.origin, which is
+    // "file://" for the offline copy and a preview host on a preview.
+    var site = SITE_URL;
     var ics = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sotera Works//Reminder//EN',
       'BEGIN:VEVENT', 'UID:' + stamp + '-reminder@soteraworksllc.com', 'DTSTAMP:' + stamp,

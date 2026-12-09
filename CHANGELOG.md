@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The calendar reminder links to the real site
+
+The three-month reminder on the knife care page was writing a broken link into people's calendars when the page was opened from the offline copy. It now always carries the real booking address.
+
 ## 2026-12-09: Buttons you can actually hit with a thumb
 
 The header button, Copy and Clear order were all under 35px tall on a phone. They are now full thumb size on touch screens and unchanged on a desktop.

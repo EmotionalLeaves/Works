@@ -312,7 +312,9 @@ const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
   .replace('/*GEOMETRY*/', '');
 fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
-fs.copyFileSync(path.join(ROOT, 'src/site-client.js'), path.join(OUT, 'assets/site.js'));
+const siteJs = fs.readFileSync(path.join(ROOT, 'src/site-client.js'), 'utf8')
+  .replace('/*SITE_URL*/', `var SITE_URL = ${JSON.stringify(String(site.url).replace(/\/$/, ''))};`);
+fs.writeFileSync(path.join(OUT, 'assets/site.js'), siteJs);
 
 const urls = [];
 let built = 0;
