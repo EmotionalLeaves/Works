@@ -16,6 +16,7 @@
   "turnaround": "2 to 4 days",
   "dropOff": "Meet me outside 7110 Van Dorn St, Lincoln, at the time we agree.",
   "dropOffPlace": "7110 Van Dorn St, Lincoln",
+  "dropOffStreet": "7110 Van Dorn St",
   "retouchDays": 30,
   "lengthBands": [
     {
@@ -25,7 +26,7 @@
       "price": 10
     },
     {
-      "label": "5½ to 9 in",
+      "label": "5\u00bd to 9 in",
       "examples": "Chef's, santoku, nakiri and boning knives",
       "to": 9,
       "price": 14

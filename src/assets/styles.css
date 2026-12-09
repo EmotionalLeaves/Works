@@ -363,7 +363,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .od-why { font-weight: 400; color: #61666b; }
 .od-grid input, .od-grid textarea { width: 100%; font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: 1px solid #9aa0a5; border-radius: 2px; background: var(--paper); color: var(--ink); }
 .od-grid textarea { resize: vertical; }
-.od-grid ::placeholder { color: #7a8085; }
+.od-grid ::placeholder { color: #666b70; }
 @media (max-width: 560px) { .od-grid { grid-template-columns: minmax(0, 1fr); } }
 .order:not(.is-live) .order-details { display: none; }
 
@@ -458,7 +458,9 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 @media (min-width: 980px) { .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* The honed edge, catching warm light: a permanent brass edge-light on the hero knife. */
-.hk-edge { fill: none; stroke: var(--edge-bright); stroke-width: 1.4; opacity: 0.32; stroke-linecap: round; }
+.hk-edge { fill: none; stroke: #fff3e4; stroke-width: 1.1; opacity: 0.85; stroke-linecap: round; }
+.hk-edgeglow { fill: none; stroke: var(--edge-bright); stroke-width: 4; opacity: 0.5; stroke-linecap: round; }
+.hk-sheen { fill: none; stroke: #ffffff; stroke-width: 7; opacity: 0.07; stroke-linecap: round; }
 
 /* Signed by the maker: a name in the maker's hand, in the display serif. */
 .signature { font: 400 1.6rem/1 var(--serif); font-style: italic; color: var(--edge); margin: 1.4rem 0 0; }

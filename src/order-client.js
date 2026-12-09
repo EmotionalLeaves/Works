@@ -15,7 +15,7 @@
   var fromHash = (location.hash || '').slice(1);
   if (['drop-off', 'pickup', 'mail-in'].indexOf(fromHash) >= 0) method = fromHash;
 
-  var money = function (n) { return '$' + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0); };
+  var money = function (n) { var r = Math.round(n * 100) / 100; return '$' + r.toFixed(r % 1 ? 2 : 0); };
   var rows = root.querySelector('.order-rows');
   var items = d.items.concat(d.addons);
 
@@ -98,6 +98,8 @@
   var emailBtn = root.querySelector('[data-act="email"]');
   var copyBtn = root.querySelector('[data-act="copy"]');
   var status = root.querySelector('.order-status');
+  var textBtn = root.querySelector('[data-act="text"]');
+  var notReady = '';   // why the order can't be sent yet, shown if someone taps anyway
   var methodName = { 'drop-off': 'Drop-off', 'pickup': 'Weekend pickup', 'mail-in': 'Mail-in' };
   methodName['drop-off'] = d.dropOffLabel;
 
@@ -164,25 +166,33 @@
       el.hidden = el.getAttribute('data-for').split(' ').indexOf(method) < 0;
     });
     root.querySelectorAll('.od-why').forEach(function (el) { el.hidden = el.getAttribute('data-for') !== method; });
-    var ready = t.lines.length > 0;
+    // An order needs at least one blade (add-ons alone aren't a job), and mail-in needs the minimum.
+    var ready = t.knives > 0 && (method !== 'mail-in' || t.knives >= d.mailIn.minimum);
+    var why = t.knives === 0
+      ? (t.lines.length ? 'Add at least one knife or pair of shears \u2014 extras go with a blade.' : 'Add at least one knife first.')
+      : (!ready ? 'Mail-in needs at least ' + d.mailIn.minimum + ' knives.' : '');
     emailBtn.toggleAttribute('aria-disabled', !ready);
     copyBtn.toggleAttribute('aria-disabled', !ready);
     emailBtn.href = ready ? 'mailto:' + d.email + '?subject=' + encodeURIComponent(subject(t)) + '&body=' + encodeURIComponent(orderText(t)) : '#order';
-    var textBtn = root.querySelector('[data-act="text"]');
     if (textBtn) {
       textBtn.toggleAttribute('aria-disabled', !ready);
-      textBtn.href = ready ? 'sms:' + d.phone.replace(/[^0-9+]/g, '') + '?&body=' + encodeURIComponent(orderText(t)) : '#order';
+      textBtn.href = ready ? 'sms:' + d.phone.replace(/[^0-9+]/g, '') + '?body=' + encodeURIComponent(orderText(t)) : '#order';
     }
+    notReady = why;
     try { localStorage.setItem(STORE, JSON.stringify({ counts: counts, method: method })); } catch (e) {}
   }
 
+  function blocked(e) {
+    if (e) e.preventDefault();
+    status.textContent = notReady || 'Add at least one knife first.';
+  }
   emailBtn.addEventListener('click', function (e) {
-    if (emailBtn.hasAttribute('aria-disabled')) { e.preventDefault(); status.textContent = 'Add at least one knife first.'; return; }
+    if (emailBtn.hasAttribute('aria-disabled')) { blocked(e); return; }
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     status.textContent = 'Your email app should open with the order filled in. If it doesn\'t, use Copy order and email ' + d.email + '.';
   });
   copyBtn.addEventListener('click', function () {
-    if (copyBtn.hasAttribute('aria-disabled')) { status.textContent = 'Add at least one knife first.'; return; }
+    if (copyBtn.hasAttribute('aria-disabled')) { blocked(null); return; }
     var text = orderText(totals());
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     var done = function () { status.textContent = 'Order copied. Paste it into an email to ' + d.email + ' or a text.'; };
@@ -190,6 +200,13 @@
       navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Copy didn\'t work here. Email ' + d.email + ' instead.'; });
     } else { status.textContent = 'Copy isn\'t available here. Email ' + d.email + ' instead.'; }
   });
+  if (textBtn) {
+    textBtn.addEventListener('click', function (e) {
+      if (textBtn.hasAttribute('aria-disabled')) { blocked(e); return; }
+      var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
+      status.textContent = 'Your messages app should open with the order filled in. If it doesn\'t, use Copy order.';
+    });
+  }
   // Clearing can be undone, in case of a stray tap.
   root.querySelector('[data-act="clear"]').addEventListener('click', function () {
     var before = JSON.parse(JSON.stringify(counts));

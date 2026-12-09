@@ -94,7 +94,7 @@ export const pages = [
         areaServed: [{ '@type': 'City', name: 'Lincoln, Nebraska' }, { '@type': 'Country', name: 'United States' }],
         ...(s.instagram ? { sameAs: [`https://instagram.com/${s.instagram}`] } : {}),
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/` },
-        address: { '@type': 'PostalAddress', addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
+        address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
         priceRange: `$${h.minPrice}–$${h.maxPrice}`,
         ...(s.email ? { email: s.email } : {}),
         ...(s.phone ? { telephone: s.phone } : {}),
@@ -125,14 +125,18 @@ export const pages = [
           <stop offset="0" stop-color="#2a2622"/>
           <stop offset="1" stop-color="#17140f"/>
         </linearGradient>
+        <filter id="hk-soft" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="hk-soft2" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
       </defs>
-      <path class="hk-handle" d="M16,52 Q2,70 16,88 L178,91 Q190,90 192,84 L192,54 Q190,48 178,47 Z"/>
-      <circle class="hk-rivet" cx="62" cy="69" r="4.5"/><circle class="hk-rivet" cx="108" cy="69" r="4.5"/><circle class="hk-rivet" cx="154" cy="69" r="4.5"/>
-      <path class="hk-blade" d="M206,44 L500,48 C568,52 616,64 640,84 C606,112 532,142 420,146 L214,146 Q206,146 206,138 Z"/>
-      <path class="hk-bolster" d="M192,44 H206 V112 Q200,104 192,100 Z"/>
-      <path class="hk-bevel" d="M214,128 L420,129 C522,126 594,108 634,87"/>
-      <path class="hk-edge" d="M214,146 L420,146 C532,142 606,112 640,84"/>
-      <path class="hk-glint" pathLength="100" d="M214,146 L420,146 C532,142 606,112 640,84"/>
+      <path class="hk-handle" d="M16,52 Q2,70 16,88 L222,91 Q234,90 236,84 L236,54 Q234,48 222,47 Z"/>
+      <circle class="hk-rivet" cx="74" cy="69" r="4.5"/><circle class="hk-rivet" cx="131" cy="69" r="4.5"/><circle class="hk-rivet" cx="188" cy="69" r="4.5"/>
+      <path class="hk-blade" d="M250,44 L514,48 C575,52 618,64 640,84 C609,112 543,142 442,146 L257,146 Q250,146 250,138 Z"/>
+      <path class="hk-bolster" d="M236,44 H250 V112 Q244,104 236,100 Z"/>
+      <path class="hk-sheen" filter="url(#hk-soft2)" d="M268,58 L512,62 C566,68 600,76 622,88"/>
+      <path class="hk-bevel" d="M257,128 L442,129 C534,126 599,108 635,87"/>
+      <path class="hk-edgeglow" filter="url(#hk-soft)" d="M257,146 L442,146 C543,142 609,112 640,84"/>
+      <path class="hk-edge" d="M257,146 L442,146 C543,142 609,112 640,84"/>
+      <path class="hk-glint" pathLength="100" d="M257,146 L442,146 C543,142 609,112 640,84"/>
     </svg>
   </div>
 </section>

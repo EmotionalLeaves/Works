@@ -21,3 +21,4 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 | 12 | Accessibility | dark-surface link focus ring --edge → --edge-bright (was ~3.4:1 on charcoal) | focus clarity on dark | kept |
 | 13 | (verify) | 404 + review pages: clean at 390/1280, no overflow, no console errors, on-brand | — | no change |
 | 14 | (verify) | three-ways icon optical sizes measured (pin 73w, van 96w, env 97w) — natural shape variance, forcing equal bounds would look worse; left as-is | — | no change |
+| 15 | Details/Color | header logo PNG (opaque BLACK box on charcoal) → transparent SVG; accent mustard #9c6a12 → copper #a6612a; blade edge line softened | professionalism | kept |

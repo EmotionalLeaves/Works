@@ -35,7 +35,7 @@ const stale = [
   new RegExp(`\\b${real.pickup.freeFromKnives}(\\+| or more)`),
   new RegExp(`\\b${real.mailIn.minimumKnives}[- ]knife|minimum ${real.mailIn.minimumKnives}\\b|at least ${real.mailIn.minimumKnives}\\b`),
   new RegExp(`\\b${real.bundle.knives}(\\+| or more) knives`),
-  new RegExp(`(?<![0-9])${real.bundle.discount}`),
+  new RegExp(`(?<![-0-9])${real.bundle.discount}`),   // not a negative like -10% in an SVG filter
   new RegExp(`\\b${real.retouchDays} days`),
   new RegExp(real.turnaround),
 ];

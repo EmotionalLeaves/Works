@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Fix real bugs found in an outside audit
+
+Orders can no longer be sent with add-ons but no knife, or by mail-in under the 3-knife minimum, and the Text button now behaves like Email (guard, confirmation, and a fixed sms link). Prices can no longer show as $20.00 from rounding drift. The reminder's date tag can no longer be a day ahead of the date shown, the calendar file no longer leaks memory, and quote forms skip unticked and disabled fields. The blade-length guide survives bad data and builds its readout safely. Placeholder text meets contrast, and the business listing now carries the street address.
+
 ## 2026-12-09: A more professional finish: real logo, copper accent
 
 Three fixes that were making the site look homemade: the header logo was a PNG with a black box baked in, sitting on the charcoal header (now a clean vector with no box); the accent was a mustard-ochre that read like a default warning colour (now a richer copper); and the brass line along the knife's edge looked like a stray outline (now a soft glint).

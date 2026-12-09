@@ -25,7 +25,8 @@
     if (d.getDay() === 6) d.setDate(d.getDate() + 2);
     else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
     el.textContent = 'by ' + d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-    el.setAttribute('datetime', d.toISOString().slice(0, 10));
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    el.setAttribute('datetime', d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()));
   } catch (e) {}
 })();
 
@@ -53,9 +54,11 @@
       'END:VEVENT', 'END:VCALENDAR'
     ].join('\r\n');
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.href = url;
     a.download = 'knife-sharpening-reminder.ics';
     document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     btn.textContent = 'Reminder created';
   });
   });
@@ -77,7 +80,10 @@
       e.preventDefault();
       var lines = [];
       f.querySelectorAll('input, select, textarea').forEach(function (el) {
-        if (el.value && el.labels && el.labels[0]) lines.push(el.labels[0].textContent + ': ' + el.value);
+        if (!el.value || el.disabled) return;
+        if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+        if (!el.labels || !el.labels[0]) return;
+        lines.push(el.labels[0].textContent.replace(/\s+/g, ' ').trim() + ': ' + el.value);
       });
       var to = f.getAttribute('data-mailto');
       var first = f.querySelector('input');

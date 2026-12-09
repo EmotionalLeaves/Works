@@ -3,7 +3,9 @@
   /*BLADE_PATH*/
   /*GEOMETRY*/
   document.querySelectorAll('.ruler').forEach(function (fig) {
-    var bands = JSON.parse(fig.getAttribute('data-bands'));
+    var bands;
+    try { bands = JSON.parse(fig.getAttribute('data-bands') || '[]'); } catch (err) { return; }
+    if (!bands || !bands.length) return;
     var input = fig.querySelector('input');
     var out = fig.querySelector('output');
     var svgs = fig.querySelectorAll('.r-svg');
@@ -20,7 +22,12 @@
         tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip);
       });
       groups.forEach(function (g) { g.classList.toggle('is-on', Number(g.getAttribute('data-i')) === i); });
-      out.innerHTML = '<strong>' + fmt(len) + ' in blade: $' + bands[i].price + '</strong> <span>' + bands[i].examples + '</span>';
+      var strong = document.createElement('strong');
+      strong.textContent = fmt(len) + ' in blade: $' + bands[i].price;
+      var span = document.createElement('span');
+      span.textContent = bands[i].examples;
+      out.textContent = '';
+      out.appendChild(strong); out.appendChild(document.createTextNode(' ')); out.appendChild(span);
       current = i;
     }
     // "Add to my order" puts a knife of this length into the order kept by the Book page.
