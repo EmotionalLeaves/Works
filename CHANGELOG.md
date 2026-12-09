@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Price tables stop breaking words in half
+
+On the prices page the service names were being squeezed into a narrow column and split mid-word. The column now has a sensible minimum.
+
 ## 2026-12-09: Four sentences that tripped the reader
 
 A safety line on the restaurants page garden-pathed, a knife-care line said 'catch out' when it meant 'cut', and two others wobbled between British and American phrasing or singular and plural.

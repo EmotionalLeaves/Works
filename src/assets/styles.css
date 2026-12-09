@@ -144,6 +144,9 @@ p { margin: 0 0 1rem; }
 .prices tbody th { font-weight: 600; }
 .prices .num { text-align: right; padding-right: 0; white-space: nowrap; }
 .prices tbody .num { font: 400 1.45rem/1 var(--serif); }
+/* Service names are short; without a floor the auto table layout squeezes them
+   into two lines and hyphen-breaks them while the details column sits half empty. */
+@media (min-width: 561px) { .prices th:first-child, .prices tbody tr > *:first-child { min-width: 12rem; } }
 @media (max-width: 560px) {
   .prices thead { display: none; }
   .prices tr { display: grid; grid-template-columns: 1fr auto; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
