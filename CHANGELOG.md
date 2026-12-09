@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Restaurants page that actually pitches
+
+The restaurants page now leads with what a chef cares about — dull knives slow the line, bruise product and slip — and adds three reasons kitchens keep a standing account: never a dull line, less waste, safer on the board. The quote form stays.
+
 ## 2026-12-09: What happens after you send an order
 
 The order box now explains the next step instead of just opening an email: a reply within a day with a time and final total, pay when the knives are ready, mail-in paid before shipping, nothing charged on the site. Removes the "did that do anything?" moment.

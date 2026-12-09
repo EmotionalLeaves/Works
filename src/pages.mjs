@@ -505,7 +505,17 @@ ${h.work.length ? `
 <section class="page-head">
   <div class="wrap">
     <h1>For kitchens</h1>
-    <p class="lead">Regular sharpening for restaurants, caterers, butchers and food trucks in ${h.esc(s.city)}. I collect on a schedule you set and bill once a month.</p>
+    <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I keep your rotation sharp on a schedule you set &mdash; collect and return the same day, bill once a month &mdash; so nobody on the crew ever reaches for a bad blade.</p>
+  </div>
+</section>
+<section class="band band-grey">
+  <div class="wrap">
+    <h2>Why a kitchen keeps me on a schedule</h2>
+    <div class="three-col">
+      <div><h3>Never a dull line</h3><p>Same-day swap, so service never waits on a blade. Your sharp knives go back the same round I pick the dull ones up.</p></div>
+      <div><h3>Less on the floor</h3><p>A clean edge means better yield and cleaner plates &mdash; thin, even cuts instead of crushed herbs and torn fish.</p></div>
+      <div><h3>Safer on the board</h3><p>A sharp knife slips less than a dull one your crew has to lean on. Fewer slips, fewer line cuts.</p></div>
+    </div>
   </div>
 </section>
 <section class="band">
