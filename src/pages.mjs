@@ -711,13 +711,13 @@ ${h.work.length ? `
 <section class="band">
   <div class="wrap narrow prose">
     <h2>What we collect</h2>
-    <p>Your name, phone number and email so we can tell you when your knives are ready, and your mailing address for mail-in orders. Nothing else.</p>
+    <p>Your name, phone number and email so we can tell you when your knives are ready, and your address for weekend pickups and mail-in orders. Nothing else.</p>
     <h2>How it's used</h2>
     <p>Only to do the work you asked for and to contact you about it. We don't sell or share your information, and we don't send marketing messages unless you ask for them.</p>
     <h2>Payments</h2>
     <p>Card payments are handled by our payment processor. We never see or store your full card number.</p>
     <h2>This website</h2>
-    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page remembers your knife counts on your own phone or computer, so you don't lose them if you leave the page. Nothing you type there reaches me until you send the email yourself.</p>
+    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page remembers your knife counts on your own phone or computer, so you don't lose them if you leave the page. Nothing you type there reaches us until you send the email yourself.</p>
     <h2>Your information</h2>
     <p>To see, correct or delete what we hold about you, contact ${h.contact.email || 'us through the contact page'}.</p>
   </div>

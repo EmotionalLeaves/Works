@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Privacy page covers pickup addresses
+
+The Privacy page now mentions pickup addresses alongside mail-in addresses, and keeps one consistent voice.
+
 ## 2026-12-09: Proofread: one voice and clearer payment terms
 
 A proofreading pass: the remaining 'you get a text' and 'tell us' lines now speak in your own first person, a missing comma after the drop-off address is fixed, and the Terms now say when weekend pickup orders are paid (when the knives come back) and that mail-in orders are paid before shipping.
