@@ -115,6 +115,8 @@ const contentDate = (() => {
   return new Date().toISOString().slice(0, 10);
 })();
 
+const THEME_COLOR = '#16171b', BG_COLOR = '#faf8f4';   // used by the <meta> tag and the web manifest alike
+
 const GEOM = {
   wide: { W: 1000, X0: 110, PX: 62, price: 40, label: 16, num: 17, hx: 22, hw: 88, rivets: [44, 66, 88] },
   narrow: { W: 620, X0: 70, PX: 38, price: 44, label: 0, num: 22, hx: 8, hw: 62, rivets: [24, 39, 54] },
@@ -221,7 +223,7 @@ ${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
 <meta name="twitter:image" content="${site.url}/assets/og-image.png">
-<meta name="theme-color" content="#16171b">
+<meta name="theme-color" content="${THEME_COLOR}">
 <link rel="icon" href="${root}assets/favicon.ico" sizes="any">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
@@ -366,10 +368,14 @@ fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   name: site.name,
   short_name: site.name,
+  // Matches <meta name="theme-color"> and the page itself; it used to say pure
+  // black, which is not a colour that appears anywhere on this site.
+  description: `Knife sharpening in ${site.city}, Nebraska.`,
+  lang: 'en-US',
   start_url: './',
   display: 'browser',
-  background_color: '#000000',
-  theme_color: '#000000',
+  background_color: BG_COLOR,
+  theme_color: THEME_COLOR,
   icons: [
     { src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' },

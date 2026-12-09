@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The installed-app colours match the site
+
+If someone adds the site to a phone home screen, it declared pure black — a colour the site never uses — while the page itself declared warm charcoal. They agree now, and come from one place.
+
 ## 2026-12-09: Housekeeping on the address helper
 
 No visible change: the printables page's owner note now reads the web address the same way as the rest of the site rather than working it out again itself.
