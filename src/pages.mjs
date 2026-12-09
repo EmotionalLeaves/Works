@@ -1066,7 +1066,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 ${(() => {
   // A note to myself: settings that aren't filled in yet change what these sheets say.
   const todo = [];
-  if (!s.googleReviewUrl) todo.push('The review cards point at <b>' + h.esc(s.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '/review</b>, which says reviews are opening soon. Add <b>googleReviewUrl</b> in <b>data/site.json</b> and the card sends people straight to Google.');
+  if (!s.googleReviewUrl) todo.push('The review cards point at <b>' + h.esc(h.host) + '/review</b>, which says reviews are opening soon. Add <b>googleReviewUrl</b> in <b>data/site.json</b> and the card sends people straight to Google.');
   if (!s.phone) todo.push('No phone number is set, so every sheet gives the email address only. Add <b>phone</b> in <b>data/site.json</b> to put a number on them.');
   return todo.length
     ? `<section class="band"><div class="wrap"><div class="owner-note"><h2>Before you print these</h2><ul>${todo.map((t) => `<li>${t}</li>`).join('')}</ul><p class="fine">Only you see this note. It disappears once both are filled in.</p></div></div></section>`
