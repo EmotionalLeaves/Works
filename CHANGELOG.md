@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Redraw the knife on the ruler
+
+The knife on the price ruler was a rounded rectangle and a pale blob, which looked nothing like the knife in the header. It is now drawn the same way: tapered handle, bolster, a proper chef's profile with the tip high, and the copper edge.
+
 ## 2026-12-09: Say how the sharpening is done
 
 The site never said how knives are sharpened, which is the first thing someone with a good knife wants to know. The questions page and the About page now say: by hand, on a guided system, not a grinder. Knife tags no longer assume you'll text.

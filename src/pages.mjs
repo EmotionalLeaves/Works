@@ -876,7 +876,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .card { width: 3.75in; height: 2.25in; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
 .front { background: #000; display: flex; align-items: center; justify-content: center; }
 .front img { width: 1.7in; height: auto; }
-.back { padding: 0.32in 0.34in; display: grid; grid-template-columns: 1fr 0.8in; gap: 0.15in; align-items: end; }
+.back { padding: 0.32in 0.34in; display: grid; grid-template-columns: 1fr 0.8in; gap: 0.15in; align-items: center; }
 .back .serif { font-size: 17pt; line-height: 1; margin: 0 0 0.06in; }
 .back p { margin: 0; font-size: 8pt; line-height: 1.45; }
 .back .what { margin-bottom: 0.18in; }
@@ -888,7 +888,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <p class="what">Knife sharpening in ${h.esc(s.city)}, Nebraska</p>
     ${s.phone ? `<p>Text ${h.esc(s.phone)}</p>` : ''}
     <p>${h.esc(s.email)}</p>
-    <p>soteraworksllc.com</p>
+    <p>${h.esc(s.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</p>
   </div>
   <img src="${h.root}assets/qr/site.svg" alt="QR code for soteraworksllc.com">
 </div>`,

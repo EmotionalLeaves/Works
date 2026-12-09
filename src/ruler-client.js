@@ -18,6 +18,8 @@
       svgs.forEach(function (svg) {
         var X0 = Number(svg.getAttribute('data-x0')), PX = Number(svg.getAttribute('data-px'));
         svg.querySelector('.r-blade').setAttribute('d', bladePath(len, X0, PX));
+        svg.querySelector('.r-bevel').setAttribute('d', bevelPath(len, X0, PX));
+        svg.querySelector('.r-edge').setAttribute('d', edgePath(len, X0, PX));
         var tip = svg.querySelector('.r-tip'), xTip = X0 + len * PX;
         tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip);
       });

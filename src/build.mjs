@@ -4,7 +4,7 @@ import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages } from './pages.mjs';
-import { bladePath } from './ruler-geometry.mjs';
+import { bladePath, edgePath, bevelPath, handleShapes, SPINE_Y, EDGE_Y } from './ruler-geometry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // OFFLINE=1 builds a copy whose links point at index.html files, so it works opened straight from a folder.
@@ -122,6 +122,7 @@ const X0 = GEOM.wide.X0, PX = GEOM.wide.PX;
 
 function rulerSvg(g, cls, start, firstI) {
   const x = (inch) => g.X0 + inch * g.PX;
+  const hs = handleShapes(g.hx, g.X0);
   let ticks = '';
   for (let q = 0; q <= MAX_IN * 4; q++) {
     const inch = q / 4;
@@ -141,14 +142,20 @@ function rulerSvg(g, cls, start, firstI) {
       </g>`;
   }).join('');
   return `<svg class="r-svg r-${cls}" viewBox="0 0 ${g.W} 280" data-x0="${g.X0}" data-px="${g.PX}" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="r-steel-${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset="1" stop-color="#dde1e5"/></linearGradient></defs>
+    <defs>
+      <linearGradient id="r-steel-${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f8f9"/><stop offset="0.55" stop-color="#e7eaee"/><stop offset="1" stop-color="#ccd2d8"/></linearGradient>
+      <linearGradient id="r-wood-${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3733"/><stop offset="1" stop-color="#211e1b"/></linearGradient>
+    </defs>
     ${bands}
-    <g class="r-handle">
-      <rect x="${g.hx}" y="128" width="${g.hw}" height="40" rx="6"/>
-      ${g.rivets.map((c) => `<circle cx="${c}" cy="148" r="4"/>`).join('')}
+    <g class="r-knife">
+      <path class="r-handle" fill="url(#r-wood-${cls})" d="${hs.handle}"/>
+      ${hs.rivets.map((c) => `<circle class="r-rivet" cx="${c.cx}" cy="${c.cy}" r="3.4"/>`).join('')}
+      <path class="r-bolster" d="${hs.bolster}"/>
+      <path class="r-blade" fill="url(#r-steel-${cls})" d="${bladePath(start, g.X0, g.PX)}"/>
+      <path class="r-bevel" d="${bevelPath(start, g.X0, g.PX)}"/>
+      <path class="r-edge" d="${edgePath(start, g.X0, g.PX)}"/>
     </g>
-    <path class="r-blade" fill="url(#r-steel-${cls})" d="${bladePath(start, g.X0, g.PX)}"/>
-    <line class="r-tip" x1="${x(start)}" y1="104" x2="${x(start)}" y2="212"/>
+    <line class="r-tip" x1="${x(start)}" y1="${SPINE_Y + 30}" x2="${x(start)}" y2="212"/>
     <rect class="r-body" x="${g.X0 - 6}" y="206" width="${MAX_IN * g.PX + 12}" height="68"/>
     <g class="r-ticks">${ticks}</g>
   </svg>`;
@@ -322,7 +329,11 @@ if (OFFLINE) {
 // The browser script reuses the exact blade drawing the build uses.
 const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
   .replace('/*BLADE_PATH*/', `const bladePath = ${bladePath.toString()};`)
-  .replace('/*GEOMETRY*/', '');
+  .replace('/*GEOMETRY*/', [
+    `const SPINE_Y = ${SPINE_Y}, EDGE_Y = ${EDGE_Y};`,
+    `const edgePath = ${edgePath.toString()};`,
+    `const bevelPath = ${bevelPath.toString()};`,
+  ].join('\n'));
 fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
 const siteJs = fs.readFileSync(path.join(ROOT, 'src/site-client.js'), 'utf8')

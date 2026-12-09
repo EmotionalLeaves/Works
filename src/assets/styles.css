@@ -540,3 +540,11 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 .owner-note ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
 .owner-note li { margin-bottom: 0.4rem; line-height: 1.5; }
 .owner-note .fine { margin: 0; }
+
+/* The ruler's knife, drawn like the hero knife so the two read as one object. */
+.r-handle { stroke: #6c7076; stroke-width: 1; }
+.r-rivet { fill: #0c0b0a; stroke: #9aa0a6; stroke-width: 1; }
+.r-bolster { fill: #596069; stroke: #4c535b; stroke-width: 1; }
+.r-blade { stroke: #9aa1a8; stroke-width: 1; stroke-linejoin: round; }
+.r-bevel { fill: none; stroke: #c3c9cf; stroke-width: 0.9; }
+.r-edge { fill: none; stroke: var(--edge); stroke-width: 1.1; opacity: 0.5; stroke-linecap: round; }
