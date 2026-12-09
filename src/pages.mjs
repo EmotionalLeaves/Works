@@ -376,6 +376,16 @@ export const pages = [
         </fieldset>
         <div class="order-rows" role="group" aria-label="Knives and extras"></div>
         <p class="small order-measure">Not sure of a length? Measure the edge from heel to tip, or use the <a href="${h.link('sharpening')}">blade ruler</a>.</p>
+        <fieldset class="order-details">
+          <legend>Your details</legend>
+          <div class="od-grid">
+            <div><label for="od-name">Name</label><input id="od-name" name="name" autocomplete="name"></div>
+            <div><label for="od-reach">Phone or email</label><input id="od-reach" name="reach" autocomplete="tel"></div>
+            <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to collect from</span><span class="od-why" data-for="mail-in">for the return</span></label><input id="od-address" name="address" autocomplete="street-address"></div>
+            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input id="od-times" name="times" placeholder="e.g. Thursday after 5, Saturday morning"></div>
+            <div class="od-wide"><label for="od-notes">Anything I should know?</label><textarea id="od-notes" name="notes" rows="3" placeholder="A chip, a favorite knife, a finish you prefer"></textarea></div>
+          </div>
+        </fieldset>
       </div>
       <aside class="order-side" aria-label="Your order">
         <h2>Your order</h2>

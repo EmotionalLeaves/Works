@@ -90,16 +90,21 @@
   var methodName = { 'drop-off': 'Drop-off at 7110 Van Dorn St', 'pickup': 'Weekend pickup', 'mail-in': 'Mail-in' };
   methodName['drop-off'] = d.dropOffLabel;
 
+  var field = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
   function orderText(t) {
     var out = ['Hello, I\'d like to book this order:', ''].concat(t.lines.map(function (l) { return '- ' + l; }));
     t.adjust.forEach(function (a) { out.push('- ' + a[0] + ': ' + (a[1] < 0 ? '-' : '') + money(Math.abs(a[1]))); });
     out.push('', 'Estimated total: ' + money(t.total) + ' plus sales tax', 'How: ' + methodName[method], '');
-    if (method === 'drop-off') out.push('Times that suit me:', '');
-    if (method === 'pickup') out.push('Pickup address:', 'Mailbox, mail room or in person:', 'Weekend times that suit me:', '');
-    if (method === 'mail-in') out.push('My return address:', '');
-    out.push('My name:', 'My phone:');
+    out.push('Name: ' + field('od-name'), 'Phone or email: ' + field('od-reach'));
+    if (method === 'pickup') out.push('Pickup address (and mailbox, mail room or in person): ' + field('od-address'));
+    if (method === 'mail-in') out.push('Return address: ' + field('od-address'));
+    if (method !== 'mail-in') out.push((method === 'pickup' ? 'Weekend times' : 'Times') + ' that suit me: ' + field('od-times'));
+    if (field('od-notes')) out.push('', 'Notes: ' + field('od-notes'));
     return out.join('\n');
   }
+  root.querySelectorAll('.order-details input, .order-details textarea').forEach(function (el) {
+    el.addEventListener('input', function () { render(); });
+  });
 
   function render() {
     items.forEach(function (it) {
@@ -129,6 +134,10 @@
       sum.appendChild(tax);
       t.notes.forEach(function (n) { var p = document.createElement('p'); p.className = 'order-warn'; p.textContent = n; sum.appendChild(p); });
     }
+    root.querySelectorAll('[data-show]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-show').split(' ').indexOf(method) < 0;
+    });
+    root.querySelectorAll('.od-why').forEach(function (el) { el.hidden = el.getAttribute('data-for') !== method; });
     var ready = t.lines.length > 0;
     emailBtn.toggleAttribute('aria-disabled', !ready);
     copyBtn.toggleAttribute('aria-disabled', !ready);

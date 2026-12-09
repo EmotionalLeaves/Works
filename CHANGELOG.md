@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Order emails arrive complete
+
+The order builder now asks for name, phone or email, address (for pickups and mail-in) and times that suit, plus an optional note, and only shows the fields that apply to the chosen way. The email it writes is complete, so there's no back-and-forth for basic details.
+
 ## 2026-12-09: Edge diagram on the Knife care page
 
 Knife care now has a simple end-on drawing of a knife edge: rolled over after use, and straight again after honing, with the usual sharpening angle. It makes the honing-versus-sharpening difference easy to see at a glance.
