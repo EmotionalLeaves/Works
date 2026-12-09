@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: crisp SVG favicon
+
+Added a scalable SVG favicon — the SW mark on the brand charcoal tile — so the browser-tab and bookmark icon stays sharp on high-resolution screens. The old .ico and .png remain as fallbacks.
+
 ## 2026-12-09: polish: subtitles on the terms, privacy and accessibility pages
 
 Those three pages had a bare title over an empty band; each now has a one-line subtitle, consistent with the rest of the site.

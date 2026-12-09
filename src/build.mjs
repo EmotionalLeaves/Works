@@ -202,6 +202,7 @@ ${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
 <meta name="twitter:image" content="${site.url}/assets/og-image.png">
 <meta name="theme-color" content="#16171b">
 <link rel="icon" href="${root}assets/favicon.ico" sizes="any">
+<link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 ${OFFLINE ? '' : `<link rel="preload" href="${root}assets/fonts/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
