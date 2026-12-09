@@ -505,6 +505,29 @@ export const pages = [
     <p>Try slicing a ripe tomato with no downward pressure. A sharp knife bites into the skin straight away. A dull one slides, then squashes. Another test: hold a sheet of printer paper by one corner and slice down through it. A sharp edge cuts cleanly; a dull one tears or snags.</p>
 
     <h2 id="honing">Honing is not sharpening</h2>
+    <figure class="edge-fig">
+      <svg viewBox="0 0 700 290" role="img" aria-labelledby="edge-fig-cap">
+        <g class="ef-blade">
+          <path d="M160,20 L220,20 L220,120 L196,196 Q194,202 202,206 L208,212" />
+          <path d="M160,20 L160,120 L184,196 Q186,201 190,202" />
+        </g>
+        <path class="ef-roll" d="M190,202 Q196,212 208,212" />
+        <g class="ef-blade">
+          <path d="M470,20 L530,20 L530,120 L500,214" />
+          <path d="M470,20 L470,120 L500,214" />
+        </g>
+        <path class="ef-angle" d="M500,214 L500,150" />
+        <path class="ef-arc" d="M500,168 A46,46 0 0 1 514,170" />
+        <text class="ef-t" x="190" y="42" text-anchor="middle">Spine</text>
+        <text class="ef-note" x="545" y="160">about 15 to 20°</text>
+        <text class="ef-note" x="545" y="180">each side</text>
+        <text class="ef-label" x="190" y="254" text-anchor="middle">Edge rolled over</text>
+        <text class="ef-note" x="190" y="277" text-anchor="middle">Feels dull, still has metal to work with</text>
+        <text class="ef-label" x="500" y="254" text-anchor="middle">Straight again</text>
+        <text class="ef-note" x="500" y="277" text-anchor="middle">After honing, or a new edge if worn</text>
+      </svg>
+      <figcaption id="edge-fig-cap">A knife edge seen end-on. Use bends the thin edge over; honing pushes it back into line. Most Western kitchen knives are sharpened at about 15 to 20 degrees each side.</figcaption>
+    </figure>
     <p>With use, the very edge of a knife bends over slightly. A honing rod pushes it back into line. Hone often, before each cooking session if you like: a few light strokes per side, at the same angle as the edge, from heel to tip.</p>
     <p>When honing stops bringing the edge back, the knife needs sharpening. That removes a little steel to make a new edge.</p>
 

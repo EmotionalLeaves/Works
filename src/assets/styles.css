@@ -327,3 +327,16 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   details.qa > p { display: block; }
   a { color: #000; }
 }
+
+/* ---------- knife care: edge diagram ---------- */
+.edge-fig { margin: 1.25rem 0 1.5rem; }
+.edge-fig svg { width: 100%; max-width: 40rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.ef-blade path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.ef-roll { fill: none; stroke: var(--temper); stroke-width: 2.5; stroke-linecap: round; }
+.ef-angle { stroke: var(--steel); stroke-width: 1; stroke-dasharray: 3 4; }
+.ef-arc { fill: none; stroke: var(--steel); stroke-width: 1; }
+.ef-t { font: 400 14px var(--sans); fill: #61666b; }
+.ef-label { font: 400 21px var(--serif); fill: var(--ink); }
+.ef-note { font: 400 14px var(--sans); fill: #61666b; }
+.edge-fig figcaption { font-size: 0.92rem; color: #61666b; margin-top: 0.6rem; }
+@media (max-width: 640px) { .ef-note, .ef-t { display: none; } .ef-label { font-size: 34px; } }

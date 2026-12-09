@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Edge diagram on the Knife care page
+
+Knife care now has a simple end-on drawing of a knife edge: rolled over after use, and straight again after honing, with the usual sharpening angle. It makes the honing-versus-sharpening difference easy to see at a glance.
+
 ## 2026-12-09: A shorter Book page
 
 The Book page is now just the order builder plus a short section for people who'd rather write their own email, with a Copy button and the key details (drop-off spot with map, pickup fee, mail-in minimum, turnaround). Links such as Mail-in order open the builder with that option already selected.
