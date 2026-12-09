@@ -16,7 +16,7 @@ Copy, paste, and fill in the bits in [brackets]. They match the voice of the web
 >
 > [your shipping address]
 >
-> Cover every edge, tape it, pad the box so nothing moves, and put a note inside with your name and order number. There's a printable packing sheet at soteraworksllc.com/print/mail-in-sheet/.
+> Cover every edge, tape it, pad the box so nothing moves, and put a note inside with your name and phone number. There's a printable packing sheet at soteraworksllc.com/print/mail-in-sheet/.
 
 ## Something extra came up during the check
 

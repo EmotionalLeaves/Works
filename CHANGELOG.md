@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: No more references to order numbers
+
+The packing instructions and packing sheet asked for an order number, but orders don't have numbers yet. They now ask for name and phone (and the date the order was sent) instead.
+
 ## 2026-12-09: Reply templates for customers
 
 Added REPLY-TEMPLATES.md: copy-and-paste replies in the site's voice for confirming a drop-off or weekend pickup, sending mail-in payment and address, asking before extra work, saying knives are ready, asking for a review, quoting a restaurant, and being away.

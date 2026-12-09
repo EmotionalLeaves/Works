@@ -293,7 +293,7 @@ ${h.work.length ? `
       <li>Fold a piece of cardboard over each edge and tape it shut, or use the knife's own sheath.</li>
       <li>Tape the knives together or to a piece of cardboard so they can't slide.</li>
       <li>Fill the gaps in the box with paper or bubble wrap. Shake it: nothing should move.</li>
-      <li>Put a note inside with your name, phone number and order number.</li>
+      <li>Put a note inside with your name and phone number, or the printable packing sheet.</li>
     </ul>
     <p>A loose blade can cut through a box. Wrapped knives arrive safely and so do the people handling them.</p>
     <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
@@ -744,7 +744,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <h2>About you</h2>
   <div class="grid">
     <div><div class="line"></div><span class="label">Name</span></div>
-    <div><div class="line"></div><span class="label">Order number (from your receipt)</span></div>
+    <div><div class="line"></div><span class="label">Date you sent your order</span></div>
     <div><div class="line"></div><span class="label">Phone</span></div>
     <div><div class="line"></div><span class="label">Email</span></div>
     <div class="full"><div class="line"></div><span class="label">Return address</span></div>
