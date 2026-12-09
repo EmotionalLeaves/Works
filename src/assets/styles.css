@@ -9,9 +9,9 @@
   --steel-soft: #f1efe9;
   --line: #e2ddd3;
   --temper: #27467f;
-  --edge: #9c6a12;          /* brass edge-light, for buttons/accents on light */
-  --edge-ink: #7e560f;      /* darker brass that meets contrast for link-sized text */
-  --edge-bright: #e7b45c;   /* the glint of a sharp edge, for dark panels */
+  --edge: #a6612a;          /* copper edge-light: the brand accent, for buttons and graphics */
+  --edge-ink: #8a4a18;      /* darker copper that meets contrast for link-sized text */
+  --edge-bright: #e3a469;   /* the glint of a sharp edge, for dark panels */
   --serif: 'Spectral', Georgia, serif;
   --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --wrap: 72rem;
@@ -67,7 +67,7 @@ p { margin: 0 0 1rem; }
   color: #fff;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.btn:hover { background: #7e560f; border-color: #7e560f; color: #fff; }
+.btn:hover { background: #8a4a18; border-color: #8a4a18; color: #fff; }
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .btn-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
@@ -458,7 +458,7 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 @media (min-width: 980px) { .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* The honed edge, catching warm light: a permanent brass edge-light on the hero knife. */
-.hk-edge { fill: none; stroke: var(--edge-bright); stroke-width: 2; opacity: 0.5; stroke-linecap: round; }
+.hk-edge { fill: none; stroke: var(--edge-bright); stroke-width: 1.4; opacity: 0.32; stroke-linecap: round; }
 
 /* Signed by the maker: a name in the maker's hand, in the display serif. */
 .signature { font: 400 1.6rem/1 var(--serif); font-style: italic; color: var(--edge); margin: 1.4rem 0 0; }

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A more professional finish: real logo, copper accent
+
+Three fixes that were making the site look homemade: the header logo was a PNG with a black box baked in, sitting on the charcoal header (now a clean vector with no box); the accent was a mustard-ochre that read like a default warning colour (now a richer copper); and the brass line along the knife's edge looked like a stray outline (now a soft glint).
+
 ## 2026-12-09: polish: clearer keyboard focus on dark headers and footer
 
 Links in the dark header, hero, page headers and footer now show a bright brass focus ring instead of the dim darker brass, so keyboard users can clearly see where they are on the dark panels.

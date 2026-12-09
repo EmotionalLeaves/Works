@@ -217,7 +217,7 @@ ${page.head ? page.head(site, h) : ''}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="${link('')}"><img src="${root}assets/logo-header.png" width="200" height="121" alt="${esc(site.name)} home"></a>
+    <a class="brand" href="${link('')}"><img src="${root}assets/logo.svg" width="200" height="121" alt="${esc(site.name)} home"></a>
     <details class="menu">
       <summary>Menu</summary>
       <nav aria-label="Menu"><ul>${nav}</ul></nav>
