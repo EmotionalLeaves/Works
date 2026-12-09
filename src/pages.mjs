@@ -425,6 +425,7 @@ export const pages = [
         </div>
         <button class="link-btn" data-act="clear" type="button">Clear order</button>
         <p class="order-status small" role="status" aria-live="polite"></p>
+        <p class="remind order-remind" hidden data-after-send><button class="link-btn" type="button" data-remind="90">Remind me to sharpen again in 3 months</button></p>
       </aside>
     </div>
     <div class="order-bar" hidden><span class="ob-text" aria-live="polite"></span><a class="btn btn-light" href="#order-summary">Review order</a></div>

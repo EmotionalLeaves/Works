@@ -393,3 +393,4 @@ body.has-order-bar { padding-bottom: 4.5rem; }
   .order-row .order-price { grid-area: price; }
   .order-row .stepper { grid-area: step; }
 }
+.order-remind { margin: 0.2rem 0 0; }

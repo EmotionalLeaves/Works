@@ -14,9 +14,10 @@
 
 // "Remind me in 3 months": builds a one-event calendar file on the phone; nothing is sent anywhere.
 (function () {
-  var btn = document.querySelector('[data-remind]');
-  if (!btn || !window.Blob || !window.URL) return;
-  btn.closest('.remind').hidden = false;
+  if (!window.Blob || !window.URL) return;
+  document.querySelectorAll('[data-remind]').forEach(function (btn) {
+  var wrap = btn.closest('.remind');
+  if (wrap && !wrap.hasAttribute('data-after-send')) wrap.hidden = false;
   btn.addEventListener('click', function () {
     var days = Number(btn.getAttribute('data-remind'));
     var d = new Date(); d.setDate(d.getDate() + days);
@@ -39,6 +40,7 @@
     a.download = 'knife-sharpening-reminder.ics';
     document.body.appendChild(a); a.click(); a.remove();
     btn.textContent = 'Reminder created';
+  });
   });
 })();
 

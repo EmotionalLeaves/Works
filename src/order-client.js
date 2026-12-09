@@ -164,11 +164,13 @@
 
   emailBtn.addEventListener('click', function (e) {
     if (emailBtn.hasAttribute('aria-disabled')) { e.preventDefault(); status.textContent = 'Add at least one knife first.'; return; }
+    var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     status.textContent = 'Your email app should open with the order filled in. If it doesn\'t, use Copy order and email ' + d.email + '.';
   });
   copyBtn.addEventListener('click', function () {
     if (copyBtn.hasAttribute('aria-disabled')) { status.textContent = 'Add at least one knife first.'; return; }
     var text = orderText(totals());
+    var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     var done = function () { status.textContent = 'Order copied. Paste it into an email to ' + d.email + ' or a text.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Copy didn\'t work here. Email ' + d.email + ' instead.'; });

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Reminder offered after an order
+
+After someone emails or copies their order, the Book page offers Remind me to sharpen again in 3 months, which adds a calendar reminder with the booking link. Repeat customers come back on their own schedule.
+
 ## 2026-12-09: Three more answers on the Questions page
 
 Added answers to: Will you sharpen an expensive knife? Can you fix a chipped edge or broken tip? Do I need an appointment? They're also included in the data Google reads for question-and-answer results.
