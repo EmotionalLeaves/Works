@@ -248,7 +248,7 @@ p { margin: 0 0 1rem; }
 .order-summary dd.total { font: 400 1.6rem/1 var(--serif); }
 .order-empty, .order-tax { color: #61666b; font-size: 0.92rem; }
 .order-tax { margin: 0.85rem 0 0; }
-.order-warn { color: #8a2b0f; font-size: 0.92rem; margin: 0.6rem 0 0; }
+.order-warn { color: #7a2a0e; font-size: 0.92rem; margin: 0.6rem 0 0; }
 .order-actions { display: grid; gap: 0.6rem; margin-top: 1.4rem; }
 .order-actions .btn { text-align: center; cursor: pointer; }
 .order-actions .btn[aria-disabled] { background: var(--steel-soft); border-color: var(--line); color: #4f555a; cursor: default; }

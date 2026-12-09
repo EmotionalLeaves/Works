@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Order summary notes the pickup area
+
+Choosing weekend pickup in the order builder now shows a note that pickup is for Lincoln addresses only.
+
 ## 2026-12-09: Weekend pickup is Lincoln only
 
 Every mention of weekend pickup (home page, How it works, Book, Questions and Terms) now says it's for Lincoln addresses only for now. Mail-in still works from anywhere in the US.

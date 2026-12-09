@@ -53,7 +53,7 @@ function orderData() {
     items, addons,
     email: site.email,
     bundle: { knives: site.bundle.knives, percent: num(site.bundle.discount) },
-    pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives },
+    pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: site.pickup.area },
     mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },
     dropOffLabel: `Drop-off at ${site.dropOffPlace}`,
   });

@@ -72,6 +72,7 @@
       t.adjust.push(['Bundle, ' + d.bundle.knives + ' or more knives (' + d.bundle.percent + '% off)', -work * d.bundle.percent / 100]);
     }
     if (method === 'pickup') {
+      t.notes.push('Pickup is for ' + d.pickup.area + ' only for now.');
       if (knives >= d.pickup.freeFrom) t.adjust.push(['Weekend pickup and return (free for ' + d.pickup.freeFrom + '+ knives)', 0]);
       else t.adjust.push(['Weekend pickup and return', d.pickup.fee]);
     }
