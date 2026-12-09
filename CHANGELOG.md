@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Keep the printables from quietly losing their fonts
+
+The build now checks each printable PDF for the rasterised-font problem that was just fixed, so it cannot come back unnoticed.
+
 ## 2026-12-09: Printable PDFs embed real fonts
 
 The sans text in every printable was being rasterised glyph by glyph instead of embedded as a font, which is the sort of thing that trips up a print shop. All eight PDFs now carry properly embedded type. The website itself is unchanged.

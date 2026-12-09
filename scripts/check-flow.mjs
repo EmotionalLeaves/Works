@@ -77,8 +77,13 @@ const links = await pg.$$eval('.print-index a[download]', (els) => els.map((e) =
 check('every printable is listed', links.length === 8, links.length);
 for (const l of links) {
   const f = path.resolve(path.join(DIR, 'print'), l);
-  const ok = fs.existsSync(f) && fs.readFileSync(f).subarray(0, 4).toString() === '%PDF';
+  const bytes = fs.existsSync(f) ? fs.readFileSync(f) : null;
+  const ok = bytes && bytes.subarray(0, 4).toString() === '%PDF';
   check(`PDF ${path.basename(l)}`, ok, ok ? '' : 'missing or not a PDF');
+  // A Type 3 font means a typeface got rasterised glyph by glyph instead of embedded,
+  // which print shops' RIPs handle badly. Chromium does that to variable fonts, so
+  // print.css must keep using the static instances.
+  if (ok) check(`PDF ${path.basename(l)} embeds real fonts`, !bytes.includes('/Type3'), 'contains a Type 3 font');
 }
 
 // --- the quote form ---
