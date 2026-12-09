@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the dates on the knife tag
+
+The tag tied to each knife now has somewhere to write the date in and the date it goes back, which is what the thirty-day free redo is counted from.
+
 ## 2026-12-09: Put the price and turnaround on the card
 
 The business card now says what it costs and how long it takes, instead of only who to contact.
