@@ -64,13 +64,13 @@
       var n = counts[it.id] || 0;
       if (!n) return;
       knives += n; work += n * it.price;
-      lines.push(n + ' x ' + it.name + ' (' + money(it.price) + ' each)');
+      lines.push(n + ' x ' + it.name + ' (' + money(it.price) + (n > 1 ? ' each)' : ')'));
     });
     d.addons.forEach(function (it) {
       var n = counts[it.id] || 0;
       if (!n) return;
       work += n * it.price;
-      lines.push(n + ' x ' + it.name + ' (+' + money(it.price) + ' each)');
+      lines.push(n + ' x ' + it.name + ' (+' + money(it.price) + (n > 1 ? ' each)' : ')'));
     });
     var t = { knives: knives, work: work, lines: lines, adjust: [], notes: [], tips: [] };
     if (knives >= d.bundle.knives) {
@@ -101,6 +101,12 @@
   var methodName = { 'drop-off': 'Drop-off at 7110 Van Dorn St', 'pickup': 'Weekend pickup', 'mail-in': 'Mail-in' };
   methodName['drop-off'] = d.dropOffLabel;
 
+  // Subject line the owner can scan in an inbox: how many, which way, and who.
+  var shortMethod = { 'drop-off': 'drop-off', 'pickup': 'weekend pickup', 'mail-in': 'mail-in' };
+  function subject(t) {
+    var who = field('od-name');
+    return 'Sharpening order: ' + t.knives + noun(t) + ', ' + shortMethod[method] + (who ? ' (' + who + ')' : '');
+  }
   var field = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
   function orderText(t) {
     var out = ['Hello, I\'d like to book this order:', ''].concat(t.lines.map(function (l) { return '- ' + l; }));
@@ -161,7 +167,7 @@
     var ready = t.lines.length > 0;
     emailBtn.toggleAttribute('aria-disabled', !ready);
     copyBtn.toggleAttribute('aria-disabled', !ready);
-    emailBtn.href = ready ? 'mailto:' + d.email + '?subject=' + encodeURIComponent('Order: ' + methodName[method]) + '&body=' + encodeURIComponent(orderText(t)) : '#order';
+    emailBtn.href = ready ? 'mailto:' + d.email + '?subject=' + encodeURIComponent(subject(t)) + '&body=' + encodeURIComponent(orderText(t)) : '#order';
     var textBtn = root.querySelector('[data-act="text"]');
     if (textBtn) {
       textBtn.toggleAttribute('aria-disabled', !ready);

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Easier-to-sort order emails
+
+Order emails from the Book page now have a subject like "Sharpening order: 3 knives, weekend pickup (Sam Lee)", so you can see what's coming and from whom at a glance in your inbox. Single items no longer say "each".
+
 ## 2026-12-09: Balanced layouts on tablets
 
 On tablets, the three ways to hand over knives, the common questions and the How it works steps no longer leave one item alone on a second row, and the footer sits two by two.
