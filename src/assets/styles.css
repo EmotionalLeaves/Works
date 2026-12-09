@@ -385,3 +385,11 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .ruler .r-control input[type=range], .ruler .r-control label { margin-left: 0; width: 100%; }
 }
 body.has-order-bar { padding-bottom: 4.5rem; }
+
+/* ---------- order rows on narrow phones: name on its own line, price and counter beneath ---------- */
+@media (max-width: 430px) {
+  .order-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "text text" "price step"; row-gap: 0.6rem; }
+  .order-row > div:first-child { grid-area: text; }
+  .order-row .order-price { grid-area: price; }
+  .order-row .stepper { grid-area: step; }
+}

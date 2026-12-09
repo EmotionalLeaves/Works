@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Easier-to-read order rows on small phones
+
+On narrow phones each knife's name and description now get the full width, with the price and the + and - buttons on the line beneath, instead of squeezing the name into a thin column.
+
 ## 2026-12-09: Running-total bar never covers the footer
 
 On phones, the page now leaves room at the bottom while the running-total bar is showing, so it never hides the last lines of the page.
