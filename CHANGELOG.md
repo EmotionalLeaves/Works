@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: clearer keyboard focus on dark headers and footer
+
+Links in the dark header, hero, page headers and footer now show a bright brass focus ring instead of the dim darker brass, so keyboard users can clearly see where they are on the dark panels.
+
 ## 2026-12-09: polish: crisp SVG favicon
 
 Added a scalable SVG favicon — the SW mark on the brand charcoal tile — so the browser-tab and bookmark icon stays sharp on high-resolution screens. The old .ico and .png remain as fallbacks.

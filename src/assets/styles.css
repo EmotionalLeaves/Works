@@ -492,3 +492,6 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
     scroll-behavior: auto !important;
   }
 }
+
+/* Brighter focus ring for links on the dark panels, where the darker brass was dim on charcoal. */
+.site-header a:focus-visible, .site-footer a:focus-visible, .hero a:focus-visible, .page-head a:focus-visible, .closer a:focus-visible, .order-bar a:focus-visible { outline-color: var(--edge-bright); }

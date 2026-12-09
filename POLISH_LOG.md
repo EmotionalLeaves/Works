@@ -16,3 +16,5 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 | 7 | Layout/Copy | FAQ page-head lead added (was title only, bare dark gap) | layout 9→9.5 | kept |
 | 8 | (verify) | mobile menu open state on new palette — clean, no change | — | no change |
 | 9 | Layout/Copy | leads added to terms/privacy/accessibility page-heads (were title-only) | consistency | kept |
+| 10 | Details | SVG favicon (SW on charcoal tile) added, ico/png fallback kept | details crisp tabs | kept |
+| 11 | (verify) | how-it-works 3-col steps at desktop — clean, well-spaced, no change | — | no change |
