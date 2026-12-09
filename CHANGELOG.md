@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Clearer page titles in search results
+
+Browser tabs and Google results now say what each page is about, for example 'Knife sharpening prices in Lincoln, NE' and 'How knife sharpening works: drop-off, pickup or mail-in'.
+
 ## 2026-12-09: Remind me in 3 months
 
 The Knife care page has a Remind me in 3 months button that adds an all-day 'Get your knives sharpened' reminder, with the booking link, to the visitor's own calendar. It brings regulars back without any mailing list. (It works on the live site; the private preview blocks downloads.)

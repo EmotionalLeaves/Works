@@ -188,7 +188,7 @@ export const pages = [
   // ---------------------------------------------------------------- prices
   {
     slug: 'sharpening',
-    title: 'Knife sharpening prices',
+    title: 'Knife sharpening prices in Lincoln, NE',
     head: (s) => `<script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'OfferCatalog',
@@ -252,7 +252,7 @@ export const pages = [
   // ---------------------------------------------------------------- how it works
   {
     slug: 'how-it-works',
-    title: 'How it works',
+    title: 'How knife sharpening works: drop-off, pickup or mail-in',
     description: 'Drop off your knives in Lincoln or mail them in from anywhere in Nebraska. Steps, packing rules and turnaround.',
     body: (s, h) => `
 <section class="page-head">
@@ -300,7 +300,7 @@ export const pages = [
   // ---------------------------------------------------------------- about
   {
     slug: 'about',
-    title: 'About',
+    title: 'About the sharpener',
     description: 'Sotera Works is a one-person knife sharpening shop in Lincoln, Nebraska, run by a cook.',
     body: (s, h) => `
 <section class="page-head">
@@ -323,7 +323,7 @@ export const pages = [
   // ---------------------------------------------------------------- faq
   {
     slug: 'faq',
-    title: 'Questions',
+    title: 'Knife sharpening questions',
     description: 'Answers about knife sharpening at Sotera Works: how often to sharpen, serrated and Japanese knives, turnaround, payment and more.',
     head: (s) => `<script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
@@ -526,7 +526,7 @@ export const pages = [
   // ---------------------------------------------------------------- care
   {
     slug: 'care',
-    title: 'Knife care',
+    title: 'Knife care: keep kitchen knives sharp longer',
     description: 'How to keep kitchen knives sharp longer: honing, cutting boards, washing, storage, and how to tell when a knife needs sharpening.',
     body: (s, h) => `
 <section class="page-head">
