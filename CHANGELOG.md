@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Faster pages
+
+Pages load less: an unused font style was removed and the menu bar now uses a logo sized for it, about 50 KB lighter on every page.
+
 ## 2026-12-09: Add a knife to your order straight from the ruler
 
 Under the blade ruler there's now an Add to my order button: set the length, tap it, and the Book page opens with that knife already in the order. On phones the menu bar stays at the top while scrolling, so Book is always one tap away, and the footer folds into two columns.

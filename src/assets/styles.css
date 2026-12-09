@@ -1,7 +1,6 @@
 /* Sotera Works: black and white from the logo, steel grey, temper blue for links and focus. */
 @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/spectral-300.woff2) format('woff2'); }
 @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/spectral-400.woff2) format('woff2'); }
-@font-face { font-family: 'Spectral'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/spectral-400-italic.woff2) format('woff2'); }
 @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/hanken-grotesk.woff2) format('woff2-variations'); }
 :root {
   --ink: #000;
