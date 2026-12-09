@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: One voice across the site
+
+The mail-in packing sheet asked 'Anything we should know?' while the booking form asks 'Anything I should know?'. The sheet now matches. The legal pages keep the company voice on purpose.
+
 ## 2026-12-09: No promise to text when there's no number
 
 The intake log sheet still told you to text the customer before a repair, though the site publishes no phone number. It now says to check with them.

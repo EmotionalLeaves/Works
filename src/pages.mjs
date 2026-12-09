@@ -709,7 +709,7 @@ ${h.work.length ? `
 <section class="band">
   <div class="wrap narrow prose">
     <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It works with screen readers and keyboards, keeps text readable at large sizes, and doesn't rely on color alone.</p>
-    <p>If something on the site is hard to use, or you'd rather book another way, contact ${h.contact.email || 'us through the contact page'} and it will be sorted out.</p>
+    <p>If something on the site is hard to use, or you'd rather book another way, contact ${h.contact.email || 'me through the contact page'} and it will be sorted out.</p>
   </div>
 </section>`,
   },
@@ -802,7 +802,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <div><div class="line"></div><span class="label">Number of knives in this box</span></div>
     <div><div class="line"></div><span class="label">Serrated knives / scissors (count)</span></div>
   </div>
-  <h2>Anything we should know?</h2>
+  <h2>Anything I should know?</h2>
   <div class="notes"></div>
   <span class="label">Chips, a sentimental knife, a finish you prefer</span>
   <h2>Before you seal the box</h2>
