@@ -11,3 +11,4 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 | 3 | Accessibility | .btn:focus-visible double ring (white inner + ink outer); was brass-on-brass invisible | a11y 9→10 (keyboard focus) | kept |
 | 4a | (verify) | FAQ header 'ghost text' was a full-page screenshot artifact, not a bug — viewport shot clean | — | no change |
 | 4 | Performance | CSS/JS minify via esbuild — DEFERRED: dependency install blocked; regex minify unsafe (data URLs). GitHub Pages gzips assets, LH perf already 99 | — | not done |
+| 5 | Color | range slider accent-color ink → brass (--edge) | color 9→9.5 | kept |

@@ -482,3 +482,13 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 
 /* Keyboard focus that shows on any background, incl. the brass button (brass-on-brass was invisible). */
 .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+
+/* Respect reduced-motion everywhere: still all animation and transitions (chevrons, glint, hovers). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

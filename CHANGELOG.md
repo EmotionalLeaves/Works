@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: full reduced-motion support
+
+For visitors who ask their device to reduce motion, the site now stills every animation and transition — the knife glint, the question chevrons and the hover fades — not just a few of them.
+
 ## 2026-12-09: polish: brass slider on the price guide
 
 The blade-length slider's fill and handle are now brass to match the rest of the guide, instead of the default black.
