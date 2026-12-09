@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Brass runs through the price guide too
+
+The selected price on the blade-length guide is now brass to match the brand, and the guide's knife has a light brushed-steel finish. The whole site reads as one piece.
+
 ## 2026-12-09: The hero knife looks like real steel now
 
 The chef's knife on the home page was a flat outline; it now has a polished-steel blade that catches light from the spine, a dark wood handle, and the brass honed edge running its length — a focal image with real weight.

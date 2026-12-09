@@ -128,12 +128,13 @@ function rulerSvg(g, cls, start, firstI) {
       </g>`;
   }).join('');
   return `<svg class="r-svg r-${cls}" viewBox="0 0 ${g.W} 280" data-x0="${g.X0}" data-px="${g.PX}" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="r-steel-${cls}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7f8"/><stop offset="1" stop-color="#dde1e5"/></linearGradient></defs>
     ${bands}
     <g class="r-handle">
       <rect x="${g.hx}" y="128" width="${g.hw}" height="40" rx="6"/>
       ${g.rivets.map((c) => `<circle cx="${c}" cy="148" r="4"/>`).join('')}
     </g>
-    <path class="r-blade" d="${bladePath(start, g.X0, g.PX)}"/>
+    <path class="r-blade" fill="url(#r-steel-${cls})" d="${bladePath(start, g.X0, g.PX)}"/>
     <line class="r-tip" x1="${x(start)}" y1="104" x2="${x(start)}" y2="212"/>
     <rect class="r-body" x="${g.X0 - 6}" y="206" width="${MAX_IN * g.PX + 12}" height="68"/>
     <g class="r-ticks">${ticks}</g>

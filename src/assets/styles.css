@@ -171,7 +171,7 @@ p { margin: 0 0 1rem; }
 @media (max-width: 640px) { .r-wide { display: none; } .r-narrow { display: block; } }
 .r-band rect { fill: transparent; stroke: var(--line); stroke-width: 1; transition: fill 0.15s; }
 .r-band text { fill: var(--ink); text-anchor: middle; transition: fill 0.15s; }
-.r-band.is-on rect { fill: var(--ink); stroke: var(--ink); }
+.r-band.is-on rect { fill: var(--edge); stroke: var(--edge); }
 .r-band.is-on text { fill: var(--paper); }
 .r-price { font-family: var(--serif); font-weight: 400; }
 .r-label { font: 400 15px var(--sans); letter-spacing: 0.02em; }
