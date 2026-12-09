@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: smooth hover transitions on buttons and links
+
+Buttons and links now ease between states on hover instead of snapping, for a more finished feel. No layout change.
+
 ## 2026-12-09: Shared links preview properly everywhere
 
 Added the tags that make the link show as a big image card on X, LinkedIn, iMessage and the rest, with alt text and the right dimensions, and matched the mobile browser bar colour to the new charcoal.

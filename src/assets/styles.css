@@ -29,7 +29,7 @@ body {
   font-stretch: 100%;
 }
 img, svg { display: block; max-width: 100%; height: auto; }
-a { color: var(--edge-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a { color: var(--edge-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; transition: text-decoration-thickness 0.12s ease, color 0.12s ease; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; }
 
@@ -65,6 +65,7 @@ p { margin: 0 0 1rem; }
   border-radius: 2px;
   background: var(--edge);
   color: #fff;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .btn:hover { background: #7e560f; border-color: #7e560f; color: #fff; }
 .btn-ghost { background: transparent; color: var(--ink); }

@@ -1,0 +1,8 @@
+# Polish log — Sotera Works
+
+Endless polish loop on the Sotera Works site (repo EmotionalLeaves/Works; source generated from src/pages.mjs + src/assets/styles.css into dist-offline/). No live URL yet (domain not connected), so shots run against the built offline pages and Lighthouse against a local server. One small change per iteration; verified at 390/768/1440 before shipping.
+
+Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, e2e in Chrome/WebKit/Firefox, settings-consistency check. Warm charcoal + warm paper + brass "edge-light" identity.
+
+| # | area | change | before→after | kept? |
+|---|------|--------|--------------|-------|
