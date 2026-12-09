@@ -223,7 +223,7 @@ ${page.head ? page.head(site, h) : ''}
       <nav aria-label="Menu"><ul>${nav}</ul></nav>
     </details>
     <nav class="nav-wide" aria-label="Main"><ul>${nav}</ul></nav>
-    <a class="btn header-book" href="${h.bookHref}">Book sharpening</a>
+    <a class="btn header-book" href="${page.slug === 'book' ? '#order' : h.bookHref}">${page.slug === 'book' ? 'Build your order' : 'Book sharpening'}</a>
   </div>
 </header>
 ${site.notice ? `<div class="notice" role="status"><div class="wrap"><p>${esc(site.notice)}</p></div></div>` : ''}

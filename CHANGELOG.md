@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The booking page's own button does something
+
+On the booking page the header button pointed at the page you were already on. It now reads Build your order and takes you down to the builder.
+
 ## 2026-12-09: Question answers line up
 
 In the three questions near the bottom of the home page, the answers started at three different heights because one question ran to two lines. They now line up.
