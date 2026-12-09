@@ -85,7 +85,7 @@ The site shows soteraworks@soteraworksllc.com. In Squarespace > Domains > sotera
 
 ## Printables
 
-Open these on the site, then print or save as PDF:
+Open these on the site. Each one has a **Download the PDF** button at the top: tap it on your phone, then print from the share sheet or send the file to a print shop (the business card PDF is already sized with bleed for one). The PDFs are remade on every change, so new prices show up in them automatically.
 
 - `/print/business-card/`: front and back, with print-shop bleed
 - `/print/knife-tags/`: 8 intake tags per sheet

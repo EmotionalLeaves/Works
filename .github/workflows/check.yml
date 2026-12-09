@@ -15,8 +15,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: node src/build.mjs
       - run: OFFLINE=1 node src/build.mjs
+      - name: Make the printable PDFs
+        run: node scripts/pdfs.mjs dist && node scripts/pdfs.mjs dist-offline
       - run: node scripts/check.mjs dist
       - run: node scripts/check.mjs dist-offline
       - name: Validate HTML

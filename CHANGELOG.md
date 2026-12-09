@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Download each printable as a PDF
+
+Every printable (business card, flyer, price list, tags, cards, packing sheet, intake log) now has a Download the PDF button, so it can be printed from a phone or sent straight to a print shop. The PDFs are remade automatically whenever prices or details change.
+
 ## 2026-12-09: How to bring knives safely
 
 The questions page now answers how to bring knives: wrap each blade, carry them in a bag or box, never loose. Price names in search data read more cleanly.

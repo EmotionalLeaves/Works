@@ -1,0 +1,13 @@
+{
+  "name": "sotera-works-site",
+  "private": true,
+  "type": "module",
+  "description": "Builds soteraworksllc.com. The site itself has no dependencies; Playwright is only used to make the printable PDFs.",
+  "scripts": {
+    "build": "node src/build.mjs && node scripts/pdfs.mjs dist",
+    "check": "node scripts/check.mjs dist"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -27,9 +27,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: node src/build.mjs
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Make the printable PDFs
+        run: node scripts/pdfs.mjs dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

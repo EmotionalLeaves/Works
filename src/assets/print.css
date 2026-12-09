@@ -17,3 +17,7 @@ body { font: 400 10.5pt/1.4 'Hanken Grotesk', Arial, sans-serif; color: #000; ba
 .label { font-size: 8pt; color: #333; }
 /* On a phone, show the sheet shrunk to the screen so it can be checked before printing. */
 @media screen and (max-width: 860px) { .sheet { zoom: 0.45; } .card { zoom: 0.9; } .print-hint { margin: 0; } }
+.print-hint p + p { margin-top: 0.6rem; }
+.print-pdf { display: inline-block; background: #000; color: #fff; text-decoration: none; font-weight: 500; padding: 0.55rem 1rem; }
+.print-note { font-size: 0.9rem; margin-top: 0.45rem !important; }
+.print-pdf:focus-visible { outline: 3px solid #27467f; outline-offset: 2px; }

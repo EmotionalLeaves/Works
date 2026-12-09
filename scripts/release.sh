@@ -6,6 +6,8 @@ cd "$(dirname "$0")/.."
 title="$1"; body="$2"
 node src/build.mjs
 OFFLINE=1 node src/build.mjs
+node scripts/pdfs.mjs dist
+node scripts/pdfs.mjs dist-offline
 node scripts/check.mjs dist
 node scripts/check.mjs dist-offline
 today=$(date +%Y-%m-%d)

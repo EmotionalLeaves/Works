@@ -274,7 +274,7 @@ function printLayout(page, h) {
 ${page.pageCss ? `<style>${page.pageCss}</style>` : ''}
 </head>
 <body class="print print-${page.slug.split('/').pop()}">
-<header class="print-hint"><h1>${esc(page.title)}</h1><p>${page.hint || ''} On a computer, print with margins set to none, or save as PDF.</p></header>
+<header class="print-hint"><h1>${esc(page.title)}</h1><p>${page.hint || ''}</p><p><a class="print-pdf" href="sotera-works-${page.slug.split('/').pop()}.pdf" download>Download the PDF</a></p><p class="print-note">Print it from your phone or send it to a print shop. Printing this page from a computer instead? Set margins to none.</p></header>
 <main>
 ${page.body(site, h)}
 </main>
