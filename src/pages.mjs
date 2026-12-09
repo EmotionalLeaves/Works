@@ -164,6 +164,23 @@ export const pages = [
       </ul>
     </div>
   </div>
+</section>
+
+<section class="band band-grey">
+  <div class="wrap">
+    <h2>Common questions</h2>
+    <div class="faq-teaser">
+      ${faqItems(s).filter(([q]) => /How often|Japanese|How long/.test(q)).map(([q, a]) => `<div><h3>${h.esc(q)}</h3><p>${h.esc(a)}</p></div>`).join('')}
+    </div>
+    <p><a href="${h.link('faq')}">All questions</a></p>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap">
+    <h2>Ready when your knives are.</h2>
+    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a></p>
+  </div>
 </section>`,
 
   },

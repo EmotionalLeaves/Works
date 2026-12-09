@@ -353,3 +353,11 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .od-grid ::placeholder { color: #7a8085; }
 @media (max-width: 560px) { .od-grid { grid-template-columns: minmax(0, 1fr); } }
 .order:not(.is-live) .order-details { display: none; }
+
+/* ---------- home: question teaser and closing line ---------- */
+.faq-teaser { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); margin: 1.5rem 0 1.75rem; }
+.faq-teaser h3 { font: 400 1.2rem/1.3 var(--serif); margin-bottom: 0.5rem; }
+.faq-teaser p { color: #3d4247; margin: 0; }
+.closer { background: var(--ink); color: var(--paper); padding: clamp(3.5rem, 8vw, 6rem) 0; border-bottom: 1px solid #1f1f1f; }
+.closer h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 0; }
+.closer .actions { margin-top: 1.5rem; }

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Common questions and a closing line on the home page
+
+The home page now answers the three questions people ask most (how often, Japanese knives, how long) before they have to look, and ends with a clear Ready when your knives are line and a Book button.
+
 ## 2026-12-09: American spelling throughout
 
 Fixed a few British spellings (colour, grey, favourite) and added an automatic check so they can't creep back in.
