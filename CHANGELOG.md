@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Let the outline do the work
+
+The blade on the ruler was filled a hair whiter than the page behind it. It now matches the paper, so the drawing reads as line work rather than a pale patch.
+
 ## 2026-12-09: Keep the sweep out of the share card
 
 The link preview is a still image, so the animated light has to be left out of it. The generator was only removing one of its two layers.

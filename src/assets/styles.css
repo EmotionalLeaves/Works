@@ -542,7 +542,7 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 .r-handle { fill: var(--ink); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
 .r-rivet { fill: var(--paper); stroke: var(--paper); stroke-width: 0.8; }
 .r-bolster { fill: #6f7681; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
-.r-blade { fill: #fff; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+.r-blade { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
 .r-bevel { fill: none; stroke: var(--steel); stroke-width: 1; }
 .r-edgeglow { fill: none; stroke: var(--edge); stroke-width: 3.4; opacity: 0.28; stroke-linecap: round; }
 .r-edge { fill: none; stroke: var(--edge); stroke-width: 1.8; stroke-linecap: round; }
