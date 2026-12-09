@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Photos will show on the home page too
+
+Once photos are added, the home page shows the three newest in a Recent work section (with a link to the rest), and every photo can be tapped to open full size.
+
 ## 2026-12-09: Cleaner hand-over choices on phones
 
 On phones the three ways to hand knives over (drop off, weekend pickup, mail in) are now full-width rows with the detail on the right, instead of an uneven two-and-one grid. Also checked the whole site in Safari's engine as an iPhone: everything works.

@@ -171,6 +171,20 @@ export const pages = [
   </div>
 </section>
 
+${h.work.length ? `
+<section class="band">
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <div class="gallery">
+      ${h.work.slice(0, 3).map((w) => `
+      <figure>
+        <a href="${h.root}assets/work/${h.esc(w.image)}"><img src="${h.root}assets/work/${h.esc(w.image)}" alt="${h.esc(w.alt || w.caption)}" loading="lazy"></a>
+        <figcaption>${h.esc(w.caption)}</figcaption>
+      </figure>`).join('')}
+    </div>
+    ${h.work.length > 3 ? `<p class="gap"><a href="${h.link('work')}">See all ${h.work.length}</a></p>` : ''}
+  </div>
+</section>` : ''}
 <section class="band band-grey">
   <div class="wrap">
     <h2>Common questions</h2>
@@ -612,7 +626,7 @@ export const pages = [
     <div class="gallery">
       ${h.work.map((w) => `
       <figure>
-        <img src="${h.root}assets/work/${h.esc(w.image)}" alt="${h.esc(w.alt || w.caption)}" loading="lazy">
+        <a href="${h.root}assets/work/${h.esc(w.image)}"><img src="${h.root}assets/work/${h.esc(w.image)}" alt="${h.esc(w.alt || w.caption)}" loading="lazy"></a>
         <figcaption>${h.esc(w.caption)}</figcaption>
       </figure>`).join('')}
     </div>
