@@ -66,12 +66,20 @@ const problems = [];
 const full = { ...real, phone: '(402) 555-0142', bookingUrl: 'https://example.com/book', mailInUrl: 'https://example.com/pay', instagram: 'example', googleReviewUrl: 'https://example.com/review', notice: 'Away Dec 24 to 28.' };
 fs.writeFileSync(json, JSON.stringify(full, null, 2));
 const fullOut = path.join(tmp, 'full');
+// Photos too: the "Recent work" gallery and the /work/ page only exist once
+// data/work.json has entries, so without this they would never be checked.
+const workJson = path.join(tmp, 'work.json');
+const sampleWork = [1, 2, 3, 4].map((n) => ({ image: `sample-${n}.jpg`, caption: `Sample knife ${n}, before and after`, alt: `A sample knife ${n} before and after sharpening` }));
+fs.writeFileSync(workJson, JSON.stringify(sampleWork));
 for (const offline of ['', '1']) {
-  execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, SITE_JSON: json, OUT_DIR: fullOut, OFFLINE: offline }, stdio: 'ignore' });
+  execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, SITE_JSON: json, WORK_JSON: workJson, OUT_DIR: fullOut, OFFLINE: offline }, stdio: 'ignore' });
+  // the build copies real assets; these stand in for photos that aren't in the repo
+  fs.mkdirSync(path.join(fullOut, 'assets/work'), { recursive: true });
+  for (const w of sampleWork) fs.writeFileSync(path.join(fullOut, 'assets/work', w.image), '');
   try {
     execFileSync(process.execPath, [path.join(ROOT, 'scripts/check.mjs'), fullOut], { env: { ...process.env, NO_PDFS: '1' }, encoding: 'utf8' });
   } catch (e) {
-    problems.push(`with every optional setting filled in${offline ? ' (offline copy)' : ''}:\n${e.stdout || ''}${e.stderr || ''}`);
+    problems.push(`with every optional setting and the work gallery filled in${offline ? ' (offline copy)' : ''}:\n${e.stdout || ''}${e.stderr || ''}`);
   }
 }
 fs.rmSync(tmp, { recursive: true, force: true });
@@ -80,4 +88,4 @@ if (problems.length) {
   console.error(`${problems.length} problem(s):\n  - ${problems.join('\n  - ')}`);
   process.exit(1);
 }
-console.log('OK: every price, fee and promise follows data/site.json, and the site checks out with every optional setting filled in');
+console.log('OK: every price, fee and promise follows data/site.json, and the site checks out with every optional setting and the work gallery filled in');

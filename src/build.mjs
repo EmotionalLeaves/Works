@@ -48,7 +48,7 @@ site.instagram = site.instagram || '';
 site.googleReviewUrl = site.googleReviewUrl || '';
 site.shipTo = site.shipTo || '';
 // Before/after photos for the Work page. The page only appears once this list has entries.
-const work = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/work.json'), 'utf8'));
+const work = JSON.parse(fs.readFileSync(process.env.WORK_JSON ? path.resolve(process.env.WORK_JSON) : path.join(ROOT, 'data/work.json'), 'utf8'));
 
 // ---------- helpers ----------
 export const esc = (s = '') =>

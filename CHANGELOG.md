@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Restore two stylesheets I wrongly cut, and cover them
+
+Earlier today I removed styles for the work gallery and the notice bar because nothing on the live site used them. Both are sections that only appear once you add photos or set a notice, so the styles were needed. They are back, and the build now checks those sections too.
+
 ## 2026-12-09: Titles that fit a search result
 
 Two page titles were long enough to be cut off in Google. They are shorter now, and the build fails if a title ever creeps past 60 characters again.
