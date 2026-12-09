@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Order summary wording with shears
+
+When shears or scissors are in an order, the summary says '3 items' instead of '3 knives'.
+
 ## 2026-12-09: Tablet and small-laptop layout fixes
 
 On tablets and smaller laptops the knife drawing at the top of the home page no longer gets its tip cut off, and the two price tables stack instead of squeezing their descriptions into narrow columns.

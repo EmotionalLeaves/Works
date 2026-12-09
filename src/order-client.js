@@ -53,6 +53,11 @@
     r.addEventListener('change', function () { method = r.value; render(); });
   });
 
+  // "knives", or "items" when shears or scissors are in the order.
+  function noun(t) {
+    var shears = d.items.some(function (it) { return /shears|scissors/i.test(it.name) && counts[it.id]; });
+    return shears ? (t.knives === 1 ? ' item' : ' items') : (t.knives === 1 ? ' knife' : ' knives');
+  }
   function totals() {
     var knives = 0, work = 0, lines = [];
     d.items.forEach(function (it) {
@@ -132,7 +137,7 @@
         if (cls) { dt.className = cls; dd.className = cls; }
         dl.appendChild(dt); dl.appendChild(dd);
       };
-      add(t.knives + (t.knives === 1 ? ' knife' : ' knives') + (t.work > 0 && d.addons.some(function (a) { return counts[a.id]; }) ? ', with extras' : ''), money(t.work));
+      add(t.knives + noun(t) + (t.work > 0 && d.addons.some(function (a) { return counts[a.id]; }) ? ', with extras' : ''), money(t.work));
       t.adjust.forEach(function (a) { add(a[0], a[1] === 0 ? 'Free' : (a[1] < 0 ? '−' : '') + money(Math.abs(a[1]))); });
       add('Estimated total', money(t.total), 'total');
       sum.appendChild(dl);
@@ -205,7 +210,7 @@
     var narrow = window.matchMedia('(max-width: 900px)').matches;
     bar.hidden = !(narrow && t.knives > 0 && !sideVisible);
     document.body.classList.toggle('has-order-bar', !bar.hidden);
-    barText.textContent = t.knives + (t.knives === 1 ? ' knife' : ' knives') + ' \u00b7 ' + money(t.total);
+    barText.textContent = t.knives + noun(t) + ' \u00b7 ' + money(t.total);
   }
   window.addEventListener('resize', updateBar);
   var baseRender = render;
