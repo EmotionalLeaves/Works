@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Clearer privacy note and a helpful missing-page screen
+
+The Privacy page now says plainly that the order builder keeps knife counts only on the customer's own device until they send the email. The page-not-found screen now offers Book, Prices and Home buttons instead of a dead end.
+
 ## 2026-12-09: Shorter How it works page
 
 Packing instructions and what happens to each knife now sit side by side, so the How it works page is a third shorter on a computer.

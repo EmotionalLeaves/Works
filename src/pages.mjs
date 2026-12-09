@@ -694,7 +694,7 @@ export const pages = [
     <h2>Payments</h2>
     <p>Card payments are handled by our payment processor. We never see or store your full card number.</p>
     <h2>This website</h2>
-    <p>This site doesn't use advertising trackers or set cookies.</p>
+    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page remembers your knife counts on your own phone or computer, so you don't lose them if you leave the page. Nothing you type there reaches me until you send the email yourself.</p>
     <h2>Your information</h2>
     <p>To see, correct or delete what we hold about you, contact ${h.contact.email || 'us through the contact page'}.</p>
   </div>
@@ -834,7 +834,8 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 <section class="page-head">
   <div class="wrap">
     <h1>That page doesn't exist.</h1>
-    <p class="lead">Try the <a href="${h.link('')}">home page</a> or the <a href="${h.link('sharpening')}">prices</a>.</p>
+    <p class="lead">The link may be old or mistyped. Here's where most people are headed:</p>
+    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">Prices</a> <a class="btn btn-ghost-light" href="${h.link('')}">Home</a></p>
   </div>
 </section>`,
   },
