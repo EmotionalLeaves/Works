@@ -1,0 +1,208 @@
+/* Sotera Works: black and white from the logo, steel grey, temper blue for links and focus. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url(fonts/bodoni-moda.woff2) format('woff2-variations');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(fonts/archivo.woff2) format('woff2-variations');
+}
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --steel: #8a9096;
+  --steel-soft: #eef0f2;
+  --line: #cfd4d8;
+  --temper: #27467f;
+  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --wrap: 72rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--sans);
+  font-stretch: 100%;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--temper); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--temper); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--paper); color: var(--ink); padding: 0.75rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+.narrow { max-width: 46rem; margin-left: max(0px, calc((100% - var(--wrap)) / 2)); }
+
+/* ---------- type ---------- */
+h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; margin: 0; }
+h1 { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: 0.98; }
+h2 { font-size: clamp(1.85rem, 3.6vw, 2.6rem); line-height: 1.08; margin-bottom: 0.9rem; }
+h3 { font: 700 1.15rem/1.3 var(--sans); font-stretch: 112%; margin: 0 0 0.75rem; }
+p { margin: 0 0 1rem; }
+.lead { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; max-width: 38rem; margin-top: 1.25rem; }
+.lead-dark { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; }
+.intro { max-width: 40rem; }
+.small { font-size: 0.95rem; color: #4a4f54; }
+.gap { margin-top: 3rem; }
+.prose { max-width: 40rem; }
+.prose h2 { font-size: 1.6rem; margin-top: 2.25rem; margin-bottom: 0.5rem; }
+
+/* ---------- buttons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  font: 600 1rem/1 var(--sans);
+  font-stretch: 110%;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn:hover { background: var(--temper); border-color: var(--temper); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.btn-light:hover { background: var(--steel-soft); border-color: var(--steel-soft); color: var(--ink); }
+.btn-ghost-light { background: transparent; color: var(--paper); border-color: var(--paper); }
+.btn-ghost-light:hover { background: var(--paper); color: var(--ink); }
+
+/* ---------- header ---------- */
+.site-header { background: var(--ink); color: var(--paper); position: relative; z-index: 5; }
+.header-row { display: flex; align-items: center; gap: 1.5rem; min-height: 4.75rem; }
+.brand img { height: 46px; width: auto; }
+.brand { margin-right: auto; }
+.site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.6rem; }
+.site-header nav a { color: var(--paper); text-decoration: none; font-weight: 500; font-stretch: 105%; }
+.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; }
+.header-book { padding: 0.65rem 1rem; font-size: 0.95rem; }
+.site-header :focus-visible { outline-color: var(--paper); }
+
+.menu { display: none; order: 3; }
+.menu summary { cursor: pointer; list-style: none; padding: 0.6rem 0.2rem; font-weight: 600; font-stretch: 110%; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--ink); border-top: 1px solid #333; padding: 0.5rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem; }
+.menu[open] ul { flex-direction: column; gap: 0; }
+.menu[open] li a { display: block; padding: 0.8rem 0; font-size: 1.2rem; border-bottom: 1px solid #222; }
+
+@media (max-width: 860px) {
+  .nav-wide { display: none; }
+  .menu { display: block; }
+  .header-row { gap: 1rem; }
+}
+@media (max-width: 420px) {
+  .brand img { height: 38px; }
+  .header-book { padding: 0.55rem 0.7rem; font-size: 0.85rem; }
+}
+
+/* ---------- sections ---------- */
+.hero { background: var(--ink); color: var(--paper); padding: clamp(3.5rem, 9vw, 7.5rem) 0 clamp(4rem, 10vw, 8rem); }
+.hero h1 { font-size: clamp(3.25rem, 11vw, 9rem); line-height: 0.9; letter-spacing: -0.03em; max-width: 11ch; }
+.hero .lead { color: #e6e8ea; }
+.page-head { background: var(--ink); color: var(--paper); padding: clamp(2.75rem, 6vw, 4.5rem) 0; }
+.page-head .lead { color: #e6e8ea; }
+.page-head a { color: var(--paper); }
+.band { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.band-grey { background: var(--steel-soft); }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(2rem, 6vw, 5rem); }
+.after-ruler { margin-top: 1.5rem; }
+
+/* ---------- lists ---------- */
+.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 1.15rem 3rem; max-width: 34rem; }
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: -0.2rem;
+  font: 650 1.75rem/1 var(--serif);
+  width: 2rem; text-align: right;
+}
+.steps strong { font-weight: 700; }
+.checks, .plain { margin: 0; padding: 0 0 0 1.2rem; }
+.checks li, .plain li { margin-bottom: 0.75rem; padding-left: 0.25rem; max-width: 38rem; }
+.checks li::marker, .plain li::marker { color: var(--steel); }
+
+/* ---------- tables ---------- */
+.prices { width: 100%; border-collapse: collapse; max-width: 52rem; }
+.prices th, .prices td { text-align: left; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.prices thead th { font-size: 0.9rem; font-weight: 600; color: #4a4f54; border-bottom: 2px solid var(--ink); }
+.prices tbody th { font-weight: 700; }
+.prices .num { text-align: right; padding-right: 0; white-space: nowrap; }
+.prices tbody .num { font: 650 1.5rem/1 var(--serif); }
+@media (max-width: 560px) {
+  .prices thead { display: none; }
+  .prices tr { display: grid; grid-template-columns: 1fr auto; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .prices th, .prices td { border: 0; padding: 0; }
+  .prices td:not(.num) { grid-column: 1; grid-row: 2; font-size: 0.95rem; color: #4a4f54; }
+  .prices .num { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
+
+/* ---------- FAQ ---------- */
+.qa { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.qa:first-child { padding-top: 0; }
+.qa h2 { font-size: 1.45rem; margin-bottom: 0.5rem; }
+.qa p { margin: 0; max-width: 40rem; }
+
+/* ---------- contact ---------- */
+.contact-line { font-size: 1.3rem; }
+.contact-line span { display: block; font-size: 0.9rem; color: #4a4f54; }
+
+/* ---------- the blade ruler ---------- */
+.ruler { margin: 2rem 0 0; }
+.ruler svg { width: 100%; max-width: 62rem; }
+.r-band rect { fill: transparent; stroke: var(--line); stroke-width: 1.5; transition: fill 0.15s; }
+.r-band text { fill: var(--ink); text-anchor: middle; transition: fill 0.15s; }
+.r-band.is-on rect { fill: var(--ink); stroke: var(--ink); }
+.r-band.is-on text { fill: var(--paper); }
+.r-price { font: 650 40px var(--serif); }
+.r-label { font: 500 16px var(--sans); }
+.r-blade { fill: #dde1e4; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.r-handle rect { fill: #b4b9be; stroke: var(--ink); stroke-width: 2; }
+.r-handle circle { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+.r-tip { stroke: var(--temper); stroke-width: 2; stroke-dasharray: 4 5; }
+.r-body { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.r-ticks line { stroke: var(--ink); stroke-width: 1.5; }
+.r-num { font: 500 17px var(--sans); text-anchor: middle; fill: var(--ink); }
+.ruler figcaption { max-width: 62rem; margin-top: 1rem; }
+.ruler label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+.ruler input[type=range] { width: 100%; accent-color: var(--ink); height: 2.25rem; margin: 0; }
+.ruler output { display: block; margin-top: 0.5rem; }
+.ruler output strong { font: 650 1.75rem/1.2 var(--serif); display: block; }
+.ruler output span { color: #4a4f54; }
+.ruler:not(.is-live) label, .ruler:not(.is-live) input { display: none; }
+@media (max-width: 640px) {
+  .r-label { display: none; }
+  .r-price { font-size: 54px; }
+  .ruler svg { margin-left: -0.75rem; width: calc(100% + 1.5rem); max-width: none; }
+  .r-num { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-band rect, .r-band text { transition: none; }
+}
+
+/* ---------- footer ---------- */
+.site-footer { background: var(--ink); color: #d9dcdf; padding: 3.5rem 0 1.5rem; font-size: 0.98rem; }
+.site-footer a { color: var(--paper); }
+.site-footer p { margin: 0 0 0.45rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; }
+.footer-name { font: 500 1.6rem/1.1 var(--serif); color: var(--paper); margin-bottom: 0.75rem !important; }
+.footer-head { font-weight: 700; color: var(--paper); font-stretch: 110%; }
+.footer-legal { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #2a2a2a; font-size: 0.88rem; color: #9aa0a5; }
+.site-footer :focus-visible { outline-color: var(--paper); }
+
+/* Prices and step numbers use Bodoni's text optical size: sturdier hairlines, so a 4 never reads as a slash.
+   Kept last because the font shorthand above resets font-variation-settings. */
+.r-price, .prices tbody .num, .ruler output strong, .steps li::before { font-variation-settings: 'opsz' 11; }

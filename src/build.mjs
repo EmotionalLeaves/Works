@@ -1,0 +1,189 @@
+// Builds the static site into dist/. No dependencies: run `node src/build.mjs`.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pages } from './pages.mjs';
+import { bladePath } from './ruler-geometry.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'dist');
+// The 404 page is served at any depth, so it needs absolute links. GitHub sets BASE_PATH in the deploy workflow.
+const BASE = ((process.env.BASE_PATH || '/').replace(/\/?$/, '/'));
+const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+
+// ---------- helpers ----------
+export const esc = (s = '') =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function helpers(root) {
+  const link = (slug) => (slug ? `${root}${slug}/` : root || './');
+  const tel = site.phone.replace(/[^0-9+]/g, '');
+  const contact = {
+    email: site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : '',
+    text: site.phone ? `<a href="sms:${tel}">${esc(site.phone)}</a>` : '',
+  };
+  // Where "Book a drop-off" goes: the Square booking page once it exists, the contact page until then.
+  const bookHref = site.bookingUrl || `${link('contact')}#book`;
+  const mailInHref = site.mailInUrl || `${link('contact')}#mail-in`;
+  const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
+  const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
+  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, ruler: (id) => ruler(id, root) };
+}
+
+// ---------- the blade-length ruler (the price guide) ----------
+const X0 = 110, PX = 62, MAX_IN = 14;
+const x = (inch) => X0 + inch * PX;
+
+function ruler(id, root) {
+  const start = 8;
+  let ticks = '';
+  for (let q = 0; q <= MAX_IN * 4; q++) {
+    const inch = q / 4;
+    const len = q % 4 === 0 ? 30 : q % 2 === 0 ? 20 : 11;
+    ticks += `<line x1="${x(inch)}" y1="212" x2="${x(inch)}" y2="${212 + len}"/>`;
+    if (q % 4 === 0 && inch > 0 && inch < MAX_IN) ticks += `<text x="${x(inch)}" y="266" class="r-num">${inch}</text>`;
+  }
+  let from = 0;
+  const firstI = site.lengthBands.findIndex((b) => start <= b.to);
+  const bands = site.lengthBands
+    .map((b, i) => {
+      const x1 = x(from), x2 = x(b.to), mid = (x1 + x2) / 2;
+      from = b.to;
+      return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
+        <rect x="${x1 + 2}" y="18" width="${x2 - x1 - 4}" height="78"/>
+        <text x="${mid}" y="62" class="r-price">$${b.price}</text>
+        <text x="${mid}" y="84" class="r-label">${esc(b.label)}</text>
+      </g>`;
+    })
+    .join('');
+  const bandsJson = esc(JSON.stringify(site.lengthBands.map((b) => ({ to: b.to, price: b.price, label: b.label, examples: b.examples }))));
+  const first = site.lengthBands.find((b) => start <= b.to);
+  return `
+<figure class="ruler" id="${id}" data-bands="${bandsJson}">
+  <svg viewBox="0 0 1000 280" aria-hidden="true" focusable="false">
+    ${bands}
+    <g class="r-handle">
+      <rect x="22" y="128" width="88" height="40" rx="6"/>
+      <circle cx="44" cy="148" r="4"/><circle cx="66" cy="148" r="4"/><circle cx="88" cy="148" r="4"/>
+    </g>
+    <path class="r-blade" d="${bladePath(start, X0, PX)}"/>
+    <line class="r-tip" x1="${x(start)}" y1="104" x2="${x(start)}" y2="212"/>
+    <rect class="r-body" x="${X0 - 6}" y="206" width="${MAX_IN * PX + 12}" height="66"/>
+    <g class="r-ticks">${ticks}</g>
+  </svg>
+  <figcaption>
+    <label for="${id}-len">Blade length, heel to tip</label>
+    <input id="${id}-len" type="range" min="2" max="${MAX_IN}" step="0.5" value="${start}">
+    <output for="${id}-len" aria-live="polite"><strong>${start} in blade: $${first.price}</strong> <span>${esc(first.examples)}</span></output>
+  </figcaption>
+</figure>`;
+}
+
+// ---------- page shell ----------
+function layout(page, h) {
+  const { root, link } = h;
+  const canonical = `${site.url}/${page.slug ? page.slug + '/' : ''}`;
+  const title = page.slug ? `${page.title} | ${site.name}` : page.title;
+  const nav = [
+    ['sharpening', 'Prices'],
+    ['how-it-works', 'How it works'],
+    ['about', 'About'],
+    ['faq', 'Questions'],
+    ['contact', 'Contact'],
+  ]
+    .map(([s, label]) => `<li><a href="${link(s)}"${page.slug === s ? ' aria-current="page"' : ''}>${label}</a></li>`)
+    .join('');
+  const year = new Date().getFullYear();
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(page.description)}">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${site.url}/assets/og-image.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="${root}assets/favicon.ico" sizes="any">
+<link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
+<link rel="preload" href="${root}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}assets/styles.css">
+${page.head ? page.head(site, h) : ''}
+</head>
+<body class="page-${page.slug || 'home'}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="${link('')}"><img src="${root}assets/logo.png" width="480" height="290" alt="${esc(site.name)} home"></a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main"><ul>${nav}</ul></nav>
+    </details>
+    <nav class="nav-wide" aria-label="Main"><ul>${nav}</ul></nav>
+    <a class="btn btn-light header-book" href="${h.bookHref}">Book a drop-off</a>
+  </div>
+</header>
+<main id="main">
+${page.body(site, h)}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">${esc(site.name)}</p>
+      <p>Knife sharpening in ${esc(site.serviceArea)}.</p>
+      <p>Back in ${esc(site.turnaround)}.</p>
+    </div>
+    <div>
+      <p class="footer-head">Get in touch</p>
+      ${h.contact.text ? `<p>Text ${h.contact.text}</p>` : ''}
+      ${h.contact.email ? `<p>${h.contact.email}</p>` : ''}
+      ${site.instagram ? `<p><a href="https://instagram.com/${esc(site.instagram)}">Instagram</a></p>` : ''}
+      <p><a href="${h.bookHref}">Book a drop-off</a></p>
+    </div>
+    <div>
+      <p class="footer-head">The fine print</p>
+      <p><a href="${link('terms')}">Terms of service</a></p>
+      <p><a href="${link('privacy')}">Privacy</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-legal"><p>&copy; ${year} ${esc(site.legalName)}, ${esc(site.city)}, Nebraska.</p></div>
+</footer>
+${page.ruler ? `<script src="${root}assets/ruler.js" defer></script>` : ''}
+</body>
+</html>
+`;
+}
+
+// ---------- build ----------
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
+fs.cpSync(path.join(ROOT, 'src/assets'), path.join(OUT, 'assets'), { recursive: true });
+// The browser script reuses the exact blade drawing the build uses.
+const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
+  .replace('/*BLADE_PATH*/', `const bladePath = ${bladePath.toString()};`)
+  .replace('/*GEOMETRY*/', `const X0 = ${X0}, PX = ${PX};`);
+fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
+
+const urls = [];
+for (const page of pages) {
+  const root = page.slug === '404' ? BASE : page.slug ? '../' : './';
+  const h = helpers(root);
+  const html = layout(page, h);
+  const file = page.slug === '404' ? path.join(OUT, '404.html')
+    : page.slug ? path.join(OUT, page.slug, 'index.html') : path.join(OUT, 'index.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  if (page.slug !== '404') urls.push(`${site.url}/${page.slug ? page.slug + '/' : ''}`);
+}
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+console.log(`Built ${pages.length} pages into dist/`);

@@ -1,0 +1,38 @@
+# Sotera Works website
+
+The site for Sotera Works LLC, knife sharpening in Lincoln, Nebraska: [soteraworksllc.com](https://soteraworksllc.com).
+
+Plain HTML and CSS, built by a small Node script with no dependencies, hosted free on GitHub Pages. Every push to `main` rebuilds and publishes the site.
+
+## Changing prices, contact details or hours
+
+Everything that changes lives in **`data/site.json`**. On a phone: open the file on github.com, tap the pencil, edit, and commit. The site updates in about a minute.
+
+| Field | What it does |
+| --- | --- |
+| `email` | Contact email shown across the site |
+| `phone` | Text number. Leave empty to hide it |
+| `bookingUrl` | Square booking page. While empty, "Book a drop-off" goes to the contact page |
+| `mailInUrl` | Square checkout link for mail-in orders. While empty, mail-in goes to the contact page |
+| `instagram` | Instagram handle, without the @ |
+| `turnaround` | e.g. "2 to 4 days" |
+| `dropOff` | One line on where drop-off happens |
+| `mailInArea` | Where mail-in is open, e.g. "Nebraska" |
+| `retouchDays` | Days for a free redo |
+| `lengthBands` | Prices by blade length. `to` is the longest blade (inches) in that band |
+| `otherServices` | Serrated, shears, add-ons |
+| `mailIn` | Return shipping price and minimum knife count |
+| `bundle` | Multi-knife discount |
+| `notTaken` | What isn't accepted |
+
+Page wording is in `src/pages.mjs`; the look is in `src/assets/styles.css`.
+
+## Building locally
+
+```
+node src/build.mjs
+```
+
+Output goes to `dist/`.
+
+Fonts: Bodoni Moda and Archivo, both under the SIL Open Font License (see `src/assets/fonts`).
