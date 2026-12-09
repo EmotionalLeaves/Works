@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Measure the site the way it is actually served
+
+Added a local preview server that compresses text like GitHub Pages does. Measured against it the site scores 100 across the board on mobile; the 99 we had been looking at was the test server, not the site.
+
 ## 2026-12-09: The share card speaks plainly
 
 The line under the headline on the link preview was three fragments joined by dots. It now reads as a sentence.
