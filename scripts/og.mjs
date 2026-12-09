@@ -39,7 +39,7 @@ h1 { font-family: Spectral; font-weight: 300; font-size: 76px; line-height: 1.02
 </style>
 <div class="logo">${logo}</div>
 <h1>Knife sharpening in Lincoln, Nebraska</h1>
-<div class="meta">Drop-off &middot; weekend pickup &middot; mail-in</div>
+<div class="meta">Drop it off, have it picked up, or mail it in</div>
 <div class="knife">${knife}</div>
 <div class="edge"></div>`;
 

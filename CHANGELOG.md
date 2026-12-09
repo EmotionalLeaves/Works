@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The share card speaks plainly
+
+The line under the headline on the link preview was three fragments joined by dots. It now reads as a sentence.
+
 ## 2026-12-09: Restore two stylesheets I wrongly cut, and cover them
 
 Earlier today I removed styles for the work gallery and the notice bar because nothing on the live site used them. Both are sections that only appear once you add photos or set a notice, so the styles were needed. They are back, and the build now checks those sections too.
