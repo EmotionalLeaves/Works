@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Plain-language errors for settings typos
+
+If an edit to data/site.json breaks something (a missing comma, a price typed as "$15" instead of 15), the GitHub check now says exactly what and where in plain words, instead of a cryptic error.
+
 ## 2026-12-09: Away notice for holidays and days off
 
 A new notice setting shows a one-line message under the menu on every page, for example 'Away Dec 24 to 28. Orders placed now will be ready Dec 31.' Leave it empty and nothing shows. How to use it is in OWNER-GUIDE.md.

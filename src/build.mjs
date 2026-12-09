@@ -11,7 +11,40 @@ const OFFLINE = process.env.OFFLINE === '1';
 const OUT = path.join(ROOT, OFFLINE ? 'dist-offline' : 'dist');
 // The 404 page is served at any depth, so it needs absolute links. GitHub sets BASE_PATH in the deploy workflow.
 const BASE = ((process.env.BASE_PATH || '/').replace(/\/?$/, '/'));
-const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+// Read the settings, and explain plainly if an edit (often made on a phone) broke them.
+function fail(msg) {
+  console.error(`\nProblem in data/site.json: ${msg}\nFix it on github.com (pencil icon), commit, and the site rebuilds.\n`);
+  process.exit(1);
+}
+let site;
+try {
+  site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+} catch (e) {
+  fail(`the file isn't valid. Usually a missing or extra comma, quote or bracket. Details: ${e.message}`);
+}
+const need = {
+  name: 'string', legalName: 'string', url: 'string', city: 'string', region: 'string', serviceArea: 'string',
+  email: 'string', phone: 'string', bookingUrl: 'string', mailInUrl: 'string', turnaround: 'string',
+  dropOff: 'string', dropOffPlace: 'string', retouchDays: 'number', lengthBands: 'object', otherServices: 'object',
+  mailIn: 'object', pickup: 'object', bundle: 'object', notTaken: 'object',
+};
+for (const [k, t] of Object.entries(need)) {
+  if (!(k in site)) fail(`"${k}" is missing.`);
+  if (typeof site[k] !== t) fail(`"${k}" should be ${t === 'number' ? 'a number without quotes' : t === 'string' ? 'text in quotes' : 'a list or group'}.`);
+}
+site.lengthBands.forEach((b, i) => {
+  if (typeof b.price !== 'number') fail(`blade price ${i + 1} ("${b.label}") should be a number without quotes or a $ sign, like 14.`);
+  if (typeof b.to !== 'number') fail(`blade length ${i + 1} ("${b.label}") needs "to": a number of inches.`);
+});
+for (const [k, t] of [['fee', 'number'], ['freeFromKnives', 'number'], ['days', 'string'], ['from', 'string'], ['area', 'string']]) {
+  if (typeof site.pickup[k] !== t) fail(`pickup "${k}" should be ${t === 'number' ? 'a number' : 'text in quotes'}.`);
+}
+for (const k of ['returnShipping', 'minimumKnives']) if (typeof site.mailIn[k] !== 'number') fail(`mailIn "${k}" should be a number.`);
+site.otherServices.forEach((o) => { if (!/\d/.test(o.price)) fail(`the price for "${o.name}" needs a number, like "$12" or "+$8".`); });
+site.notice = site.notice || '';
+site.instagram = site.instagram || '';
+site.googleReviewUrl = site.googleReviewUrl || '';
+site.shipTo = site.shipTo || '';
 // Before/after photos for the Work page. The page only appears once this list has entries.
 const work = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/work.json'), 'utf8'));
 
