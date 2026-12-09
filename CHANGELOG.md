@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Icons on the three ways to hand over knives
+
+The drop-off, weekend-pickup and mail-in options on the home page now each have a small brass line icon in the same hand-drawn style as the knife, so the three ways read at a glance.
+
 ## 2026-12-09: Restaurants page that actually pitches
 
 The restaurants page now leads with what a chef cares about — dull knives slow the line, bruise product and slip — and adds three reasons kitchens keep a standing account: never a dull line, less waste, safer on the board. The quote form stays.

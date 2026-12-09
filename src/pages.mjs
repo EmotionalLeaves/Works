@@ -139,16 +139,19 @@ export const pages = [
     <h2>Three ways to get them to me</h2>
     <div class="ways">
       <div class="way">
+        <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5c4-4 7-7.2 7-11a7 7 0 0 0-14 0c0 3.8 3 7 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <h3>Drop off</h3>
         <p>Meet me outside ${h.esc(s.dropOffPlace)}, at a time we agree. Pay when you pick them up.</p>
         <p class="way-cost">No extra cost</p>
       </div>
       <div class="way">
+        <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.5h12v11h-12z"/><path d="M13.5 8.5h4l3 3.2v4.8h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
         <h3>Weekend pickup</h3>
         <p>Anywhere in Lincoln, I collect from your mailbox, your building's mail room or your door, and bring them back the same way.</p>
         <p class="way-cost">$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</p>
       </div>
       <div class="way">
+        <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5h19v13h-19z"/><path d="M2.5 6.5l9.5 7 9.5-7"/></svg>
         <h3>Mail in</h3>
         <p>Ship them from anywhere in the US. They come back insured, with tracking.</p>
         <p class="way-cost">$${s.mailIn.returnShipping} return shipping</p>
