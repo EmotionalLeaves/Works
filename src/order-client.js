@@ -59,20 +59,22 @@
     return shears ? (t.knives === 1 ? ' item' : ' items') : (t.knives === 1 ? ' knife' : ' knives');
   }
   function totals() {
-    var knives = 0, work = 0, lines = [];
+    var knives = 0, work = 0, lines = [], detail = [];
     d.items.forEach(function (it) {
       var n = counts[it.id] || 0;
       if (!n) return;
       knives += n; work += n * it.price;
       lines.push(n + ' x ' + it.name + ' (' + money(it.price) + (n > 1 ? ' each)' : ')'));
+      detail.push([n + ' \u00d7 ' + it.name, n * it.price]);
     });
     d.addons.forEach(function (it) {
       var n = counts[it.id] || 0;
       if (!n) return;
       work += n * it.price;
       lines.push(n + ' x ' + it.name + ' (+' + money(it.price) + (n > 1 ? ' each)' : ')'));
+      detail.push([n + ' \u00d7 ' + it.name, n * it.price]);
     });
-    var t = { knives: knives, work: work, lines: lines, adjust: [], notes: [], tips: [] };
+    var t = { knives: knives, work: work, lines: lines, detail: detail, adjust: [], notes: [], tips: [] };
     if (knives >= d.bundle.knives) {
       t.adjust.push(['Bundle, ' + d.bundle.knives + ' or more knives (' + d.bundle.percent + '% off)', -work * d.bundle.percent / 100]);
     }
@@ -153,7 +155,8 @@
         if (cls) { dt.className = cls; dd.className = cls; }
         dl.appendChild(dt); dl.appendChild(dd);
       };
-      add(t.knives + noun(t) + (t.work > 0 && d.addons.some(function (a) { return counts[a.id]; }) ? ', with extras' : ''), money(t.work));
+      t.detail.forEach(function (row) { add(row[0], money(row[1])); });
+      if (t.adjust.length) add(t.knives + noun(t), money(t.work), 'subtotal');
       t.adjust.forEach(function (a) { add(a[0], a[1] === 0 ? 'Free' : (a[1] < 0 ? '−' : '') + money(Math.abs(a[1]))); });
       add('Estimated total', money(t.total), 'total');
       sum.appendChild(dl);

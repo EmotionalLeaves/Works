@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: See what's in your order before you send it
+
+The order box showed only a count and a total. It now lists each kind of knife with its line total, then any discount or fee, then the estimate — so you can check it before anything leaves your phone.
+
 ## 2026-12-09: Price tables stop breaking words in half
 
 On the prices page the service names were being squeezed into a narrow column and split mid-word. The column now has a sensible minimum.

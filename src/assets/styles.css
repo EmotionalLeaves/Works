@@ -253,6 +253,7 @@ p { margin: 0 0 1rem; }
 .order-side h2 { font-size: 1.5rem; margin-bottom: 1rem; }
 .order-summary dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.55rem; margin: 0; }
 .order-summary dt { padding-right: 1rem; color: #3d4247; }
+.order-summary .subtotal { padding-top: 0.5rem; border-top: 1px solid var(--line); font-weight: 500; color: var(--ink); }
 .order-summary dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .order-summary .total { border-top: 1px solid var(--ink); padding-top: 0.75rem; margin-top: 0.3rem; font-weight: 600; color: var(--ink); }
 .order-summary dd.total { font: 400 1.6rem/1 var(--serif); }
