@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Balanced layouts on tablets
+
+On tablets, the three ways to hand over knives, the common questions and the How it works steps no longer leave one item alone on a second row, and the footer sits two by two.
+
 ## 2026-12-09: Clearer terms
 
 The terms now cover weekend pickup orders in their opening line, and say plainly when drop-off orders are paid (when you collect them) and when the 30-day redo window starts (when you get the knife back). The Book page uses the same wording.

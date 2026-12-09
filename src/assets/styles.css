@@ -431,3 +431,15 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 
 /* "Remind me in 3 months": the note sits under the button, not squeezed beside it */
 .remind .small { display: block; margin-top: 0.5rem; }
+
+/* Three ways: one column, or all three side by side. Never two plus an orphan. */
+.ways { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.faq-teaser { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .faq-teaser { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.three-col { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 600px) and (max-width: 899px) { .three-col > * { max-width: 34rem; } }
+/* Footer: two by two on tablets, one row of four on wide screens, so no column is left on its own */
+@media (min-width: 600px) and (max-width: 979px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; } }
+@media (min-width: 980px) { .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
