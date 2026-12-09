@@ -75,6 +75,10 @@ Do these in order, once you're happy with the site.
 
 The site shows soteraworks@soteraworksllc.com. In Squarespace > Domains > soteraworksllc.com > Email, set up forwarding to your Gmail. If it says you can't add forwarding because of MX records, delete the default MX record first.
 
+## Logo files
+
+`brand/` holds the logo as vector files (SVG) that print sharp at any size: `sotera-works-logo-on-black.svg` and `sotera-works-logo-on-white.svg`. Give these to a print shop or sign maker instead of the photo of the logo.
+
 ## Printables
 
 Open these on the site, then print or save as PDF:

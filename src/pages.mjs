@@ -727,7 +727,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; font-size: 8.5pt; display: flex; justify-content: space-between; }`,
     body: (s, h) => `
 <div class="sheet">
-  <div class="head"><img class="logo-dark" src="${h.root}assets/logo.png" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
+  <div class="head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
   <h2 class="sheet-title">Mail-in packing sheet</h2>
   <p>Fill this in and put it inside the box, on top of the knives.</p>
   <h2>About you</h2>
@@ -819,7 +819,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .back p { margin: 0; font-size: 8pt; line-height: 1.45; }
 .back .what { margin-bottom: 0.18in; }
 .back img { width: 0.8in; height: 0.8in; }`,
-    body: (s, h) => `<div class="card front"><img src="${h.root}assets/logo.png" alt="${h.esc(s.name)}"></div>
+    body: (s, h) => `<div class="card front"><img src="${h.root}assets/logo.svg" alt="${h.esc(s.name)}"></div>
 <div class="card back">
   <div>
     <p class="serif">${h.esc(s.name)}</p>
