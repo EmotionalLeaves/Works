@@ -70,11 +70,12 @@ for (const file of files) {
 // settings ever changes, they keep pointing at the old one and nothing shows it
 // until somebody scans a printed card. src/assets/qr/encoded.json records what
 // each one encodes (confirmed by decoding the rendered images); check it matches.
+// It lives in data/ so it isn't copied into the published site.
 (() => {
   // Skipped for throwaway builds with synthetic settings (scripts/check-settings.mjs),
   // where the URL is deliberately wrong and a mismatch proves nothing.
   if (process.env.SITE_JSON) return;
-  const manifestPath = path.join(ROOT, 'src/assets/qr/encoded.json');
+  const manifestPath = path.join(ROOT, 'data/qr-encoded.json');
   if (!fs.existsSync(manifestPath)) return;
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const site = JSON.parse(fs.readFileSync(process.env.SITE_JSON ? path.resolve(process.env.SITE_JSON) : path.join(ROOT, 'data/site.json'), 'utf8'));
@@ -94,6 +95,11 @@ for (const file of files) {
 
 if (errors.length) {
   console.error(`${errors.length} problem(s) in ${rel(dir) || dir}:\n` + errors.map((e) => '  - ' + e).join('\n'));
+  // Easy mistake to make: the printables link to PDFs that a separate step builds,
+  // so a fresh build with no PDFs yet looks like a page full of broken links.
+  if (errors.every((e) => e.includes('broken link') && e.endsWith('.pdf'))) {
+    console.error(`\nAll of those are PDFs. Run \`node scripts/pdfs.mjs ${path.basename(dir)}\` after building, then check again.`);
+  }
   process.exit(1);
 }
 console.log(`OK: ${files.length} pages checked in ${path.basename(dir)}`);

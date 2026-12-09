@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tidy the QR record and explain a confusing failure
+
+The QR manifest is a build-time file, so it no longer ships with the site. And the commonest build mistake — forgetting to regenerate the printable PDFs — now prints one line telling you what to run instead of sixteen broken links.
+
 ## 2026-12-09: Catch QR codes that point at the wrong place
 
 The QR codes on the cards and flyer have the web address baked into the image. They are right today — I decoded all three to check — but if the address ever changed they would keep pointing at the old one with nothing to show it. The build now fails if that happens.
