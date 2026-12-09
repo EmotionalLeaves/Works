@@ -914,9 +914,9 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <h1>Prices</h1>
   <p class="sub">Per knife, before sales tax. Usually back in ${h.esc(s.turnaround)}.</p>
   <h2>By blade length, heel to tip</h2>
-  <table>${s.lengthBands.map((b) => `<tr><td>${h.esc(b.label)}</td><td class="note">${h.esc(b.examples)}</td><td class="p">$${b.price}</td></tr>`).join('')}</table>
+  <table><tbody>${s.lengthBands.map((b) => `<tr><td>${h.esc(b.label)}</td><td class="note">${h.esc(b.examples)}</td><td class="p">$${b.price}</td></tr>`).join('')}</tbody></table>
   <h2>Other work</h2>
-  <table>${s.otherServices.map((o) => `<tr><td>${h.esc(o.name)}</td><td class="note">${h.esc(o.detail)}</td><td class="p">${h.esc(o.price)}</td></tr>`).join('')}</table>
+  <table><tbody>${s.otherServices.map((o) => `<tr><td>${h.esc(o.name)}</td><td class="note">${h.esc(o.detail)}</td><td class="p">${h.esc(o.price)}</td></tr>`).join('')}</tbody></table>
   <h2>Good to know</h2>
   <ul>
     <li>${s.bundle.knives} or more knives: ${h.esc(s.bundle.discount)} off the whole order.</li>

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Valid markup on the price list printable
+
+The printable price list now passes the HTML validator like every other page.
+
 ## 2026-12-09: Order summary wording with shears
 
 When shears or scissors are in an order, the summary says '3 items' instead of '3 knives'.
