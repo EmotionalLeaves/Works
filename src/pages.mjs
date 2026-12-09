@@ -314,7 +314,7 @@ export const pages = [
 <section class="band">
   <div class="wrap narrow">
     <div class="faq">
-      ${qa.map(([q, a]) => `<div class="qa"><h2>${h.esc(q)}</h2><p>${h.esc(a)}</p></div>`).join('')}
+      ${qa.map(([q, a]) => `<details class="qa"><summary><h2>${h.esc(q)}</h2></summary><p>${h.esc(a)}</p></details>`).join('')}
     </div>
     <p class="gap">Something else? ${h.contact.email ? `Email ${h.contact.email}` : `<a href="${h.link('contact')}">Get in touch</a>`}.</p>
   </div>

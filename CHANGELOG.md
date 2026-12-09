@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tidier questions and typography
+
+The Questions page is now a list you can tap to open, so all fourteen questions fit on one screen. Headlines and paragraphs wrap more evenly, without lone words on the last line. Printing a page, like the price list, now gives a clean black-on-white sheet without the menu and buttons.
+
 ## 2026-12-09: Faster pages
 
 Pages load less: an unused font style was removed and the menu bar now uses a logo sized for it, about 50 KB lighter on every page.

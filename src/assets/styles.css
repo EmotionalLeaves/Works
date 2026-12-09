@@ -303,3 +303,27 @@ p { margin: 0 0 1rem; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
   .site-footer { padding-top: 3rem; }
 }
+
+/* ---------- typographic finish ---------- */
+h1, h2, h3, .lead-dark { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* ---------- questions as an accordion ---------- */
+details.qa { padding: 0; }
+details.qa summary { list-style: none; cursor: pointer; padding: 1.15rem 2.5rem 1.15rem 0; position: relative; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary h2 { margin: 0; font-size: 1.22rem; }
+details.qa summary::after { content: ''; position: absolute; right: 0.35rem; top: 50%; width: 0.6rem; height: 0.6rem; border-right: 1.25px solid var(--ink); border-bottom: 1.25px solid var(--ink); transform: translateY(-70%) rotate(45deg); transition: transform 0.2s; }
+details.qa[open] summary::after { transform: translateY(-20%) rotate(225deg); }
+details.qa p { padding: 0 2.5rem 1.4rem 0; }
+.qa:first-child { padding-top: 0; border-top: 1px solid var(--line); }
+
+/* ---------- printing a page (the price list, say) ---------- */
+@media print {
+  .site-header, .site-footer, .actions, .ruler, .order-side, .skip, .hero-knife { display: none !important; }
+  .hero, .page-head { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; }
+  .hero .lead, .page-head .lead { color: #000 !important; }
+  .band { padding: 1rem 0 !important; }
+  details.qa > p { display: block; }
+  a { color: #000; }
+}
