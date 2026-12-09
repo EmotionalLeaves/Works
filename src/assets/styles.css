@@ -441,7 +441,8 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* ---------- optional notice (away, holiday hours) under the menu bar ---------- */
 
 /* ---------- tablet and small laptop fixes ---------- */
-@media (min-width: 901px) and (max-width: 1240px) { .hero-knife { width: 100%; transform: rotate(-11deg); } }
+/* Below about 1330px the 118% knife runs its tip off the right edge — measured, not guessed. */
+@media (min-width: 901px) and (max-width: 1330px) { .hero-knife { width: 100%; transform: rotate(-11deg); } }
 .price-tables { grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr)); }
 
 /* Hand-over choice: a real radio mark, so the chosen way reads at a glance */

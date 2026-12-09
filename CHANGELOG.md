@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The knife's tip was cut off on common laptops
+
+Between about 1240 and 1330 pixels wide — which includes a 1280 laptop — the tip of the knife in the header ran off the right edge. Found while measuring whether a bigger knife would fit; the bigger knife didn't, and this did.
+
 ## 2026-12-09: Let the outline do the work
 
 The blade on the ruler was filled a hair whiter than the page behind it. It now matches the paper, so the drawing reads as line work rather than a pale patch.
