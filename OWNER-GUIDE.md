@@ -59,6 +59,10 @@ Common fields:
 
 The **Recent work** page and its footer link appear automatically.
 
+## If you ever change the web address
+
+The QR codes on the printables are images with the address baked into them. Change `url` in `data/site.json` and the build will stop with a message telling you the codes still point at the old address — regenerate them and update `src/assets/qr/encoded.json` to match. Everything else on the printed material reads the address from settings and updates on its own.
+
 ## When you set up Square
 
 Paste the links into `data/site.json`:

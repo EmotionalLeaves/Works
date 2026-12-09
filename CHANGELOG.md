@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Catch QR codes that point at the wrong place
+
+The QR codes on the cards and flyer have the web address baked into the image. They are right today — I decoded all three to check — but if the address ever changed they would keep pointing at the old one with nothing to show it. The build now fails if that happens.
+
 ## 2026-12-09: One source for the domain
 
 The web address was typed by hand into eight places in the printables. It now comes from settings everywhere, and the build fails if anyone types it in again — which is how I found a ninth, hidden in the calendar reminder.

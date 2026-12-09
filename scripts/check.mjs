@@ -3,7 +3,9 @@
 // description, images without alt text, invalid JSON-LD, leftover placeholder text, or duplicate ids.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.resolve(process.argv[2] || 'dist');
 const errors = [];
 const files = [];
@@ -63,6 +65,32 @@ for (const file of files) {
     }
   }
 }
+
+// The QR images are static files with a URL baked into them. If the site URL in
+// settings ever changes, they keep pointing at the old one and nothing shows it
+// until somebody scans a printed card. src/assets/qr/encoded.json records what
+// each one encodes (confirmed by decoding the rendered images); check it matches.
+(() => {
+  // Skipped for throwaway builds with synthetic settings (scripts/check-settings.mjs),
+  // where the URL is deliberately wrong and a mismatch proves nothing.
+  if (process.env.SITE_JSON) return;
+  const manifestPath = path.join(ROOT, 'src/assets/qr/encoded.json');
+  if (!fs.existsSync(manifestPath)) return;
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const site = JSON.parse(fs.readFileSync(process.env.SITE_JSON ? path.resolve(process.env.SITE_JSON) : path.join(ROOT, 'data/site.json'), 'utf8'));
+  const base = String(site.url).replace(/\/$/, '');
+  const expected = { 'site.svg': base, 'book.svg': `${base}/book/`, 'review.svg': `${base}/review/` };
+  for (const [file, encodes] of Object.entries(manifest)) {
+    if (file.startsWith('_')) continue;
+    const want = expected[file];
+    if (!want) { errors.push(`assets/qr/${file}: encoded.json lists it but nothing says where it should point`); continue; }
+    if (encodes !== want) errors.push(`assets/qr/${file}: encodes ${encodes} but settings say it should be ${want} — regenerate the QR image and update encoded.json`);
+  }
+  const recorded = Object.keys(manifest).filter((k) => !k.startsWith('_'));
+  for (const f of fs.readdirSync(path.join(ROOT, 'src/assets/qr')).filter((f) => f.endsWith('.svg'))) {
+    if (!recorded.includes(f)) errors.push(`assets/qr/${f}: no entry in encoded.json, so nothing checks where it points`);
+  }
+})();
 
 if (errors.length) {
   console.error(`${errors.length} problem(s) in ${rel(dir) || dir}:\n` + errors.map((e) => '  - ' + e).join('\n'));
