@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Lighter logo files
+
+The vector logo files are less than half their old size (54 KB to 24 KB) with no visible change, so printables and the brand files load faster.
+
 ## 2026-12-09: Intake log fits on phones
 
 The intake log preview no longer runs off the side of a phone screen. All printables checked in Safari's engine.
