@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: An honest sitemap
+
+Every build was stamping today's date on all twelve pages, even when only the stylesheet changed. The dates now reflect when the content itself last changed.
+
 ## 2026-12-09: A share card worth looking at
 
 When someone pastes a link to the site, the preview was the logo beside a line of text. It is now the knife itself with the copper edge, which is the thing people remember.

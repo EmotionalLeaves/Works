@@ -1,5 +1,6 @@
 // Builds the static site into dist/. No dependencies: run `node src/build.mjs`.
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages } from './pages.mjs';
@@ -101,6 +102,18 @@ function orderData() {
 // Two drawings of the same ruler: a wide one for computers and a tighter one for phones, where the
 // wide one would shrink its lettering to about a third. CSS shows one; the script updates both.
 const MAX_IN = 14;
+// lastmod should say when the pages last changed, not when the build ran: a
+// stylesheet release shouldn't tell search engines every page is new. Falls back
+// to today where git history isn't available.
+const contentDate = (() => {
+  try {
+    const out = execSync('git log -1 --format=%cs -- data/site.json data/work.json src/pages.mjs',
+      { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
+  } catch { /* no git here; fall through */ }
+  return new Date().toISOString().slice(0, 10);
+})();
+
 const GEOM = {
   wide: { W: 1000, X0: 110, PX: 62, price: 40, label: 16, num: 17, hx: 22, hw: 88, rivets: [44, 66, 88] },
   narrow: { W: 620, X0: 70, PX: 38, price: 44, label: 0, num: 22, hx: 8, hw: 62, rivets: [24, 39, 54] },
@@ -332,7 +345,7 @@ for (const page of pages) {
   if (page.slug !== '404' && !page.noindex && !page.print && !page.redirect) urls.push(`${site.url}/${page.slug ? page.slug + '/' : ''}`);
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${contentDate}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
