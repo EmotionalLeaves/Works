@@ -53,6 +53,7 @@ const mailInSteps = (s, h) => `
 const faqItems = (s) => [
   ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used for hours every day, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
   ['What\'s the difference between honing and sharpening?', 'Honing straightens an edge that has rolled over, and you can do it at home with a honing rod between sharpenings. Sharpening removes a little steel to make a new edge once honing stops helping.'],
+  ['What do you sharpen with?', 'By hand, on a guided sharpening system \u2014 not a belt grinder and not a pull-through. Working by hand means the angle stays the same from heel to tip, and I take off only as much steel as the edge needs.'],
   ['Does sharpening wear the knife out?', 'Every sharpening removes a small amount of steel. Careful work removes very little, so a good knife lasts decades of regular sharpening.'],
   ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'on the prices page'}.`],
   ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
@@ -366,7 +367,7 @@ ${h.work.length ? `
   <div class="wrap narrow prose">
     <p class="lead-dark">I'm J. Ledbetter, the cook behind Sotera Works, here in Lincoln.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
-    <p>Right now I do one thing, sharpening, and I take my time over it. Every knife is checked before I start, and if it needs more than you asked for, I check with you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
+    <p>Right now I do one thing, sharpening, and I take my time over it: by hand, on a guided system rather than a grinder. Every knife is checked before I start, and if it needs more than you asked for, I check with you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
     <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend if you're in Lincoln, or mail them in from anywhere in the US.</p>
     <p class="signature">J. Ledbetter</p>
     <p class="fine">${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
@@ -839,10 +840,10 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     body: (s, h) => {
       const tag = `<div class="tag"><span class="hole"></span>
         <div class="tag-head"><span class="serif">${h.esc(s.name)}</span><span>No. ______</span></div>
-        <div class="row"><div class="f"><div class="line"></div><span class="label">Name</span></div><div class="f"><div class="line"></div><span class="label">Phone</span></div></div>
+        <div class="row"><div class="f"><div class="line"></div><span class="label">Name</span></div><div class="f"><div class="line"></div><span class="label">Phone or email</span></div></div>
         <div class="row"><div class="f"><div class="line"></div><span class="label">Knife (type, length)</span></div><div class="f" style="flex:.55"><div class="line"></div><span class="label">Price</span></div></div>
         <div class="row"><div class="f"><div class="line"></div><span class="label">Condition at intake</span></div></div>
-        <div class="checks"><span>Texted</span><span>Done</span><span>Paid</span><span>Picked up</span></div>
+        <div class="checks"><span>Told</span><span>Done</span><span>Paid</span><span>Picked up</span></div>
       </div>`;
       return `<div class="sheet">${tag.repeat(8)}</div>`;
     },
