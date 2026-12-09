@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Packing sheet points to the right address
+
+The packing sheet now says to ship to the address sent with the payment link, matching how mail-in actually works.
+
 ## 2026-12-09: No more references to order numbers
 
 The packing instructions and packing sheet asked for an order number, but orders don't have numbers yet. They now ask for name and phone (and the date the order was sent) instead.

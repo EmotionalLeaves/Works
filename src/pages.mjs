@@ -763,7 +763,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <li>Put this sheet on top, inside the box.</li>
   </ol>
   <div class="box">
-    <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address on your order receipt.'}
+    <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent with your payment link.'}
     Keep your tracking number. Your knives come back by insured USPS Priority Mail.
   </div>
   <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>soteraworksllc.com</span></div>
