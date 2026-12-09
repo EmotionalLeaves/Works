@@ -289,3 +289,18 @@ p { margin: 0 0 1rem; }
 .map-link { font: 400 0.9rem/1 var(--sans); margin-left: 0.5rem; white-space: nowrap; }
 .contact-line { overflow-wrap: anywhere; }
 .contact-line .copy-btn, .contact-line .map-link { display: block; width: max-content; margin: 0.6rem 0 0; }
+.r-add { margin-top: 1.1rem; }
+.ruler:not(.is-live) .r-add { display: none; }
+
+/* ---------- phone: header stays in reach, footer folds into two columns ---------- */
+@media (max-width: 980px) {
+  .site-header { position: sticky; top: 0; }
+  .header-row { min-height: 3.9rem; }
+  html { scroll-padding-top: 4.5rem; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem 1.25rem; }
+  .site-footer a { overflow-wrap: anywhere; }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+  .site-footer { padding-top: 3rem; }
+}

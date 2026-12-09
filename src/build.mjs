@@ -104,6 +104,7 @@ function ruler(id, root) {
     <label for="${id}-len">Blade length, heel to tip</label>
     <input id="${id}-len" type="range" min="2" max="${MAX_IN}" step="0.5" value="${start}">
     <output for="${id}-len" aria-live="polite"><strong>${start} in blade: $${first.price}</strong> <span>${esc(first.examples)}</span></output>
+    <a class="r-add btn btn-ghost" href="${site.bookingUrl ? root + 'book/' + (OFFLINE ? 'index.html' : '') : (OFFLINE ? root + 'book/index.html' : root + 'book/')}#order">Add to my order</a>
   </figcaption>
 </figure>`;
 }

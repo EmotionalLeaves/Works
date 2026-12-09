@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Add a knife to your order straight from the ruler
+
+Under the blade ruler there's now an Add to my order button: set the length, tap it, and the Book page opens with that knife already in the order. On phones the menu bar stays at the top while scrolling, so Book is always one tap away, and the footer folds into two columns.
+
 ## 2026-12-09: Simpler menu, map link and one-tap email copy
 
 The menu is down to five items plus Book; Contact moved to the footer. The drop-off address now has a map link wherever it appears, and the Contact page has a Copy button for the email address, for phones where email links don't open an app. Prices are now marked up so Google can show them in search results.

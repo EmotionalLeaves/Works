@@ -19,7 +19,21 @@
       tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip);
       groups.forEach(function (g, j) { g.classList.toggle('is-on', j === i); });
       out.innerHTML = '<strong>' + fmt(len) + ' in blade: $' + bands[i].price + '</strong> <span>' + bands[i].examples + '</span>';
+      current = i;
     }
+    // "Add to my order" puts a knife of this length into the order kept by the Book page.
+    var current = 0;
+    var add = fig.querySelector('.r-add');
+    if (add) add.addEventListener('click', function (e) {
+      try {
+        var key = 'sotera-order-v1';
+        var o = JSON.parse(localStorage.getItem(key) || 'null') || { counts: {}, method: 'drop-off' };
+        o.counts = o.counts || {};
+        var id = 'blade-' + current;
+        o.counts[id] = (o.counts[id] || 0) + 1;
+        localStorage.setItem(key, JSON.stringify(o));
+      } catch (err) { /* storage unavailable: the Book page still opens */ }
+    });
     input.addEventListener('input', update);
     fig.classList.add('is-live');
     update();
