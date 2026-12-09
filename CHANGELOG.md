@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A shorter Book page
+
+The Book page is now just the order builder plus a short section for people who'd rather write their own email, with a Copy button and the key details (drop-off spot with map, pickup fee, mail-in minimum, turnaround). Links such as Mail-in order open the builder with that option already selected.
+
 ## 2026-12-09: Better link previews and a safer quote form
 
 When the site is shared in a text or on social media, the preview now shows the logo with 'Knife sharpening in Lincoln, Nebraska' and the three ways to order. The restaurant quote form now offers a Copy button if a phone has no email app set up, so no request gets lost.

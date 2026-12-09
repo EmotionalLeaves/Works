@@ -11,6 +11,10 @@
     if (saved) { counts = saved.counts || {}; method = saved.method || method; }
   } catch (e) {}
 
+  // A link like book/#mail-in opens the builder with that way of handing knives over picked.
+  var fromHash = (location.hash || '').slice(1);
+  if (['drop-off', 'pickup', 'mail-in'].indexOf(fromHash) >= 0) method = fromHash;
+
   var money = function (n) { return '$' + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0); };
   var rows = root.querySelector('.order-rows');
   var items = d.items.concat(d.addons);

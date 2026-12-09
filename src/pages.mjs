@@ -370,9 +370,9 @@ export const pages = [
       <div class="order-main">
         <fieldset class="order-method">
           <legend>How you'll hand them over</legend>
-          <label><input type="radio" name="method" value="drop-off" checked><span>Drop off<small>${h.esc(s.dropOffPlace.split(',')[0])}</small></span></label>
-          <label><input type="radio" name="method" value="pickup"><span>Weekend pickup<small>$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
-          <label><input type="radio" name="method" value="mail-in"><span>Mail in<small>From anywhere in the US</small></span></label>
+          <label id="drop-off"><input type="radio" name="method" value="drop-off" checked><span>Drop off<small>${h.esc(s.dropOffPlace.split(',')[0])}</small></span></label>
+          <label id="pickup"><input type="radio" name="method" value="pickup"><span>Weekend pickup<small>$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
+          <label id="mail-in"><input type="radio" name="method" value="mail-in"><span>Mail in<small>From anywhere in the US</small></span></label>
         </fieldset>
         <div class="order-rows" role="group" aria-label="Knives and extras"></div>
         <p class="small order-measure">Not sure of a length? Measure the edge from heel to tip, or use the <a href="${h.link('sharpening')}">blade ruler</a>.</p>
@@ -392,31 +392,21 @@ export const pages = [
   </div>
 </section>
 <section class="band band-grey">
-  <div class="wrap"><h2>The three ways, in detail</h2></div>
-  <div class="wrap three-col">
-    <div id="drop-off">
-      <h3>Drop off in Lincoln</h3>
-      ${s.bookingUrl
-        ? `<p>Pick a time that suits you, then meet me outside ${h.esc(s.dropOffPlace)}.</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
-        : `<p>Tell me how many knives you have and two or three times that suit you, and I'll reply with a time. Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>).</p>
-           ${s.email ? `<p class="actions"><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Knife drop-off')}&amp;body=${encodeURIComponent('Number of knives:\nTimes that suit me:\n')}">Email to book</a></p>` : ''}
-           ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}`}
-      <p class="small">Pay at pickup, by card or cash. Usually ready in ${h.esc(s.turnaround)}.</p>
+  <div class="wrap two-col">
+    <div>
+      <h2>Rather write it yourself?</h2>
+      <p>Email me how many knives you have, how you'd like to hand them over, and a few times that suit you.</p>
+      <p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" data-copy="${h.esc(s.email)}">Copy</button></p>
+      ${h.contact.text ? `<p class="contact-line"><span>Text</span> ${h.contact.text}</p>` : ''}
     </div>
-    <div id="pickup">
-      <h3>Weekend pickup</h3>
-      <p>On ${h.esc(s.pickup.days)} I can collect from ${h.esc(s.pickup.from)}, and bring them back the same way. Tell me how many knives and where.</p>
-      ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Weekend pickup')}&amp;body=${encodeURIComponent('Number of knives:\nPickup address:\nMailbox, mail room or in person:\n')}">Email about pickup</a></p>` : ''}
-      ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}
-      <p class="small">${pickupFee(s)}.</p>
-    </div>
-    <div id="mail-in">
-      <h3>Mail them in</h3>
-      ${s.mailInUrl
-        ? `<p>Pay online for your knives and the ${money(s.mailIn.returnShipping)} return shipping, then pack and post them.</p><p class="actions"><a class="btn" href="${h.esc(s.mailInUrl)}">Start a mail-in order</a></p>`
-        : `<p>Tell me how many knives you'd like to mail, and I'll reply with a payment link and my shipping address.</p>
-           ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Mail-in order')}&amp;body=${encodeURIComponent('Number of knives:\nMy address (for the return):\n')}">Email about mail-in</a></p>` : ''}`}
-      <p class="small">Minimum ${s.mailIn.minimumKnives} knives, from anywhere in the US. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</p>
+    <div>
+      <h2>Good to know</h2>
+      <ul class="plain">
+        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Pay at pickup, card or cash.</li>
+        <li>Pickups and returns happen on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
+        <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</li>
+        <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>
+      </ul>
     </div>
   </div>
 </section>`,
