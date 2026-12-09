@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Four sentences that tripped the reader
+
+A safety line on the restaurants page garden-pathed, a knife-care line said 'catch out' when it meant 'cut', and two others wobbled between British and American phrasing or singular and plural.
+
 ## 2026-12-09: Subheadings that look like subheadings
 
 The small bold headings inside sections were actually smaller than the text underneath them. They are now a step larger, so each section reads top-down the way it should.

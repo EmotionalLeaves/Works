@@ -26,7 +26,7 @@ const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
 const dropOffSteps = (s, h) => `
 <ol class="steps">
   <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time that works.</li>
-  <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring them in their sheaths.</li>
+  <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring the knives in their sheaths.</li>
   <li><strong>I text or email you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
 </ol>`;
@@ -541,7 +541,7 @@ ${h.work.length ? `
     <div class="three-col">
       <div><h3>Never a dull line</h3><p>Same-day swap, so service never waits on a blade. Your sharp knives go back the same round I pick the dull ones up.</p></div>
       <div><h3>Less on the floor</h3><p>A clean edge means better yield and cleaner plates &mdash; thin, even cuts instead of crushed herbs and torn fish.</p></div>
-      <div><h3>Safer on the board</h3><p>A sharp knife slips less than a dull one your crew has to lean on. Fewer slips, fewer line cuts.</p></div>
+      <div><h3>Safer on the board</h3><p>A dull knife has to be forced, and a forced knife skids. A sharp one goes where the cook points it. Fewer slips, fewer line cuts.</p></div>
     </div>
   </div>
 </section>
@@ -550,7 +550,7 @@ ${h.work.length ? `
     <div>
       <h2>How it works</h2>
       <ol class="steps">
-        <li><strong>Tell me about your kitchen.</strong> How many knives, what kinds, and how often they need doing.</li>
+        <li><strong>Tell me about your kitchen.</strong> How many knives, what kinds, and how often they need sharpening.</li>
         <li><strong>Get a quote.</strong> I'll send a price per knife for your volume, and a pickup schedule.</li>
         <li><strong>Swap on schedule.</strong> I collect and return on the same day each round, so the line is never short.</li>
         <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
@@ -637,7 +637,7 @@ ${h.work.length ? `
     <p>Wood and plastic boards give a little under the edge. Glass, stone, slate, marble and plates don't, and they dull a knife in a few cuts. Scrape food off the board with the spine, not the edge.</p>
 
     <h2 id="washing">Wash by hand, dry straight away</h2>
-    <p>Dishwashers knock knives against other things and the heat and detergent are hard on handles. Wash by hand with soap, rinse, and dry right away. Never leave knives soaking in a sink, where they also catch out the next person to reach in.</p>
+    <p>Dishwashers knock knives against other things and the heat and detergent are hard on handles. Wash by hand with soap, rinse, and dry right away. Never leave knives soaking in a sink: under the suds you can't see them, and neither can the next person to reach in.</p>
 
     <h2 id="storage">Store the edge safely</h2>
     <p>A block, a magnetic strip, or a guard on each blade. Loose in a drawer, edges chip against each other and against your fingers.</p>
