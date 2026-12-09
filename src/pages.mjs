@@ -24,9 +24,9 @@ const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
 
 const dropOffSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Book a time.</strong> Pick a drop-off slot <a href="${h.bookHref}">online</a>. ${h.esc(s.dropOff)}</li>
-  <li><strong>Bring your knives.</strong> Wrap each blade in a towel or cardboard, or bring them in their sheaths.</li>
-  <li><strong>Get a text when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
+  <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time that works.</li>
+  <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)}. Wrap each blade in a towel or cardboard, or bring them in their sheaths.</li>
+  <li><strong>I text you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
 </ol>`;
 
@@ -34,43 +34,46 @@ const pickupFee = (s) => `$${s.pickup.fee} per order on top of the sharpening, f
 
 const pickupSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Ask for a pickup.</strong> <a href="${h.link('book')}#pickup">Send a message</a> with how many knives and where to collect them: ${h.esc(s.pickup.from)}.</li>
+  <li><strong>Ask for a pickup.</strong> <a href="${h.bookHref}">Send your order</a> and tell me where to collect: ${h.esc(s.pickup.from)}.</li>
   <li><strong>Leave them ready.</strong> Every blade wrapped, in a bag or box with your name and phone number on it.</li>
-  <li><strong>Collected on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
-  <li><strong>Returned the same way.</strong> Back to the same spot or to you, and paid by card.</li>
+  <li><strong>I collect them on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
+  <li><strong>I bring them back the same way.</strong> To the same spot or to you. Pay by card.</li>
 </ol>
 <p class="small">${pickupFee(s)}.</p>`;
 
 const mailInSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Order online.</strong> <a href="${h.mailInHref}">Pay for your knives</a> and the ${money(s.mailIn.returnShipping)} return shipping. Minimum ${s.mailIn.minimumKnives} knives.</li>
+  <li><strong>Send your order.</strong> ${s.mailInUrl
+    ? `<a href="${h.mailInHref}">Pay online</a> for your knives and the ${money(s.mailIn.returnShipping)} return shipping.`
+    : `<a href="${h.bookHref}">Build it here</a> and I'll reply with a payment link and my shipping address.`} Minimum ${s.mailIn.minimumKnives} knives.</li>
   <li><strong>Pack them safely.</strong> Cover every edge, tape it, and pad the box so nothing moves.</li>
-  <li><strong>Ship them.</strong> Use the address on your receipt and keep your tracking number.</li>
-  <li><strong>Get them back.</strong> Insured USPS Priority Mail, with tracking texted or emailed to you.</li>
+  <li><strong>Ship them.</strong> Keep your tracking number.</li>
+  <li><strong>Get them back.</strong> Insured USPS Priority Mail, ${money(s.mailIn.returnShipping)}, with tracking sent to you.</li>
 </ol>`;
 
 const faqItems = (s) => [
-        ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used every day for hours, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
-        ['What\'s the difference between honing and sharpening?', 'Honing straightens an edge that has rolled over, and you can do it at home with a honing rod between sharpenings. Sharpening removes a little steel to make a new edge once honing stops helping.'],
-        ['Does sharpening wear the knife out?', 'Every sharpening removes a small amount of steel. Careful work removes very little, so a good knife lasts decades of regular sharpening.'],
-        ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'listed on the prices page'}.`],
-        ['Do you sharpen Japanese knives?', 'Yes, both double-bevel and single-bevel. Single-bevel knives take more time and are priced a little higher.'],
-        ['What don\'t you take?', s.notTaken.join('. ') + '.'],
-        ['Can you pick up my knives?', `Yes, on ${s.pickup.days}. They can be collected from ${s.pickup.from}, and returned the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
-        ['Where do I drop knives off?', s.dropOff],
-        ['How long does it take?', `Usually ${s.turnaround} from drop-off. Mail-in orders add shipping time both ways.`],
-        ['How do I pay?', 'Drop-off orders are paid at pickup, by card or cash. Mail-in orders are paid online when you order.'],
-        ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
-        ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and it gets redone free.`],
-        ['Do you work with restaurants?', `Yes, ask about regular pickup and volume pricing${s.email ? ` at ${s.email}` : ''}.`],
-      ];
+  ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used for hours every day, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
+  ['What\'s the difference between honing and sharpening?', 'Honing straightens an edge that has rolled over, and you can do it at home with a honing rod between sharpenings. Sharpening removes a little steel to make a new edge once honing stops helping.'],
+  ['Does sharpening wear the knife out?', 'Every sharpening removes a small amount of steel. Careful work removes very little, so a good knife lasts decades of regular sharpening.'],
+  ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'on the prices page'}.`],
+  ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
+  ['What don\'t you take?', s.notTaken.join('. ') + '.'],
+  ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],
+  ['Can you pick up my knives?', `Yes, on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
+  ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
+  ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
+  ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. Mail-in orders are paid before you ship.'],
+  ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
+  ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and I'll redo it free.`],
+  ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
+];
 
 export const pages = [
   // ---------------------------------------------------------------- home
   {
     slug: '',
     title: 'Sotera Works | Knife sharpening in Lincoln, NE',
-    description: 'Knife sharpening in Lincoln, Nebraska. Drop off or mail in your kitchen knives; back sharp in a few days, from $10 a knife.',
+    description: 'Knife sharpening in Lincoln, Nebraska. Drop off, weekend pickup or mail-in from anywhere in the US. From $10 a knife, back in a few days.',
     ruler: true,
     head: (s, h) => {
       const ld = {
@@ -92,17 +95,19 @@ export const pages = [
     },
     body: (s, h) => `
 <section class="hero">
-  <div class="wrap">
-    <h1>Knife sharpening in Lincoln.</h1>
-    <p class="lead">Drop your knives off, have them picked up on a weekend, or mail them in. They come back sharp in ${h.esc(s.turnaround)}, from ${money(h.minPrice)} a knife.</p>
-    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Knife sharpening in Lincoln.</h1>
+      <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Drop them off, have me pick them up on a weekend, or mail them in. From ${money(h.minPrice)} a knife, back in ${h.esc(s.turnaround)}.</p>
+      <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
     <h2>What it costs</h2>
-    <p class="intro">Measure along the edge, from the heel to the tip. Set the slider to your blade's length.</p>
+    <p class="intro">Measure along the edge, from the heel to the tip, and set the slider to your blade's length.</p>
     ${h.ruler('ruler-home')}
     <p class="after-ruler">Bread knife, shears or a chipped tip? <a href="${h.link('sharpening')}">See every price</a>.</p>
   </div>
@@ -110,29 +115,48 @@ export const pages = [
 
 <section class="band band-grey">
   <div class="wrap">
-    <h2>Three ways to hand them over</h2>
-    <div class="three-col">
-      <div><h3>Drop off in Lincoln</h3>${dropOffSteps(s, h)}</div>
-      <div><h3>Weekend pickup</h3>${pickupSteps(s, h)}</div>
-      <div><h3>Mail them in</h3>${mailInSteps(s, h)}<p class="small">From anywhere in the US.</p></div>
+    <h2>Three ways to get them to me</h2>
+    <div class="ways">
+      <div class="way">
+        <h3>Drop off</h3>
+        <p>Meet me outside ${h.esc(s.dropOffPlace)} at a time we agree. Pay when you pick them up.</p>
+        <p class="way-cost">No extra cost</p>
+      </div>
+      <div class="way">
+        <h3>Weekend pickup</h3>
+        <p>I collect from your mailbox, your building's mail room or your door, and bring them back the same way.</p>
+        <p class="way-cost">$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</p>
+      </div>
+      <div class="way">
+        <h3>Mail in</h3>
+        <p>Ship them from anywhere in the US. They come back insured, with tracking.</p>
+        <p class="way-cost">$${s.mailIn.returnShipping} return shipping</p>
+      </div>
     </div>
+    <p class="actions"><a class="btn" href="${h.bookHref}">Build your order</a> <a class="btn btn-ghost" href="${h.link('how-it-works')}">How each one works</a></p>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap narrow">
-    <h2>What every knife gets</h2>
-    <ul class="checks">
-      <li>An inspection before any work starts. Chips, bends and old damage are noted, and you get a text before anything extra is done.</li>
-      <li>A clean, even edge along the whole blade, heel to tip.</li>
-      <li>Honing and a cut test before it's called finished.</li>
-      <li>A wipe-down, and a wrapped edge for the trip home.</li>
-    </ul>
-    <h2 class="gap">Not right? Bring it back.</h2>
-    <p>If an edge isn't what you expected, bring the knife back within ${s.retouchDays} days and it gets redone free.</p>
-    ${ctaRow(h, ['how-it-works', 'How it works'])}
+  <div class="wrap split">
+    <div>
+      <h2>A cook sharpens your knives</h2>
+      <p class="lead-dark">I cook for a living, so I know the difference between an edge that looks sharp and one that stays sharp through a long shift.</p>
+      <p>Every knife that comes in goes through my hands. I check it before I start, and if it needs anything you didn't ask for, I text you first. <a href="${h.link('about')}">More about me</a>.</p>
+    </div>
+    <div>
+      <h3>What every knife gets</h3>
+      <ul class="checks">
+        <li>A look before any work starts. Chips, bends and old damage are noted.</li>
+        <li>A clean, even edge along the whole blade, heel to tip.</li>
+        <li>Honing and a cut test before I call it finished.</li>
+        <li>A wipe-down, and a wrapped edge for the trip home.</li>
+        <li>A free redo within ${s.retouchDays} days if the edge isn't right.</li>
+      </ul>
+    </div>
   </div>
 </section>`,
+
   },
 
   // ---------------------------------------------------------------- prices
@@ -193,7 +217,7 @@ export const pages = [
 <section class="page-head">
   <div class="wrap">
     <h1>How it works</h1>
-    <p class="lead">Three ways in, the same work on every knife.</p>
+    <p class="lead">Three ways to get your knives to me, and the same care for every one.</p>
   </div>
 </section>
 <section class="band">
@@ -218,11 +242,11 @@ export const pages = [
 </section>
 <section class="band">
   <div class="wrap narrow">
-    <h2>What happens at the bench</h2>
+    <h2>What I do with each knife</h2>
     <ol class="steps">
-      <li><strong>Tagged and inspected.</strong> Each knife gets a tag with your name. Damage is noted before any work.</li>
+      <li><strong>Tagged and checked.</strong> Each knife gets a tag with your name, and I note any damage before I start.</li>
       <li><strong>Sharpened.</strong> A new, even edge along the full length of the blade.</li>
-      <li><strong>Honed and tested.</strong> Burr removed, then a cut test.</li>
+      <li><strong>Honed and tested.</strong> I remove the burr, then cut-test the edge.</li>
       <li><strong>Cleaned and wrapped.</strong> Ready for pickup or the box home.</li>
     </ol>
     ${ctaRow(h)}
@@ -234,7 +258,7 @@ export const pages = [
   {
     slug: 'about',
     title: 'About',
-    description: 'Sotera Works is a knife sharpening shop in Lincoln, Nebraska, run by a working cook.',
+    description: 'Sotera Works is a one-person knife sharpening shop in Lincoln, Nebraska, run by a cook.',
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -243,9 +267,10 @@ export const pages = [
 </section>
 <section class="band">
   <div class="wrap narrow prose">
-    <p class="lead-dark">Sotera Works is a knife sharpening shop in Lincoln, Nebraska, run by a working cook.</p>
-    <p>That shapes how the work is done. A kitchen knife lives a hard life: hours of prep, hard boards, the occasional trip through a dishwasher. The goal is an edge that holds up to that, not one that only looks good on the first cut.</p>
-    <p>For now the shop does one thing: sharpening. Repairs and restoration will come later, once they can be done to the same standard.</p>
+    <p class="lead-dark">I'm the person behind Sotera Works: a cook in Lincoln who sharpens knives.</p>
+    <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
+    <p>Right now I do one thing, sharpening, and I take my time over it. Every knife is checked before I start, and if it needs more than you asked for, I text you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
+    <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend, or mail them in from anywhere in the US.</p>
     <p>${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
     ${ctaRow(h)}
   </div>
@@ -354,15 +379,15 @@ export const pages = [
     <div id="drop-off">
       <h3>Drop off in Lincoln</h3>
       ${s.bookingUrl
-        ? `<p>Pick a time that suits you. ${h.esc(s.dropOff)}</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
-        : `<p>Send a message with how many knives you have and two or three times that suit you. You'll get a time back. ${h.esc(s.dropOff.replace(', at the time you book', ''))}</p>
+        ? `<p>Pick a time that suits you, then meet me outside ${h.esc(s.dropOffPlace)}.</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
+        : `<p>Tell me how many knives you have and two or three times that suit you, and I'll reply with a time. Meet me outside ${h.esc(s.dropOffPlace)}.</p>
            ${s.email ? `<p class="actions"><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Knife drop-off')}&amp;body=${encodeURIComponent('Number of knives:\nTimes that suit me:\n')}">Email to book</a></p>` : ''}
            ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}`}
       <p class="small">Pay at pickup, by card or cash. Usually ready in ${h.esc(s.turnaround)}.</p>
     </div>
     <div id="pickup">
       <h3>Weekend pickup</h3>
-      <p>On ${h.esc(s.pickup.days)}, knives can be collected from ${h.esc(s.pickup.from)}, and returned the same way. Send a message with how many knives and where to collect them.</p>
+      <p>On ${h.esc(s.pickup.days)} I can collect from ${h.esc(s.pickup.from)}, and bring them back the same way. Tell me how many knives and where.</p>
       ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Weekend pickup')}&amp;body=${encodeURIComponent('Number of knives:\nPickup address:\nMailbox, mail room or in person:\n')}">Email about pickup</a></p>` : ''}
       ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}
       <p class="small">${pickupFee(s)}.</p>
@@ -371,7 +396,7 @@ export const pages = [
       <h3>Mail them in</h3>
       ${s.mailInUrl
         ? `<p>Pay online for your knives and the ${money(s.mailIn.returnShipping)} return shipping, then pack and post them.</p><p class="actions"><a class="btn" href="${h.esc(s.mailInUrl)}">Start a mail-in order</a></p>`
-        : `<p>Send a message with how many knives you'd like to mail. You'll get a payment link and the shipping address back.</p>
+        : `<p>Tell me how many knives you'd like to mail, and I'll reply with a payment link and my shipping address.</p>
            ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Mail-in order')}&amp;body=${encodeURIComponent('Number of knives:\nMy address (for the return):\n')}">Email about mail-in</a></p>` : ''}`}
       <p class="small">Minimum ${s.mailIn.minimumKnives} knives, from anywhere in the US. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</p>
     </div>
@@ -398,7 +423,7 @@ export const pages = [
 <section class="page-head">
   <div class="wrap">
     <h1>For kitchens</h1>
-    <p class="lead">Regular sharpening for restaurants, caterers, butchers and food trucks in ${h.esc(s.city)}. Knives collected on a schedule you set, billed once a month.</p>
+    <p class="lead">Regular sharpening for restaurants, caterers, butchers and food trucks in ${h.esc(s.city)}. I collect on a schedule you set and bill once a month.</p>
   </div>
 </section>
 <section class="band">
@@ -407,8 +432,8 @@ export const pages = [
       <h2>How it works</h2>
       <ol class="steps">
         <li><strong>Tell us about your kitchen.</strong> How many knives, what kinds, and how often they need doing.</li>
-        <li><strong>Get a quote.</strong> A per-knife price for your volume and a pickup schedule.</li>
-        <li><strong>Swap on schedule.</strong> Knives are collected and returned on the same day each round, so the line is never short.</li>
+        <li><strong>Get a quote.</strong> I'll send a per-knife price for your volume and a pickup schedule.</li>
+        <li><strong>Swap on schedule.</strong> I collect and return on the same day each round, so the line is never short.</li>
         <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
       </ol>
       <p class="small">Prices for single knives are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
@@ -493,7 +518,7 @@ export const pages = [
 <section class="page-head">
   <div class="wrap">
     <h1>Recent work</h1>
-    <p class="lead">Real knives from real kitchens, before and after.</p>
+    <p class="lead">Knives I've sharpened, before and after.</p>
   </div>
 </section>
 <section class="band">

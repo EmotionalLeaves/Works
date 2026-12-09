@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Written in your own voice, with a simpler home page
+
+The site now speaks in first person, as one cook running their own shop, instead of a faceless company. The home page is shorter: prices, the three ways to hand knives over side by side with their costs, and who sharpens them. The About page and Questions were rewritten to match, with new answers on out-of-state mail-in and where drop-off happens.
+
 ## 2026-12-09: Order builder on the Book page
 
 Customers add their knives, choose drop-off, weekend pickup or mail-in, and see an estimated total with the bundle discount, pickup fee or return shipping worked out. They can email the order with one tap or copy it into a text. Their order is remembered if they leave and come back. The main button now reads Book sharpening.
