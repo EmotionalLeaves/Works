@@ -326,7 +326,7 @@ export const pages = [
       <h2>Drop off in Lincoln</h2>
       ${s.bookingUrl
         ? `<p>Pick a time that suits you. ${h.esc(s.dropOff)}</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
-        : `<p>Send a message with how many knives you have and two or three times that suit you. You'll get a time back. ${h.esc(s.dropOff.replace(' at the time you book', ''))}</p>
+        : `<p>Send a message with how many knives you have and two or three times that suit you. You'll get a time back. ${h.esc(s.dropOff.replace(', at the time you book', ''))}</p>
            ${s.email ? `<p class="actions"><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Knife drop-off')}&amp;body=${encodeURIComponent('Number of knives:\nTimes that suit me:\n')}">Email to book</a></p>` : ''}
            ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}`}
       <p class="small">Pay at pickup, by card or cash. Usually ready in ${h.esc(s.turnaround)}.</p>
