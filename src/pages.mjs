@@ -306,7 +306,7 @@ ${h.work.length ? `
   // ---------------------------------------------------------------- how it works
   {
     slug: 'how-it-works',
-    title: 'How knife sharpening works: drop-off, pickup or mail-in',
+    title: 'Knife sharpening: how it works',
     description: 'Drop off your knives in Lincoln, have them picked up on a weekend in Lincoln, or mail them in from anywhere in the US. Steps, packing and turnaround.',
     body: (s, h) => `
 <section class="page-head">
@@ -526,7 +526,7 @@ ${h.work.length ? `
   // ---------------------------------------------------------------- business
   {
     slug: 'business',
-    title: 'Knife sharpening for restaurants and businesses',
+    title: 'Knife sharpening for Lincoln restaurants',
     description: 'Regular knife sharpening for Lincoln restaurants, caterers, butchers and kitchens. Scheduled pickup, volume pricing and monthly invoices.',
     body: (s, h) => `
 <section class="page-head">

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Titles that fit a search result
+
+Two page titles were long enough to be cut off in Google. They are shorter now, and the build fails if a title ever creeps past 60 characters again.
+
 ## 2026-12-09: Confirmations appear where you're looking
 
 Tapping Copy order, or tapping send before the order is ready, put the message well down the page past a paragraph of small print. It now appears right under the buttons.

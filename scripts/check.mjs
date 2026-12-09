@@ -23,6 +23,10 @@ for (const file of files) {
   const count = (re) => (html.match(re) || []).length;
 
   if (!/<title>[^<]{5,}<\/title>/.test(html)) errors.push(`${where}: missing title`);
+  // Search results cut a title around 60 characters, so catch a long one here
+  // rather than seeing it truncated in Google months later.
+  const titleText = (html.match(/<title>([^<]*)<\/title>/) || [, ''])[1];
+  if (!isPrint && titleText.length > 60) errors.push(`${where}: title is ${titleText.length} characters, over the 60 that search results show — "${titleText}"`);
   if (!isPrint && !/<meta name="description" content="[^"]{30,}"/.test(html)) errors.push(`${where}: missing or short description`);
   if (!isPrint && count(/<h1[\s>]/g) !== 1) errors.push(`${where}: expected one h1, found ${count(/<h1[\s>]/g)}`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]+"/.test(m[0])) errors.push(`${where}: image without alt: ${m[0].slice(0, 80)}`);
