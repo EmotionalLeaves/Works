@@ -58,6 +58,7 @@ const faqItems = (s) => [
   ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
   ['What don\'t you take?', s.notTaken.join('. ') + '.'],
   ['Will you sharpen an expensive knife?', 'Yes. German and Japanese knives, carbon and stainless steel, cheap and costly alike. I check each one first and tell you before doing anything beyond a normal sharpening.'],
+  ['Is my knife even worth sharpening?', 'Almost always, yes. Even an inexpensive stainless knife cuts beautifully once it is properly sharp, so don\'t write one off. The exceptions are ceramic blades and the rare knife too far gone to save. If yours is one of those, I\'ll tell you before you pay, not after.'],
   ['Can you fix a chipped edge or a broken tip?', `Small chips and bent or broken tips, yes, for ${s.otherServices.find((o) => /chip/i.test(o.name))?.price || 'a small extra charge'} per knife on top of the sharpening. Bigger repairs will come later.`],
   ['Do I need an appointment?', `Yes, so I'm there when you arrive. Send your order from the Book page and I'll reply with a time.`],
   ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],

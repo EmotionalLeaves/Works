@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: An honest answer: is it worth sharpening?
+
+A new question on the Questions page tells people that almost any steel knife is worth sharpening, names the exceptions, and promises to say so before they pay if a knife is too far gone. Honest, and sets the shop apart from a grind-anything mill.
+
 ## 2026-12-09: Icons on the three ways to hand over knives
 
 The drop-off, weekend-pickup and mail-in options on the home page now each have a small brass line icon in the same hand-drawn style as the knife, so the three ways read at a glance.
