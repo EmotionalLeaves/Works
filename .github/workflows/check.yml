@@ -28,3 +28,7 @@ jobs:
         run: node scripts/check-settings.mjs
       - name: Validate HTML
         run: npx --yes html-validate@9 "dist/**/*.html"
+      - name: Nothing is drawn off the edge of the screen
+        run: node scripts/check-graphics.mjs dist-offline
+      - name: The ruler, order builder and forms still work
+        run: node scripts/check-flow.mjs dist-offline

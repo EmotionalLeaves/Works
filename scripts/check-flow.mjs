@@ -1,0 +1,112 @@
+// Fails (exit 1) if the interactive parts stop working: the blade ruler, the order
+// builder's arithmetic and rules, the email it produces, and the quote form.
+// These are the parts a stylesheet or settings edit can silently break, and the
+// only ones a visitor can get wrong answers from.
+// Run after building and making PDFs: `node scripts/check-flow.mjs [dir]` (default dist-offline)
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium } from 'playwright';
+
+const DIR = path.resolve(process.argv[2] || 'dist-offline');
+const url = (p) => pathToFileURL(path.join(DIR, p)).href;
+const fails = [];
+const check = (name, ok, got = '') => { if (!ok) fails.push(`${name}${got ? `: ${String(got).replace(/\s+/g, ' ').slice(0, 160)}` : ''}`); };
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+const pg = await ctx.newPage();
+const errs = [];
+pg.on('pageerror', (e) => errs.push(String(e)));
+pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+
+const setLen = (v) => pg.$eval('#ruler-prices-len', (e, val) => { e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+const summary = () => pg.innerText('.order-summary');
+
+// --- the ruler reads out the right band ---
+await pg.goto(url('sharpening/index.html'));
+await setLen(3);
+check('ruler at 3 in', (await pg.innerText('#ruler-prices output')).includes('$10'), await pg.innerText('#ruler-prices output'));
+await setLen(12);
+check('ruler at 12 in', (await pg.innerText('#ruler-prices output')).includes('$18'), await pg.innerText('#ruler-prices output'));
+
+// --- the ruler hands a knife to the order builder ---
+await pg.click('.r-add');
+await pg.waitForTimeout(400);
+check('ruler adds to the order', (await summary()).includes('× Knife') && (await summary()).includes('$18'), await summary());
+await pg.click('[data-act="clear"]');
+
+// --- arithmetic: bundle discount, pickup fee, free pickup ---
+for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
+check('bundle discount applies', (await summary()).includes('−$7') && (await summary()).includes('$63'), await summary());
+await pg.click('input[value=pickup]');
+check('pickup fee added', (await summary()).includes('$15') && (await summary()).includes('$78'), await summary());
+for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
+check('pickup free at the threshold', (await summary()).includes('Free'), await summary());
+
+// --- rules: what can't be sent ---
+await pg.click('[data-act="clear"]');
+await pg.click('input[value=mail-in]');
+await pg.click('[aria-label="One more: Knife, up to 5 in"]');
+check('mail-in minimum is stated', (await summary()).includes('at least 3'), await summary());
+check('under the mail-in minimum cannot send', await pg.getAttribute('[data-act="email"]', 'aria-disabled') === 'true');
+await pg.click('[data-act="clear"]');
+await pg.click('[aria-label^="One more: Small chip"]');
+check('an add-on alone cannot send', await pg.getAttribute('[data-act="email"]', 'aria-disabled') === 'true');
+await pg.click('[data-act="clear"]');
+await pg.click('input[value=mail-in]');
+for (let i = 0; i < 3; i++) await pg.click('[aria-label="One more: Knife, up to 5 in"]');
+check('at the minimum it can send', await pg.getAttribute('[data-act="email"]', 'aria-disabled') === null);
+
+// --- the email the owner receives ---
+await pg.fill('#od-name', 'Pat');
+await pg.fill('#od-reach', 'pat@example.com');
+await pg.fill('#od-address', '1 Main St');
+await pg.waitForTimeout(200);
+const href = await pg.getAttribute('[data-act="email"]', 'href');
+const q = new URL(href.replace(/^mailto:/, 'mailto://')).searchParams;
+const body = q.get('body') || '';
+check('email names the customer', body.includes('Name: Pat'), body);
+check('email carries the return address', body.includes('Return address: 1 Main St'), body);
+check('email has no empty fields', !/^(Name|Phone or email|Return address|Pickup address[^:]*|Times that suit me|Weekend times that suit me|Notes):\s*$/m.test(body), body);
+check('email subject scans in an inbox', (q.get('subject') || '').startsWith('Sharpening order: 3 knives, mail-in'), q.get('subject'));
+
+// --- every printable actually has its PDF ---
+await pg.goto(url('print/index.html'));
+const links = await pg.$$eval('.print-index a[download]', (els) => els.map((e) => e.getAttribute('href')));
+check('every printable is listed', links.length === 8, links.length);
+for (const l of links) {
+  const f = path.resolve(path.join(DIR, 'print'), l);
+  const ok = fs.existsSync(f) && fs.readFileSync(f).subarray(0, 4).toString() === '%PDF';
+  check(`PDF ${path.basename(l)}`, ok, ok ? '' : 'missing or not a PDF');
+}
+
+// --- the quote form ---
+await pg.goto(url('business/index.html'));
+check('copy button hidden until needed', !(await pg.isVisible('.quote-copy')));
+await pg.fill('#q-business', 'X');
+await pg.fill('#q-contact', 'Y');
+await pg.$eval('form[data-mailto]', (f) => f.requestSubmit());
+await pg.waitForTimeout(250);
+check('quote form confirms', (await pg.innerText('.quote-status')).includes('email app'), await pg.innerText('.quote-status'));
+
+check('no script errors', errs.length === 0, errs.join(' | '));
+
+// --- it all still works where storage is blocked (private browsing) ---
+const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+await ctx2.addInitScript(`Object.defineProperty(window,'localStorage',{get(){throw new DOMException('denied','SecurityError');}});`);
+const pg2 = await ctx2.newPage();
+const errs2 = [];
+pg2.on('pageerror', (e) => errs2.push(String(e)));
+await pg2.goto(url('book/index.html'));
+await pg2.click('[aria-label="One more: Knife, 5½ to 9 in"]');
+await pg2.waitForTimeout(250);
+check('order builder works with storage blocked', (await pg2.innerText('.order-summary')).includes('× Knife'), await pg2.innerText('.order-summary'));
+check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
+
+await browser.close();
+if (fails.length) {
+  console.error(`${fails.length} problem(s):\n  - ${fails.join('\n  - ')}`);
+  process.exit(1);
+}
+console.log('OK: ruler, order builder, order email, printable PDFs and the quote form all behave');

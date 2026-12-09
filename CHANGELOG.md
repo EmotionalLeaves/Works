@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Test the parts that can give wrong answers
+
+Nothing was automatically checking the order builder, so it could have started producing wrong totals and every build would still have passed. There is now a test that drives the ruler and the builder in a real browser on every push, and the drawing check runs there too.
+
 ## 2026-12-09: Buttons line up when they stack
 
 On a phone, pairs of buttons with different label lengths stacked into a ragged column. They now fill the width when they stack, and still sit side by side when they fit.
