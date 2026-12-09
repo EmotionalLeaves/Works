@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Question answers line up
+
+In the three questions near the bottom of the home page, the answers started at three different heights because one question ran to two lines. They now line up.
+
 ## 2026-12-09: Booking options fit a small phone
 
 On the narrowest phones the weekend pickup option was cramming its details into four ragged lines beside the label. They now sit underneath it and read normally.
