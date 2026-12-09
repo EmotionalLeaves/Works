@@ -11,3 +11,33 @@
     });
   });
 })();
+
+// "Remind me in 3 months": builds a one-event calendar file on the phone; nothing is sent anywhere.
+(function () {
+  var btn = document.querySelector('[data-remind]');
+  if (!btn || !window.Blob || !window.URL) return;
+  btn.closest('.remind').hidden = false;
+  btn.addEventListener('click', function () {
+    var days = Number(btn.getAttribute('data-remind'));
+    var d = new Date(); d.setDate(d.getDate() + days);
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var day = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+    var next = new Date(d); next.setDate(next.getDate() + 1);
+    var dayEnd = next.getFullYear() + pad(next.getMonth() + 1) + pad(next.getDate());
+    var now = new Date();
+    var stamp = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + 'T' + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + '00Z';
+    var site = location.origin && location.origin !== 'null' ? location.origin : 'https://soteraworksllc.com';
+    var ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sotera Works//Reminder//EN',
+      'BEGIN:VEVENT', 'UID:' + stamp + '-reminder@soteraworksllc.com', 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + dayEnd,
+      'SUMMARY:Get your knives sharpened', 'DESCRIPTION:Book at ' + site + '/book/',
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    a.download = 'knife-sharpening-reminder.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    btn.textContent = 'Reminder created';
+  });
+})();

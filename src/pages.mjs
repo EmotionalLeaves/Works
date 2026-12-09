@@ -581,6 +581,7 @@ export const pages = [
 
     <h2 id="how-often">How often to sharpen</h2>
     <p>For most home cooks, two to four times a year, with regular honing in between. Professional kitchens need it far more often.</p>
+    <p class="remind" hidden><button class="btn btn-ghost" type="button" data-remind="90">Remind me in 3 months</button> <span class="small">Adds a reminder to your phone's calendar.</span></p>
     ${ctaRow(h, ['sharpening', 'See prices'])}
   </div>
 </section>`,
