@@ -144,6 +144,7 @@ export const pages = [
       <path class="hk-bevel" d="M257,128 L442,129 C534,126 599,108 635,87"/>
       <path class="hk-edgeglow" filter="url(#hk-soft)" d="M257,146 L442,146 C543,142 609,112 640,84"/>
       <path class="hk-edge" d="M257,146 L442,146 C543,142 609,112 640,84"/>
+      <path class="hk-glint-glow" filter="url(#hk-soft)" pathLength="100" d="M257,146 L442,146 C543,142 609,112 640,84"/>
       <path class="hk-glint" pathLength="100" d="M257,146 L442,146 C543,142 609,112 640,84"/>
     </svg>
   </div>

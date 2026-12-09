@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the gleam actually gleam
+
+The light travelling along the knife's edge on the home page was so faint you couldn't see it. It is now a single bright sweep from heel to tip when the page loads, and still switched off for anyone who asks for reduced motion.
+
 ## 2026-12-09: Clear out rules that never applied
 
 Five stylesheet rules were being silently overridden by later ones — leftovers from earlier approaches, and the same kind of thing that was quietly breaking the ruler knife. Removed. Every page renders pixel for pixel the same.
