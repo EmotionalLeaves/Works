@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Printable PDFs embed real fonts
+
+The sans text in every printable was being rasterised glyph by glyph instead of embedded as a font, which is the sort of thing that trips up a print shop. All eight PDFs now carry properly embedded type. The website itself is unchanged.
+
 ## 2026-12-09: Home screen icons that survive being cropped
 
 Android crops app icons to its own shape, and ours had no version made for that — it would have cut the S and the knife off. There is one now, and all the icons use the site's charcoal instead of pure black.

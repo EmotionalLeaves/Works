@@ -1,7 +1,13 @@
 /* Printables: sized in inches for US Letter paper or a business card. */
 @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 300; src: url(fonts/spectral-300.woff2) format('woff2'); }
 @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 400; src: url(fonts/spectral-400.woff2) format('woff2'); }
-@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 100 900; src: url(fonts/hanken-grotesk.woff2) format('woff2-variations'); }
+/* Static instances, not the variable font. Chromium can't embed a variable font in
+   a PDF, so it rasterises every glyph as a Type 3 font — which some print shops'
+   RIPs handle badly. These embed as ordinary TrueType. Cut from the same file with
+   fontTools, so they are the same typeface, not a substitute. */
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400; src: url(fonts/hanken-grotesk-400.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 500; src: url(fonts/hanken-grotesk-500.woff2) format('woff2'); }
+@font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600; src: url(fonts/hanken-grotesk-600.woff2) format('woff2'); }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { font: 400 10.5pt/1.4 'Hanken Grotesk', Arial, sans-serif; color: #000; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
