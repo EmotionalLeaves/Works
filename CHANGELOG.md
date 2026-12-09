@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tidier reminder button and printables order
+
+On Knife care, the note under Remind me in 3 months sits on its own line on phones. The printables page lists the most-used items first: business card, flyer, price list.
+
 ## 2026-12-09: All printables on one page
 
 A new owner's page at /print/ lists every printable with a Download PDF button and a preview link, so you can bookmark one page and print anything from your phone. It isn't linked for customers or shown to search engines.

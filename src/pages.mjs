@@ -71,6 +71,8 @@ const faqItems = (s) => [
   ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
 ];
 
+const PRINT_ORDER = ['business-card', 'flyer', 'price-list', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
+
 export const pages = [
   // ---------------------------------------------------------------- home
   {
@@ -1002,7 +1004,10 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 <section class="band">
   <div class="wrap">
     <ul class="print-index">
-      ${pages.filter((p) => p.print).map((p) => {
+      ${pages.filter((p) => p.print)
+        // Most-used first: what goes out into the world, then what goes in with orders, then the owner's sheet.
+        .sort((a, b) => PRINT_ORDER.indexOf(a.slug.split('/').pop()) - PRINT_ORDER.indexOf(b.slug.split('/').pop()))
+        .map((p) => {
         const name = p.slug.split('/').pop();
         return `<li><h2>${h.esc(p.title)}</h2><p>${h.esc(p.hint || '')}</p><p class="print-index-links"><a class="btn" href="${h.root}${p.slug}/sotera-works-${name}.pdf" download>Download PDF</a> <a href="${h.link(p.slug)}">See it first</a></p></li>`;
       }).join('')}

@@ -428,3 +428,6 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 .print-index h2 { font-size: 1.35rem; margin: 0 0 0.4rem; }
 .print-index p { margin: 0 0 1rem; color: #4a4f54; font-size: 0.95rem; }
 .print-index .print-index-links { margin: auto 0 0; display: flex; align-items: center; gap: 1.25rem; }
+
+/* "Remind me in 3 months": the note sits under the button, not squeezed beside it */
+.remind .small { display: block; margin-top: 0.5rem; }
