@@ -50,7 +50,8 @@ for (const file of files) {
     if (!clean) continue;
     let target = path.resolve(path.dirname(file), clean);
     if (clean.endsWith('/')) target = path.join(target, 'index.html');
-    if (!fs.existsSync(target)) errors.push(`${where}: broken link ${url}`);
+    // NO_PDFS=1: the printable PDFs aren't made in this build (scripts/check-settings.mjs), so don't count them.
+    if (!fs.existsSync(target) && !(process.env.NO_PDFS && url.endsWith('.pdf'))) errors.push(`${where}: broken link ${url}`);
     const hash = url.split('#')[1];
     if (hash && target.endsWith('.html') && fs.existsSync(target)) {
       const t = fs.readFileSync(target, 'utf8');

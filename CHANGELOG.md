@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Checked with your future details filled in
+
+The site is now also checked as it will look once you add a phone number, Square links, Instagram, a review link and a notice, so those parts are tested before you ever turn them on.
+
 ## 2026-12-09: A check that prices are never typed in twice
 
 A new automatic check rebuilds the site with every price, fee and promise changed and fails if any old value is still on a page. Every change on GitHub now runs it, so when you edit data/site.json the whole site, printables and search data follow.
