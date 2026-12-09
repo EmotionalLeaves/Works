@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The ruler slider lines up with the ruler
+
+On a phone the slider handle sat well to the left of the blade tip it was moving, which made the whole control feel broken. The handle now sits exactly under the tip at every screen width.
+
 ## 2026-12-09: Hero figures read as one set
 
 The three facts under the headline now share one shape: the number large, the unit small beside it.

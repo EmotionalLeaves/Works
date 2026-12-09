@@ -379,13 +379,16 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .order-bar .btn { padding: 0.7rem 1.1rem; }
 
 /* ---------- ruler: the slider sits under the ruler, from the 2 in mark to the 14 in mark ---------- */
-.ruler .r-control input[type=range] { margin-left: 22.6%; width: 75.4%; }
+.ruler .r-control input[type=range] { margin-left: calc(23.4% - 8px); width: calc(74.4% + 16px); }
 .ruler .r-control label { margin-left: 22.6%; }
 .ruler .r-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .ruler .r-result output { margin: 0; }
 .ruler .r-add { margin: 0; flex: none; }
 @media (max-width: 640px) {
-  .ruler .r-control input[type=range], .ruler .r-control label { margin-left: 0; width: 100%; }
+  /* The narrow ruler runs wider than this column, so the slider needs its own offsets
+     to keep the handle under the blade tip it moves. Measured, not guessed. */
+  .ruler .r-control input[type=range] { margin-left: calc(23.548% - 12.23px); width: calc(73.548% + 27.77px); }
+  .ruler .r-control label { margin-left: 0; width: 100%; }
 }
 body.has-order-bar { padding-bottom: 4.5rem; }
 
