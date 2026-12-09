@@ -9,8 +9,12 @@ body { font: 400 10.5pt/1.4 'Hanken Grotesk', Arial, sans-serif; color: #000; ba
 .serif { font-family: 'Spectral', Georgia, serif; font-weight: 400; }
 .logo-dark { filter: invert(1); }
 .sheet { width: 8.5in; height: 11in; padding: 0.5in; position: relative; overflow: hidden; }
-.print-hint { font: 11pt/1.4 'Hanken Grotesk', Arial, sans-serif; background: #eef0f2; padding: 0.75rem 1rem; }
+.print-hint { font: 11pt/1.5 'Hanken Grotesk', Arial, sans-serif; background: #fff; padding: 1rem 1.25rem; }
+.print-hint h1 { font: 400 1.4rem/1.2 'Spectral', Georgia, serif; margin: 0 0 0.35rem; }
+.print-hint p { margin: 0; color: #444; }
 @media print { .print-hint { display: none; } }
 @media screen { body { background: #ccc; } .sheet, .card { margin: 1rem auto; background: #fff; box-shadow: 0 0 0 1px #999; } .print-hint { max-width: 8.5in; margin: 1rem auto 0; } }
 .line { border-bottom: 1px solid #000; height: 0.32in; }
 .label { font-size: 8pt; color: #333; }
+/* On a phone, show the sheet shrunk to the screen so it can be checked before printing. */
+@media screen and (max-width: 860px) { .sheet { zoom: 0.45; } .card { zoom: 0.9; } .print-hint { margin: 0; } }

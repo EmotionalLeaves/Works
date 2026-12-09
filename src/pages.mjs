@@ -575,11 +575,12 @@ export const pages = [
     slug: 'print/mail-in-sheet',
     title: 'Mail-in packing sheet',
     print: true,
+    hint: 'Print on plain Letter paper and put it in the box with your knives.',
     pageCss: `@page { size: letter; margin: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2pt solid #000; padding-bottom: 0.15in; }
 .head img { height: 0.55in; width: auto; }
-h1 { font: 300 28pt/1 'Spectral', Georgia, serif; margin: 0.3in 0 0.08in; }
-h2 { font: 600 10.5pt/1.2 'Hanken Grotesk', sans-serif; margin: 0.22in 0 0.08in; }
+.sheet-title { font: 300 28pt/1 'Spectral', Georgia, serif; margin: 0.3in 0 0.08in; }
+h2:not(.sheet-title) { font: 600 10.5pt/1.2 'Hanken Grotesk', sans-serif; margin: 0.22in 0 0.08in; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in 0.35in; }
 .grid .full { grid-column: 1 / -1; }
 ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
@@ -587,10 +588,9 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .notes { height: 1in; border: 1pt solid #000; }
 .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; font-size: 8.5pt; display: flex; justify-content: space-between; }`,
     body: (s, h) => `
-<p class="print-hint">Print on plain Letter paper and put it in the box with your knives.</p>
 <div class="sheet">
   <div class="head"><img class="logo-dark" src="${h.root}assets/logo.png" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
-  <h1>Mail-in packing sheet</h1>
+  <h2 class="sheet-title">Mail-in packing sheet</h2>
   <p>Fill this in and put it inside the box, on top of the knives.</p>
   <h2>About you</h2>
   <div class="grid">
@@ -625,6 +625,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     slug: 'print/knife-tags',
     title: 'Knife intake tags',
     print: true,
+    hint: 'Print on card stock, cut along the dashed lines, punch the circle, and tie a tag to each knife.',
     pageCss: `@page { size: letter; margin: 0; }
 .sheet { padding: 0.5in 0.55in; display: grid; grid-template-columns: repeat(2, 3.7in); grid-template-rows: repeat(4, 2.5in); }
 .tag { border: 1px dashed #777; padding: 0.16in 0.2in 0.16in 0.55in; position: relative; font-size: 8.5pt; }
@@ -644,8 +645,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
         <div class="row"><div class="f"><div class="line"></div><span class="label">Condition at intake</span></div></div>
         <div class="checks"><span>Texted</span><span>Done</span><span>Paid</span><span>Picked up</span></div>
       </div>`;
-      return `<p class="print-hint">Print on card stock, cut along the dashed lines, punch the circle, and tie a tag to each knife.</p>
-<div class="sheet">${tag.repeat(8)}</div>`;
+      return `<div class="sheet">${tag.repeat(8)}</div>`;
     },
   },
 
@@ -653,6 +653,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     slug: 'print/review-cards',
     title: 'Review cards',
     print: true,
+    hint: 'Print on card stock and cut along the dashed lines. Put one in with every finished order. The code works once your Google review link is added to the site.',
     pageCss: `@page { size: letter; margin: 0; }
 .sheet { padding: 0.5in 0.75in; display: grid; grid-template-columns: repeat(2, 3.5in); grid-template-rows: repeat(5, 2in); }
 .rc { border: 1px dashed #999; padding: 0.2in 0.22in; display: grid; grid-template-columns: 1fr 1.05in; gap: 0.15in; align-items: center; }
@@ -662,8 +663,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .rc .url { font-size: 7pt; margin-top: 0.06in; }`,
     body: (s, h) => {
       const card = `<div class="rc"><div><h2>Your knives are sharp.</h2><p>If you're happy with the edge, a short review helps a small shop more than anything. Scan the code.</p><p class="url">soteraworksllc.com/review</p></div><img class="qr" src="${h.root}assets/qr/review.svg" alt="QR code for soteraworksllc.com/review"></div>`;
-      return `<p class="print-hint">Print on card stock and cut along the dashed lines. Put one in with every finished order. The code works once your Google review link is added to the site.</p>
-<div class="sheet">${card.repeat(10)}</div>`;
+      return `<div class="sheet">${card.repeat(10)}</div>`;
     },
   },
 
@@ -671,6 +671,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     slug: 'print/business-card',
     title: 'Business card',
     print: true,
+    hint: 'Two pages: front, then back. Each is 3.75 x 2.25 in, which is a 3.5 x 2 in card plus 1/8 in bleed on every side. Upload this PDF to any print shop.',
     pageCss: `@page { size: 3.75in 2.25in; margin: 0; }
 .card { width: 3.75in; height: 2.25in; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
 .front { background: #000; display: flex; align-items: center; justify-content: center; }
@@ -680,8 +681,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .back p { margin: 0; font-size: 8pt; line-height: 1.45; }
 .back .what { margin-bottom: 0.18in; }
 .back img { width: 0.8in; height: 0.8in; }`,
-    body: (s, h) => `<p class="print-hint">Two pages: front, then back. Each is 3.75 x 2.25 in, which is a 3.5 x 2 in card plus 1/8 in bleed on every side. Upload this PDF to any print shop.</p>
-<div class="card front"><img src="${h.root}assets/logo.png" alt="${h.esc(s.name)}"></div>
+    body: (s, h) => `<div class="card front"><img src="${h.root}assets/logo.png" alt="${h.esc(s.name)}"></div>
 <div class="card back">
   <div>
     <p class="serif">${h.esc(s.name)}</p>
@@ -698,7 +698,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   {
     slug: '404',
     title: 'Page not found',
-    description: 'This page does not exist.',
+    description: 'This page does not exist. Find knife sharpening prices and booking for Sotera Works in Lincoln, Nebraska.',
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">

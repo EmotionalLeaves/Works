@@ -1,8 +1,9 @@
 name: Deploy site
 
+# Manual for now: the site isn't connected yet. When GitHub Pages is turned on
+# (Settings > Pages > Source: GitHub Actions), run this from the Actions tab, or
+# add `push: branches: [main]` back to publish on every change.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

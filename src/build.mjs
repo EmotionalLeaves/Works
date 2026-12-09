@@ -195,7 +195,10 @@ function printLayout(page, h) {
 ${page.pageCss ? `<style>${page.pageCss}</style>` : ''}
 </head>
 <body class="print print-${page.slug.split('/').pop()}">
+<header class="print-hint"><h1>${esc(page.title)}</h1><p>${page.hint || ''} On a computer, print with margins set to none, or save as PDF.</p></header>
+<main>
 ${page.body(site, h)}
+</main>
 </body>
 </html>
 `;

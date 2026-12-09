@@ -50,12 +50,24 @@ Not linked from the menu and hidden from search engines. Open them and print, or
 
 Page wording is in `src/pages.mjs`; the look is in `src/assets/styles.css`.
 
+## Releasing a change
+
+```
+scripts/release.sh "Title" "What visitors will notice"
+```
+
+Builds both copies, runs `scripts/check.mjs` (broken links, missing titles, descriptions, alt text, headings, structured data), adds a line to `CHANGELOG.md`, commits and pushes. The **Check site** workflow runs the same checks on GitHub for every push.
+
+## Going live
+
+Publishing is manual until you're ready: turn on GitHub Pages (Settings > Pages > Source: GitHub Actions), then run **Deploy site** from the Actions tab.
+
 ## Building locally
 
 ```
 node src/build.mjs
 ```
 
-Output goes to `dist/`.
+Output goes to `dist/`. `OFFLINE=1 node src/build.mjs` builds `dist-offline/`, a copy that opens straight from a folder with no server.
 
 Fonts: Spectral and Hanken Grotesk, both under the SIL Open Font License (see `src/assets/fonts`).
