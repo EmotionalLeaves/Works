@@ -52,3 +52,30 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 })();
+
+// Forms that write an email (restaurant quotes, questions): fill in the email app, with a Copy fallback.
+(function () {
+  document.querySelectorAll('form[data-mailto]').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lines = [];
+      f.querySelectorAll('input, select, textarea').forEach(function (el) {
+        if (el.value && el.labels && el.labels[0]) lines.push(el.labels[0].textContent + ': ' + el.value);
+      });
+      var to = f.getAttribute('data-mailto');
+      var first = f.querySelector('input');
+      var subject = (f.getAttribute('data-subject') || 'Message') + (first && first.value ? ': ' + first.value : '');
+      var text = lines.join('\n');
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      var st = f.querySelector('.quote-status');
+      if (st) st.textContent = 'Your email app should open with this filled in. If it doesn\'t, copy the details and send them to ' + to + '.';
+      var copy = f.querySelector('.quote-copy');
+      if (copy) {
+        copy.hidden = false;
+        copy.onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = 'Copy didn\'t work here'; });
+        };
+      }
+    });
+  });
+})();

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Ask a question from the Contact page
+
+The Contact page now has a short Ask a question form (name, how to reach you, question) that writes the email for the visitor, with a Copy fallback, just like the restaurant quote form.
+
 ## 2026-12-09: Valid markup on the price list printable
 
 The printable price list now passes the HTML validator like every other page.

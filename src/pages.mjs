@@ -381,6 +381,20 @@ ${h.work.length ? `
     <div>
       <h2>Get in touch</h2>
       ${contactLines(s, h)}
+      ${s.email ? `
+      <h2 class="gap">Ask a question</h2>
+      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Question">
+        <label for="c-name">Your name</label>
+        <input type="text" id="c-name" name="name" autocomplete="name">
+        <label for="c-reach">Phone or email</label>
+        <input type="text" id="c-reach" name="reach" required>
+        <label for="c-question">Your question</label>
+        <textarea id="c-question" name="question" rows="4" required></textarea>
+        <button class="btn" type="submit">Write the email</button>
+        <p class="small">This opens your email app with your question filled in. Nothing is sent until you press send.</p>
+        <p class="small quote-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
+      </form>` : ''}
     </div>
     <div>
       <h2>Ready to send knives?</h2>
@@ -474,25 +488,6 @@ ${h.work.length ? `
     slug: 'business',
     title: 'Knife sharpening for restaurants and businesses',
     description: 'Regular knife sharpening for Lincoln restaurants, caterers, butchers and kitchens. Scheduled pickup, volume pricing and monthly invoices.',
-    script: `document.querySelectorAll('form[data-mailto]').forEach(function (f) {
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var lines = [];
-    f.querySelectorAll('input, select, textarea').forEach(function (el) {
-      if (el.value) lines.push(el.labels[0].textContent + ': ' + el.value);
-    });
-    var to = f.getAttribute('data-mailto');
-    var text = lines.join('\\n');
-    window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Sharpening quote: ' + (f.elements.business.value || 'business')) + '&body=' + encodeURIComponent(text);
-    var st = f.querySelector('.quote-status');
-    st.textContent = 'Your email app should open with this filled in. If it doesn\\'t, copy the details and send them to ' + to + '.';
-    var copy = f.querySelector('.quote-copy');
-    copy.hidden = false;
-    copy.onclick = function () {
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = 'Copy didn\\'t work here'; });
-    };
-  });
-});`,
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -515,7 +510,7 @@ ${h.work.length ? `
     <div>
       <h2>Ask for a quote</h2>
       ${s.email ? `
-      <form class="quote" data-mailto="${h.esc(s.email)}">
+      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote">
         <label for="q-business">Business name</label>
         <input type="text" id="q-business" name="business" autocomplete="organization" required>
         <label for="q-name">Your name</label>
