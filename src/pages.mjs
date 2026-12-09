@@ -38,6 +38,20 @@ const mailInSteps = (s, h) => `
   <li><strong>Get them back.</strong> Insured USPS Priority Mail, with tracking texted or emailed to you.</li>
 </ol>`;
 
+const faqItems = (s) => [
+        ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used every day for hours, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
+        ['What\'s the difference between honing and sharpening?', 'Honing straightens an edge that has rolled over, and you can do it at home with a honing rod between sharpenings. Sharpening removes a little steel to make a new edge once honing stops helping.'],
+        ['Does sharpening wear the knife out?', 'Every sharpening removes a small amount of steel. Careful work removes very little, so a good knife lasts decades of regular sharpening.'],
+        ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'listed on the prices page'}.`],
+        ['Do you sharpen Japanese knives?', 'Yes, both double-bevel and single-bevel. Single-bevel knives take more time and are priced a little higher.'],
+        ['What don\'t you take?', s.notTaken.join('. ') + '.'],
+        ['How long does it take?', `Usually ${s.turnaround} from drop-off. Mail-in orders add shipping time both ways.`],
+        ['How do I pay?', 'Drop-off orders are paid at pickup, by card or cash. Mail-in orders are paid online when you order.'],
+        ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
+        ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and it gets redone free.`],
+        ['Do you work with restaurants?', `Yes, ask about regular pickup and volume pricing${s.email ? ` at ${s.email}` : ''}.`],
+      ];
+
 export const pages = [
   // ---------------------------------------------------------------- home
   {
@@ -183,6 +197,7 @@ export const pages = [
       <li>Put a note inside with your name, phone number and order number.</li>
     </ul>
     <p>A loose blade can cut through a box. Wrapped knives arrive safely and so do the people handling them.</p>
+    <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
   </div>
 </section>
 <section class="band">
@@ -226,20 +241,13 @@ export const pages = [
     slug: 'faq',
     title: 'Questions',
     description: 'Answers about knife sharpening at Sotera Works: how often to sharpen, serrated and Japanese knives, turnaround, payment and more.',
+    head: (s) => `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqItems(s).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    })}</script>`,
     body: (s, h) => {
-      const qa = [
-        ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used every day for hours, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
-        ['What\'s the difference between honing and sharpening?', 'Honing straightens an edge that has rolled over, and you can do it at home with a honing rod between sharpenings. Sharpening removes a little steel to make a new edge once honing stops helping.'],
-        ['Does sharpening wear the knife out?', 'Every sharpening removes a small amount of steel. Careful work removes very little, so a good knife lasts decades of regular sharpening.'],
-        ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'listed on the prices page'}.`],
-        ['Do you sharpen Japanese knives?', 'Yes, both double-bevel and single-bevel. Single-bevel knives take more time and are priced a little higher.'],
-        ['What don\'t you take?', s.notTaken.join('. ') + '.'],
-        ['How long does it take?', `Usually ${s.turnaround} from drop-off. Mail-in orders add shipping time both ways.`],
-        ['How do I pay?', 'Drop-off orders are paid at pickup, by card or cash. Mail-in orders are paid online when you order.'],
-        ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
-        ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and it gets redone free.`],
-        ['Do you work with restaurants?', `Yes, ask about regular pickup and volume pricing${s.email ? ` at ${s.email}` : ''}.`],
-      ];
+      const qa = faqItems(s);
       return `
 <section class="page-head">
   <div class="wrap"><h1>Questions</h1></div>
@@ -258,8 +266,8 @@ export const pages = [
   // ---------------------------------------------------------------- contact
   {
     slug: 'contact',
-    title: 'Contact and booking',
-    description: 'Contact Sotera Works in Lincoln, Nebraska to book a knife drop-off or arrange a mail-in order.',
+    title: 'Contact',
+    description: 'Contact Sotera Works, knife sharpening in Lincoln, Nebraska.',
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -274,17 +282,212 @@ export const pages = [
       ${contactLines(s, h)}
     </div>
     <div>
-      <h2 id="book">Book a drop-off</h2>
+      <h2>Ready to send knives?</h2>
+      <p>Book a drop-off time in Lincoln, or start a mail-in order from anywhere in ${h.esc(s.mailInArea)}.</p>
+      <p class="actions"><a class="btn" href="${h.bookHref}">Book a drop-off</a> <a class="btn btn-ghost" href="${h.mailInHref}">Mail-in order</a></p>
+      <h2 class="gap">Restaurants and businesses</h2>
+      <p>Regular pickup and volume pricing. <a href="${h.link('business')}">Ask for a quote</a>.</p>
+    </div>
+  </div>
+</section>`,
+  },
+
+  // ---------------------------------------------------------------- book
+  {
+    slug: 'book',
+    title: 'Book a drop-off or mail-in',
+    description: 'Book a knife sharpening drop-off in Lincoln, Nebraska, or start a mail-in order.',
+    body: (s, h) => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>Book</h1>
+    <p class="lead">Drop off in Lincoln, or mail your knives in. Prices are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two-col">
+    <div id="drop-off">
+      <h2>Drop off in Lincoln</h2>
       ${s.bookingUrl
         ? `<p>Pick a time that suits you. ${h.esc(s.dropOff)}</p><p class="actions"><a class="btn" href="${h.esc(s.bookingUrl)}">Choose a time</a></p>`
         : `<p>Send a message with how many knives you have and two or three times that suit you. You'll get a drop-off time and place back.</p>
-           ${s.email ? `<p class="actions"><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Knife drop-off')}&amp;body=${encodeURIComponent('Number of knives:\nTimes that suit me:\n')}">Email to book</a></p>` : ''}`}
-      <h2 id="mail-in" class="gap">Mail-in order</h2>
-      ${s.mailInUrl
-        ? `<p>Pay online for your knives and return shipping, then pack and post them.</p><p class="actions"><a class="btn" href="${h.esc(s.mailInUrl)}">Start a mail-in order</a></p>`
-        : `<p>Send a message with how many knives you'd like to mail and you'll get the payment link and shipping address.</p>
-           ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Mail-in order')}">Email about mail-in</a></p>` : ''}`}
+           ${s.email ? `<p class="actions"><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Knife drop-off')}&amp;body=${encodeURIComponent('Number of knives:\nTimes that suit me:\n')}">Email to book</a></p>` : ''}
+           ${h.contact.text ? `<p>Or text ${h.contact.text}.</p>` : ''}`}
+      <p class="small">Pay at pickup, by card or cash. Usually ready in ${h.esc(s.turnaround)}.</p>
     </div>
+    <div id="mail-in">
+      <h2>Mail them in</h2>
+      ${s.mailInUrl
+        ? `<p>Pay online for your knives and the ${money(s.mailIn.returnShipping)} return shipping, then pack and post them.</p><p class="actions"><a class="btn" href="${h.esc(s.mailInUrl)}">Start a mail-in order</a></p>`
+        : `<p>Send a message with how many knives you'd like to mail. You'll get a payment link and the shipping address back.</p>
+           ${s.email ? `<p class="actions"><a class="btn btn-ghost" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('Mail-in order')}&amp;body=${encodeURIComponent('Number of knives:\nMy address (for the return):\n')}">Email about mail-in</a></p>` : ''}`}
+      <p class="small">Minimum ${s.mailIn.minimumKnives} knives. ${h.esc(s.mailInArea)} addresses only for now. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</p>
+    </div>
+  </div>
+</section>`,
+  },
+
+  // ---------------------------------------------------------------- business
+  {
+    slug: 'business',
+    title: 'Knife sharpening for restaurants and businesses',
+    description: 'Regular knife sharpening for Lincoln restaurants, caterers, butchers and kitchens. Scheduled pickup, volume pricing and monthly invoices.',
+    script: `document.querySelectorAll('form[data-mailto]').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var lines = [];
+    f.querySelectorAll('input, select, textarea').forEach(function (el) {
+      if (el.value) lines.push(el.labels[0].textContent + ': ' + el.value);
+    });
+    window.location.href = 'mailto:' + f.getAttribute('data-mailto') + '?subject=' + encodeURIComponent('Sharpening quote: ' + (f.elements.business.value || 'business')) + '&body=' + encodeURIComponent(lines.join('\\n'));
+  });
+});`,
+    body: (s, h) => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>For kitchens</h1>
+    <p class="lead">Regular sharpening for restaurants, caterers, butchers and food trucks in ${h.esc(s.city)}. Knives collected on a schedule you set, billed once a month.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two-col">
+    <div>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Tell us about your kitchen.</strong> How many knives, what kinds, and how often they need doing.</li>
+        <li><strong>Get a quote.</strong> A per-knife price for your volume and a pickup schedule.</li>
+        <li><strong>Swap on schedule.</strong> Knives are collected and returned on the same day each round, so the line is never short.</li>
+        <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
+      </ol>
+      <p class="small">Prices for single knives are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
+    </div>
+    <div>
+      <h2>Ask for a quote</h2>
+      ${s.email ? `
+      <form class="quote" data-mailto="${h.esc(s.email)}">
+        <label for="q-business">Business name</label>
+        <input id="q-business" name="business" autocomplete="organization" required>
+        <label for="q-name">Your name</label>
+        <input id="q-name" name="name" autocomplete="name">
+        <label for="q-contact">Phone or email</label>
+        <input id="q-contact" name="contact" required>
+        <label for="q-knives">About how many knives?</label>
+        <input id="q-knives" name="knives" inputmode="numeric">
+        <label for="q-often">How often?</label>
+        <select id="q-often" name="often">
+          <option value="">Choose one</option>
+          <option>Every week</option>
+          <option>Every two weeks</option>
+          <option>Every month</option>
+          <option>Just once for now</option>
+        </select>
+        <label for="q-notes">Anything else</label>
+        <textarea id="q-notes" name="notes" rows="4"></textarea>
+        <button class="btn" type="submit">Write the email</button>
+        <p class="small">This opens your email app with the details filled in. Nothing is sent until you press send.</p>
+      </form>` : `<p><a href="${h.link('contact')}">Get in touch</a> for a quote.</p>`}
+    </div>
+  </div>
+</section>`,
+  },
+
+  // ---------------------------------------------------------------- care
+  {
+    slug: 'care',
+    title: 'Knife care',
+    description: 'How to keep kitchen knives sharp longer: honing, cutting boards, washing, storage, and how to tell when a knife needs sharpening.',
+    body: (s, h) => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>Knife care</h1>
+    <p class="lead">A sharp edge lasts much longer with a few habits. None of them take more than a minute.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap narrow prose">
+    <h2 id="dull">How to tell a knife is dull</h2>
+    <p>Try slicing a ripe tomato with no downward pressure. A sharp knife bites into the skin straight away. A dull one slides, then squashes. Another test: hold a sheet of printer paper by one corner and slice down through it. A sharp edge cuts cleanly; a dull one tears or snags.</p>
+
+    <h2 id="honing">Honing is not sharpening</h2>
+    <p>With use, the very edge of a knife bends over slightly. A honing rod pushes it back into line. Hone often, before each cooking session if you like: a few light strokes per side, at the same angle as the edge, from heel to tip.</p>
+    <p>When honing stops bringing the edge back, the knife needs sharpening. That removes a little steel to make a new edge.</p>
+
+    <h2 id="boards">Cut on wood or plastic</h2>
+    <p>Wood and plastic boards give a little under the edge. Glass, stone, slate, marble and plates don't, and they dull a knife in a few cuts. Scrape food off the board with the spine, not the edge.</p>
+
+    <h2 id="washing">Wash by hand, dry straight away</h2>
+    <p>Dishwashers knock knives against other things and the heat and detergent are hard on handles. Wash by hand with soap, rinse, and dry right away. Never leave knives soaking in a sink, where they also catch out the next person to reach in.</p>
+
+    <h2 id="storage">Store the edge safely</h2>
+    <p>A block, a magnetic strip, or a guard on each blade. Loose in a drawer, edges chip against each other and against your fingers.</p>
+
+    <h2 id="carbon">Carbon steel knives</h2>
+    <p>Carbon steel rusts if left wet. Dry it as soon as you're done and wipe on a thin film of food-safe oil now and then. A grey or blue patina is normal and protects the blade.</p>
+
+    <h2 id="how-often">How often to sharpen</h2>
+    <p>For most home cooks, two to four times a year, with regular honing in between. Professional kitchens need it far more often.</p>
+    ${ctaRow(h, ['sharpening', 'See prices'])}
+  </div>
+</section>`,
+  },
+
+  // ---------------------------------------------------------------- work (appears once data/work.json has photos)
+  {
+    slug: 'work',
+    title: 'Recent work',
+    description: 'Before and after photos of knives sharpened by Sotera Works in Lincoln, Nebraska.',
+    when: (s, work) => work.length > 0,
+    body: (s, h) => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>Recent work</h1>
+    <p class="lead">Real knives from real kitchens, before and after.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="gallery">
+      ${h.work.map((w) => `
+      <figure>
+        <img src="${h.root}assets/work/${h.esc(w.image)}" alt="${h.esc(w.alt || w.caption)}" loading="lazy">
+        <figcaption>${h.esc(w.caption)}</figcaption>
+      </figure>`).join('')}
+    </div>
+    ${ctaRow(h)}
+  </div>
+</section>`,
+  },
+
+  // ---------------------------------------------------------------- review link (QR codes on cards point here)
+  {
+    slug: 'review',
+    title: 'Leave a review',
+    description: 'Leave a review for Sotera Works.',
+    noindex: true,
+    redirect: (s) => s.googleReviewUrl || null,
+    when: () => true,
+    body: (s, h) => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>Thanks for coming in.</h1>
+    ${s.googleReviewUrl
+      ? `<p class="lead">Taking you to the review page. <a href="${h.esc(s.googleReviewUrl)}">Tap here if nothing happens</a>.</p>`
+      : `<p class="lead">Reviews are opening soon. In the meantime, a word to a friend who cooks means a lot.</p>`}
+  </div>
+</section>`,
+  },
+
+  // ---------------------------------------------------------------- accessibility
+  {
+    slug: 'accessibility',
+    title: 'Accessibility',
+    description: 'Accessibility statement for the Sotera Works website.',
+    body: (s, h) => `
+<section class="page-head"><div class="wrap"><h1>Accessibility</h1></div></section>
+<section class="band">
+  <div class="wrap narrow prose">
+    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It works with screen readers and keyboards, keeps text readable at large sizes, and doesn't rely on colour alone.</p>
+    <p>If something on the site is hard to use, or you'd rather book another way, contact ${h.contact.email || 'us through the contact page'} and it will be sorted out.</p>
   </div>
 </section>`,
   },
@@ -340,6 +543,130 @@ export const pages = [
     <p>To see, correct or delete what we hold about you, contact ${h.contact.email || 'us through the contact page'}.</p>
   </div>
 </section>`,
+  },
+
+  // ---------------------------------------------------------------- printables (not linked in the menu, not indexed)
+  {
+    slug: 'print/mail-in-sheet',
+    title: 'Mail-in packing sheet',
+    print: true,
+    pageCss: `@page { size: letter; margin: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2pt solid #000; padding-bottom: 0.15in; }
+.head img { height: 0.55in; width: auto; }
+h1 { font: 500 26pt/1 'Bodoni Moda', Georgia, serif; margin: 0.3in 0 0.08in; }
+h2 { font: 700 11pt/1.2 'Archivo', sans-serif; font-stretch: 112%; margin: 0.22in 0 0.08in; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in 0.35in; }
+.grid .full { grid-column: 1 / -1; }
+ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
+.box { border: 1.5pt solid #000; padding: 0.15in 0.2in; margin-top: 0.25in; }
+.notes { height: 1in; border: 1pt solid #000; }
+.foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; font-size: 8.5pt; display: flex; justify-content: space-between; }`,
+    body: (s, h) => `
+<p class="print-hint">Print on plain Letter paper and put it in the box with your knives.</p>
+<div class="sheet">
+  <div class="head"><img class="logo-dark" src="${h.root}assets/logo.png" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
+  <h1>Mail-in packing sheet</h1>
+  <p>Fill this in and put it inside the box, on top of the knives.</p>
+  <h2>About you</h2>
+  <div class="grid">
+    <div><div class="line"></div><span class="label">Name</span></div>
+    <div><div class="line"></div><span class="label">Order number (from your receipt)</span></div>
+    <div><div class="line"></div><span class="label">Phone</span></div>
+    <div><div class="line"></div><span class="label">Email</span></div>
+    <div class="full"><div class="line"></div><span class="label">Return address</span></div>
+    <div class="full"><div class="line"></div><span class="label">City, state, ZIP</span></div>
+    <div><div class="line"></div><span class="label">Number of knives in this box</span></div>
+    <div><div class="line"></div><span class="label">Serrated knives / scissors (count)</span></div>
+  </div>
+  <h2>Anything we should know?</h2>
+  <div class="notes"></div>
+  <span class="label">Chips, a sentimental knife, a finish you prefer</span>
+  <h2>Before you seal the box</h2>
+  <ol>
+    <li>Fold cardboard over every edge and tape it shut, or use the knife's sheath.</li>
+    <li>Tape the knives together or to a piece of cardboard so they can't slide.</li>
+    <li>Fill the gaps with paper or bubble wrap. Shake the box: nothing should move.</li>
+    <li>Put this sheet on top, inside the box.</li>
+  </ol>
+  <div class="box">
+    <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address on your order receipt.'}
+    Keep your tracking number. Your knives come back by insured USPS Priority Mail.
+  </div>
+  <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>soteraworksllc.com</span></div>
+</div>`,
+  },
+
+  {
+    slug: 'print/knife-tags',
+    title: 'Knife intake tags',
+    print: true,
+    pageCss: `@page { size: letter; margin: 0; }
+.sheet { padding: 0.5in 0.55in; display: grid; grid-template-columns: repeat(2, 3.7in); grid-template-rows: repeat(4, 2.5in); }
+.tag { border: 1px dashed #777; padding: 0.16in 0.2in 0.16in 0.55in; position: relative; font-size: 8.5pt; }
+.hole { position: absolute; left: 0.18in; top: 50%; width: 0.2in; height: 0.2in; margin-top: -0.1in; border: 1pt solid #000; border-radius: 50%; }
+.tag-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.04in; }
+.tag-head .serif { font-size: 12pt; }
+.row { display: flex; gap: 0.15in; }
+.f { flex: 1; }
+.f .line { height: 0.27in; }
+.checks { display: flex; gap: 0.18in; margin-top: 0.1in; }
+.checks span::before { content: ''; display: inline-block; width: 0.11in; height: 0.11in; border: 1pt solid #000; margin-right: 0.05in; vertical-align: -1px; }`,
+    body: (s, h) => {
+      const tag = `<div class="tag"><span class="hole"></span>
+        <div class="tag-head"><span class="serif">${h.esc(s.name)}</span><span>No. ______</span></div>
+        <div class="row"><div class="f"><div class="line"></div><span class="label">Name</span></div><div class="f"><div class="line"></div><span class="label">Phone</span></div></div>
+        <div class="row"><div class="f"><div class="line"></div><span class="label">Knife (type, length)</span></div><div class="f" style="flex:.55"><div class="line"></div><span class="label">Price</span></div></div>
+        <div class="row"><div class="f"><div class="line"></div><span class="label">Condition at intake</span></div></div>
+        <div class="checks"><span>Texted</span><span>Done</span><span>Paid</span><span>Picked up</span></div>
+      </div>`;
+      return `<p class="print-hint">Print on card stock, cut along the dashed lines, punch the circle, and tie a tag to each knife.</p>
+<div class="sheet">${tag.repeat(8)}</div>`;
+    },
+  },
+
+  {
+    slug: 'print/review-cards',
+    title: 'Review cards',
+    print: true,
+    pageCss: `@page { size: letter; margin: 0; }
+.sheet { padding: 0.5in 0.75in; display: grid; grid-template-columns: repeat(2, 3.5in); grid-template-rows: repeat(5, 2in); }
+.rc { border: 1px dashed #999; padding: 0.2in 0.22in; display: grid; grid-template-columns: 1fr 1.05in; gap: 0.15in; align-items: center; }
+.rc h2 { font: 500 15pt/1.05 'Bodoni Moda', Georgia, serif; margin: 0 0 0.08in; }
+.rc p { margin: 0; font-size: 8pt; line-height: 1.35; }
+.rc img.qr { width: 1.05in; height: 1.05in; }
+.rc .url { font-size: 7pt; margin-top: 0.06in; }`,
+    body: (s, h) => {
+      const card = `<div class="rc"><div><h2>Your knives are sharp.</h2><p>If you're happy with the edge, a short review helps a small shop more than anything. Scan the code.</p><p class="url">soteraworksllc.com/review</p></div><img class="qr" src="${h.root}assets/qr/review.svg" alt="QR code for soteraworksllc.com/review"></div>`;
+      return `<p class="print-hint">Print on card stock and cut along the dashed lines. Put one in with every finished order. The code works once your Google review link is added to the site.</p>
+<div class="sheet">${card.repeat(10)}</div>`;
+    },
+  },
+
+  {
+    slug: 'print/business-card',
+    title: 'Business card',
+    print: true,
+    pageCss: `@page { size: 3.75in 2.25in; margin: 0; }
+.card { width: 3.75in; height: 2.25in; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+.front { background: #000; display: flex; align-items: center; justify-content: center; }
+.front img { width: 1.7in; height: auto; }
+.back { padding: 0.32in 0.34in; display: grid; grid-template-columns: 1fr 0.8in; gap: 0.15in; align-items: end; }
+.back .serif { font-size: 17pt; line-height: 1; margin: 0 0 0.06in; }
+.back p { margin: 0; font-size: 8pt; line-height: 1.45; }
+.back .what { margin-bottom: 0.18in; }
+.back img { width: 0.8in; height: 0.8in; }`,
+    body: (s, h) => `<p class="print-hint">Two pages: front, then back. Each is 3.75 x 2.25 in, which is a 3.5 x 2 in card plus 1/8 in bleed on every side. Upload this PDF to any print shop.</p>
+<div class="card front"><img src="${h.root}assets/logo.png" alt="${h.esc(s.name)}"></div>
+<div class="card back">
+  <div>
+    <p class="serif">${h.esc(s.name)}</p>
+    <p class="what">Knife sharpening in ${h.esc(s.city)}, Nebraska</p>
+    ${s.phone ? `<p>Text ${h.esc(s.phone)}</p>` : ''}
+    <p>${h.esc(s.email)}</p>
+    <p>soteraworksllc.com</p>
+  </div>
+  <img src="${h.root}assets/qr/site.svg" alt="QR code for soteraworksllc.com">
+</div>`,
   },
 
   // ---------------------------------------------------------------- 404

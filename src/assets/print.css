@@ -1,0 +1,14 @@
+/* Printables: sized in inches for US Letter paper or a business card. */
+@font-face { font-family: 'Bodoni Moda'; font-weight: 400 900; src: url(fonts/bodoni-moda.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Archivo'; font-weight: 100 900; font-stretch: 62% 125%; src: url(fonts/archivo.woff2) format('woff2-variations'); }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font: 400 10.5pt/1.4 'Archivo', Arial, sans-serif; color: #000; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.serif { font-family: 'Bodoni Moda', Georgia, serif; font-weight: 500; }
+.logo-dark { filter: invert(1); }
+.sheet { width: 8.5in; height: 11in; padding: 0.5in; position: relative; overflow: hidden; }
+.print-hint { font: 11pt/1.4 'Archivo', Arial, sans-serif; background: #eef0f2; padding: 0.75rem 1rem; }
+@media print { .print-hint { display: none; } }
+@media screen { body { background: #ccc; } .sheet, .card { margin: 1rem auto; background: #fff; box-shadow: 0 0 0 1px #999; } .print-hint { max-width: 8.5in; margin: 1rem auto 0; } }
+.line { border-bottom: 1px solid #000; height: 0.32in; }
+.label { font-size: 8pt; color: #333; }

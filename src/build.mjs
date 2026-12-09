@@ -10,6 +10,8 @@ const OUT = path.join(ROOT, 'dist');
 // The 404 page is served at any depth, so it needs absolute links. GitHub sets BASE_PATH in the deploy workflow.
 const BASE = ((process.env.BASE_PATH || '/').replace(/\/?$/, '/'));
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+// Before/after photos for the Work page. The page only appears once this list has entries.
+const work = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/work.json'), 'utf8'));
 
 // ---------- helpers ----------
 export const esc = (s = '') =>
@@ -22,12 +24,12 @@ function helpers(root) {
     email: site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : '',
     text: site.phone ? `<a href="sms:${tel}">${esc(site.phone)}</a>` : '',
   };
-  // Where "Book a drop-off" goes: the Square booking page once it exists, the contact page until then.
-  const bookHref = site.bookingUrl || `${link('contact')}#book`;
-  const mailInHref = site.mailInUrl || `${link('contact')}#mail-in`;
+  // Where "Book a drop-off" goes: the Square booking page once it exists, the site's Book page until then.
+  const bookHref = site.bookingUrl || link('book');
+  const mailInHref = site.mailInUrl || `${link('book')}#mail-in`;
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
-  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, ruler: (id) => ruler(id, root) };
+  return { esc, link, contact, bookHref, mailInHref, minPrice, maxPrice, root, work, ruler: (id) => ruler(id, root) };
 }
 
 // ---------- the blade-length ruler (the price guide) ----------
@@ -87,7 +89,8 @@ function layout(page, h) {
   const nav = [
     ['sharpening', 'Prices'],
     ['how-it-works', 'How it works'],
-    ['about', 'About'],
+    ['business', 'Restaurants'],
+    ['care', 'Knife care'],
     ['faq', 'Questions'],
     ['contact', 'Contact'],
   ]
@@ -115,6 +118,9 @@ function layout(page, h) {
 <link rel="preload" href="${root}assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/styles.css">
+${page.noindex ? '<meta name="robots" content="noindex">' : ''}
+${page.redirect && page.redirect(site) ? `<meta http-equiv="refresh" content="0; url=${esc(page.redirect(site))}">` : ''}
+<link rel="manifest" href="${root}manifest.webmanifest">
 ${page.head ? page.head(site, h) : ''}
 </head>
 <body class="page-${page.slug || 'home'}">
@@ -148,14 +154,43 @@ ${page.body(site, h)}
       <p><a href="${h.bookHref}">Book a drop-off</a></p>
     </div>
     <div>
+      <p class="footer-head">More</p>
+      <p><a href="${link('about')}">About</a></p>
+      ${work.length ? `<p><a href="${link('work')}">Recent work</a></p>` : ''}
+      <p><a href="${link('business')}">Restaurants and businesses</a></p>
+      <p><a href="${link('care')}">Knife care</a></p>
+    </div>
+    <div>
       <p class="footer-head">The fine print</p>
       <p><a href="${link('terms')}">Terms of service</a></p>
       <p><a href="${link('privacy')}">Privacy</a></p>
+      <p><a href="${link('accessibility')}">Accessibility</a></p>
     </div>
   </div>
   <div class="wrap footer-legal"><p>&copy; ${year} ${esc(site.legalName)}, ${esc(site.city)}, Nebraska.</p></div>
 </footer>
 ${page.ruler ? `<script src="${root}assets/ruler.js" defer></script>` : ''}
+${page.script ? `<script>${page.script}</script>` : ''}
+</body>
+</html>
+`;
+}
+
+// Printables: no header or footer, sized for paper.
+function printLayout(page, h) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.title)} | ${esc(site.name)}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="${h.root}assets/favicon.ico" sizes="any">
+<link rel="stylesheet" href="${h.root}assets/print.css">
+${page.pageCss ? `<style>${page.pageCss}</style>` : ''}
+</head>
+<body class="print print-${page.slug.split('/').pop()}">
+${page.body(site, h)}
 </body>
 </html>
 `;
@@ -172,18 +207,34 @@ const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
 fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 
 const urls = [];
+let built = 0;
 for (const page of pages) {
-  const root = page.slug === '404' ? BASE : page.slug ? '../' : './';
+  if (page.when && !page.when(site, work)) continue;
+  const depth = page.slug ? page.slug.split('/').length : 0;
+  const root = page.slug === '404' ? BASE : depth ? '../'.repeat(depth) : './';
   const h = helpers(root);
-  const html = layout(page, h);
+  const html = page.print ? printLayout(page, h) : layout(page, h);
+  built++;
   const file = page.slug === '404' ? path.join(OUT, '404.html')
     : page.slug ? path.join(OUT, page.slug, 'index.html') : path.join(OUT, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
-  if (page.slug !== '404') urls.push(`${site.url}/${page.slug ? page.slug + '/' : ''}`);
+  if (page.slug !== '404' && !page.noindex && !page.print && !page.redirect) urls.push(`${site.url}/${page.slug ? page.slug + '/' : ''}`);
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-console.log(`Built ${pages.length} pages into dist/`);
+fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
+  name: site.name,
+  short_name: site.name,
+  start_url: './',
+  display: 'browser',
+  background_color: '#000000',
+  theme_color: '#000000',
+  icons: [
+    { src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' },
+  ],
+}, null, 2));
+console.log(`Built ${built} pages into dist/`);

@@ -12,8 +12,10 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 | --- | --- |
 | `email` | Contact email shown across the site |
 | `phone` | Text number. Leave empty to hide it |
-| `bookingUrl` | Square booking page. While empty, "Book a drop-off" goes to the contact page |
-| `mailInUrl` | Square checkout link for mail-in orders. While empty, mail-in goes to the contact page |
+| `bookingUrl` | Square booking page. While empty, "Book a drop-off" goes to the Book page, which asks people to email |
+| `mailInUrl` | Square checkout link for mail-in orders. While empty, mail-in goes to the Book page |
+| `shipTo` | Address customers mail knives to, printed on the packing sheet. Leave empty to say "the address on your receipt" |
+| `googleReviewUrl` | Your Google review link. Once set, soteraworksllc.com/review (the QR code on the review cards) forwards there |
 | `instagram` | Instagram handle, without the @ |
 | `turnaround` | e.g. "2 to 4 days" |
 | `dropOff` | One line on where drop-off happens |
@@ -24,6 +26,27 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 | `mailIn` | Return shipping price and minimum knife count |
 | `bundle` | Multi-knife discount |
 | `notTaken` | What isn't accepted |
+
+## Photos of your work
+
+Put photos in `src/assets/work/` and list them in `data/work.json`:
+
+```json
+[
+  { "image": "chef-knife.jpg", "caption": "8 in chef's knife, chipped edge fixed and resharpened" }
+]
+```
+
+The Recent work page and its footer link appear as soon as the list has an entry.
+
+## Printables
+
+Not linked from the menu and hidden from search engines. Open them and print, or save as PDF:
+
+- `/print/mail-in-sheet/`: packing sheet customers put in the box (linked from the mail-in steps)
+- `/print/knife-tags/`: 8 intake tags per Letter sheet
+- `/print/review-cards/`: 10 business-card-size review cards with a QR code to `/review/`
+- `/print/business-card/`: front and back, 3.5 x 2 in with 1/8 in bleed, for a print shop
 
 Page wording is in `src/pages.mjs`; the look is in `src/assets/styles.css`.
 

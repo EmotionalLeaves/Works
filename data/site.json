@@ -5,35 +5,67 @@
   "city": "Lincoln",
   "region": "NE",
   "serviceArea": "Lincoln, Nebraska",
-
   "email": "hello@soteraworksllc.com",
   "phone": "",
   "bookingUrl": "",
   "mailInUrl": "",
+  "shipTo": "",
   "instagram": "",
   "googleReviewUrl": "",
-
   "turnaround": "2 to 4 days",
   "dropOff": "By appointment in Lincoln. The drop-off spot is sent with your booking confirmation.",
   "mailInArea": "Nebraska",
   "retouchDays": 30,
-
   "lengthBands": [
-    { "label": "Up to 5 in", "examples": "Paring, utility and pocket knives", "to": 5, "price": 10 },
-    { "label": "5½ to 9 in", "examples": "Chef's, santoku, nakiri and boning knives", "to": 9, "price": 14 },
-    { "label": "Over 9 in", "examples": "Slicers, long chef's knives and cleavers", "to": 14, "price": 18 }
+    {
+      "label": "Up to 5 in",
+      "examples": "Paring, utility and pocket knives",
+      "to": 5,
+      "price": 10
+    },
+    {
+      "label": "5½ to 9 in",
+      "examples": "Chef's, santoku, nakiri and boning knives",
+      "to": 9,
+      "price": 14
+    },
+    {
+      "label": "Over 9 in",
+      "examples": "Slicers, long chef's knives and cleavers",
+      "to": 14,
+      "price": 18
+    }
   ],
-
   "otherServices": [
-    { "name": "Serrated knives", "detail": "Bread and steak knives", "price": "$16" },
-    { "name": "Kitchen shears and scissors", "detail": "", "price": "$12" },
-    { "name": "Japanese single-bevel knives", "detail": "Or a finer, polished finish on any knife", "price": "+$10" },
-    { "name": "Small chip, bent or broken tip", "detail": "Found at inspection. You get a text before any extra work.", "price": "+$8" }
+    {
+      "name": "Serrated knives",
+      "detail": "Bread and steak knives",
+      "price": "$16"
+    },
+    {
+      "name": "Kitchen shears and scissors",
+      "detail": "",
+      "price": "$12"
+    },
+    {
+      "name": "Japanese single-bevel knives",
+      "detail": "Or a finer, polished finish on any knife",
+      "price": "+$10"
+    },
+    {
+      "name": "Small chip, bent or broken tip",
+      "detail": "Found at inspection. You get a text before any extra work.",
+      "price": "+$8"
+    }
   ],
-
-  "mailIn": { "returnShipping": 25, "minimumKnives": 3 },
-  "bundle": { "knives": 5, "discount": "10%" },
-
+  "mailIn": {
+    "returnShipping": 25,
+    "minimumKnives": 3
+  },
+  "bundle": {
+    "knives": 5,
+    "discount": "10%"
+  },
   "notTaken": [
     "Ceramic blades",
     "Knives that need a new edge profile ground from scratch (ask first)",
