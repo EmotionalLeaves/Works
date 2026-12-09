@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Confirmations appear where you're looking
+
+Tapping Copy order, or tapping send before the order is ready, put the message well down the page past a paragraph of small print. It now appears right under the buttons.
+
 ## 2026-12-09: An honest sitemap
 
 Every build was stamping today's date on all twelve pages, even when only the stylesheet changed. The dates now reflect when the content itself last changed.

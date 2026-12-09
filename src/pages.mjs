@@ -490,11 +490,11 @@ ${h.work.length ? `
           ${s.phone ? `<a class="btn btn-ghost" data-act="text" href="#order">Text this order</a>` : ''}
           <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
         </div>
+        <p class="order-status small" role="status" aria-live="polite"></p>
         <p class="order-next">After you send, I'll reply within a day with a time and the final total. You pay when your knives are ready &mdash; for mail-in, before you post them. Any repair beyond sharpening is agreed with you first and billed separately. Nothing is charged here.</p>
         ${s.bookingUrl ? `<p class="order-square" data-for="drop-off pickup"><a class="btn btn-ghost" href="${h.esc(s.bookingUrl)}">Pick a time on the booking page</a></p>` : ''}
         ${s.mailInUrl ? `<p class="order-square" data-for="mail-in"><a class="btn btn-ghost" href="${h.esc(s.mailInUrl)}">Pay for mail-in online</a></p>` : ''}
         <button class="link-btn" data-act="clear" type="button">Clear order</button>
-        <p class="order-status small" role="status" aria-live="polite"></p>
         <p class="remind order-remind" hidden data-after-send><button class="link-btn" type="button" data-remind="90">Remind me to sharpen again in 3 months</button></p>
       </aside>
     </div>
