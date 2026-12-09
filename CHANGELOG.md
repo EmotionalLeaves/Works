@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Undo for Clear order
+
+Clearing an order in the order builder can now be undone with one tap, so a stray tap doesn't lose a long order.
+
 ## 2026-12-09: Vector logo files
 
 The logo now exists as clean vector files (in brand/), traced from the original: one for black backgrounds and one for white. They print sharp at any size, so the business card and packing sheet now use them, and they're ready for a print shop or sign maker.

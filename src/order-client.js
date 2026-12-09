@@ -176,7 +176,17 @@
       navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Copy didn\'t work here. Email ' + d.email + ' instead.'; });
     } else { status.textContent = 'Copy isn\'t available here. Email ' + d.email + ' instead.'; }
   });
-  root.querySelector('[data-act="clear"]').addEventListener('click', function () { counts = {}; render(); status.textContent = 'Order cleared.'; });
+  // Clearing can be undone, in case of a stray tap.
+  root.querySelector('[data-act="clear"]').addEventListener('click', function () {
+    var before = JSON.parse(JSON.stringify(counts));
+    if (!Object.keys(before).some(function (k) { return before[k]; })) { status.textContent = 'The order is already empty.'; return; }
+    counts = {}; render();
+    status.textContent = 'Order cleared. ';
+    var undo = document.createElement('button');
+    undo.type = 'button'; undo.className = 'link-btn'; undo.textContent = 'Undo';
+    undo.addEventListener('click', function () { counts = before; render(); status.textContent = 'Order restored.'; });
+    status.appendChild(undo);
+  });
 
   // Phones and tablets: a bar pinned to the bottom shows the running total while the summary is out of view.
   var bar = document.querySelector('.order-bar');

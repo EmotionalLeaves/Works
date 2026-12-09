@@ -394,3 +394,4 @@ body.has-order-bar { padding-bottom: 4.5rem; }
   .order-row .stepper { grid-area: step; }
 }
 .order-remind { margin: 0.2rem 0 0; }
+.order-status .link-btn { padding: 0; font-size: inherit; }
