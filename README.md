@@ -45,6 +45,8 @@ The Recent work page and its footer link appear as soon as the list has an entry
 
 Not linked from the menu and hidden from search engines. Open them and print, or save as PDF:
 
+- `/print/flyer/`: a Letter-size flyer with tear-off tabs, for bulletin boards
+- `/print/price-list/`: a one-page price list with a QR code to the Book page
 - `/print/mail-in-sheet/`: packing sheet customers put in the box (linked from the mail-in steps)
 - `/print/knife-tags/`: 8 intake tags per Letter sheet
 - `/print/review-cards/`: 10 business-card-size review cards with a QR code to `/review/`

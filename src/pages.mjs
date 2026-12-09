@@ -848,6 +848,87 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 </div>`,
   },
 
+  {
+    slug: 'print/flyer',
+    title: 'Flyer with tear-off tabs',
+    print: true,
+    hint: 'Print on plain Letter paper, cut along the dashed lines between the tabs at the bottom, and pin it up: your building, laundry rooms, coffee shops, the staff room at work.',
+    pageCss: `@page { size: letter; margin: 0; }
+.sheet { display: flex; flex-direction: column; padding: 0.6in 0.6in 0; }
+.fl-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.fl-top img.logo { height: 0.9in; width: auto; }
+.fl-top img.qr { width: 1.3in; height: 1.3in; }
+.fl h1 { font: 300 50pt/0.98 'Spectral', Georgia, serif; margin: 0.45in 0 0.2in; letter-spacing: -0.01em; }
+.fl .lead { font-size: 15pt; line-height: 1.4; margin: 0 0 0.3in; max-width: 6.2in; }
+.fl-prices { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5pt solid #000; border-bottom: 1pt solid #000; }
+.fl-prices div { padding: 0.14in 0.1in 0.16in 0; }
+.fl-prices b { display: block; font: 400 30pt/1 'Spectral', Georgia, serif; }
+.fl-prices span { font-size: 10pt; }
+.fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.3in; font-size: 10.5pt; line-height: 1.4; }
+.fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
+.fl-book { margin-top: 0.3in; font-size: 12pt; }
+.tabs { margin-top: auto; display: grid; grid-template-columns: repeat(8, 1fr); height: 2.3in; border-top: 1px dashed #666; margin-left: -0.6in; margin-right: -0.6in; }
+.tab { border-right: 1px dashed #666; display: flex; align-items: center; justify-content: center; }
+.tab:last-child { border-right: 0; }
+.tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: 9pt; line-height: 1.25; text-align: center; white-space: nowrap; }
+.tab p b { font: 400 11pt 'Spectral', Georgia, serif; }`,
+    body: (s, h) => {
+      const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>soteraworksllc.com</p></div>`;
+      return `<div class="sheet fl">
+  <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for soteraworksllc.com/book"></div>
+  <h1>Sharp knives,<br>back in ${h.esc(s.turnaround)}.</h1>
+  <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Scan the code to see your total and book.</p>
+  <div class="fl-prices">${s.lengthBands.map((b) => `<div><b>$${b.price}</b><span>${h.esc(b.label)}</span></div>`).join('')}</div>
+  <div class="fl-ways">
+    <div><strong>Drop off</strong>Outside ${h.esc(s.dropOffPlace)}, at a time we agree.</div>
+    <div><strong>Weekend pickup</strong>From your mailbox, mail room or door. Lincoln only.</div>
+    <div><strong>Mail in</strong>From anywhere in the US, insured on the way back.</div>
+  </div>
+  <p class="fl-book">soteraworksllc.com &nbsp; ${h.esc(s.email)}${s.phone ? ` &nbsp; Text ${h.esc(s.phone)}` : ''}</p>
+  <div class="tabs">${tab.repeat(8)}</div>
+</div>`;
+    },
+  },
+
+  {
+    slug: 'print/price-list',
+    title: 'Price list',
+    print: true,
+    hint: 'A one-page price list to hand out, pin up, or keep at the drop-off spot.',
+    pageCss: `@page { size: letter; margin: 0; }
+.sheet { padding: 0.7in; }
+.pl-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5pt solid #000; padding-bottom: 0.15in; }
+.pl-head img { height: 0.6in; width: auto; }
+.pl h1 { font: 300 32pt/1 'Spectral', Georgia, serif; margin: 0.35in 0 0.05in; }
+.pl .sub { margin: 0 0 0.3in; color: #333; }
+.pl h2 { font: 600 11pt/1.2 'Hanken Grotesk', sans-serif; margin: 0.3in 0 0.06in; }
+.pl table { width: 100%; border-collapse: collapse; font-size: 11pt; }
+.pl td { padding: 0.09in 0; border-bottom: 0.75pt solid #bbb; vertical-align: baseline; }
+.pl td.note { color: #444; font-size: 9.5pt; }
+.pl td.p { text-align: right; font: 400 15pt 'Spectral', Georgia, serif; white-space: nowrap; }
+.pl ul { margin: 0.05in 0 0; padding-left: 0.2in; font-size: 10.5pt; line-height: 1.5; }
+.pl-foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.55in; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; }
+.pl-foot img { width: 0.9in; height: 0.9in; }`,
+    body: (s, h) => `<div class="sheet pl">
+  <div class="pl-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
+  <h1>Prices</h1>
+  <p class="sub">Per knife, before sales tax. Usually back in ${h.esc(s.turnaround)}.</p>
+  <h2>By blade length, heel to tip</h2>
+  <table>${s.lengthBands.map((b) => `<tr><td>${h.esc(b.label)}</td><td class="note">${h.esc(b.examples)}</td><td class="p">$${b.price}</td></tr>`).join('')}</table>
+  <h2>Other work</h2>
+  <table>${s.otherServices.map((o) => `<tr><td>${h.esc(o.name)}</td><td class="note">${h.esc(o.detail)}</td><td class="p">${h.esc(o.price)}</td></tr>`).join('')}</table>
+  <h2>Good to know</h2>
+  <ul>
+    <li>${s.bundle.knives} or more knives: ${h.esc(s.bundle.discount)} off the whole order.</li>
+    <li>Drop-off outside ${h.esc(s.dropOffPlace)}, by arrangement. No extra cost.</li>
+    <li>Weekend pickup, Lincoln only: $${s.pickup.fee}, free for ${s.pickup.freeFromKnives} or more knives.</li>
+    <li>Mail-in from anywhere in the US: $${s.mailIn.returnShipping} insured return shipping, ${s.mailIn.minimumKnives}-knife minimum.</li>
+    <li>Free redo within ${s.retouchDays} days if an edge isn't right.</li>
+  </ul>
+  <div class="pl-foot"><span>soteraworksllc.com<br>${h.esc(s.email)}${s.phone ? `<br>Text ${h.esc(s.phone)}` : ''}</span><img src="${h.root}assets/qr/book.svg" alt="QR code for soteraworksllc.com/book"></div>
+</div>`,
+  },
+
   // ---------------------------------------------------------------- 404
   {
     slug: '404',

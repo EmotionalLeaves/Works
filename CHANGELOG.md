@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Flyer with tear-off tabs, and a printable price list
+
+Two new printables: a Letter-size flyer for bulletin boards (your building, laundry rooms, coffee shops, the staff room) with prices, the three ways to hand knives over, a QR code to the Book page and eight tear-off tabs; and a one-page price list with every price and the key terms. Both update automatically when prices change.
+
 ## 2026-12-09: Privacy page covers pickup addresses
 
 The Privacy page now mentions pickup addresses alongside mail-in addresses, and keeps one consistent voice.
