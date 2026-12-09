@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Subheadings that look like subheadings
+
+The small bold headings inside sections were actually smaller than the text underneath them. They are now a step larger, so each section reads top-down the way it should.
+
 ## 2026-12-09: The ruler fills its space
 
 On a laptop or desktop the ruler was sitting left of centre with an empty strip beside it. It now runs the full width of the section, which also makes it easier to read.
