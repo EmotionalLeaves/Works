@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Intake log fits on phones
+
+The intake log preview no longer runs off the side of a phone screen. All printables checked in Safari's engine.
+
 ## 2026-12-09: Intake log sheet for the owner
 
 A new printable at /print/intake-log/: a landscape log with a row per order (date in, name, contact, how it came in, knives, notes, total, paid, back on) and a key with the current fees. Not linked for customers.

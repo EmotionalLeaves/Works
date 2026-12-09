@@ -971,7 +971,8 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .il th { text-align: left; font-weight: 600; padding: 0 0.05in 0.05in; border-bottom: 1.2pt solid #000; vertical-align: bottom; }
 .il td { height: 0.4in; border-bottom: 0.6pt solid #999; border-right: 0.6pt solid #ddd; padding: 0 0.05in; }
 .il td:last-child { border-right: 0; }
-.il .key { margin-top: 0.12in; font-size: 8.5pt; color: #333; }`,
+.il .key { margin-top: 0.12in; font-size: 8.5pt; color: #333; }
+@media screen and (max-width: 860px) { .sheet.il { zoom: 0.34; } }`,
     body: (s, h) => {
       const cols = [['Date in', 0.7], ['Name', 1.5], ['Phone or email', 1.6], ['How', 0.75], ['Knives', 0.55], ['Notes: chips, tips, add-ons', 2.6], ['Total', 0.7], ['Paid', 0.5], ['Back on', 0.7]];
       const head = cols.map(([c, w]) => `<th style="width:${w}in">${h.esc(c)}</th>`).join('');
