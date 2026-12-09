@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Proofread: one voice and clearer payment terms
+
+A proofreading pass: the remaining 'you get a text' and 'tell us' lines now speak in your own first person, a missing comma after the drop-off address is fixed, and the Terms now say when weekend pickup orders are paid (when the knives come back) and that mail-in orders are paid before shipping.
+
 ## 2026-12-09: Plain-language errors for settings typos
 
 If an edit to data/site.json breaks something (a missing comma, a price typed as "$15" instead of 15), the GitHub check now says exactly what and where in plain words, instead of a cryptic error.

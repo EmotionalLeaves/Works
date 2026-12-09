@@ -131,7 +131,7 @@ export const pages = [
     <div class="ways">
       <div class="way">
         <h3>Drop off</h3>
-        <p>Meet me outside ${h.esc(s.dropOffPlace)} at a time we agree. Pay when you pick them up.</p>
+        <p>Meet me outside ${h.esc(s.dropOffPlace)}, at a time we agree. Pay when you pick them up.</p>
         <p class="way-cost">No extra cost</p>
       </div>
       <div class="way">
@@ -252,7 +252,7 @@ ${h.work.length ? `
       <ul class="plain">
         <li>Bring ${s.bundle.knives} or more knives and the whole order is ${h.esc(s.bundle.discount)} off.</li>
         <li>Weekend pickup and return: ${pickupFee(s)}.</li>
-        <li>Every knife is inspected first. If it needs more than you booked, you get a text before any extra work.</li>
+        <li>I check every knife first. If it needs more than you booked, I text you before doing any extra work.</li>
         <li>Mail-in orders add ${money(s.mailIn.returnShipping)} return shipping per box, with a ${s.mailIn.minimumKnives}-knife minimum.</li>
         <li>Not happy with an edge? Bring it back within ${s.retouchDays} days for a free redo.</li>
       </ul>
@@ -505,7 +505,7 @@ ${h.work.length ? `
     <div>
       <h2>How it works</h2>
       <ol class="steps">
-        <li><strong>Tell us about your kitchen.</strong> How many knives, what kinds, and how often they need doing.</li>
+        <li><strong>Tell me about your kitchen.</strong> How many knives, what kinds, and how often they need doing.</li>
         <li><strong>Get a quote.</strong> I'll send a per-knife price for your volume and a pickup schedule.</li>
         <li><strong>Swap on schedule.</strong> I collect and return on the same day each round, so the line is never short.</li>
         <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
@@ -690,7 +690,7 @@ ${h.work.length ? `
     <h2>Weekend pickup</h2>
     <p>Pickup is available for ${h.esc(s.pickup.area)} only. Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
-    <p>Drop-off orders are paid at pickup. Mail-in orders are paid when ordered. Prices are shown before sales tax, which is added at payment.</p>
+    <p>Drop-off orders are paid at pickup. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped to us. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
     <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of pickup or delivery for a free redo. Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
