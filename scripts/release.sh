@@ -18,7 +18,7 @@ if [ -f CHANGELOG.md ]; then
 else
   printf '# Changes to the Sotera Works website\n\n%s' "$entry" > CHANGELOG.md
 fi
-if [ -n "${ZIP:-}" ]; then rm -f -- "$ZIP"; (cd dist-offline && zip -qr -- "$ZIP" .); fi
+if [ -n "${ZIP:-}" ]; then rm -f -- "$ZIP"; (cd dist-offline && zip -qr "$ZIP" .); fi
 git add -A
 git -c user.name="EmotionalLeaves" -c user.email="EmotionalLeaves@users.noreply.github.com" commit -q \
   -m "$title" -m "$body" \
