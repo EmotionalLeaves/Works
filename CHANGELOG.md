@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Better link previews and a safer quote form
+
+When the site is shared in a text or on social media, the preview now shows the logo with 'Knife sharpening in Lincoln, Nebraska' and the three ways to order. The restaurant quote form now offers a Copy button if a phone has no email app set up, so no request gets lost.
+
 ## 2026-12-09: Tidier questions and typography
 
 The Questions page is now a list you can tap to open, so all fourteen questions fit on one screen. Headlines and paragraphs wrap more evenly, without lone words on the last line. Printing a page, like the price list, now gives a clean black-on-white sheet without the menu and buttons.

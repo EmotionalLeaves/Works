@@ -434,7 +434,16 @@ export const pages = [
     f.querySelectorAll('input, select, textarea').forEach(function (el) {
       if (el.value) lines.push(el.labels[0].textContent + ': ' + el.value);
     });
-    window.location.href = 'mailto:' + f.getAttribute('data-mailto') + '?subject=' + encodeURIComponent('Sharpening quote: ' + (f.elements.business.value || 'business')) + '&body=' + encodeURIComponent(lines.join('\\n'));
+    var to = f.getAttribute('data-mailto');
+    var text = lines.join('\\n');
+    window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Sharpening quote: ' + (f.elements.business.value || 'business')) + '&body=' + encodeURIComponent(text);
+    var st = f.querySelector('.quote-status');
+    st.textContent = 'Your email app should open with this filled in. If it doesn\\'t, copy the details and send them to ' + to + '.';
+    var copy = f.querySelector('.quote-copy');
+    copy.hidden = false;
+    copy.onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = 'Copy didn\\'t work here'; });
+    };
   });
 });`,
     body: (s, h) => `
@@ -480,6 +489,8 @@ export const pages = [
         <textarea id="q-notes" name="notes" rows="4"></textarea>
         <button class="btn" type="submit">Write the email</button>
         <p class="small">This opens your email app with the details filled in. Nothing is sent until you press send.</p>
+        <p class="small quote-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
       </form>` : `<p><a href="${h.link('contact')}">Get in touch</a> for a quote.</p>`}
     </div>
   </div>
