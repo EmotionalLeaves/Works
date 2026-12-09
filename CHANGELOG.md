@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: How to bring knives safely
+
+The questions page now answers how to bring knives: wrap each blade, carry them in a bag or box, never loose. Price names in search data read more cleanly.
+
 ## 2026-12-09: Not-found page stays out of search
 
 The page-not-found screen now tells search engines not to list it, and no longer claims an address of its own.

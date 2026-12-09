@@ -61,6 +61,7 @@ const faqItems = (s) => [
   ['Can you fix a chipped edge or a broken tip?', `Small chips and bent or broken tips, yes, for ${s.otherServices.find((o) => /chip/i.test(o.name))?.price || 'a small extra charge'} per knife on top of the sharpening. Bigger repairs will come later.`],
   ['Do I need an appointment?', `Yes, so I'm there when you arrive. Send your order from the Book page and I'll reply with a time.`],
   ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],
+  ['How should I bring them?', 'Wrap each blade in a towel, a sheet of cardboard or its own guard, and carry them in a bag or box. Please don\'t hand over loose knives. They come back wrapped the same way.'],
   ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
   ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
   ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
@@ -211,7 +212,7 @@ ${h.work.length ? `
       '@type': 'OfferCatalog',
       name: 'Knife sharpening prices',
       itemListElement: [
-        ...s.lengthBands.map((b) => ({ '@type': 'Offer', name: `Knife sharpening, ${b.label}`, price: b.price, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: `Knife sharpening, ${b.label}`, description: b.examples } })),
+        ...s.lengthBands.map((b) => ({ '@type': 'Offer', name: `Knife sharpening, ${b.label.charAt(0).toLowerCase() + b.label.slice(1)}`, price: b.price, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: `Knife sharpening, ${b.label.charAt(0).toLowerCase() + b.label.slice(1)}`, description: b.examples } })),
         ...s.otherServices.filter((o) => !o.price.trim().startsWith('+')).map((o) => ({ '@type': 'Offer', name: o.name, price: Number(o.price.replace(/[^0-9.]/g, '')), priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: o.name } })),
       ],
     })}</script>`,
