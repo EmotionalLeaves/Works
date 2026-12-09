@@ -1031,7 +1031,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
       return `<div class="sheet il">
   <div class="il-head"><h2>Intake log</h2><span>${h.esc(s.name)} &nbsp; Sheet ____ of ____</span></div>
   <table><thead><tr>${head}</tr></thead><tbody>${row.repeat(17)}</tbody></table>
-  <p class="key">How: D drop-off, P pickup ($${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+, Lincoln only), M mail-in ($${s.mailIn.returnShipping} return, ${s.mailIn.minimumKnives}+ knives). ${s.bundle.knives}+ knives: ${h.esc(s.bundle.discount)} off. Text before any chip or tip repair.</p>
+  <p class="key">How: D drop-off, P pickup ($${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+, Lincoln only), M mail-in ($${s.mailIn.returnShipping} return, ${s.mailIn.minimumKnives}+ knives). ${s.bundle.knives}+ knives: ${h.esc(s.bundle.discount)} off. Check with the customer before any chip or tip repair.</p>
 </div>`;
     },
   },
