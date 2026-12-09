@@ -78,7 +78,7 @@ export const pages = [
   {
     slug: '',
     title: 'Sotera Works | Knife sharpening in Lincoln, NE',
-    description: 'Knife sharpening in Lincoln, Nebraska. Drop off, weekend pickup or mail-in from anywhere in the US. From $10 a knife, back in a few days.',
+    description: (s) => `Knife sharpening in Lincoln, Nebraska. Drop off, weekend pickup or mail-in from anywhere in the US. From $${Math.min(...s.lengthBands.map((b) => b.price))} a knife, usually back in ${s.turnaround}.`,
     ruler: true,
     head: (s, h) => {
       const ld = {
@@ -218,7 +218,7 @@ ${h.work.length ? `
         ...s.otherServices.filter((o) => !o.price.trim().startsWith('+')).map((o) => ({ '@type': 'Offer', name: o.name, price: Number(o.price.replace(/[^0-9.]/g, '')), priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: o.name } })),
       ],
     })}</script>`,
-    description: `Knife sharpening prices in Lincoln, NE: ${money(10)} to ${money(18)} a knife by blade length, plus serrated knives, shears and small repairs.`,
+    description: (s) => `Knife sharpening prices in Lincoln, NE: ${money(Math.min(...s.lengthBands.map((b) => b.price)))} to ${money(Math.max(...s.lengthBands.map((b) => b.price)))} a knife by blade length, plus serrated knives, shears and small repairs.`,
     ruler: true,
     body: (s, h) => `
 <section class="page-head">

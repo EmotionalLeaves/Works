@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Search summaries follow your prices
+
+The home and prices pages' search-result summaries now take their prices and turnaround from data/site.json, so changing a price there updates what Google shows too.
+
 ## 2026-12-09: Correct search summary for How it works
 
 The How it works page's search-result summary wrongly said mail-in was Nebraska only. It now says anywhere in the US and mentions weekend pickup in Lincoln. The Contact page summary is more useful too.

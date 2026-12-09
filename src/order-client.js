@@ -98,7 +98,7 @@
   var emailBtn = root.querySelector('[data-act="email"]');
   var copyBtn = root.querySelector('[data-act="copy"]');
   var status = root.querySelector('.order-status');
-  var methodName = { 'drop-off': 'Drop-off at 7110 Van Dorn St', 'pickup': 'Weekend pickup', 'mail-in': 'Mail-in' };
+  var methodName = { 'drop-off': 'Drop-off', 'pickup': 'Weekend pickup', 'mail-in': 'Mail-in' };
   methodName['drop-off'] = d.dropOffLabel;
 
   // Subject line the owner can scan in an inbox: how many, which way, and who.

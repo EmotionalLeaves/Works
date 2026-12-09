@@ -183,12 +183,12 @@ function layout(page, h) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a knife sharpening shop in Lincoln, Nebraska. Visitors check prices with a blade-length slider over a drawn ruler, read how drop-off and mail-in work, and find knife care tips. Black and white design with a large serif headline, like a printed price list.">' : ''}
-<meta name="description" content="${esc(page.description)}">
+<meta name="description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
 ${page.slug === '404' ? '' : `<link rel="canonical" href="${canonical}">
 `}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
 ${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
 `}<meta property="og:image" content="${site.url}/assets/og-image.png">
 <meta name="theme-color" content="#000000">
