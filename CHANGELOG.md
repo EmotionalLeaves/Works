@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Clear out rules that never applied
+
+Five stylesheet rules were being silently overridden by later ones — leftovers from earlier approaches, and the same kind of thing that was quietly breaking the ruler knife. Removed. Every page renders pixel for pixel the same.
+
 ## 2026-12-09: Draw the knife in the ruler's own hand
 
 The knife on the ruler is redrawn as a line drawing at the same weight as the ruler itself, with the copper kept for the cutting edge. It also changes shape properly now: a short blade is a paring knife, a long one is a slicer.

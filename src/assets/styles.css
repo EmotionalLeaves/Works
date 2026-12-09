@@ -157,7 +157,6 @@ p { margin: 0 0 1rem; }
 
 /* ---------- FAQ ---------- */
 .qa { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-.qa:first-child { padding-top: 0; }
 .qa h2 { font-size: 1.25rem; font-weight: 400; margin-bottom: 0.5rem; }
 .qa p { margin: 0; max-width: 40rem; }
 
@@ -227,7 +226,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- work gallery ---------- */
 
-.three-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(1.5rem, 3.5vw, 3rem); }
+.three-col { display: grid; gap: 2.5rem clamp(1.5rem, 3.5vw, 3rem); }
 .three-col .steps li { padding-left: 2.6rem; }
 
 /* ---------- order builder (Book page) ---------- */
@@ -274,7 +273,7 @@ p { margin: 0 0 1rem; }
 .order-status { min-height: 1.2em; margin: 0.6rem 0 0; }
 
 /* ---------- home: the three ways, and the split "who" section ---------- */
-.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1.5rem; }
+.ways { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 1.5rem; }
 .way { background: var(--paper); padding: 1.6rem 1.5rem 1.4rem; display: flex; flex-direction: column; }
 .way h3 { font: 400 1.375rem/1.2 var(--serif); margin-bottom: 0.6rem; }
 .way p { margin: 0 0 1rem; color: #3d4247; }
@@ -381,7 +380,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .order:not(.is-live) .order-details { display: none; }
 
 /* ---------- home: question teaser and closing line ---------- */
-.faq-teaser { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3rem); margin: 1.5rem 0 1.75rem; }
+.faq-teaser { display: grid; gap: 2rem clamp(1.5rem, 4vw, 3rem); margin: 1.5rem 0 1.75rem; }
 .faq-teaser h3 { font: 400 1.25rem/1.3 var(--serif); margin-bottom: 0.5rem; }
 .faq-teaser p { color: #3d4247; margin: 0; }
 .closer { background: var(--ink); color: var(--paper); padding: clamp(3.5rem, 8vw, 6rem) 0; border-bottom: 1px solid #1f1f1f; }
@@ -389,7 +388,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .closer .actions { margin-top: 1.5rem; }
 
 /* ---------- prices: the two tables side by side on wide screens ---------- */
-.price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 3.5rem; }
+.price-tables { display: grid; gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 3.5rem; }
 .price-tables .prices { max-width: none; }
 .order-tip { font-size: 0.9375rem; margin: 0.6rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--edge); color: #2f3439; }
 
