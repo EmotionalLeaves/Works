@@ -189,6 +189,7 @@
     var t = totals();
     var narrow = window.matchMedia('(max-width: 900px)').matches;
     bar.hidden = !(narrow && t.knives > 0 && !sideVisible);
+    document.body.classList.toggle('has-order-bar', !bar.hidden);
     barText.textContent = t.knives + (t.knives === 1 ? ' knife' : ' knives') + ' \u00b7 ' + money(t.total);
   }
   window.addEventListener('resize', updateBar);

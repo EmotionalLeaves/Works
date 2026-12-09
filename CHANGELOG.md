@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Running-total bar never covers the footer
+
+On phones, the page now leaves room at the bottom while the running-total bar is showing, so it never hides the last lines of the page.
+
 ## 2026-12-09: Sitemap dates
 
 The sitemap Google reads now includes the date each page was last updated, which helps it pick up changes sooner once the site is live.

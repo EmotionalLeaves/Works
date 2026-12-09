@@ -384,3 +384,4 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 @media (max-width: 640px) {
   .ruler .r-control input[type=range], .ruler .r-control label { margin-left: 0; width: 100%; }
 }
+body.has-order-bar { padding-bottom: 4.5rem; }
