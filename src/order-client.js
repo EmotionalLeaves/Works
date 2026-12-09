@@ -147,7 +147,9 @@
     sum.textContent = '';
     if (!t.lines.length) {
       var p = document.createElement('p'); p.className = 'order-empty';
-      p.textContent = 'Add knives above to see your total.';
+      // No direction words: the knife list is above this box on a phone but beside it on a
+      // computer, so 'above' is wrong half the time. Name the section instead.
+      p.textContent = 'Pick your knives to see your total.';
       sum.appendChild(p);
     } else {
       var dl = document.createElement('dl');
@@ -168,7 +170,7 @@
       t.tips.forEach(function (n) { var p = document.createElement('p'); p.className = 'order-tip'; p.textContent = n; sum.appendChild(p); });
       if (!field('od-name') || !field('od-reach')) {
         var p2 = document.createElement('p'); p2.className = 'order-tip';
-        p2.textContent = 'Add your name and a phone or email below so I can reply.';
+        p2.textContent = 'Add your name and a phone or email under Your details so I can reply.';
         sum.appendChild(p2);
       }
     }

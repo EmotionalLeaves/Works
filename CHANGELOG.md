@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Point people the right way in the order box
+
+The order box told you to fill in your details "below" when on a phone they are above it. It now names the section instead of guessing a direction.
+
 ## 2026-12-09: Fix the line breaks in the opening paragraph
 
 The paragraph under each section heading was being set to a narrower width than the text beneath it, which broke phrases in odd places on a phone. It now matches.
