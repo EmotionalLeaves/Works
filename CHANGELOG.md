@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Email address no longer breaks in the phone footer
+
+On phones the footer's contact block now spans the full width, so the email address stays on one line instead of splitting mid-word.
+
 ## 2026-12-09: Clearer page titles in search results
 
 Browser tabs and Google results now say what each page is about, for example 'Knife sharpening prices in Lincoln, NE' and 'How knife sharpening works: drop-off, pickup or mail-in'.
