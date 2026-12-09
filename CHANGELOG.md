@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Sitemap dates
+
+The sitemap Google reads now includes the date each page was last updated, which helps it pick up changes sooner once the site is live.
+
 ## 2026-12-09: Ready for a texting number
 
 When a phone number is added to the site settings, a Text this order button appears in the order builder and sends the whole order as a text, and the number shows across the site. Nothing changes until a number is added.
