@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Buttons line up when they stack
+
+On a phone, pairs of buttons with different label lengths stacked into a ragged column. They now fill the width when they stack, and still sit side by side when they fit.
+
 ## 2026-12-09: Tidy the QR record and explain a confusing failure
 
 The QR manifest is a build-time file, so it no longer ships with the site. And the commonest build mistake — forgetting to regenerate the printable PDFs — now prints one line telling you what to run instead of sixteen broken links.

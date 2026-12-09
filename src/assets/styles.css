@@ -55,6 +55,9 @@ p { margin: 0 0 1rem; }
 
 /* ---------- buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+/* Once buttons stack on a phone, different label lengths leave a ragged left-aligned
+   column. Stacked buttons share the width instead. */
+@media (max-width: 480px) { .actions .btn { flex: 1 1 auto; text-align: center; } }
 .btn {
   display: inline-block;
   padding: 0.9rem 1.5rem;
