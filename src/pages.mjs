@@ -103,9 +103,14 @@ export const pages = [
     body: (s, h) => `
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
-      <h1>Knife sharpening in Lincoln.</h1>
-      <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Drop them off, have me pick them up on a weekend, or mail them in. From ${money(h.minPrice)} a knife, back in ${h.esc(s.turnaround)}.</p>
+    <div class="hero-copy">
+      <h1>Sharp enough for a real kitchen.</h1>
+      <p class="lead">I'm a cook in ${h.esc(s.city)}. I sharpen kitchen knives so they bite into a tomato on the first pass and hold that edge through a long shift. Drop them off, have me pick them up on a weekend, or mail them in.</p>
+      <dl class="hero-facts">
+        <div><dt>From</dt><dd>${money(h.minPrice)} <span>a knife</span></dd></div>
+        <div><dt>Back in</dt><dd>${h.esc(s.turnaround)}</dd></div>
+        <div><dt>Free redo</dt><dd>${s.retouchDays} <span>days</span></dd></div>
+      </dl>
       <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
     </div>
     <svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">

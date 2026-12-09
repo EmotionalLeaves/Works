@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A front page that sells, not just labels
+
+The home page now opens with "Sharp enough for a real kitchen" and the cook-who-sharpens angle, and the price, turnaround and free-redo guarantee sit right on the first screen instead of being hidden behind the slider.
+
 ## 2026-12-09: Owner checklist up to date
 
 The go-live checklist in OWNER-GUIDE.md now lists the promises added overnight (wrapping, honing and cut test, insured Priority Mail returns) and explains how to find order emails.
