@@ -269,7 +269,8 @@ export const pages = [
   </div>
 </section>
 <section class="band band-grey">
-  <div class="wrap narrow">
+  <div class="wrap two-col">
+    <div>
     <h2>Packing knives to mail</h2>
     <ul class="plain">
       <li>Fold a piece of cardboard over each edge and tape it shut, or use the knife's own sheath.</li>
@@ -279,10 +280,8 @@ export const pages = [
     </ul>
     <p>A loose blade can cut through a box. Wrapped knives arrive safely and so do the people handling them.</p>
     <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
-  </div>
-</section>
-<section class="band">
-  <div class="wrap narrow">
+    </div>
+    <div>
     <h2>What I do with each knife</h2>
     <ol class="steps">
       <li><strong>Tagged and checked.</strong> Each knife gets a tag with your name, and I note any damage before I start.</li>
@@ -290,6 +289,9 @@ export const pages = [
       <li><strong>Honed and tested.</strong> I remove the burr, then cut-test the edge.</li>
       <li><strong>Cleaned and wrapped.</strong> Ready for pickup or the box home.</li>
     </ol>
+    </div>
+  </div>
+  <div class="wrap">
     ${ctaRow(h)}
   </div>
 </section>`,

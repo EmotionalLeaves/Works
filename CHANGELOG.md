@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Shorter How it works page
+
+Packing instructions and what happens to each knife now sit side by side, so the How it works page is a third shorter on a computer.
+
 ## 2026-12-09: Owner guide
 
 Added OWNER-GUIDE.md to the repo: step-by-step instructions, all doable from a phone, for changing prices, adding photos, adding Square links, going live on soteraworksllc.com, and setting up email forwarding.
