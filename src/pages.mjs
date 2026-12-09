@@ -412,7 +412,7 @@ export const pages = [
           </div>
         </fieldset>
       </div>
-      <aside class="order-side" aria-label="Your order">
+      <aside class="order-side" id="order-summary" aria-label="Your order">
         <h2>Your order</h2>
         <div class="order-summary"><p class="order-empty">Add knives to see your total.</p></div>
         <div class="order-actions">
@@ -423,6 +423,7 @@ export const pages = [
         <p class="order-status small" role="status" aria-live="polite"></p>
       </aside>
     </div>
+    <div class="order-bar" hidden><span class="ob-text" aria-live="polite"></span><a class="btn btn-light" href="#order-summary">Review order</a></div>
     <noscript><p>The order builder needs JavaScript. Prices are on the <a href="${h.link('sharpening')}">prices page</a>; email ${h.esc(s.email)} to book.</p></noscript>
   </div>
 </section>

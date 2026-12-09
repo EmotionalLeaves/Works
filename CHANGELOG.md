@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Running total pinned to the bottom on phones
+
+On phones and tablets, once a knife is added, a slim bar at the bottom of the Book page shows the number of knives and the running total, with a Review order button that jumps to the summary. It hides itself when the summary is on screen.
+
 ## 2026-12-09: Clearer privacy note and a helpful missing-page screen
 
 The Privacy page now says plainly that the order builder keeps knife counts only on the customer's own device until they send the email. The page-not-found screen now offers Book, Prices and Home buttons instead of a dead end.

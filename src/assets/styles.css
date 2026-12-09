@@ -367,3 +367,9 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .price-tables .prices { max-width: none; }
 .ruler figcaption { max-width: 40rem; }
 .order-tip { font-size: 0.92rem; margin: 0.6rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--temper); color: #2f3439; }
+
+/* ---------- order builder: running total pinned to the bottom on small screens ---------- */
+.order-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem clamp(1.25rem, 4vw, 2.5rem) calc(0.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: var(--paper); }
+.order-bar[hidden] { display: none; }
+.ob-text { font: 400 1.15rem/1.2 var(--serif); }
+.order-bar .btn { padding: 0.7rem 1.1rem; }

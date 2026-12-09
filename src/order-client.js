@@ -170,6 +170,25 @@
   });
   root.querySelector('[data-act="clear"]').addEventListener('click', function () { counts = {}; render(); status.textContent = 'Order cleared.'; });
 
+  // Phones and tablets: a bar pinned to the bottom shows the running total while the summary is out of view.
+  var bar = document.querySelector('.order-bar');
+  var barText = bar.querySelector('.ob-text');
+  var side = root.querySelector('.order-side');
+  var sideVisible = false;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) { sideVisible = entries[0].isIntersecting; updateBar(); }, { threshold: 0.15 });
+    io.observe(side);
+  }
+  function updateBar() {
+    var t = totals();
+    var narrow = window.matchMedia('(max-width: 900px)').matches;
+    bar.hidden = !(narrow && t.knives > 0 && !sideVisible);
+    barText.textContent = t.knives + (t.knives === 1 ? ' knife' : ' knives') + ' \u00b7 ' + money(t.total);
+  }
+  window.addEventListener('resize', updateBar);
+  var baseRender = render;
+  render = function () { baseRender(); updateBar(); };
+
   root.classList.add('is-live');
   render();
 })();
