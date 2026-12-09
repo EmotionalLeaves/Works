@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: brass check marks on the what-every-knife-gets list
+
+The checklist on the home page now uses a small brass check mark instead of a round bullet, which suits a list of things done and ties to the brand.
+
 ## 2026-12-09: polish: smooth hover transitions on buttons and links
 
 Buttons and links now ease between states on hover instead of snapping, for a more finished feel. No layout change.
