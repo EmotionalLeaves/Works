@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Intake log sheet for the owner
+
+A new printable at /print/intake-log/: a landscape log with a row per order (date in, name, contact, how it came in, knives, notes, total, paid, back on) and a key with the current fees. Not linked for customers.
+
 ## 2026-12-09: Care cards to include with finished orders
 
 New printable: four 'Keep that edge' cards per sheet, with four quick care tips, a blank for the next sharpening date, and a QR code to the Book page. Tuck one in with every order to keep edges sharp longer and bring customers back.

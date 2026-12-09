@@ -93,4 +93,5 @@ Open these on the site, then print or save as PDF:
 - `/print/flyer/`: a Letter-size flyer with tear-off tabs, for bulletin boards
 - `/print/price-list/`: a one-page price list with a QR code to the Book page
 - `/print/care-card/`: four knife-care cards per sheet, to put in with finished orders
+- `/print/intake-log/`: a landscape log sheet for you, one row per order (who, how, what, price, paid, back on)
 - `/print/mail-in-sheet/`: the sheet mail-in customers put in the box

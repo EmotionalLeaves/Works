@@ -48,6 +48,7 @@ Not linked from the menu and hidden from search engines. Open them and print, or
 - `/print/flyer/`: a Letter-size flyer with tear-off tabs, for bulletin boards
 - `/print/price-list/`: a one-page price list with a QR code to the Book page
 - `/print/care-card/`: four knife-care cards per sheet, to put in with finished orders
+- `/print/intake-log/`: a landscape log sheet for you, one row per order (who, how, what, price, paid, back on)
 - `/print/mail-in-sheet/`: packing sheet customers put in the box (linked from the mail-in steps)
 - `/print/knife-tags/`: 8 intake tags per Letter sheet
 - `/print/review-cards/`: 10 business-card-size review cards with a QR code to `/review/`

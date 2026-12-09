@@ -957,6 +957,33 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     },
   },
 
+  {
+    slug: 'print/intake-log',
+    title: 'Intake log',
+    print: true,
+    hint: 'For you, not customers. One landscape sheet with a row per order: who, how it came in, what, the price, and when it went back. Keep one on a clipboard by the door.',
+    pageCss: `@page { size: letter landscape; margin: 0; }
+.sheet { width: 11in; height: 8.5in; padding: 0.5in 0.5in 0.45in; }
+.il-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 0.14in; }
+.il-head h2 { font: 300 22pt/1 'Spectral', Georgia, serif; margin: 0; }
+.il-head span { font-size: 9pt; color: #333; }
+.il table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5pt; }
+.il th { text-align: left; font-weight: 600; padding: 0 0.05in 0.05in; border-bottom: 1.2pt solid #000; vertical-align: bottom; }
+.il td { height: 0.4in; border-bottom: 0.6pt solid #999; border-right: 0.6pt solid #ddd; padding: 0 0.05in; }
+.il td:last-child { border-right: 0; }
+.il .key { margin-top: 0.12in; font-size: 8.5pt; color: #333; }`,
+    body: (s, h) => {
+      const cols = [['Date in', 0.7], ['Name', 1.5], ['Phone or email', 1.6], ['How', 0.75], ['Knives', 0.55], ['Notes: chips, tips, add-ons', 2.6], ['Total', 0.7], ['Paid', 0.5], ['Back on', 0.7]];
+      const head = cols.map(([c, w]) => `<th style="width:${w}in">${h.esc(c)}</th>`).join('');
+      const row = `<tr>${cols.map(() => '<td></td>').join('')}</tr>`;
+      return `<div class="sheet il">
+  <div class="il-head"><h2>Intake log</h2><span>${h.esc(s.name)} &nbsp; Sheet ____ of ____</span></div>
+  <table><thead><tr>${head}</tr></thead><tbody>${row.repeat(17)}</tbody></table>
+  <p class="key">How: D drop-off, P pickup ($${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+, Lincoln only), M mail-in ($${s.mailIn.returnShipping} return, ${s.mailIn.minimumKnives}+ knives). ${s.bundle.knives}+ knives: ${h.esc(s.bundle.discount)} off. Text before any chip or tip repair.</p>
+</div>`;
+    },
+  },
+
   // ---------------------------------------------------------------- 404
   {
     slug: '404',
