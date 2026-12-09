@@ -892,13 +892,16 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .back { padding: 0.32in 0.34in; display: grid; grid-template-columns: 1fr 0.8in; gap: 0.15in; align-items: center; }
 .back .serif { font-size: 17pt; line-height: 1; margin: 0 0 0.06in; }
 .back p { margin: 0; font-size: 8pt; line-height: 1.45; }
-.back .what { margin-bottom: 0.18in; }
+.back .what { margin-bottom: 0.05in; }
+/* The two things anyone wants off a card: what it costs and how long it takes. */
+.back .terms { margin-bottom: 0.16in; }
 .back img { width: 0.8in; height: 0.8in; }`,
     body: (s, h) => `<div class="card front"><img src="${h.root}assets/logo.svg" alt="${h.esc(s.name)}"></div>
 <div class="card back">
   <div>
     <p class="serif">${h.esc(s.name)}</p>
     <p class="what">Knife sharpening in ${h.esc(s.city)}, Nebraska</p>
+    <p class="terms">From $${h.minPrice} a knife, back in ${h.esc(s.turnaround)}</p>
     ${s.phone ? `<p>Text ${h.esc(s.phone)}</p>` : ''}
     <p>${h.esc(s.email)}</p>
     <p>${h.esc(h.host)}</p>

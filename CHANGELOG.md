@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the price and turnaround on the card
+
+The business card now says what it costs and how long it takes, instead of only who to contact.
+
 ## 2026-12-09: Put a scannable code on every tear-off tab
 
 The tabs people tear off the flyer now carry the booking QR code, not just a web address to type. Checked by decoding all eight from the printed sheet.
