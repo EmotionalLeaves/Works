@@ -101,7 +101,21 @@ export const pages = [
         description: 'Knife sharpening service in Lincoln, Nebraska.',
         areaServed: [{ '@type': 'City', name: 'Lincoln, Nebraska' }, { '@type': 'Country', name: 'United States' }],
         ...(s.instagram ? { sameAs: [`https://instagram.com/${s.instagram}`] } : {}),
-        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/` },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/`,
+          // The real prices, so a search engine can show them. Add-ons are priced
+          // "+$10" on top of a sharpening, so they aren't offers in their own right.
+          itemListElement: [
+            ...s.lengthBands.map((b) => ({
+              '@type': 'Offer', price: String(b.price), priceCurrency: 'USD',
+              itemOffered: { '@type': 'Service', name: `Knife sharpening, ${b.label.toLowerCase()}`, description: b.examples },
+            })),
+            ...s.otherServices.filter((o) => !String(o.price).trim().startsWith('+')).map((o) => ({
+              '@type': 'Offer', price: String(o.price).replace(/[^0-9.]/g, ''), priceCurrency: 'USD',
+              itemOffered: { '@type': 'Service', name: o.name, ...(o.detail ? { description: o.detail } : {}) },
+            })),
+          ],
+        },
         address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), ...(s.dropOffPostalCode ? { postalCode: s.dropOffPostalCode } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
         priceRange: `$${h.minPrice}–$${h.maxPrice}`,
         ...(s.email ? { email: s.email } : {}),

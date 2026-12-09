@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Let search engines read the prices
+
+The structured data claimed a price list and then gave an empty one. It now carries all five services with their real prices, straight from settings, so they can show up in search results.
+
 ## 2026-12-09: Make the accessibility claim true
 
 The accessibility page says the site keeps text readable at large sizes. It didn't — at 200% text every page scrolled sideways, some by 181 pixels. Four separate causes, all fixed, and the build now fails if it happens again.
