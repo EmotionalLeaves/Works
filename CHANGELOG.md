@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Owner guide
+
+Added OWNER-GUIDE.md to the repo: step-by-step instructions, all doable from a phone, for changing prices, adding photos, adding Square links, going live on soteraworksllc.com, and setting up email forwarding.
+
 ## 2026-12-09: Order builder points out savings
 
 When an order is one or two knives short of the 10% bundle, or a few knives short of free pickup, the order summary says so. It also reminds people to add their name and contact before sending.

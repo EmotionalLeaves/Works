@@ -1,0 +1,69 @@
+# Running the Sotera Works site from your phone
+
+Everything here works in a phone browser at github.com, signed in as EmotionalLeaves. Every change you save is checked automatically (the **Check site** run in the Actions tab); a green tick means it's fine.
+
+## Change a price, the turnaround, or contact details
+
+1. Open the repo, then `data/site.json`.
+2. Tap the pencil (Edit).
+3. Change the value between the quotes or the number, for example `"price": 14` to `"price": 15`.
+4. Tap **Commit changes**.
+
+Keep the quotes, commas and brackets exactly as they are. If the **Check site** run turns red, the file has a typo: open the run to see the line.
+
+Common fields:
+
+- `turnaround`: "2 to 4 days"
+- `email`, `phone` (leave `""` to hide)
+- `lengthBands`: the three blade-length prices
+- `otherServices`: serrated, shears, extras (an extra's price starts with `+`)
+- `pickup`: `fee`, `freeFromKnives`, `days`, `from`
+- `mailIn`: `returnShipping`, `minimumKnives`
+- `bundle`: `knives` and `discount`
+
+## Add photos of your work
+
+1. Take photos in daylight on a plain dark surface. Before and after of the same knife works best.
+2. In the repo, open `src/assets/work/` (create it with **Add file > Upload files** if it isn't there) and upload the photos. Use simple names like `chef-knife-1.jpg`.
+3. Edit `data/work.json` and list them:
+
+```json
+[
+  { "image": "chef-knife-1.jpg", "caption": "8 in chef's knife, chipped edge fixed and resharpened" }
+]
+```
+
+The **Recent work** page and its footer link appear automatically.
+
+## When you set up Square
+
+Paste the links into `data/site.json`:
+
+- `bookingUrl`: your Square booking page. **Book sharpening** buttons will go straight there.
+- `mailInUrl`: a Square payment link for mail-in orders.
+- `googleReviewUrl`: your Google review link. The QR code on the review cards starts working.
+
+## Going live on soteraworksllc.com
+
+Do these in order, once you're happy with the site.
+
+1. **Turn on hosting.** Repo > Settings > Pages > Source: **GitHub Actions**.
+2. **Publish.** Actions tab > **Deploy site** > **Run workflow**. A preview appears at emotionalleaves.github.io/Works/.
+3. **Point the domain.** Settings > Pages > Custom domain: `soteraworksllc.com` > Save. Then in Squarespace > Domains > soteraworksllc.com > DNS settings, remove Squarespace's default website records and add:
+   - four **A** records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - one **CNAME** record: `www` pointing to `emotionalleaves.github.io`
+4. When GitHub says the domain is ready, tick **Enforce HTTPS**.
+5. **Publish on every change from now on:** edit `.github/workflows/deploy.yml` and add `push: branches: [main]` under `on:`.
+
+## Email
+
+The site shows soteraworks@soteraworksllc.com. In Squarespace > Domains > soteraworksllc.com > Email, set up forwarding to your Gmail. If it says you can't add forwarding because of MX records, delete the default MX record first.
+
+## Printables
+
+Open these on the site, then print or save as PDF:
+
+- `/print/business-card/`: front and back, with print-shop bleed
+- `/print/knife-tags/`: 8 intake tags per sheet
+- `/print/review-cards/`: 10 review cards per sheet
+- `/print/mail-in-sheet/`: the sheet mail-in customers put in the box

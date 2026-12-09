@@ -1,5 +1,7 @@
 # Sotera Works website
 
+**Running the site from your phone:** see [OWNER-GUIDE.md](OWNER-GUIDE.md).
+
 The site for Sotera Works LLC, knife sharpening in Lincoln, Nebraska: [soteraworksllc.com](https://soteraworksllc.com).
 
 Plain HTML and CSS, built by a small Node script with no dependencies, hosted free on GitHub Pages. Every push to `main` rebuilds and publishes the site.
