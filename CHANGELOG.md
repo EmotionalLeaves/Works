@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The Book page tells you when you'll get them back
+
+Instead of a vague "2 to 4 days," the Book page now works out a real date from today: "usually sharp again by Monday, December 14," and notes that pickup and mail-in add travel time. It updates itself every day.
+
 ## 2026-12-09: A front page that sells, not just labels
 
 The home page now opens with "Sharp enough for a real kitchen" and the cook-who-sharpens angle, and the price, turnaround and free-redo guarantee sit right on the first screen instead of being hidden behind the slider.

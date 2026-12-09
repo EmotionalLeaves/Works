@@ -113,6 +113,8 @@ p { margin: 0 0 1rem; }
 @media (max-width: 420px) { .hero-facts { gap: 1.1rem 0; } .hero-facts > div { border-right: 0; padding-right: 0; flex: 0 0 100%; display: flex; justify-content: space-between; align-items: baseline; } .hero-facts dt { margin: 0; } }
 .page-head { background: var(--ink); color: var(--paper); padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .page-head .lead { color: #b9bec3; }
+.readyby { margin: 1.2rem 0 0; font-size: 1.02rem; line-height: 1.55; color: #c3c7cc; max-width: 46rem; border-left: 2px solid var(--temper); padding-left: 1rem; }
+.readyby time { color: var(--paper); font-weight: 500; font-style: normal; white-space: nowrap; }
 .page-head a { color: var(--paper); }
 .band { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .band-grey { background: var(--steel-soft); }

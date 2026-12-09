@@ -12,6 +12,23 @@
   });
 })();
 
+// "Ready by" estimate: turns the turnaround into a real date from today, so people know when to expect their knives.
+(function () {
+  var el = document.querySelector('time[data-readyby]');
+  if (!el) return;
+  var days = parseInt(el.getAttribute('data-readyby'), 10);
+  if (!days) return;
+  try {
+    var d = new Date();
+    d.setDate(d.getDate() + days);
+    // The shop works around weekday kitchen shifts, so a weekend finish rolls to the Monday.
+    if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+    else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    el.textContent = 'by ' + d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    el.setAttribute('datetime', d.toISOString().slice(0, 10));
+  } catch (e) {}
+})();
+
 // "Remind me in 3 months": builds a one-event calendar file on the phone; nothing is sent anywhere.
 (function () {
   if (!window.Blob || !window.URL) return;
