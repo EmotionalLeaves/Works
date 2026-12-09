@@ -115,6 +115,17 @@ export const pages = [
       <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
     </div>
     <svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hk-steel" x1="0" y1="0.1" x2="0" y2="1">
+          <stop offset="0" stop-color="#454b54"/>
+          <stop offset="0.45" stop-color="#2b2f36"/>
+          <stop offset="1" stop-color="#191b1f"/>
+        </linearGradient>
+        <linearGradient id="hk-wood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a2622"/>
+          <stop offset="1" stop-color="#17140f"/>
+        </linearGradient>
+      </defs>
       <path class="hk-handle" d="M16,52 Q2,70 16,88 L178,91 Q190,90 192,84 L192,54 Q190,48 178,47 Z"/>
       <circle class="hk-rivet" cx="62" cy="69" r="4.5"/><circle class="hk-rivet" cx="108" cy="69" r="4.5"/><circle class="hk-rivet" cx="154" cy="69" r="4.5"/>
       <path class="hk-blade" d="M206,44 L500,48 C568,52 616,64 640,84 C606,112 532,142 420,146 L214,146 Q206,146 206,138 Z"/>

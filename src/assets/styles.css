@@ -281,10 +281,10 @@ p { margin: 0 0 1rem; }
 .hero { overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
 .hero-knife { width: 118%; max-width: none; transform: rotate(-11deg) translateX(6%); overflow: visible; }
-.hk-handle { fill: #1c1c1c; stroke: #c9cdd1; stroke-width: 1.25; }
+.hk-handle { fill: url(#hk-wood); stroke: #b8bcc1; stroke-width: 1.1; }
 .hk-rivet { fill: #000; stroke: #c9cdd1; stroke-width: 1.25; }
-.hk-bolster { fill: #2a2a2a; stroke: #c9cdd1; stroke-width: 1.25; }
-.hk-blade { fill: #121212; stroke: #e6e8ea; stroke-width: 1.25; stroke-linejoin: round; }
+.hk-bolster { fill: #3a3f47; stroke: #c9cdd1; stroke-width: 1.1; }
+.hk-blade { fill: url(#hk-steel); stroke: #cfd3d8; stroke-width: 1.1; stroke-linejoin: round; }
 .hk-bevel { fill: none; stroke: #5d6267; stroke-width: 1; }
 .hk-glint { fill: none; stroke: var(--edge-bright); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 140; stroke-dashoffset: 9; animation: glint 1.8s 0.5s cubic-bezier(.4,.1,.3,1) forwards; opacity: 0; }
 @keyframes glint { 0% { stroke-dashoffset: 9; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }

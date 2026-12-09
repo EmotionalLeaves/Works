@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The hero knife looks like real steel now
+
+The chef's knife on the home page was a flat outline; it now has a polished-steel blade that catches light from the spine, a dark wood handle, and the brass honed edge running its length — a focal image with real weight.
+
 ## 2026-12-09: A stronger finish and a price-first costs intro
 
 The home page's closing section now restates the offer (from $10, back in 2 to 4 days, free redo) and adds a See prices button, and the price section leads with the numbers instead of telling people to measure first.
