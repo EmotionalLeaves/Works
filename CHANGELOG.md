@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Phone menu closes the expected ways
+
+The phone menu now closes with the Escape key or a tap anywhere outside it, and keyboard focus returns to the Menu button.
+
 ## 2026-12-09: Readable price ruler on phones
 
 Phones now get their own tighter drawing of the blade ruler, so the three prices and the inch marks are about twice as large and easy to read at a glance.

@@ -41,3 +41,12 @@
     btn.textContent = 'Reminder created';
   });
 })();
+
+// Phone menu: Escape or a tap outside closes it, and focus returns to the Menu button.
+(function () {
+  var menu = document.querySelector('.menu');
+  if (!menu) return;
+  var close = function () { if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); } };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+})();
