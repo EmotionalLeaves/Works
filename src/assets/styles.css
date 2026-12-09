@@ -340,7 +340,10 @@ a[href^="mailto:"], .prose a, .qa a { overflow-wrap: anywhere; }
 }
 
 /* ---------- typographic finish ---------- */
-h1, h2, h3, .lead-dark { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; }
+/* Headings only. Balancing a paragraph evens its line lengths, which pulls it in narrower
+   than the ordinary paragraph beneath it — three or four lines set to a measure the rest of
+   the column does not share, with phrases split to make the lengths match. */
 /* A single long word in a heading — "Accessibility" — is wider than a phone at
    200% text and has nowhere to break, which pushed the whole page sideways. */
 h1, h2, h3 { overflow-wrap: break-word; }

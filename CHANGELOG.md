@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Fix the line breaks in the opening paragraph
+
+The paragraph under each section heading was being set to a narrower width than the text beneath it, which broke phrases in odd places on a phone. It now matches.
+
 ## 2026-12-09: Redraw the knife on the price ruler
 
 The knife beside the ruler now has the proportions of a real chef's knife — the old one was too flat and its handle was a fifth of the right size. The slider handle still tracks the blade tip exactly, at every window size.
