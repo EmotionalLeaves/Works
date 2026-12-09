@@ -463,3 +463,6 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 .signature { font: 400 1.6rem/1 var(--serif); font-style: italic; color: var(--edge); margin: 1.4rem 0 0; }
 .prose .signature { margin-top: 1.8rem; }
 .prose .fine { color: #5f5e58; font-size: 0.92rem; margin-top: 0.6rem; }
+
+/* What happens after you send the order: reassurance at the moment people hesitate. */
+.order-next { margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.9rem; line-height: 1.5; color: #4a4942; }

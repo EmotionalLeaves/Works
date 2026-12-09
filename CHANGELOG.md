@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: What happens after you send an order
+
+The order box now explains the next step instead of just opening an email: a reply within a day with a time and final total, pay when the knives are ready, mail-in paid before shipping, nothing charged on the site. Removes the "did that do anything?" moment.
+
 ## 2026-12-09: Share image on the new look
 
 The link-preview image (shown when the site is shared on messages or social) was still plain black. It now matches the brand: warm charcoal, the logo, a brass edge-light, and the tagline. Regenerate it anytime with scripts/og.mjs.

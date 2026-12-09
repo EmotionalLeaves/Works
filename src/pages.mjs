@@ -463,6 +463,7 @@ ${h.work.length ? `
           ${s.phone ? `<a class="btn btn-ghost" data-act="text" href="#order">Text this order</a>` : ''}
           <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
         </div>
+        <p class="order-next">After you send, I'll reply within a day with a time and the final total. You pay when your knives are ready &mdash; mail-in is paid before you ship. Nothing is charged here.</p>
         ${s.bookingUrl ? `<p class="order-square" data-for="drop-off pickup"><a class="btn btn-ghost" href="${h.esc(s.bookingUrl)}">Pick a time on the booking page</a></p>` : ''}
         ${s.mailInUrl ? `<p class="order-square" data-for="mail-in"><a class="btn btn-ghost" href="${h.esc(s.mailInUrl)}">Pay for mail-in online</a></p>` : ''}
         <button class="link-btn" data-act="clear" type="button">Clear order</button>
