@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Home screen icons that survive being cropped
+
+Android crops app icons to its own shape, and ours had no version made for that — it would have cut the S and the knife off. There is one now, and all the icons use the site's charcoal instead of pure black.
+
 ## 2026-12-09: The installed-app colours match the site
 
 If someone adds the site to a phone home screen, it declared pure black — a colour the site never uses — while the page itself declared warm charcoal. They agree now, and come from one place.

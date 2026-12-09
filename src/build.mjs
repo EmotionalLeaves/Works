@@ -377,8 +377,11 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   background_color: BG_COLOR,
   theme_color: THEME_COLOR,
   icons: [
-    { src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' },
-    { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    // Android crops home-screen icons to its own shape. Without a maskable icon it
+    // crops the ordinary one, which cuts the S and the knife off the monogram.
+    { src: 'assets/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
 }, null, 2));
 console.log(`Built ${built} pages into ${path.basename(OUT)}/`);
