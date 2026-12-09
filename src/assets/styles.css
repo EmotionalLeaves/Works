@@ -185,7 +185,7 @@ p { margin: 0 0 1rem; }
 .r-num { font-family: var(--sans); font-weight: 400; text-anchor: middle; fill: var(--ink); }
 .ruler figcaption { max-width: 62rem; margin-top: 1rem; }
 .ruler label { display: block; font-weight: 500; font-size: 0.95rem; margin-bottom: 0.4rem; }
-.ruler input[type=range] { width: 100%; accent-color: var(--ink); height: 2.25rem; margin: 0; }
+.ruler input[type=range] { width: 100%; accent-color: var(--edge); height: 2.25rem; margin: 0; }
 .ruler output { display: block; margin-top: 0.5rem; }
 .ruler output strong { font: 300 1.9rem/1.2 var(--serif); display: block; }
 .ruler output span { color: #4a4f54; }

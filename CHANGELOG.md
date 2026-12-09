@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: brass slider on the price guide
+
+The blade-length slider's fill and handle are now brass to match the rest of the guide, instead of the default black.
+
 ## 2026-12-09: polish: visible keyboard focus on buttons
 
 The primary brass button had a brass focus ring, nearly invisible on itself. Buttons now get a white-and-dark double focus ring that stands out on any background, for keyboard users.
