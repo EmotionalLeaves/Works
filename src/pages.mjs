@@ -694,7 +694,7 @@ ${h.work.length ? `
     title: 'Accessibility',
     description: 'Accessibility statement for the Sotera Works website.',
     body: (s, h) => `
-<section class="page-head"><div class="wrap"><h1>Accessibility</h1></div></section>
+<section class="page-head"><div class="wrap"><h1>Accessibility</h1><p class="lead">How this site is built to be usable, and how to tell me if something gets in your way.</p></div></section>
 <section class="band">
   <div class="wrap narrow prose">
     <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It works with screen readers and keyboards, keeps text readable at large sizes, and doesn't rely on color alone.</p>
@@ -709,7 +709,7 @@ ${h.work.length ? `
     title: 'Terms of service',
     description: 'Terms of service for knife sharpening by Sotera Works LLC.',
     body: (s, h) => `
-<section class="page-head"><div class="wrap"><h1>Terms of service</h1></div></section>
+<section class="page-head"><div class="wrap"><h1>Terms of service</h1><p class="lead">The plain terms for leaving a knife with me to sharpen.</p></div></section>
 <section class="band">
   <div class="wrap narrow prose">
     <p>These terms apply to every knife or tool left with ${h.esc(s.legalName)} ("Sotera Works") for sharpening, whether it's dropped off, collected on a weekend pickup, or mailed in.</p>
@@ -741,7 +741,7 @@ ${h.work.length ? `
     title: 'Privacy',
     description: 'How Sotera Works LLC handles your personal information.',
     body: (s, h) => `
-<section class="page-head"><div class="wrap"><h1>Privacy</h1></div></section>
+<section class="page-head"><div class="wrap"><h1>Privacy</h1><p class="lead">What I collect to do the work, and nothing more.</p></div></section>
 <section class="band">
   <div class="wrap narrow prose">
     <h2>What we collect</h2>

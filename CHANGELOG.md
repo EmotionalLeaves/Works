@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: polish: subtitles on the terms, privacy and accessibility pages
+
+Those three pages had a bare title over an empty band; each now has a one-line subtitle, consistent with the rest of the site.
+
 ## 2026-12-09: polish: a subtitle on the Questions page
 
 The Questions page header was just the title over a bare band; it now has a one-line subtitle like every other page, and invites people to ask if their question isn't listed.

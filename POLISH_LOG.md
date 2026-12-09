@@ -13,3 +13,5 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 | 4 | Performance | CSS/JS minify via esbuild — DEFERRED: dependency install blocked; regex minify unsafe (data URLs). GitHub Pages gzips assets, LH perf already 99 | — | not done |
 | 5 | Color | range slider accent-color ink → brass (--edge) | color 9→9.5 | kept |
 | 6 | Accessibility | global prefers-reduced-motion reset (was piecemeal) | details 9→10 | kept |
+| 7 | Layout/Copy | FAQ page-head lead added (was title only, bare dark gap) | layout 9→9.5 | kept |
+| 8 | (verify) | mobile menu open state on new palette — clean, no change | — | no change |
