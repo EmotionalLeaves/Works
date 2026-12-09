@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the type on a scale
+
+The site had twenty-two different text sizes, nine of them within a hair of each other. They are now eleven steps on a proper scale. Nothing looks different side by side; the page just stops looking undecided.
+
 ## 2026-12-09: Redraw the knife on the ruler
 
 The knife on the price ruler was a rounded rectangle and a pale blob, which looked nothing like the knife in the header. It is now drawn the same way: tapered handle, bolster, a proper chef's profile with the tip high, and the copper edge.
