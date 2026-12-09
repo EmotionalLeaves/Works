@@ -183,6 +183,7 @@ ${page.head ? page.head(site, h) : ''}
     <a class="btn btn-light header-book" href="${h.bookHref}">Book sharpening</a>
   </div>
 </header>
+${site.notice ? `<div class="notice" role="status"><div class="wrap"><p>${esc(site.notice)}</p></div></div>` : ''}
 <main id="main">
 ${page.body(site, h)}
 </main>

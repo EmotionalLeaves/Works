@@ -404,3 +404,7 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 }
 .order-method b { font-weight: 500; white-space: nowrap; }
 .order-square { margin: 0.6rem 0 0; } .order-square .btn { width: 100%; text-align: center; }
+
+/* ---------- optional notice (away, holiday hours) under the menu bar ---------- */
+.notice { background: var(--steel-soft); border-bottom: 1px solid var(--line); }
+.notice p { margin: 0; padding: 0.75rem 0; font-size: 0.95rem; color: var(--ink); }

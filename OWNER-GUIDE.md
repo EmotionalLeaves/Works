@@ -29,6 +29,8 @@ Keep the quotes, commas and brackets exactly as they are. If the **Check site** 
 
 Common fields:
 
+- `notice`: a one-line message shown at the top of every page, for example `"Away Dec 24 to 28. Orders placed now will be ready Dec 31."` Set it back to `""` to remove it.
+
 - `turnaround`: "2 to 4 days"
 - `email`, `phone` (leave `""` to hide)
 - `lengthBands`: the three blade-length prices

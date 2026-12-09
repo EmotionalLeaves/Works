@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Away notice for holidays and days off
+
+A new notice setting shows a one-line message under the menu on every page, for example 'Away Dec 24 to 28. Orders placed now will be ready Dec 31.' Leave it empty and nothing shows. How to use it is in OWNER-GUIDE.md.
+
 ## 2026-12-09: Square links will live inside the order builder
 
 Book buttons now always open the order builder, so customers see prices and totals first. Once Square links are added to the settings, the builder offers a Pick a time button for drop-off and pickup and a Pay for mail-in online button for mail-in, instead of skipping the builder.
