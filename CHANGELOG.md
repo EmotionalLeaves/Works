@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A check for drawings that run off the edge
+
+Added a build check that opens the site at eighteen widths and fails if a knife or the ruler is cut off. The existing checks could not see this, which is how the tip-clipping bug survived.
+
 ## 2026-12-09: The knife's tip was cut off on common laptops
 
 Between about 1240 and 1330 pixels wide — which includes a 1280 laptop — the tip of the knife in the header ran off the right edge. Found while measuring whether a bigger knife would fit; the bigger knife didn't, and this did.

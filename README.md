@@ -78,7 +78,7 @@ Output goes to `dist/`. `OFFLINE=1 node src/build.mjs` builds `dist-offline/`, a
 
 To look at the built site: `node scripts/serve.mjs` then open http://localhost:8137. It gzips text files the way GitHub Pages does, so a Lighthouse run against it matches what visitors actually get. A plain static server doesn't compress, which costs a point on performance and reports a saving that doesn't exist in production.
 
-Checks: `node scripts/check.mjs dist` (links, titles, alt text, structured data) and `node scripts/check-settings.mjs`, which rebuilds with every price changed and fails if any old value is still typed into a page.
+Checks: `node scripts/check.mjs dist` (links, titles, alt text, structured data), `node scripts/check-settings.mjs`, which rebuilds with every price changed and fails if any old value is still typed into a page, and `node scripts/check-graphics.mjs`, which opens the built pages at eighteen widths and fails if a drawing runs off the side. That last one exists because the hero sets `overflow: hidden`, so a knife with its tip cut off still reports a clean scrollWidth — which hid a real bug between 1241 and 1330px.
 
 Printable PDFs: `npm ci && npx playwright install chromium` once, then `node scripts/pdfs.mjs dist` after building. GitHub does this on every run.
 

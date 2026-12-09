@@ -11,6 +11,7 @@ node scripts/pdfs.mjs dist-offline
 node scripts/check.mjs dist
 node scripts/check.mjs dist-offline
 node scripts/check-settings.mjs
+node scripts/check-graphics.mjs
 today=$(date +%Y-%m-%d)
 entry="## ${today}: ${title}"$'\n\n'"${body}"$'\n'
 if [ -f CHANGELOG.md ]; then
