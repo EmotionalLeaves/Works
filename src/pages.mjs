@@ -101,6 +101,14 @@ export const pages = [
       <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Drop them off, have me pick them up on a weekend, or mail them in. From ${money(h.minPrice)} a knife, back in ${h.esc(s.turnaround)}.</p>
       <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
     </div>
+    <svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
+      <path class="hk-handle" d="M16,52 Q2,70 16,88 L178,91 Q190,90 192,84 L192,54 Q190,48 178,47 Z"/>
+      <circle class="hk-rivet" cx="62" cy="69" r="4.5"/><circle class="hk-rivet" cx="108" cy="69" r="4.5"/><circle class="hk-rivet" cx="154" cy="69" r="4.5"/>
+      <path class="hk-blade" d="M206,44 L500,48 C568,52 616,64 640,84 C606,112 532,142 420,146 L214,146 Q206,146 206,138 Z"/>
+      <path class="hk-bolster" d="M192,44 H206 V112 Q200,104 192,100 Z"/>
+      <path class="hk-bevel" d="M214,128 L420,129 C522,126 594,108 634,87"/>
+      <path class="hk-glint" pathLength="100" d="M214,146 L420,146 C532,142 606,112 640,84"/>
+    </svg>
   </div>
 </section>
 

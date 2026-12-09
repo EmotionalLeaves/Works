@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A drawn chef's knife on the home page
+
+The top of the home page now has a fine-line drawing of a chef's knife in the same black, white and steel as the logo. A single glint of light runs along the edge when the page opens; it stays still for people who turn off motion on their phone.
+
 ## 2026-12-09: Written in your own voice, with a simpler home page
 
 The site now speaks in first person, as one cook running their own shop, instead of a faceless company. The home page is shorter: prices, the three ways to hand knives over side by side with their costs, and who sharpens them. The About page and Questions were rewritten to match, with new answers on out-of-state mail-in and where drop-off happens.
