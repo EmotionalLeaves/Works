@@ -361,3 +361,8 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .closer { background: var(--ink); color: var(--paper); padding: clamp(3.5rem, 8vw, 6rem) 0; border-bottom: 1px solid #1f1f1f; }
 .closer h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 0; }
 .closer .actions { margin-top: 1.5rem; }
+
+/* ---------- prices: the two tables side by side on wide screens ---------- */
+.price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 3.5rem; }
+.price-tables .prices { max-width: none; }
+.ruler figcaption { max-width: 40rem; }

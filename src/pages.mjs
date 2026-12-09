@@ -210,16 +210,22 @@ export const pages = [
 <section class="band">
   <div class="wrap">
     ${h.ruler('ruler-prices')}
-    <h2 class="gap">By blade length</h2>
+    <div class="price-tables">
+    <div>
+    <h2>By blade length</h2>
     <table class="prices">
       <thead><tr><th scope="col">Blade</th><th scope="col">For example</th><th scope="col" class="num">Price</th></tr></thead>
       <tbody>${bandRows(s, h)}</tbody>
     </table>
-    <h2 class="gap">Other work</h2>
+    </div>
+    <div>
+    <h2>Other work</h2>
     <table class="prices">
       <thead><tr><th scope="col">Service</th><th scope="col">Details</th><th scope="col" class="num">Price</th></tr></thead>
       <tbody>${otherRows(s, h)}</tbody>
     </table>
+    </div>
+    </div>
   </div>
 </section>
 <section class="band band-grey">

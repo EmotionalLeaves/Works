@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Price tables side by side
+
+On a computer screen the Prices page now shows blade-length prices and other work side by side, so every price is visible at once without scrolling.
+
 ## 2026-12-09: Common questions and a closing line on the home page
 
 The home page now answers the three questions people ask most (how often, Japanese knives, how long) before they have to look, and ends with a clear Ready when your knives are line and a Book button.
