@@ -80,6 +80,21 @@ const unitSplit = (value, h) => {
   return m ? `${h.esc(m[1])} <span>${h.esc(m[2])}</span>` : h.esc(value);
 };
 
+// The price list as schema.org Offers, used by both the home page's LocalBusiness
+// and the prices page, so the two can never disagree. Add-ons are priced on top of a
+// sharpening ("+$10"), not offered on their own, so they are left out.
+const offerList = (s) => [
+  ...s.lengthBands.map((b) => {
+    const name = `Knife sharpening, ${b.label.charAt(0).toLowerCase() + b.label.slice(1)}`;
+    return { '@type': 'Offer', name, price: b.price, priceCurrency: 'USD',
+      itemOffered: { '@type': 'Service', name, description: b.examples } };
+  }),
+  ...s.otherServices.filter((o) => !String(o.price).trim().startsWith('+')).map((o) => ({
+    '@type': 'Offer', name: o.name, price: Number(String(o.price).replace(/[^0-9.]/g, '')), priceCurrency: 'USD',
+    itemOffered: { '@type': 'Service', name: o.name, ...(o.detail ? { description: o.detail } : {}) },
+  })),
+];
+
 const PRINT_ORDER = ['business-card', 'flyer', 'price-list', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
 
 export const pages = [
@@ -101,21 +116,7 @@ export const pages = [
         description: 'Knife sharpening service in Lincoln, Nebraska.',
         areaServed: [{ '@type': 'City', name: 'Lincoln, Nebraska' }, { '@type': 'Country', name: 'United States' }],
         ...(s.instagram ? { sameAs: [`https://instagram.com/${s.instagram}`] } : {}),
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/`,
-          // The real prices, so a search engine can show them. Add-ons are priced
-          // "+$10" on top of a sharpening, so they aren't offers in their own right.
-          itemListElement: [
-            ...s.lengthBands.map((b) => ({
-              '@type': 'Offer', price: String(b.price), priceCurrency: 'USD',
-              itemOffered: { '@type': 'Service', name: `Knife sharpening, ${b.label.toLowerCase()}`, description: b.examples },
-            })),
-            ...s.otherServices.filter((o) => !String(o.price).trim().startsWith('+')).map((o) => ({
-              '@type': 'Offer', price: String(o.price).replace(/[^0-9.]/g, ''), priceCurrency: 'USD',
-              itemOffered: { '@type': 'Service', name: o.name, ...(o.detail ? { description: o.detail } : {}) },
-            })),
-          ],
-        },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/`, itemListElement: offerList(s) },
         address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), ...(s.dropOffPostalCode ? { postalCode: s.dropOffPostalCode } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
         priceRange: `$${h.minPrice}–$${h.maxPrice}`,
         ...(s.email ? { email: s.email } : {}),
@@ -263,10 +264,7 @@ ${h.work.length ? `
       '@context': 'https://schema.org',
       '@type': 'OfferCatalog',
       name: 'Knife sharpening prices',
-      itemListElement: [
-        ...s.lengthBands.map((b) => ({ '@type': 'Offer', name: `Knife sharpening, ${b.label.charAt(0).toLowerCase() + b.label.slice(1)}`, price: b.price, priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: `Knife sharpening, ${b.label.charAt(0).toLowerCase() + b.label.slice(1)}`, description: b.examples } })),
-        ...s.otherServices.filter((o) => !o.price.trim().startsWith('+')).map((o) => ({ '@type': 'Offer', name: o.name, price: Number(o.price.replace(/[^0-9.]/g, '')), priceCurrency: 'USD', itemOffered: { '@type': 'Service', name: o.name } })),
-      ],
+      itemListElement: offerList(s),
     })}</script>`,
     description: (s) => `Knife sharpening prices in Lincoln, NE: ${money(Math.min(...s.lengthBands.map((b) => b.price)))} to ${money(Math.max(...s.lengthBands.map((b) => b.price)))} a knife by blade length, plus serrated knives, shears and small repairs.`,
     ruler: true,

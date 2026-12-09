@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: One price list behind both catalogs
+
+The structured price data was built twice by two near-identical pieces of code. It is built once now, so the home page and the prices page cannot disagree.
+
 ## 2026-12-09: Let search engines read the prices
 
 The structured data claimed a price list and then gave an empty one. It now carries all five services with their real prices, straight from settings, so they can show up in search results.
