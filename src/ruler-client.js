@@ -37,6 +37,25 @@
       } catch (err) { /* storage unavailable: the Book page still opens */ }
     });
     input.addEventListener('input', update);
+    // Touch or drag anywhere on the drawing to set the length directly.
+    svgs.forEach(function (svg) {
+      var dragging = false;
+      var setFrom = function (e) {
+        var box = svg.getBoundingClientRect();
+        var vbW = svg.viewBox.baseVal.width;
+        var X0 = Number(svg.getAttribute('data-x0')), PX = Number(svg.getAttribute('data-px'));
+        var units = (e.clientX - box.left) / box.width * vbW;
+        var len = Math.round(((units - X0) / PX) * 2) / 2;
+        len = Math.max(Number(input.min), Math.min(Number(input.max), len));
+        if (String(len) !== input.value) { input.value = len; update(); }
+      };
+      svg.style.touchAction = 'pan-y';
+      svg.style.cursor = 'ew-resize';
+      svg.addEventListener('pointerdown', function (e) { dragging = true; svg.setPointerCapture(e.pointerId); setFrom(e); });
+      svg.addEventListener('pointermove', function (e) { if (dragging) setFrom(e); });
+      svg.addEventListener('pointerup', function () { dragging = false; });
+      svg.addEventListener('pointercancel', function () { dragging = false; });
+    });
     fig.classList.add('is-live');
     update();
   });

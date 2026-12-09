@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tap or drag the ruler itself
+
+The blade ruler can now be set by tapping or dragging on the drawing, not just the slider: touch the inch mark where the knife's tip reaches and the price updates. Scrolling the page past it still works normally.
+
 ## 2026-12-09: Slider lines up with the ruler
 
 On a computer, the blade-length slider now sits directly under the drawn ruler, so the handle lines up with the inch mark it's set to. The price and the Add to my order button sit on one line beneath it.
