@@ -78,7 +78,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- header ---------- */
 .site-header { background: var(--ink); color: var(--paper); position: relative; z-index: 5; }
-.header-row { display: flex; align-items: center; gap: 1.75rem; min-height: 4.5rem; }
+.header-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.75rem; min-height: 4.5rem; }
 .brand img { height: 38px; width: auto; }
 .brand { margin-right: auto; }
 .site-header nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.9rem; }
@@ -90,6 +90,9 @@ p { margin: 0 0 1rem; }
 .menu { display: none; order: 3; }
 .menu summary { cursor: pointer; list-style: none; padding: 0.6rem 0.2rem; font-weight: 500; }
 .menu summary::-webkit-details-marker { display: none; }
+/* A closed details still lays its contents out in Chrome, so the five nav links
+   sat in a row off the right of the page and inflated its width at large text. */
+.menu:not([open]) nav { display: none; }
 .menu[open] nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--ink); border-top: 1px solid #333; padding: 0.5rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem; }
 .menu[open] ul { flex-direction: column; gap: 0; }
 .menu[open] li a { display: block; padding: 0.85rem 0; font: 300 1.375rem/1.2 var(--serif); color: var(--paper); border-bottom: 1px solid #1f1f1f; }
@@ -118,7 +121,7 @@ p { margin: 0 0 1rem; }
 .page-head { background: var(--ink); color: var(--paper); padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .page-head .lead { color: #cbc5b9; }
 .readyby { margin: 1.2rem 0 0; font-size: 1rem; line-height: 1.55; color: #cfc9bd; max-width: 46rem; border-left: 2px solid var(--edge-bright); padding-left: 1rem; }
-.readyby time { color: var(--paper); font-weight: 500; font-style: normal; white-space: nowrap; }
+.readyby time { color: var(--paper); font-weight: 500; font-style: normal; }
 .page-head a { color: var(--paper); }
 .band { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .band-grey { background: var(--steel-soft); }
@@ -316,6 +319,9 @@ p { margin: 0 0 1rem; }
 }
 .map-link { font: 400 0.875rem/1 var(--sans); margin-left: 0.5rem; white-space: nowrap; }
 .contact-line { overflow-wrap: anywhere; }
+/* Email addresses have no spaces to break at, so at large text sizes they are what
+   pushes a page sideways. Let them break anywhere they appear. */
+a[href^="mailto:"], .prose a, .qa a { overflow-wrap: anywhere; }
 .contact-line .copy-btn, .contact-line .map-link { display: block; width: max-content; margin: 0.6rem 0 0; }
 .r-add { margin-top: 1.1rem; }
 .ruler:not(.is-live) .r-add { display: none; }
@@ -335,6 +341,9 @@ p { margin: 0 0 1rem; }
 
 /* ---------- typographic finish ---------- */
 h1, h2, h3, .lead-dark { text-wrap: balance; }
+/* A single long word in a heading — "Accessibility" — is wider than a phone at
+   200% text and has nowhere to break, which pushed the whole page sideways. */
+h1, h2, h3 { overflow-wrap: break-word; }
 p, li { text-wrap: pretty; }
 
 /* ---------- questions as an accordion ---------- */
@@ -429,8 +438,10 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* ---------- order: the three ways as full-width rows on phones ---------- */
 @media (max-width: 480px) {
   .order-method { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-  .order-method span { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.8rem 1rem; }
-  .order-method small { margin: 0; text-align: right; }
+  .order-method span { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.3rem 1rem; padding: 0.8rem 1rem; }
+  /* min-width:0 lets the detail shrink, and wrap puts it on its own line rather
+     than pushing the page sideways when someone enlarges text. */
+  .order-method small { margin: 0; text-align: right; flex: 0 1 auto; min-width: 0; }
 }
 /* Below about 380px the side-by-side row squeezes the longest detail into four
    ragged lines, so the detail drops under the label and reads left to right. */
@@ -540,6 +551,7 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 .owner-note h2 { font: 600 1rem/1.3 var(--sans); margin: 0 0 0.5rem; }
 .owner-note ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
 .owner-note li { margin-bottom: 0.4rem; line-height: 1.5; }
+.owner-note b { overflow-wrap: anywhere; }
 .owner-note .fine { margin: 0; }
 
 /* The ruler's knife, drawn like the hero knife so the two read as one object. */

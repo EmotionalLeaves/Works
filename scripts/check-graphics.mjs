@@ -1,4 +1,5 @@
-// Fails (exit 1) if a drawing runs off the side of the window at any common width.
+// Fails (exit 1) if a drawing runs off the side of the window at any common width,
+// or if any page pushes sideways when text is enlarged to 150% or 200%.
 // The usual overflow test can't catch this: the hero sets overflow:hidden, so a
 // knife with its tip cut off still reports a clean scrollWidth. Found exactly that
 // bug between 1241 and 1330px, where a media query stopped about 90px too early.
@@ -35,10 +36,30 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// Text at 200% must not push a page sideways (WCAG 1.4.4). The accessibility page
+// claims AA, and before this check every page overflowed at 200% — the closed menu
+// laid its links out in a row off-screen, long email addresses had nowhere to break,
+// and "Accessibility" is one word wider than a phone at that size.
+const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'faq/index.html',
+  'contact/index.html', 'business/index.html', 'care/index.html', 'how-it-works/index.html',
+  'about/index.html', 'terms/index.html', 'privacy/index.html', 'accessibility/index.html', 'print/index.html'];
+for (const root of ['24px', '32px']) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.addInitScript(`document.addEventListener('DOMContentLoaded',()=>{document.documentElement.style.fontSize='${root}';});`);
+  const page = await ctx.newPage();
+  for (const p of TEXT_PAGES) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    await page.waitForTimeout(150);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (over > 1) problems.push(`${p} with text at ${root}: the page is ${over}px wider than the screen`);
+  }
+  await ctx.close();
+}
+
 await browser.close();
 
 if (problems.length) {
-  console.error(`${problems.length} clipped drawing(s):\n  - ${problems.join('\n  - ')}`);
+  console.error(`${problems.length} layout problem(s):\n  - ${problems.join('\n  - ')}`);
   process.exit(1);
 }
-console.log(`OK: no drawing is clipped at any of ${WIDTHS.length} widths from ${WIDTHS[0]} to ${WIDTHS[WIDTHS.length - 1]}`);
+console.log(`OK: nothing is clipped at any of ${WIDTHS.length} widths from ${WIDTHS[0]} to ${WIDTHS[WIDTHS.length - 1]}, and every page still reflows with text at 150% and 200%`);

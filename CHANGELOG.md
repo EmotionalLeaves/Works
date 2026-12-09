@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the accessibility claim true
+
+The accessibility page says the site keeps text readable at large sizes. It didn't — at 200% text every page scrolled sideways, some by 181 pixels. Four separate causes, all fixed, and the build now fails if it happens again.
+
 ## 2026-12-09: Test the parts that can give wrong answers
 
 Nothing was automatically checking the order builder, so it could have started producing wrong totals and every build would still have passed. There is now a test that drives the ruler and the builder in a real browser on every push, and the drawing check runs there too.
