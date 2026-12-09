@@ -3,12 +3,15 @@
 @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/spectral-400.woff2) format('woff2'); }
 @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/hanken-grotesk.woff2) format('woff2-variations'); }
 :root {
-  --ink: #000;
-  --paper: #fff;
-  --steel: #8a9096;
-  --steel-soft: #f4f5f6;
-  --line: #dfe2e5;
+  --ink: #16171b;
+  --paper: #faf8f4;
+  --steel: #85837d;
+  --steel-soft: #f1efe9;
+  --line: #e2ddd3;
   --temper: #27467f;
+  --edge: #9c6a12;          /* brass edge-light, for buttons/accents on light */
+  --edge-ink: #7e560f;      /* darker brass that meets contrast for link-sized text */
+  --edge-bright: #e7b45c;   /* the glint of a sharp edge, for dark panels */
   --serif: 'Spectral', Georgia, serif;
   --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --wrap: 72rem;
@@ -26,9 +29,9 @@ body {
   font-stretch: 100%;
 }
 img, svg { display: block; max-width: 100%; height: auto; }
-a { color: var(--temper); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a { color: var(--edge-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--temper); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; }
 
 .skip { position: absolute; left: -999px; top: 0; background: var(--paper); color: var(--ink); padding: 0.75rem 1rem; z-index: 10; }
 .skip:focus { left: 1rem; }
@@ -58,12 +61,12 @@ p { margin: 0 0 1rem; }
   font: 500 0.95rem/1 var(--sans);
   letter-spacing: 0.02em;
   text-decoration: none;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--edge);
   border-radius: 2px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--edge);
+  color: #fff;
 }
-.btn:hover { background: var(--temper); border-color: var(--temper); }
+.btn:hover { background: #7e560f; border-color: #7e560f; color: #fff; }
 .btn-ghost { background: transparent; color: var(--ink); }
 .btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .btn-light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
@@ -103,17 +106,17 @@ p { margin: 0 0 1rem; }
 /* ---------- sections ---------- */
 .hero { background: var(--ink); color: var(--paper); padding: clamp(4rem, 10vw, 8.5rem) 0 clamp(4.5rem, 11vw, 9rem); }
 .hero h1 { font-size: clamp(2.7rem, 6vw, 4.9rem); line-height: 1.03; letter-spacing: -0.02em; max-width: 13ch; }
-.hero .lead { color: #b9bec3; }
-.hero-facts { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 3vw, 2.25rem); margin: 2rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid #333; }
-.hero-facts > div { padding-right: clamp(1.25rem, 3vw, 2.25rem); border-right: 1px solid #333; }
+.hero .lead { color: #cbc5b9; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 0 clamp(1.25rem, 3vw, 2.25rem); margin: 2rem 0 0; padding: 1.4rem 0 0; border-top: 1px solid #3a3a3e; }
+.hero-facts > div { padding-right: clamp(1.25rem, 3vw, 2.25rem); border-right: 1px solid #3a3a3e; }
 .hero-facts > div:last-child { border-right: 0; padding-right: 0; }
-.hero-facts dt { font-size: 0.82rem; letter-spacing: 0.01em; color: var(--steel); margin-bottom: 0.3rem; }
+.hero-facts dt { font-size: 0.82rem; letter-spacing: 0.01em; color: #b8b2a6; margin-bottom: 0.3rem; }
 .hero-facts dd { margin: 0; font: 400 clamp(1.3rem, 2.2vw, 1.7rem)/1 'Spectral', Georgia, serif; color: var(--paper); }
-.hero-facts dd span { font-size: 0.72em; color: #b9bec3; white-space: nowrap; }
+.hero-facts dd span { font-size: 0.72em; color: #cbc5b9; white-space: nowrap; }
 @media (max-width: 420px) { .hero-facts { gap: 1.1rem 0; } .hero-facts > div { border-right: 0; padding-right: 0; flex: 0 0 100%; display: flex; justify-content: space-between; align-items: baseline; } .hero-facts dt { margin: 0; } }
 .page-head { background: var(--ink); color: var(--paper); padding: clamp(3rem, 7vw, 5.5rem) 0; }
-.page-head .lead { color: #b9bec3; }
-.readyby { margin: 1.2rem 0 0; font-size: 1.02rem; line-height: 1.55; color: #c3c7cc; max-width: 46rem; border-left: 2px solid var(--temper); padding-left: 1rem; }
+.page-head .lead { color: #cbc5b9; }
+.readyby { margin: 1.2rem 0 0; font-size: 1.02rem; line-height: 1.55; color: #cfc9bd; max-width: 46rem; border-left: 2px solid var(--edge-bright); padding-left: 1rem; }
 .readyby time { color: var(--paper); font-weight: 500; font-style: normal; white-space: nowrap; }
 .page-head a { color: var(--paper); }
 .band { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
@@ -175,7 +178,7 @@ p { margin: 0 0 1rem; }
 .r-blade { fill: #eceef0; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
 .r-handle rect { fill: #c3c7cb; stroke: var(--ink); stroke-width: 1.25; }
 .r-handle circle { fill: #fff; stroke: var(--ink); stroke-width: 1.25; }
-.r-tip { stroke: var(--temper); stroke-width: 1.25; stroke-dasharray: 3 5; }
+.r-tip { stroke: var(--edge); stroke-width: 1.25; stroke-dasharray: 3 5; }
 .r-body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
 .r-ticks line { stroke: var(--ink); stroke-width: 1; }
 .r-num { font-family: var(--sans); font-weight: 400; text-anchor: middle; fill: var(--ink); }
@@ -234,7 +237,7 @@ p { margin: 0 0 1rem; }
 .order-method span { display: block; border: 1px solid var(--line); padding: 0.85rem 1rem; font-weight: 500; line-height: 1.3; min-height: 100%; }
 .order-method small { display: block; font-weight: 400; font-size: 0.85rem; color: #61666b; margin-top: 0.2rem; }
 .order-method input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.order-method input:focus-visible + span { outline: 3px solid var(--temper); outline-offset: 2px; }
+.order-method input:focus-visible + span { outline: 3px solid var(--edge); outline-offset: 2px; }
 .order-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: center; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
 .order-row:first-child { border-top: 1px solid var(--ink); }
 .order-row.is-addon .order-name { font-weight: 400; }
@@ -261,7 +264,7 @@ p { margin: 0 0 1rem; }
 .order-actions { display: grid; gap: 0.6rem; margin-top: 1.4rem; }
 .order-actions .btn { text-align: center; cursor: pointer; }
 .order-actions .btn[aria-disabled] { background: var(--steel-soft); border-color: var(--line); color: #4f555a; cursor: default; }
-.link-btn { background: none; border: 0; padding: 0.6rem 0 0; color: var(--temper); text-decoration: underline; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.link-btn { background: none; border: 0; padding: 0.6rem 0 0; color: var(--edge-ink); text-decoration: underline; font: inherit; font-size: 0.9rem; cursor: pointer; }
 .order-status { min-height: 1.2em; margin: 0.6rem 0 0; }
 
 /* ---------- home: the three ways, and the split "who" section ---------- */
@@ -283,7 +286,7 @@ p { margin: 0 0 1rem; }
 .hk-bolster { fill: #2a2a2a; stroke: #c9cdd1; stroke-width: 1.25; }
 .hk-blade { fill: #121212; stroke: #e6e8ea; stroke-width: 1.25; stroke-linejoin: round; }
 .hk-bevel { fill: none; stroke: #5d6267; stroke-width: 1; }
-.hk-glint { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 140; stroke-dashoffset: 9; animation: glint 1.8s 0.5s cubic-bezier(.4,.1,.3,1) forwards; opacity: 0; }
+.hk-glint { fill: none; stroke: var(--edge-bright); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 140; stroke-dashoffset: 9; animation: glint 1.8s 0.5s cubic-bezier(.4,.1,.3,1) forwards; opacity: 0; }
 @keyframes glint { 0% { stroke-dashoffset: 9; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
@@ -341,7 +344,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .edge-fig { margin: 1.25rem 0 1.5rem; }
 .edge-fig svg { width: 100%; max-width: 40rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; }
 .ef-blade path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
-.ef-roll { fill: none; stroke: var(--temper); stroke-width: 2.5; stroke-linecap: round; }
+.ef-roll { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; }
 .ef-angle { stroke: var(--steel); stroke-width: 1; stroke-dasharray: 3 4; }
 .ef-arc { fill: none; stroke: var(--steel); stroke-width: 1; }
 .ef-t { font: 400 14px var(--sans); fill: #61666b; }
@@ -375,7 +378,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .price-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 3.5rem; }
 .price-tables .prices { max-width: none; }
 .ruler figcaption { max-width: 40rem; }
-.order-tip { font-size: 0.92rem; margin: 0.6rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--temper); color: #2f3439; }
+.order-tip { font-size: 0.92rem; margin: 0.6rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--edge); color: #2f3439; }
 
 /* ---------- order builder: running total pinned to the bottom on small screens ---------- */
 .order-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem clamp(1.25rem, 4vw, 2.5rem) calc(0.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: var(--paper); }
@@ -452,3 +455,11 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* Footer: two by two on tablets, one row of four on wide screens, so no column is left on its own */
 @media (min-width: 600px) and (max-width: 979px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 2.5rem; } }
 @media (min-width: 980px) { .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* The honed edge, catching warm light: a permanent brass edge-light on the hero knife. */
+.hk-edge { fill: none; stroke: var(--edge-bright); stroke-width: 2; opacity: 0.5; stroke-linecap: round; }
+
+/* Signed by the maker: a name in the maker's hand, in the display serif. */
+.signature { font: 400 1.6rem/1 var(--serif); font-style: italic; color: var(--edge); margin: 1.4rem 0 0; }
+.prose .signature { margin-top: 1.8rem; }
+.prose .fine { color: #5f5e58; font-size: 0.92rem; margin-top: 0.6rem; }

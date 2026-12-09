@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A bolder identity, and the maker's name on it
+
+The site moves off plain black-and-white to a warm charcoal and paper with a brass 'edge-light' accent — the colour of a sharpened edge catching the light. The chef's knife on the home page now has a glowing brass edge, the primary buttons are brass, and the About and home pages are signed by J. Ledbetter instead of an anonymous 'cook.'
+
 ## 2026-12-09: The Book page tells you when you'll get them back
 
 Instead of a vague "2 to 4 days," the Book page now works out a real date from today: "usually sharp again by Monday, December 14," and notes that pickup and mail-in add travel time. It updates itself every day.

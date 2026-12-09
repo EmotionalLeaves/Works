@@ -111,7 +111,7 @@ export const pages = [
         <div><dt>Back in</dt><dd>${h.esc(s.turnaround)}</dd></div>
         <div><dt>Free redo</dt><dd>${s.retouchDays} <span>days</span></dd></div>
       </dl>
-      <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
+      <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
     </div>
     <svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
       <path class="hk-handle" d="M16,52 Q2,70 16,88 L178,91 Q190,90 192,84 L192,54 Q190,48 178,47 Z"/>
@@ -119,6 +119,7 @@ export const pages = [
       <path class="hk-blade" d="M206,44 L500,48 C568,52 616,64 640,84 C606,112 532,142 420,146 L214,146 Q206,146 206,138 Z"/>
       <path class="hk-bolster" d="M192,44 H206 V112 Q200,104 192,100 Z"/>
       <path class="hk-bevel" d="M214,128 L420,129 C522,126 594,108 634,87"/>
+      <path class="hk-edge" d="M214,146 L420,146 C532,142 606,112 640,84"/>
       <path class="hk-glint" pathLength="100" d="M214,146 L420,146 C532,142 606,112 640,84"/>
     </svg>
   </div>
@@ -163,6 +164,7 @@ export const pages = [
       <h2>A cook sharpens your knives</h2>
       <p class="lead-dark">I cook for a living, so I know the difference between an edge that looks sharp and one that stays sharp through a long shift.</p>
       <p>Every knife that comes in goes through my hands. I check it before I start, and if it needs anything you didn't ask for, I text you first. <a href="${h.link('about')}">More about me</a>.</p>
+      <p class="signature">J. Ledbetter</p>
     </div>
     <div>
       <h3>What every knife gets</h3>
@@ -204,7 +206,7 @@ ${h.work.length ? `
 <section class="closer">
   <div class="wrap">
     <h2>Ready when your knives are.</h2>
-    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a></p>
+    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a></p>
   </div>
 </section>`,
 
@@ -335,11 +337,12 @@ ${h.work.length ? `
 </section>
 <section class="band">
   <div class="wrap narrow prose">
-    <p class="lead-dark">I'm the person behind Sotera Works: a cook in Lincoln who sharpens knives.</p>
+    <p class="lead-dark">I'm J. Ledbetter, the cook behind Sotera Works, here in Lincoln.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
     <p>Right now I do one thing, sharpening, and I take my time over it. Every knife is checked before I start, and if it needs more than you asked for, I text you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
     <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend if you're in Lincoln, or mail them in from anywhere in the US.</p>
-    <p>${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
+    <p class="signature">J. Ledbetter</p>
+    <p class="fine">${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
     ${ctaRow(h)}
   </div>
 </section>`,
@@ -467,7 +470,7 @@ ${h.work.length ? `
         <p class="remind order-remind" hidden data-after-send><button class="link-btn" type="button" data-remind="90">Remind me to sharpen again in 3 months</button></p>
       </aside>
     </div>
-    <div class="order-bar" hidden><span class="ob-text" aria-live="polite"></span><a class="btn btn-light" href="#order-summary">Review order</a></div>
+    <div class="order-bar" hidden><span class="ob-text" aria-live="polite"></span><a class="btn" href="#order-summary">Review order</a></div>
     <noscript><p>The order builder needs JavaScript. Prices are on the <a href="${h.link('sharpening')}">prices page</a>; email ${h.esc(s.email)} to book.</p></noscript>
   </div>
 </section>
@@ -1032,7 +1035,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <div class="wrap">
     <h1>That page doesn't exist.</h1>
     <p class="lead">The link may be old or mistyped. Here's where most people are headed:</p>
-    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">Prices</a> <a class="btn btn-ghost-light" href="${h.link('')}">Home</a></p>
+    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">Prices</a> <a class="btn btn-ghost-light" href="${h.link('')}">Home</a></p>
   </div>
 </section>`,
   },
