@@ -412,3 +412,12 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* ---------- tablet and small laptop fixes ---------- */
 @media (min-width: 901px) and (max-width: 1240px) { .hero-knife { width: 100%; transform: rotate(-11deg); } }
 .price-tables { grid-template-columns: repeat(auto-fit, minmax(min(100%, 31rem), 1fr)); }
+
+/* Hand-over choice: a real radio mark, so the chosen way reads at a glance */
+.order-method b { display: inline-flex; align-items: center; gap: 0.6rem; }
+.order-method b::before { content: ""; flex: none; width: 1rem; height: 1rem; border-radius: 50%; border: 1.5px solid #8a8f94; background: #fff; box-sizing: border-box; transition: border-width 0.12s ease; }
+.order-method input:checked + span b::before { border: 5px solid var(--ink); }
+.order-method input:checked + span { background: #fff; }
+@media (prefers-reduced-motion: reduce) { .order-method b::before { transition: none; } }
+@media (forced-colors: active) { .order-method b::before { border-color: CanvasText; } .order-method input:checked + span b::before { background: CanvasText; } }
+@media (min-width: 481px) { .order-method small { padding-left: 1.6rem; } }

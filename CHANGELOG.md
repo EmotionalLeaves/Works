@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Clearer hand-over choice
+
+On the Book page, drop off, weekend pickup and mail in now show a radio mark, so the chosen way is obvious at a glance on any screen.
+
 ## 2026-12-09: Lighter logo files
 
 The vector logo files are less than half their old size (54 KB to 24 KB) with no visible change, so printables and the brand files load faster.
