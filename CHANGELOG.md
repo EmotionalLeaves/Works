@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Weekend pickup is Lincoln only
+
+Every mention of weekend pickup (home page, How it works, Book, Questions and Terms) now says it's for Lincoln addresses only for now. Mail-in still works from anywhere in the US.
+
 ## 2026-12-09: Valid HTML on every page
 
 Every page now passes a strict HTML validator (form fields typed correctly, address autofill that phones understand, distinct names for the two menus so screen readers can tell them apart). GitHub now runs the validator on every change too.

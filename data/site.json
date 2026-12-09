@@ -66,7 +66,8 @@
     "fee": 15,
     "freeFromKnives": 10,
     "days": "weekends",
-    "from": "your mailbox, your building's mail room, or you in person"
+    "from": "your mailbox, your building's mail room, or you in person",
+    "area": "Lincoln addresses"
   },
   "bundle": {
     "knives": 5,

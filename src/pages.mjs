@@ -35,7 +35,7 @@ const pickupFee = (s) => `$${s.pickup.fee} per order on top of the sharpening, f
 
 const pickupSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Ask for a pickup.</strong> <a href="${h.bookHref}">Send your order</a> and tell me where to collect: ${h.esc(s.pickup.from)}.</li>
+  <li><strong>Ask for a pickup.</strong> <a href="${h.bookHref}">Send your order</a> and tell me where to collect: ${h.esc(s.pickup.from)}. ${h.esc(s.pickup.area)} only for now.</li>
   <li><strong>Leave them ready.</strong> Every blade wrapped, in a bag or box with your name and phone number on it.</li>
   <li><strong>I collect them on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
   <li><strong>I bring them back the same way.</strong> To the same spot or to you. Pay by card.</li>
@@ -60,7 +60,7 @@ const faqItems = (s) => [
   ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
   ['What don\'t you take?', s.notTaken.join('. ') + '.'],
   ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],
-  ['Can you pick up my knives?', `Yes, on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
+  ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
   ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
   ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
   ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. Mail-in orders are paid before you ship.'],
@@ -133,7 +133,7 @@ export const pages = [
       </div>
       <div class="way">
         <h3>Weekend pickup</h3>
-        <p>I collect from your mailbox, your building's mail room or your door, and bring them back the same way.</p>
+        <p>Anywhere in Lincoln, I collect from your mailbox, your building's mail room or your door, and bring them back the same way.</p>
         <p class="way-cost">$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</p>
       </div>
       <div class="way">
@@ -396,7 +396,7 @@ export const pages = [
         <fieldset class="order-method">
           <legend>How you'll hand them over</legend>
           <label id="drop-off"><input type="radio" name="method" value="drop-off" checked><span>Drop off<small>${h.esc(s.dropOffPlace.split(',')[0])}</small></span></label>
-          <label id="pickup"><input type="radio" name="method" value="pickup"><span>Weekend pickup<small>$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
+          <label id="pickup"><input type="radio" name="method" value="pickup"><span>Weekend pickup<small>Lincoln only. $${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
           <label id="mail-in"><input type="radio" name="method" value="mail-in"><span>Mail in<small>From anywhere in the US</small></span></label>
         </fieldset>
         <div class="order-rows" role="group" aria-label="Knives and extras"></div>
@@ -439,7 +439,7 @@ export const pages = [
       <h2>Good to know</h2>
       <ul class="plain">
         <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Pay at pickup, card or cash.</li>
-        <li>Pickups and returns happen on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
+        <li>Pickups and returns are for ${h.esc(s.pickup.area)}, on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
         <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</li>
         <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>
       </ul>
@@ -666,7 +666,7 @@ export const pages = [
     <h2>Mail-in orders</h2>
     <p>You are responsible for packing and insuring knives sent to us. Return shipping is by insured USPS Priority Mail. Mail-in is available from anywhere in the US.</p>
     <h2>Weekend pickup</h2>
-    <p>Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
+    <p>Pickup is available for ${h.esc(s.pickup.area)} only. Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
     <p>Drop-off orders are paid at pickup. Mail-in orders are paid when ordered. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
