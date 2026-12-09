@@ -38,7 +38,7 @@ const pickupSteps = (s, h) => `
   <li><strong>Ask for a pickup.</strong> <a href="${h.bookHref}">Send your order</a> and tell me where to collect: ${h.esc(s.pickup.from)}. ${h.esc(s.pickup.area)} only for now.</li>
   <li><strong>Leave them ready.</strong> Every blade wrapped, in a bag or box with your name and phone number on it.</li>
   <li><strong>I collect them on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
-  <li><strong>I bring them back the same way.</strong> To the same spot or to you. Pay by card.</li>
+  <li><strong>I bring them back the same way.</strong> To the same spot or to you. Pay by card, or cash if we meet.</li>
 </ol>
 <p class="small">${pickupFee(s)}.</p>`;
 
@@ -330,7 +330,7 @@ ${h.work.length ? `
     <p class="lead-dark">I'm the person behind Sotera Works: a cook in Lincoln who sharpens knives.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
     <p>Right now I do one thing, sharpening, and I take my time over it. Every knife is checked before I start, and if it needs more than you asked for, I text you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
-    <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend, or mail them in from anywhere in the US.</p>
+    <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend if you're in Lincoln, or mail them in from anywhere in the US.</p>
     <p>${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
     ${ctaRow(h)}
   </div>
@@ -501,7 +501,7 @@ ${h.work.length ? `
       <h2>How it works</h2>
       <ol class="steps">
         <li><strong>Tell me about your kitchen.</strong> How many knives, what kinds, and how often they need doing.</li>
-        <li><strong>Get a quote.</strong> I'll send a per-knife price for your volume and a pickup schedule.</li>
+        <li><strong>Get a quote.</strong> I'll send a price per knife for your volume, and a pickup schedule.</li>
         <li><strong>Swap on schedule.</strong> I collect and return on the same day each round, so the line is never short.</li>
         <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
       </ol>

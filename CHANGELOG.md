@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Pickup wording matches everywhere
+
+The About page now says weekend pickup is for Lincoln, the pickup steps say card or cash if you meet in person (matching the questions page), and the restaurant quote step reads more naturally.
+
 ## 2026-12-09: Clearer hand-over choice
 
 On the Book page, drop off, weekend pickup and mail in now show a radio mark, so the chosen way is obvious at a glance on any screen.
