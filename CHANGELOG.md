@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Buttons you can actually hit with a thumb
+
+The header button, Copy and Clear order were all under 35px tall on a phone. They are now full thumb size on touch screens and unchanged on a desktop.
+
 ## 2026-12-09: The booking page's own button does something
 
 On the booking page the header button pointed at the page you were already on. It now reads Build your order and takes you down to the builder.
