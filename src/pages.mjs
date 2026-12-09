@@ -417,6 +417,7 @@ export const pages = [
         <div class="order-summary"><p class="order-empty">Add knives to see your total.</p></div>
         <div class="order-actions">
           <a class="btn" data-act="email" href="#order">Email this order</a>
+          ${s.phone ? `<a class="btn btn-ghost" data-act="text" href="#order">Text this order</a>` : ''}
           <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
         </div>
         <button class="link-btn" data-act="clear" type="button">Clear order</button>

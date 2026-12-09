@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Ready for a texting number
+
+When a phone number is added to the site settings, a Text this order button appears in the order builder and sends the whole order as a text, and the number shows across the site. Nothing changes until a number is added.
+
 ## 2026-12-09: Tap or drag the ruler itself
 
 The blade ruler can now be set by tapping or dragging on the drawing, not just the slider: touch the inch mark where the knife's tip reaches and the price updates. Scrolling the page past it still works normally.

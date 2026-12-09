@@ -154,6 +154,11 @@
     emailBtn.toggleAttribute('aria-disabled', !ready);
     copyBtn.toggleAttribute('aria-disabled', !ready);
     emailBtn.href = ready ? 'mailto:' + d.email + '?subject=' + encodeURIComponent('Order: ' + methodName[method]) + '&body=' + encodeURIComponent(orderText(t)) : '#order';
+    var textBtn = root.querySelector('[data-act="text"]');
+    if (textBtn) {
+      textBtn.toggleAttribute('aria-disabled', !ready);
+      textBtn.href = ready ? 'sms:' + d.phone.replace(/[^0-9+]/g, '') + '?&body=' + encodeURIComponent(orderText(t)) : '#order';
+    }
     try { localStorage.setItem(STORE, JSON.stringify({ counts: counts, method: method })); } catch (e) {}
   }
 

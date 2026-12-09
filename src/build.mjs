@@ -52,6 +52,7 @@ function orderData() {
   return JSON.stringify({
     items, addons,
     email: site.email,
+    phone: site.phone,
     bundle: { knives: site.bundle.knives, percent: num(site.bundle.discount) },
     pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: site.pickup.area },
     mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },
