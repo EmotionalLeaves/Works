@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Fix the offline copy the release makes
+
+Every release today wrote the downloadable offline copy into the wrong place — a file inside the build folder rather than the zip itself — so that zip had gone stale. It is written properly now, and the script says where it put it.
+
 ## 2026-12-09: Printing any page gives real type too
 
 The fix for the printables now covers ordinary pages as well, so saving the prices page as a PDF produces proper embedded text. Visitors who never print download nothing extra.

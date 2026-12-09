@@ -20,7 +20,18 @@ if [ -f CHANGELOG.md ]; then
 else
   printf '# Changes to the Sotera Works website\n\n%s' "$entry" > CHANGELOG.md
 fi
-if [ -n "${ZIP:-}" ]; then rm -f -- "$ZIP"; (cd dist-offline && zip -qr "$ZIP" .); fi
+# ZIP=1 (or any value that isn't a path) writes the offline copy to the default
+# place; ZIP=/some/where.zip writes it there. Never inside dist-offline, which
+# would fold the previous zip into the next one.
+if [ -n "${ZIP:-}" ]; then
+  case "$ZIP" in
+    */*.zip) out="$ZIP" ;;
+    *) out="$(cd .. && pwd)/Sotera.zip" ;;
+  esac
+  rm -f -- "$out"
+  (cd dist-offline && zip -qr "$out" . -x '*.zip')
+  echo "Offline copy: $out ($(du -h "$out" | cut -f1))"
+fi
 git add -A
 git -c user.name="EmotionalLeaves" -c user.email="EmotionalLeaves@users.noreply.github.com" commit -q \
   -m "$title" -m "$body" \
