@@ -243,6 +243,8 @@ p { margin: 0 0 1rem; }
 .order-row.is-on .stepper { border-color: var(--ink); }
 .stepper button { width: 2.75rem; height: 2.75rem; border: 0; background: transparent; font: 300 1.3rem/1 var(--sans); cursor: pointer; color: var(--ink); }
 .stepper button:hover { background: var(--steel-soft); }
+.stepper button[aria-disabled] { color: #8a8880; cursor: default; }
+.stepper button[aria-disabled]:hover { background: transparent; }
 .stepper output { min-width: 1.8rem; text-align: center; font-variant-numeric: tabular-nums; }
 .order-side { position: sticky; top: 1.5rem; border: 1px solid var(--ink); padding: 1.5rem 1.5rem 1.25rem; }
 .order-side h2 { font-size: 1.5rem; margin-bottom: 1rem; }

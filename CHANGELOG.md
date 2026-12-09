@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Controls that say when they can't be used
+
+The minus button on a row with nothing in it now reads as unavailable instead of looking live, and the send and copy buttons correctly announce themselves as unavailable to screen readers until an order is ready.
+
 ## 2026-12-09: The ruler slider lines up with the ruler
 
 On a phone the slider handle sat well to the left of the blade tip it was moving, which made the whole control feel broken. The handle now sits exactly under the tip at every screen width.

@@ -45,7 +45,7 @@
     step.appendChild(minus); step.appendChild(out); step.appendChild(plus);
     row.appendChild(text); row.appendChild(price); row.appendChild(step);
     rows.appendChild(row);
-    it.out = out; it.row = row;
+    it.out = out; it.row = row; it.minus = minus;
   });
 
   root.querySelectorAll('input[name="method"]').forEach(function (r) {
@@ -125,11 +125,19 @@
     el.addEventListener('input', function () { render(); });
   });
 
+  // aria-disabled only counts when it says "true" — an empty attribute means nothing to a screen reader.
+  function setUnavailable(el, on) {
+    if (on) el.setAttribute('aria-disabled', 'true'); else el.removeAttribute('aria-disabled');
+  }
+
   function render() {
     items.forEach(function (it) {
       var n = counts[it.id] || 0;
       it.out.textContent = n;
       it.row.classList.toggle('is-on', n > 0);
+      // At zero there is nothing to take away. Marked rather than disabled, so a
+      // keyboard doesn't lose its place the moment the count reaches zero.
+      setUnavailable(it.minus, n === 0);
     });
     var t = totals();
     sum.textContent = '';
@@ -171,11 +179,11 @@
     var why = t.knives === 0
       ? (t.lines.length ? 'Add at least one knife or pair of shears \u2014 extras go with a blade.' : 'Add at least one knife first.')
       : (!ready ? 'Mail-in needs at least ' + d.mailIn.minimum + ' knives.' : '');
-    emailBtn.toggleAttribute('aria-disabled', !ready);
-    copyBtn.toggleAttribute('aria-disabled', !ready);
+    setUnavailable(emailBtn, !ready);
+    setUnavailable(copyBtn, !ready);
     emailBtn.href = ready ? 'mailto:' + d.email + '?subject=' + encodeURIComponent(subject(t)) + '&body=' + encodeURIComponent(orderText(t)) : '#order';
     if (textBtn) {
-      textBtn.toggleAttribute('aria-disabled', !ready);
+      setUnavailable(textBtn, !ready);
       textBtn.href = ready ? 'sms:' + d.phone.replace(/[^0-9+]/g, '') + '?body=' + encodeURIComponent(orderText(t)) : '#order';
     }
     notReady = why;
