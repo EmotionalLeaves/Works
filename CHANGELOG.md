@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Three more answers on the Questions page
+
+Added answers to: Will you sharpen an expensive knife? Can you fix a chipped edge or broken tip? Do I need an appointment? They're also included in the data Google reads for question-and-answer results.
+
 ## 2026-12-09: Pre-launch checklist in the owner guide
 
 OWNER-GUIDE.md now starts with a checklist of every assumption the site states as fact (prices, turnaround, pickup and mail-in terms, guarantees, payment methods, terms of service), each with where to change it.
