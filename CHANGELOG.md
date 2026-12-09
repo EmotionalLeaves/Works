@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A share card worth looking at
+
+When someone pastes a link to the site, the preview was the logo beside a line of text. It is now the knife itself with the copper edge, which is the thing people remember.
+
 ## 2026-12-09: Neater question-and-answer emails
 
 The restaurant quote and contact forms were sending lines like 'How often?: Every two weeks'. The stray question mark before the colon is gone.
