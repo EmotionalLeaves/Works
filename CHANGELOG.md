@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Draw the knife in the ruler's own hand
+
+The knife on the ruler is redrawn as a line drawing at the same weight as the ruler itself, with the copper kept for the cutting edge. It also changes shape properly now: a short blade is a paring knife, a long one is a slicer.
+
 ## 2026-12-09: Put the type on a scale
 
 The site had twenty-two different text sizes, nine of them within a hair of each other. They are now eleven steps on a proper scale. Nothing looks different side by side; the page just stops looking undecided.

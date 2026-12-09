@@ -186,9 +186,6 @@ p { margin: 0 0 1rem; }
 .r-band.is-on text { fill: var(--paper); }
 .r-price { font-family: var(--serif); font-weight: 400; }
 .r-label { font: 400 15px var(--sans); letter-spacing: 0.02em; }
-.r-blade { fill: #eceef0; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
-.r-handle rect { fill: #c3c7cb; stroke: var(--ink); stroke-width: 1.25; }
-.r-handle circle { fill: #fff; stroke: var(--ink); stroke-width: 1.25; }
 .r-tip { stroke: var(--edge); stroke-width: 1.25; stroke-dasharray: 3 5; }
 .r-body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
 .r-ticks line { stroke: var(--ink); stroke-width: 1; }
@@ -542,9 +539,10 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 .owner-note .fine { margin: 0; }
 
 /* The ruler's knife, drawn like the hero knife so the two read as one object. */
-.r-handle { stroke: #6c7076; stroke-width: 1; }
-.r-rivet { fill: #0c0b0a; stroke: #9aa0a6; stroke-width: 1; }
-.r-bolster { fill: #596069; stroke: #4c535b; stroke-width: 1; }
-.r-blade { stroke: #9aa1a8; stroke-width: 1; stroke-linejoin: round; }
-.r-bevel { fill: none; stroke: #c3c9cf; stroke-width: 0.9; }
-.r-edge { fill: none; stroke: var(--edge); stroke-width: 1.1; opacity: 0.5; stroke-linecap: round; }
+.r-handle { fill: var(--ink); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+.r-rivet { fill: var(--paper); stroke: var(--paper); stroke-width: 0.8; }
+.r-bolster { fill: #6f7681; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+.r-blade { fill: #fff; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+.r-bevel { fill: none; stroke: var(--steel); stroke-width: 1; }
+.r-edgeglow { fill: none; stroke: var(--edge); stroke-width: 3.4; opacity: 0.28; stroke-linecap: round; }
+.r-edge { fill: none; stroke: var(--edge); stroke-width: 1.8; stroke-linecap: round; }
