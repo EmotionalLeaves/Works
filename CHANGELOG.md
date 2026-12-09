@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Richer business details for Google
+
+The business information Google reads now lists both Lincoln and nationwide mail-in as the service area, links to the price list, and will include Instagram once a handle is added.
+
 ## 2026-12-09: Undo for Clear order
 
 Clearing an order in the order builder can now be undone with one tap, so a stray tap doesn't lose a long order.
