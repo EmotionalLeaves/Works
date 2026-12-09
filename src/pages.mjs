@@ -129,7 +129,7 @@ export const pages = [
 <section class="band">
   <div class="wrap">
     <h2>What it costs</h2>
-    <p class="intro">Measure along the edge, from the heel to the tip, and set the slider to your blade's length.</p>
+    <p class="intro">${money(h.minPrice)} to ${money(h.maxPrice)} a knife, by how long the blade is. Not sure of yours? Measure heel to tip, or slide the ruler to your knife's length.</p>
     ${h.ruler('ruler-home')}
     <p class="after-ruler">Bread knife, shears or a chipped tip? <a href="${h.link('sharpening')}">See every price</a>.</p>
   </div>
@@ -210,7 +210,8 @@ ${h.work.length ? `
 <section class="closer">
   <div class="wrap">
     <h2>Ready when your knives are.</h2>
-    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a></p>
+    <p class="closer-sub">From ${money(h.minPrice)} a knife, back in ${h.esc(s.turnaround)}, with a free redo for ${s.retouchDays} days if an edge isn't right.</p>
+    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
   </div>
 </section>`,
 

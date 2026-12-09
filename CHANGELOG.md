@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A stronger finish and a price-first costs intro
+
+The home page's closing section now restates the offer (from $10, back in 2 to 4 days, free redo) and adds a See prices button, and the price section leads with the numbers instead of telling people to measure first.
+
 ## 2026-12-09: An honest answer: is it worth sharpening?
 
 A new question on the Questions page tells people that almost any steel knife is worth sharpening, names the exceptions, and promises to say so before they pay if a knife is too far gone. Honest, and sets the shop apart from a grind-anything mill.
