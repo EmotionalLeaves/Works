@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Honest promises and a safer order form
+
+The site promised "I text you" though no phone number is published and the contact box takes a phone or an email, so it now says I text or email you, and that box no longer autofills as a phone. Mail-in payment is explained without contradicting itself: you pay sharpening and return shipping before posting, and any repair beyond sharpening is agreed with you first and billed separately. The order form now asks for a missing name or contact before it sends, and the pinned total bar can no longer break the builder if it is absent.
+
 ## 2026-12-09: Fix real bugs found in an outside audit
 
 Orders can no longer be sent with add-ons but no knife, or by mail-in under the 3-knife minimum, and the Text button now behaves like Email (guard, confirmation, and a fixed sms link). Prices can no longer show as $20.00 from rounding drift. The reminder's date tag can no longer be a day ahead of the date shown, the calendar file no longer leaks memory, and quote forms skip unticked and disabled fields. The blade-length guide survives bad data and builds its readout safely. Placeholder text meets contrast, and the business listing now carries the street address.

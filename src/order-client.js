@@ -149,7 +149,7 @@
       t.adjust.forEach(function (a) { add(a[0], a[1] === 0 ? 'Free' : (a[1] < 0 ? '−' : '') + money(Math.abs(a[1]))); });
       add('Estimated total', money(t.total), 'total');
       sum.appendChild(dl);
-      var tax = document.createElement('p'); tax.className = 'order-tax'; tax.textContent = 'Plus sales tax. Final price is confirmed after inspection.';
+      var tax = document.createElement('p'); tax.className = 'order-tax'; tax.textContent = 'Plus sales tax. This is an estimate; I confirm the price after I see the knives.';
       sum.appendChild(tax);
       t.notes.forEach(function (n) { var p = document.createElement('p'); p.className = 'order-warn'; p.textContent = n; sum.appendChild(p); });
       t.tips.forEach(function (n) { var p = document.createElement('p'); p.className = 'order-tip'; p.textContent = n; sum.appendChild(p); });
@@ -186,13 +186,34 @@
     if (e) e.preventDefault();
     status.textContent = notReady || 'Add at least one knife first.';
   }
+  // Required contact details, by hand-over method. Returns the first missing field, or null.
+  function missingDetail() {
+    var need = [['od-name', 'your name'], ['od-reach', 'a phone number or email']];
+    if (method === 'pickup') need.push(['od-address', 'the address to collect from']);
+    if (method === 'mail-in') need.push(['od-address', 'the address to send them back to']);
+    for (var i = 0; i < need.length; i++) {
+      var el = document.getElementById(need[i][0]);
+      if (el && !el.value.trim()) return { el: el, what: need[i][1] };
+    }
+    return null;
+  }
+  function detailsMissing(e) {
+    var m = missingDetail();
+    if (!m) return false;
+    if (e) e.preventDefault();
+    status.textContent = 'Add ' + m.what + ' so I can reply.';
+    m.el.focus();
+    return true;
+  }
   emailBtn.addEventListener('click', function (e) {
     if (emailBtn.hasAttribute('aria-disabled')) { blocked(e); return; }
+    if (detailsMissing(e)) return;
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     status.textContent = 'Your email app should open with the order filled in. If it doesn\'t, use Copy order and email ' + d.email + '.';
   });
   copyBtn.addEventListener('click', function () {
     if (copyBtn.hasAttribute('aria-disabled')) { blocked(null); return; }
+    if (detailsMissing(null)) return;
     var text = orderText(totals());
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     var done = function () { status.textContent = 'Order copied. Paste it into an email to ' + d.email + ' or a text.'; };
@@ -203,6 +224,7 @@
   if (textBtn) {
     textBtn.addEventListener('click', function (e) {
       if (textBtn.hasAttribute('aria-disabled')) { blocked(e); return; }
+      if (detailsMissing(e)) return;
       var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
       status.textContent = 'Your messages app should open with the order filled in. If it doesn\'t, use Copy order.';
     });
@@ -221,14 +243,15 @@
 
   // Phones and tablets: a bar pinned to the bottom shows the running total while the summary is out of view.
   var bar = document.querySelector('.order-bar');
-  var barText = bar.querySelector('.ob-text');
+  var barText = bar && bar.querySelector('.ob-text');
   var side = root.querySelector('.order-side');
   var sideVisible = false;
-  if ('IntersectionObserver' in window) {
+  if (side && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) { sideVisible = entries[0].isIntersecting; updateBar(); }, { threshold: 0.15 });
     io.observe(side);
   }
   function updateBar() {
+    if (!bar || !barText) return;
     var t = totals();
     var narrow = window.matchMedia('(max-width: 900px)').matches;
     bar.hidden = !(narrow && t.knives > 0 && !sideVisible);

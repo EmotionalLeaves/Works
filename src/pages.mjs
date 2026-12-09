@@ -27,7 +27,7 @@ const dropOffSteps = (s, h) => `
 <ol class="steps">
   <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time that works.</li>
   <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring them in their sheaths.</li>
-  <li><strong>I text you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
+  <li><strong>I text or email you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
 </ol>`;
 
@@ -66,7 +66,7 @@ const faqItems = (s) => [
   ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
   ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
   ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
-  ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. Mail-in orders are paid before you ship.'],
+  ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you post them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
   ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
   ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and I'll redo it free.`],
   ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
@@ -182,7 +182,7 @@ export const pages = [
     <div>
       <h2>A cook sharpens your knives</h2>
       <p class="lead-dark">I cook for a living, so I know the difference between an edge that looks sharp and one that stays sharp through a long shift.</p>
-      <p>Every knife that comes in goes through my hands. I check it before I start, and if it needs anything you didn't ask for, I text you first. <a href="${h.link('about')}">More about me</a>.</p>
+      <p>Every knife that comes in goes through my hands. I check it before I start, and if it needs anything you didn't ask for, I check with you first. <a href="${h.link('about')}">More about me</a>.</p>
       <p class="signature">J. Ledbetter</p>
     </div>
     <div>
@@ -282,7 +282,7 @@ ${h.work.length ? `
       <ul class="plain">
         <li>Bring ${s.bundle.knives} or more knives and the whole order is ${h.esc(s.bundle.discount)} off.</li>
         <li>Weekend pickup and return: ${pickupFee(s)}.</li>
-        <li>I check every knife first. If it needs more than you booked, I text you before doing any extra work.</li>
+        <li>I check every knife first. If it needs more than you booked, I check with you before doing any extra work.</li>
         <li>Mail-in orders add ${money(s.mailIn.returnShipping)} return shipping per box, with a ${s.mailIn.minimumKnives}-knife minimum.</li>
         <li>Not happy with an edge? Bring it back within ${s.retouchDays} days for a free redo.</li>
       </ul>
@@ -359,7 +359,7 @@ ${h.work.length ? `
   <div class="wrap narrow prose">
     <p class="lead-dark">I'm J. Ledbetter, the cook behind Sotera Works, here in Lincoln.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
-    <p>Right now I do one thing, sharpening, and I take my time over it. Every knife is checked before I start, and if it needs more than you asked for, I text you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
+    <p>Right now I do one thing, sharpening, and I take my time over it. Every knife is checked before I start, and if it needs more than you asked for, I check with you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
     <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend if you're in Lincoln, or mail them in from anywhere in the US.</p>
     <p class="signature">J. Ledbetter</p>
     <p class="fine">${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
@@ -468,7 +468,7 @@ ${h.work.length ? `
           <legend>Your details</legend>
           <div class="od-grid">
             <div><label for="od-name">Name</label><input type="text" id="od-name" name="name" autocomplete="name"></div>
-            <div><label for="od-reach">Phone or email</label><input type="text" id="od-reach" name="reach" autocomplete="tel"></div>
+            <div><label for="od-reach">Phone or email</label><input type="text" id="od-reach" name="reach" autocomplete="off"></div>
             <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to collect from</span><span class="od-why" data-for="mail-in">for the return</span></label><input type="text" id="od-address" name="address" autocomplete="address-line1"></div>
             <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input type="text" id="od-times" name="times" placeholder="e.g. Thursday after 5, Saturday morning"></div>
             <div class="od-wide"><label for="od-notes">Anything I should know?</label><textarea id="od-notes" name="notes" rows="3" placeholder="A chip, a favorite knife, a finish you prefer"></textarea></div>
@@ -483,7 +483,7 @@ ${h.work.length ? `
           ${s.phone ? `<a class="btn btn-ghost" data-act="text" href="#order">Text this order</a>` : ''}
           <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
         </div>
-        <p class="order-next">After you send, I'll reply within a day with a time and the final total. You pay when your knives are ready &mdash; mail-in is paid before you ship. Nothing is charged here.</p>
+        <p class="order-next">After you send, I'll reply within a day with a time and the final total. You pay when your knives are ready &mdash; for mail-in, before you post them. Any repair beyond sharpening is agreed with you first and billed separately. Nothing is charged here.</p>
         ${s.bookingUrl ? `<p class="order-square" data-for="drop-off pickup"><a class="btn btn-ghost" href="${h.esc(s.bookingUrl)}">Pick a time on the booking page</a></p>` : ''}
         ${s.mailInUrl ? `<p class="order-square" data-for="mail-in"><a class="btn btn-ghost" href="${h.esc(s.mailInUrl)}">Pay for mail-in online</a></p>` : ''}
         <button class="link-btn" data-act="clear" type="button">Clear order</button>
