@@ -164,7 +164,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- the blade ruler ---------- */
 .ruler { margin: 2rem 0 0; }
-.ruler svg { width: 100%; max-width: 62rem; }
+.ruler svg { width: 100%; }
 .r-narrow { display: none; }
 @media (max-width: 640px) { .r-wide { display: none; } .r-narrow { display: block; } }
 .r-band rect { fill: transparent; stroke: var(--line); stroke-width: 1; transition: fill 0.15s; }
@@ -180,7 +180,7 @@ p { margin: 0 0 1rem; }
 .r-body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
 .r-ticks line { stroke: var(--ink); stroke-width: 1; }
 .r-num { font-family: var(--sans); font-weight: 400; text-anchor: middle; fill: var(--ink); }
-.ruler figcaption { max-width: 62rem; margin-top: 1rem; }
+.ruler figcaption { margin-top: 1rem; }
 .ruler label { display: block; font-weight: 500; font-size: 0.95rem; margin-bottom: 0.4rem; }
 .ruler input[type=range] { width: 100%; accent-color: var(--edge); height: 2.25rem; margin: 0; }
 .ruler output { display: block; margin-top: 0.5rem; }

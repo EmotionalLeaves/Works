@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: The ruler fills its space
+
+On a laptop or desktop the ruler was sitting left of centre with an empty strip beside it. It now runs the full width of the section, which also makes it easier to read.
+
 ## 2026-12-09: Controls that say when they can't be used
 
 The minus button on a row with nothing in it now reads as unavailable instead of looking live, and the send and copy buttons correctly announce themselves as unavailable to screen readers until an order is ready.
