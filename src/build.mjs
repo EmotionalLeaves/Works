@@ -328,6 +328,11 @@ if (OFFLINE) {
       `url(data:font/woff2;base64,${fs.readFileSync(path.join(OUT, 'assets', rel)).toString('base64')})`);
     fs.writeFileSync(f, inlined);
   }
+  // The fonts now live inside the CSS, so the loose files are dead weight in a
+  // copy people download. The OFL licence files stay: the fonts are still here,
+  // just embedded.
+  for (const f of fs.readdirSync(path.join(OUT, 'assets/fonts')))
+    if (f.endsWith('.woff2')) fs.rmSync(path.join(OUT, 'assets/fonts', f));
 }
 // The browser script reuses the exact blade drawing the build uses.
 const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
