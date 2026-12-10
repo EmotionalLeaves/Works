@@ -1450,3 +1450,20 @@ otherwise meet for the first time in a customer's email.
 
 Documentation drift is the quiet kind of rot: nothing fails, the owner just reads
 something that was true in November.
+
+## 158 — the check that only read half the documentation
+
+Having just found that the owner guide had fallen behind, the obvious question was why
+nothing had said so. There *was* a check: every setting in `data/site.json` has to be
+mentioned in the documentation. It read the README and stopped there.
+
+The README is the reference. The owner guide is the one the owner actually opens on a
+phone at the kitchen table. `profiles` was in the first and not the second, so the check
+passed while the only document that matters was silent about a setting that existed.
+
+It now reads both, separately, and says which one is missing the setting. Proved by adding
+a `rushFee` setting to the settings file: two messages, one per document.
+
+While in there I removed a near-duplicate check I had written a few minutes earlier, which
+would have reported the same problem twice in different words. Two checks for one defect
+is one check too many: the second one only teaches you to skim.

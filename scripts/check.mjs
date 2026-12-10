@@ -90,12 +90,17 @@ for (const file of files) {
 // same as not having it.
 (() => {
   if (process.env.SITE_JSON) return;
-  const readme = path.join(ROOT, 'README.md');
-  if (!fs.existsSync(readme)) return;
-  const text = fs.readFileSync(readme, 'utf8');
   const settings = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
-  for (const key of Object.keys(settings)) {
-    if (!text.includes('`' + key + '`')) errors.push(`data/site.json has a \`${key}\` setting that README.md never mentions, so nobody knows it exists.`);
+  // Both documents, separately: the README is the reference and the owner guide is what
+  // the owner actually reads. A setting in one and not the other is how `profiles` came to
+  // exist for a fortnight with nothing in the list of things worth filling in.
+  for (const doc of ['README.md', 'OWNER-GUIDE.md']) {
+    const f = path.join(ROOT, doc);
+    if (!fs.existsSync(f)) continue;
+    const text = fs.readFileSync(f, 'utf8');
+    for (const key of Object.keys(settings)) {
+      if (!text.includes('`' + key + '`')) errors.push(`data/site.json has a \`${key}\` setting that ${doc} never mentions, so nobody reading it knows it is there.`);
+    }
   }
 })();
 

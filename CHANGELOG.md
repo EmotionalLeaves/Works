@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Both documents, not just one
+
+The check that makes sure every setting is written down only read the README. It now reads the owner guide too — the document that is actually opened on a phone — and says which one is missing a setting.
+
 ## 2026-12-10: The guide catches up with the site
 
 The owner guide now covers the profiles setting, the order slip the Book page prints, and what the single-bevel explainer on the prices page means for the orders that arrive.
