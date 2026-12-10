@@ -1360,3 +1360,22 @@ is the one drawing of a box nobody has to think about. Slightly different projec
 the flat pin and truck beside it, which I went back and forth on; the set still holds
 together on stroke weight, colour and grid, and being understood beats being consistent
 about an axis.
+
+## 153 — sixteen pixels is a size, not a scale factor
+
+The favicon is a mark that works beautifully at 512 pixels and was being handed to browser
+tabs, which are 16. The `.ico` held a single 48px frame, so every tab showed a shrunk
+version of it: the S and the W ran together into a dark lozenge and the little knife
+flourish became a stray light pixel.
+
+Two things were wrong, and only one was the size. The mark is drawn with a tenth of the
+square as padding and a 300-unit corner radius — proportions that read as poise at 512 and
+as wasted pixels at 16, where a rounded corner costs a quarter of the letterform's width.
+
+So the small frames are drawn differently: less corner rounding, the mark at 0.92 instead
+of 0.8, filling the square. The `.ico` now carries 16, 32 and 48, each rendered at its own
+size rather than resampled from one. The 32px PNG beside it was redrawn the same way.
+
+`check.mjs` reads the icon's directory and requires the small frames to be in it. Proved by
+saving a single-frame file: *has no 16px frame (it holds 48), so a browser tab shows a
+shrunk-down version of a larger one*.

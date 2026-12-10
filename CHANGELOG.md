@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A favicon drawn for a browser tab
+
+The icon file held one large frame and let browsers shrink it to 16 pixels, where the two letters ran together. It now carries 16, 32 and 48, each drawn at its own size with less padding and less corner rounding so the mark fills the square.
+
 ## 2026-12-10: A parcel that looks like a parcel
 
 The mail-in icon was a rectangle with two lines in it, which at its real size reads as easily as a window as a box. It is now an isometric parcel.

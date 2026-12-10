@@ -338,6 +338,22 @@ for (const file of files) {
   }
 })();
 
+// A browser tab is 16 pixels. An .ico holding only a big frame gets scaled down to it by
+// the browser, and two letters in a serif turn to mud; frames drawn at the size they are
+// used do not. Require the small ones to be in the file.
+(() => {
+  const ico = path.join(dir, 'assets/favicon.ico');
+  if (!fs.existsSync(ico)) { errors.push('there is no favicon.ico'); return; }
+  const b = fs.readFileSync(ico);
+  if (b.readUInt16LE(0) !== 0 || b.readUInt16LE(2) !== 1) { errors.push('assets/favicon.ico is not an icon file'); return; }
+  const count = b.readUInt16LE(4);
+  const sizes = [];
+  for (let i = 0; i < count; i++) sizes.push(b[6 + i * 16] || 256);
+  for (const want of [16, 32]) {
+    if (!sizes.includes(want)) errors.push(`assets/favicon.ico has no ${want}px frame (it holds ${sizes.join(', ')}), so a browser tab shows a shrunk-down version of a larger one`);
+  }
+})();
+
 // A light-only site has to say so, or a browser in dark mode dresses the controls it draws
 // itself in a dark palette and Chrome on Android may invert the page wholesale.
 (() => {
