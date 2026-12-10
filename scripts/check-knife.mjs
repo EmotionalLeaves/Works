@@ -18,7 +18,7 @@ function sample(d) {
   const toks = d.match(/[MHLCZ]|-?\d*\.?\d+/g);
   let i = 0, x = 0, y = 0, sx = 0, sy = 0, cmd = '';
   const num = () => Number(toks[i++]);
-  const line = (x2, y2) => { for (let t = 0; t <= 1; t += 0.02) out.push([x + (x2 - x) * t, y + (y2 - y) * t]); x = x2; y = y2; };
+  const line = (x2, y2) => { for (let i = 0; i <= 50; i++) { const t = i / 50; out.push([x + (x2 - x) * t, y + (y2 - y) * t]); } x = x2; y = y2; };
   while (i < toks.length) {
     if (/[MHLCZ]/.test(toks[i])) cmd = toks[i++];
     if (cmd === 'M') { x = sx = num(); y = sy = num(); out.push([x, y]); cmd = 'L'; }
@@ -26,8 +26,8 @@ function sample(d) {
     else if (cmd === 'L') line(num(), num());
     else if (cmd === 'C') {
       const [x1, y1, x2, y2, x3, y3] = [num(), num(), num(), num(), num(), num()];
-      for (let t = 0; t <= 1; t += 0.01) {
-        const u = 1 - t;
+      for (let i = 0; i <= 100; i++) {
+        const t = i / 100, u = 1 - t;
         out.push([u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3, u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3]);
       }
       x = x3; y = y3;
@@ -64,6 +64,14 @@ if (worstH > 0.3) fails.push(`the handle strays ${worstH.toFixed(2)} neck-height
 const offBlade = (d) => Math.max(...sample(d).map(([x, y]) => nearest(blade, x, y)));
 if (offBlade(edgePath(LEN, X0, PX)) > 0.6) fails.push('the lit edge is no longer on the blade\'s edge');
 if (offBlade(spinePath(LEN, X0, PX)) > 0.6) fails.push('the spine highlight is no longer on the blade\'s spine');
+
+// The ruler measures from X0, and the page tells people to measure heel to tip: so the
+// cutting edge has to start exactly there and the tip has to land exactly one length on.
+{
+  const e = sample(edgePath(LEN, X0, PX)), first = e[0], last = e[e.length - 1];
+  if (Math.abs(first[0] - X0) > 0.2) fails.push(`the heel is drawn ${(Math.abs(first[0] - X0) / PX).toFixed(2)} in away from the ruler's zero`);
+  if (Math.abs(last[0] - (X0 + L)) > 0.2) fails.push(`a ${LEN} in knife is drawn ${((last[0] - X0) / PX).toFixed(2)} in from heel to tip`);
+}
 
 const hs = handleShapes(hx, X0, LEN, PX);
 if (hs.rivets.length !== 3) fails.push(`the logo's handle has three rivets; this one has ${hs.rivets.length}`);

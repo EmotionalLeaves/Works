@@ -123,7 +123,8 @@ Each printable PDF is compared with the page size its sheet asks for, and the bu
 
 `node scripts/check-knife.mjs` holds every drawn knife to the knife in the logo. The
 logo's knife was traced into `scripts/fixtures/logo-knife.json`, and the blade and handle in
-`src/ruler-geometry.mjs` have to sit on that outline, with three rivets and no bolster. It
+`src/ruler-geometry.mjs` have to sit on that outline, with three rivets and no bolster, and
+the heel has to sit on the ruler's zero with the tip exactly one blade length along. It
 needs no build and no browser. If the logo's knife is ever redrawn, the fixture has to be
 traced again from the new one, and the geometry fitted to it.
 

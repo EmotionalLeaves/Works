@@ -2315,3 +2315,10 @@ picture showed would read their knife as longer than the way the words asked, wh
 5 in or 9 in is the next price up. The heel is now on zero, the neck runs back from it into
 the space the handle had, and the handle is that much shorter. The outline is unchanged:
 the logo check passes at the same figures, with its own maths moved to the heel.
+
+## 205 — The heel staying on zero is now checked
+
+204 moved the heel onto the ruler's zero by hand. `check-knife.mjs` now fails if the
+cutting edge starts anywhere else or the tip lands anywhere but one blade length along
+(proved by starting the edge half an inch late). Writing it found the path sampler in the
+same script stopping one step short of the end of every curve; it now reaches the end.

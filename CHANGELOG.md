@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The heel staying on zero is now checked
+
+check-knife fails if the drawn heel leaves the ruler's zero or the tip is not one blade length along.
+
 ## 2026-12-10: The ruler's zero is the heel, as the words beside it say
 
 The drawn knife's heel now sits on the ruler's zero, so the picture measures a blade the same way the page tells customers to.
