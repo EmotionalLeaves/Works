@@ -57,6 +57,8 @@ Not linked from the menu and hidden from search engines. Open them and print, or
 
 Page wording is in `src/pages.mjs`; the look is in `src/assets/styles.css`.
 
+`data/page-dates.json` records a hash of each page's markup and the date it last changed, which is what the sitemap's `lastmod` uses. It's written by the build; commit it along with whatever you changed. Without it every page would claim to be new whenever anything was released, which is not what `lastmod` means.
+
 ## Releasing a change
 
 ```

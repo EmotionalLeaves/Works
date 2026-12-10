@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tell search engines which page actually changed
+
+The sitemap said every page changed whenever anything was released. Each page now carries the date its own content last changed.
+
 ## 2026-12-09: Check the site survives a preview deploy
 
 Confirmed every page works at the temporary GitHub address before the domain is connected, and wrote down the one page that doesn't, so it isn't a surprise.

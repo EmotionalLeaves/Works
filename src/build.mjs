@@ -1,6 +1,7 @@
 // Builds the static site into dist/. No dependencies: run `node src/build.mjs`.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages } from './pages.mjs';
@@ -114,6 +115,14 @@ const contentDate = (() => {
   } catch { /* no git here; fall through */ }
   return new Date().toISOString().slice(0, 10);
 })();
+
+// When each page's markup last changed, so the sitemap can tell the truth per page rather
+// than claiming the whole site is new every time anything is released.
+const DATES_FILE = path.join(ROOT, 'data/page-dates.json');
+const today = new Date().toISOString().slice(0, 10);
+let pageDates = {};
+try { pageDates = JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')); } catch { /* first run */ }
+const nextDates = {};
 
 const THEME_COLOR = '#16171b', BG_COLOR = '#faf8f4';   // used by the <meta> tag and the web manifest alike
 
@@ -440,10 +449,25 @@ for (const page of pages) {
     : page.slug ? path.join(OUT, page.slug, 'index.html') : path.join(OUT, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
-  if (page.slug !== '404' && !page.noindex && !page.print && !page.redirect) urls.push(`${site.url}/${page.slug ? page.slug + '/' : ''}`);
+  if (page.slug !== '404' && !page.noindex && !page.print && !page.redirect) {
+    // A page's lastmod should move when that page changes, not when anything in the repo
+    // does. Hash the page's own markup and keep the date from the last time the hash was
+    // different; a stylesheet edit leaves every page byte-identical, so nothing moves.
+    const key = page.slug || '/';
+    const hash = crypto.createHash('sha1').update(html).digest('hex').slice(0, 12);
+    const prev = pageDates[key];
+    const date = prev && prev.hash === hash ? prev.date : today;
+    nextDates[key] = { hash, date };
+    urls.push({ loc: `${site.url}/${page.slug ? page.slug + '/' : ''}`, date });
+  }
 }
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${contentDate}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.date}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Only the ordinary web build keeps the record. The offline copy and the throwaway builds
+// the settings check makes produce different markup, and would scribble over it.
+if (!OFFLINE && !process.env.SITE_JSON && !process.env.OUT_DIR) {
+  fs.writeFileSync(DATES_FILE, JSON.stringify(nextDates, null, 2) + '\n');
+}
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
