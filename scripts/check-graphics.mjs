@@ -70,6 +70,33 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// The blade ruler is only worth printing if it is exactly to scale. A CSS inch is 96px
+// by definition and Chrome carries that into the PDF, so measuring the rule here is the
+// same as measuring the paper: rendering the PDF at 300dpi puts the 0 and 9 ticks
+// 2700px apart, which is 9.0000in. A stray padding in px, or a zoom rule that leaked
+// out of a screen media query, would quietly make the sheet lie.
+{
+  const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+  await page.goto(pathToFileURL(path.join(DIR, 'print/blade-ruler/index.html')).href);
+  await page.waitForTimeout(200);
+  const r = await page.evaluate(() => {
+    const out = [];
+    for (const rule of document.querySelectorAll('.br-rule')) {
+      const t = [...rule.querySelectorAll('.br-tick')];
+      if (t.length < 2) continue;
+      const a = t[0].getBoundingClientRect().left, b = t[t.length - 1].getBoundingClientRect().left;
+      out.push({ inches: (b - a) / 96, ticks: t.length });
+    }
+    return out;
+  });
+  if (!r.length) problems.push('print/blade-ruler: no rule to measure');
+  for (const { inches, ticks } of r) {
+    if (Math.abs(inches - 9) > 0.01) problems.push(`print/blade-ruler: a rule measures ${inches.toFixed(3)}in end to end, not 9in — the sheet would print to the wrong scale`);
+    if (ticks !== 37) problems.push(`print/blade-ruler: a rule has ${ticks} ticks, not the 37 a quarter-inch scale from 0 to 9 needs`);
+  }
+  await page.close();
+}
+
 // A printable's preview page is a paper sheet shown on a screen, and a Letter sheet is
 // 816px across before anything else — 1056 for a landscape one. On a phone that scrolls
 // sideways unless the page scales itself down, which is easy to forget on a new sheet.

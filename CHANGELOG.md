@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Check the ruler is actually nine inches
+
+A printed ruler that is off by a few per cent is worse than none. Both rules on the sheet are now measured on every build, and the PDF was checked against a 300dpi render: the ticks land exactly 9.0000 inches apart.
+
 ## 2026-12-10: Add a strip to cut out of the ruler sheet
 
 The bottom third of the blade ruler was empty. It now carries a second nine-inch rule with the prices marked, to cut off and keep in a drawer.

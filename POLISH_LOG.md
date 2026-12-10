@@ -400,3 +400,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     phone. Added the screen-only zoom the intake log already had, and check-graphics
     now walks every folder under print/ and fails on any sideways scroll at 390px —
     so the next sheet can't repeat it. Proved by removing the rule.
+
+95. **Cut-out strip on the ruler sheet.** The bottom two inches were blank, so the
+    sheet now ends in a dashed cut line and a second 9 in rule carrying the three
+    prices and the domain — a ruler to keep once the sheet is thrown away. The open
+    band tucks inside the right end rather than straddling it, since it has no width
+    to be centred in. The footer-clearance check now walks every folder under print/,
+    which is how the first two versions of this strip were caught sitting on the footer.
