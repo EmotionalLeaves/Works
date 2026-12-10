@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Printables that fit the paper
+
+The bottom two care cards on every sheet were running off the page, losing their QR code and the next-sharpening line — fixed, all four now fit. The flyer's tear-off tabs were cut by the page edge; they now fit and each tab carries the price. The checks now fail any printable with anything hanging off the sheet.
+
 ## 2026-12-10: No promise the settings can't keep
 
 Mail-in no longer promises a payment link that doesn't exist yet — it says I'll reply with how to pay, which is true with or without Square. The packing sheet and the reply templates match. The checks now fail any page that offers online payment while no payment link is configured.

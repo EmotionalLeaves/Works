@@ -1130,7 +1130,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .fl-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .fl-top img.logo { height: 0.9in; width: auto; }
 .fl-top img.qr { width: 1.3in; height: 1.3in; }
-.fl .fl-title { font: 300 50pt/0.98 'Spectral', Georgia, serif; margin: 0.3in 0 0.18in; letter-spacing: -0.01em; }
+.fl .fl-title { font: 300 50pt/0.98 'Spectral', Georgia, serif; margin: 0.22in 0 0.16in; letter-spacing: -0.01em; }
 .fl .lead { font-size: 15pt; line-height: 1.4; margin: 0 0 0.22in; max-width: 6.2in; }
 .fl-prices { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5pt solid #000; border-bottom: 1pt solid #000; }
 .fl-prices div { padding: 0.14in 0.1in 0.16in 0; }
@@ -1139,11 +1139,11 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .fl-claim { font-size: 11.5pt; line-height: 1.45; margin: 0.16in 0 0; max-width: 6.4in; }
 .fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.22in; font-size: 10.5pt; line-height: 1.4; }
 .fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
-.fl-book { margin-top: 0.24in; font-size: 12pt; }
+.fl-book { margin-top: 0.18in; font-size: 12pt; }
 .fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.12in; flex: 0 0 auto; }
-.tabs { display: grid; grid-template-columns: repeat(8, 1fr); height: 2.3in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
-.tab { border-right: 0.75pt dashed #666; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.08in; padding-bottom: 0.1in; }
-.tab-qr { width: 0.63in; height: 0.63in; padding: 0.045in; background: #fff; }
+.tabs { display: grid; grid-template-columns: repeat(8, 1fr); height: 2.24in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
+.tab { border-right: 0.75pt dashed #666; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.07in; padding-bottom: 0.07in; }
+.tab-qr { width: 0.58in; height: 0.58in; padding: 0.04in; background: #fff; }
 .tab:last-child { border-right: 0; }
 .tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: 9pt; line-height: 1.25; text-align: center; white-space: nowrap; }
 .tab p b { font: 400 11pt 'Spectral', Georgia, serif; }`,
@@ -1152,7 +1152,11 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
       // A torn-off tab is useless if it has to be typed out later, so each one carries the
       // booking code as well as the address. The padding around it is the quiet zone a
       // scanner needs; without it a code this small often will not read.
-      const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>${h.esc(host)}/book</p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
+      // The price is the reason somebody tore the tab off, so it goes on the tab: name,
+      // what, how much, where. Four lines, nothing to look up later. Each line is set
+      // sideways, so a long one runs off the bottom of the tab — the price gets its own
+      // short line rather than lengthening "Knife sharpening".
+      const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>From $${h.minPrice}<br>${h.esc(host)}/book</p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
       return `<div class="sheet fl">
   <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>
   <p class="fl-title">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>
@@ -1279,17 +1283,17 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     hint: 'Four cards per Letter sheet. Print on card stock, cut on the dashed lines, and put one in with every finished order.',
     pageCss: `@page { size: letter; margin: 0; }
 .sheet { padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
-.cc { border-right: 1px dashed #999; border-bottom: 1px dashed #999; padding: 0.45in 0.45in 0.4in; display: flex; flex-direction: column; }
+.cc { border-right: 1px dashed #999; border-bottom: 1px dashed #999; padding: 0.34in 0.4in 0.3in; display: flex; flex-direction: column; }
 .cc:nth-child(2n) { border-right: 0; }
 .cc:nth-child(n+3) { border-bottom: 0; }
 .cc img.logo { height: 0.42in; width: auto; align-self: flex-start; }
-.cc h2 { font: 300 21pt/1.05 'Spectral', Georgia, serif; margin: 0.22in 0 0.12in; }
+.cc h2 { font: 300 20pt/1.05 'Spectral', Georgia, serif; margin: 0.15in 0 0.1in; }
 .cc ul { margin: 0; padding-left: 0.18in; font-size: 11pt; line-height: 1.45; }
-.cc li { margin-bottom: 0.08in; }
-.cc-redo { margin: 0.16in 0 0; font-size: 10pt; line-height: 1.4; border-top: 0.75pt solid #000; padding-top: 0.12in; }
+.cc li { margin-bottom: 0.05in; }
+.cc-redo { margin: 0.13in 0 0; font-size: 10pt; line-height: 1.4; border-top: 0.75pt solid #000; padding-top: 0.1in; }
 .cc .next { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 0.2in; font-size: 9pt; }
 .cc .next .line { width: 1.6in; height: 0.3in; }
-.cc img.qr { width: 0.85in; height: 0.85in; }`,
+.cc img.qr { width: 0.78in; height: 0.78in; }`,
     body: (s, h) => {
       const card = `<div class="cc">
   <img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}">

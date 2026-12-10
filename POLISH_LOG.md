@@ -573,3 +573,27 @@ measuring the wrong thing.
 Also: step 2 of "How it works" on the For kitchens page still said *I'll send a price per
 knife for your volume* — written before the page could price a round itself. It now points
 at the estimate above it.
+
+## 113 — half the care cards were missing their QR code
+
+Put the price on the flyer's tear-off tabs — "From $10", the reason anyone tears one off,
+on its own line because each line is set sideways and a longer one runs off the bottom.
+Then checked the result and found "$10" clipped, which meant the tab box was already
+holding more than it could show. Which meant the sheet was worth measuring properly.
+
+Added to `check-graphics`: on every printable, no element may hang off the `.sheet` it
+sits on. It found two defects that had been shipping for weeks, neither visible on screen:
+
+- **The care card.** Four to a Letter sheet, and the bottom two ran 0.53in past the paper.
+  Printed, the lower pair lost their QR code and the whole "Next sharpening, around ____ ·
+  soteraworksllc.com" line. Half of every sheet Jade cut up would have been unusable.
+  Trimmed the padding, the heading margins, the bullet spacing and the QR, and all four
+  now sit inside the page.
+- **The flyer's tabs**, 0.22in past the bottom, so the QR codes were cut by the page edge.
+  Fixing it needed both directions at once: the tabs block had to end at the paper edge
+  *and* the box had to be tall enough for four sideways lines plus a QR. Shrinking the box
+  alone made it worse — the content is centred, so it spilled out both ends instead. Took
+  0.14in out of the title and book-line margins to buy the height back.
+
+Checked both as rendered PDFs rather than as HTML. The check reports the worst three
+elements per sheet, so one layout mistake doesn't bury the rest.

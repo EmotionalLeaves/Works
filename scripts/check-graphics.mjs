@@ -197,6 +197,35 @@ for (const dir of fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true 
   if (worst && worst.gap < 8) problems.push(`${p}: .${worst.cls} comes within ${worst.gap}px of the footer pinned to the bottom of the sheet`);
 }
 
+// Nothing may hang off the edge of a printed sheet. The tear-off tabs are a box of fixed
+// height holding sideways text, so one more word on a line runs it straight off the paper
+// — the price went on a tab and took "$10" with it — and a PDF never complains. Measure
+// every descendant against the sheet it sits on.
+for (const dir of fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+  const p = `print/${dir.name}/index.html`;
+  const page = await browser.newPage({ viewport: { width: 1200, height: 1600 } });
+  await page.goto(pathToFileURL(path.join(DIR, p)).href);
+  await page.waitForTimeout(250);
+  const spills = await page.evaluate(() => {
+    const out = [];
+    for (const sheet of document.querySelectorAll('.sheet')) {
+      const s = sheet.getBoundingClientRect();
+      for (const el of sheet.querySelectorAll('*')) {
+        if (el.tagName === 'SVG' || el.closest('svg')) continue;
+        const style = getComputedStyle(el);
+        if (style.display === 'none' || style.position === 'fixed') continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        const over = Math.round(Math.max(s.top - r.top, r.bottom - s.bottom, s.left - r.left, r.right - s.right));
+        if (over > 2) out.push({ cls: (el.className || el.tagName).toString().slice(0, 30), over, text: (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40) });
+      }
+    }
+    return out.sort((a, b) => b.over - a.over).slice(0, 3);
+  });
+  for (const sp of spills) problems.push(`${p}: .${sp.cls} hangs ${sp.over}px off the sheet ("${sp.text}")`);
+  await page.close();
+}
+
 // The knife across the bottom of the flyer and the kitchen sheet is a flex item on a
 // fixed-height page, so adding a line of copy above it doesn't overflow the sheet: it
 // quietly squeezes the drawing to half width instead. Twice now.
