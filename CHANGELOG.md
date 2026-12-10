@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Knife care was a column down one side
+
+Seven short habits in a single column left half the page empty and made it twice as long as it needed to be. They sit in two columns now, with the end-on drawing across the middle, large enough to actually see the rolled edge.
+
 ## 2026-12-10: The cross-sections had the band to themselves
 
 On the prices page the single-bevel explanation sat in a narrow column with its two drawings underneath and the right half of the band empty. Words left, drawings right, and the sections are filled so they read as blades cut across rather than outlines. Also documents the one-line workflow fix for today's GitHub runner change.

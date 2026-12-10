@@ -601,7 +601,25 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 }
 
 /* ---------- knife care: edge diagram ---------- */
-.edge-fig { margin: 1.25rem 0 1.5rem; }
+/* Knife care is seven short, independent habits, not one argument, and held in a single
+   reading column they left half of a laptop screen empty and the page twice as long as it
+   needed to be. Two columns of items, with the end-on drawing full width between the two
+   groups, next to the honing it explains. One column on a phone, where it was always
+   right. */
+.care-split.prose { max-width: none; }
+.care-pair { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); }
+@media (min-width: 900px) { .care-pair { grid-template-columns: 1fr 1fr; } }
+.care-item > :first-child { margin-top: 1.9rem; }
+.care-after { max-width: 40rem; }
+/* The drawing sits between the two groups of habits rather than inside one of them: put it
+   under the honing it explains and the column beside it is left with a hole the height of a
+   knife. Across the middle it reads as what it is — the one picture on the page — and the
+   line that follows it keeps its measure under it. */
+@media (min-width: 900px) {
+  .care-split .edge-fig { max-width: 52rem; margin-inline: auto; }
+  .care-split .care-after { max-width: 52rem; margin-inline: auto; }
+}
+.edge-fig { margin: 1.25rem 0 1.5rem; max-width: 44rem; }
 /* Two drawings side by side in one 700-unit frame left each edge about nine pixels
    across on a phone, where the whole point is the shape of the last millimetre.
    Each is its own 300-unit drawing now, and they stack below 560px. */

@@ -1629,3 +1629,20 @@ packages `playwright install --with-deps` asks for no longer exist, so every run
 it builds anything. The fix is one line in the workflow, which I can't edit; it is written out
 in the README under "The build broke without a change to the site", and the owner has been
 told. The full suite still runs here, and it is green.
+
+## 166 — Knife care was a column down one side
+
+Seven short habits, each two or three sentences, set in one reading column pinned to the
+left. On a laptop that left the right half of the page empty for its whole length and made
+the page twice as long as it needed to be — and these are not a continuous argument, they
+are seven independent things you can do, which is exactly the content a column of one reads
+worst.
+
+Two columns now, in two groups, with the end-on drawing across the middle between them.
+Putting the drawing under the honing it explains was the obvious move and the wrong one: it
+left the column beside it with a hole the height of a knife. Across the middle it reads as
+what it is — the one picture on the page — and it is large enough to actually see the rolled
+edge, which was the point of drawing it. The caption and the line about when honing stops
+working keep their own measure underneath.
+
+One column on a phone, where the page was right all along.

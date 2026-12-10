@@ -716,12 +716,17 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   </div>
 </section>
 <section class="band">
-  <div class="wrap narrow prose">
+  <div class="wrap prose care-split">
+    <div class="care-pair">
+    <div class="care-item">
     <h2 id="dull">How to tell a knife is dull</h2>
     <p>Try slicing a ripe tomato with no downward pressure. A sharp knife bites into the skin straight away. A dull one slides, then squashes. Another test: hold a sheet of printer paper by one corner and slice down through it. A sharp edge cuts cleanly; a dull one tears or snags.</p>
-
+    </div>
+    <div class="care-item">
     <h2 id="honing">Honing is not sharpening</h2>
     <p>With use, the very edge of a knife bends over slightly. A honing rod pushes it back into line. Hone often, before each cooking session if you like: a few light strokes per side, at the same angle as the edge, from heel to tip.</p>
+    </div>
+    </div>
     <figure class="edge-fig">
       <div class="ef-pair">
         <div class="ef-panel">
@@ -752,23 +757,31 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       </div>
       <figcaption id="edge-fig-cap">A knife edge seen end-on. Use bends the thin edge over; honing pushes it back into line. Most Western kitchen knives are sharpened at about 15 to 20 degrees each side.</figcaption>
     </figure>
-    <p>When honing stops bringing the edge back, the knife needs sharpening. That removes a little steel to make a new edge.</p>
+    <p class="care-after">When honing stops bringing the edge back, the knife needs sharpening. That removes a little steel to make a new edge.</p>
 
+    <div class="care-pair">
+    <div class="care-item">
     <h2 id="boards">Cut on wood or plastic</h2>
     <p>Wood and plastic boards give a little under the edge. Glass, stone, slate, marble and plates don't, and they dull a knife in a few cuts. Scrape food off the board with the spine, not the edge.</p>
-
+    </div>
+    <div class="care-item">
     <h2 id="washing">Wash by hand, dry straight away</h2>
     <p>Dishwashers knock knives against other things and the heat and detergent are hard on handles. Wash by hand with soap, rinse, and dry right away. Never leave knives soaking in a sink: under the suds you can't see them, and neither can the next person to reach in.</p>
-
+    </div>
+    <div class="care-item">
     <h2 id="storage">Store the edge safely</h2>
     <p>A block, a magnetic strip, or a guard on each blade. Loose in a drawer, edges chip against each other and against your fingers.</p>
-
+    </div>
+    <div class="care-item">
     <h2 id="carbon">Carbon steel knives</h2>
     <p>Carbon steel rusts if left wet. Dry it as soon as you're done and wipe on a thin film of food-safe oil now and then. A gray or blue patina is normal and protects the blade.</p>
-
+    </div>
+    <div class="care-item">
     <h2 id="how-often">How often to sharpen</h2>
     <p>For most home cooks, two to four times a year, with regular honing in between. Professional kitchens need it far more often.</p>
     <p class="remind" hidden><button class="btn btn-ghost" type="button" data-remind="90">Remind me in 3 months</button> <span class="small">Adds a reminder to your phone's calendar.</span></p>
+    </div>
+    </div>
     ${ctaRow(h, ['sharpening', 'See prices'])}
   </div>
 </section>`,
