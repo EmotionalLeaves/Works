@@ -72,6 +72,19 @@ for (const file of files) {
 
 // The QR images are static files with a URL baked into them. If the site URL in
 // settings ever changes, they keep pointing at the old one and nothing shows it
+// A script nobody has written down is a script nobody knows to run. og.mjs sat
+// undocumented long enough to fall a redesign behind.
+(() => {
+  if (process.env.SITE_JSON) return;
+  const readme = path.join(ROOT, 'README.md');
+  if (!fs.existsSync(readme)) return;
+  const text = fs.readFileSync(readme, 'utf8');
+  for (const f of fs.readdirSync(path.join(ROOT, 'scripts'))) {
+    if (!/\.(mjs|js|sh)$/.test(f)) continue;
+    if (!text.includes(f)) errors.push(`scripts/${f} isn't mentioned in README.md, so nobody reading it knows the script exists or when to run it.`);
+  }
+})();
+
 // Assets nobody links to. A 200px PNG of the logo rode along for weeks after the
 // experiment that made it was abandoned — in the repo, in the build and in the offline
 // copy people download. The font licences are the exception: they are shipped because the

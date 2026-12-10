@@ -89,6 +89,10 @@ Checks: `node scripts/check.mjs dist` (links, titles, alt text, structured data)
 
 **Everything at once: `scripts/check-all.sh`.** It builds both copies, redraws the link-preview card, makes the PDFs and runs every check below, with one exit code. `scripts/release.sh` calls it, so a release and a check by hand can never run a different set — which matters, because they once didn't.
 
+The link-preview card — the picture that appears when someone texts or posts the site's address — is drawn from the built home page by `node scripts/og.mjs`, which writes `src/assets/og-image.png`. `release.sh` runs it on every release (build, draw the card, build again so the card is included), because as a run-it-yourself script it fell a redesign behind without anyone noticing.
+
+Screenshots while working on the look: `node scripts/shot.js [page] [tag]` writes full-page shots at phone, tablet and desktop widths to `/tmp/shots/` and reports any console errors. `node scripts/shot.js book before` takes the Book page; with no arguments it takes the home page.
+
 Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built page at 360px and 1366px and fails on any violation, a page that scrolls sideways, or a script error. axe-core isn't a dependency — point `AXE` at an `axe.min.js`. To run it on every push too, add this step to `.github/workflows/check.yml` after the check-flow step:
 
 ```yaml

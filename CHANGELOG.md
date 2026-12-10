@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Write down the tools that were missing from the notes
+
+Two scripts weren't documented, including the one that draws the link-preview picture — which is how it fell behind earlier. A check now catches an undocumented script.
+
 ## 2026-12-09: Make the skip link's focus explicit
 
 Checked what happens when a keyboard user takes the skip link. It already worked in all three browsers; the page now states where focus should go rather than relying on them, and a check asserts it.
