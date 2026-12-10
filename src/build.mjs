@@ -76,7 +76,7 @@ function helpers(root) {
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
-  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData };
+  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -101,6 +101,29 @@ function orderData() {
     mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },
     dropOffLabel: `Drop-off at ${site.dropOffPlace}`,
   });
+}
+
+// The same rows the order script used to create on arrival. Building them here means the
+// page lands at its final height: injecting fourteen rows after the scripts ran pushed
+// everything below them down, which measured 0.61 on Google's layout-shift scale (0.1 is
+// the bar) and is why a thumb heading for "Mail in" could land on "Your details" instead.
+// The steppers stay behind the html:not(.js) gate, so without scripting this is a price list.
+function orderRows() {
+  const d = JSON.parse(orderData());
+  const money = (n) => {
+    const r = Math.round(n * 100) / 100;
+    const t = r.toFixed(r % 1 ? 2 : 0);
+    const dot = t.indexOf('.');
+    const whole = dot < 0 ? t : t.slice(0, dot);
+    return '$' + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (dot < 0 ? '' : t.slice(dot));
+  };
+  const row = (it) => `<div class="order-row${it.addon ? ' is-addon' : ''}" data-id="${esc(it.id)}">
+          <div><span class="order-name">${esc(it.name)}</span><span class="order-note">${esc(it.note)}</span></div>
+          <span class="order-price">${it.addon ? '+' : ''}${money(it.price)}</span>
+          <div class="stepper"><button type="button" aria-label="One fewer: ${esc(it.name)}">\u2212</button><output aria-live="polite" aria-label="${esc(it.name)} count"></output><button type="button" aria-label="One more: ${esc(it.name)}">+</button></div>
+        </div>`;
+  const sub = d.addons.length ? `<p class="order-sub">Extras, per knife</p>` : '';
+  return d.items.map(row).join('\n        ') + '\n        ' + sub + '\n        ' + d.addons.map(row).join('\n        ');
 }
 
 // ---------- the blade-length ruler (the price guide) ----------
@@ -352,6 +375,10 @@ function layout(page, h) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The order builder and the blade ruler hide their controls until scripting is known
+     to work. Deciding that in the head, before anything is painted, is the difference
+     between a page that arrives finished and one that jumps as the scripts land. -->
+<script>document.documentElement.className += ' js';</script>
 <title>${esc(title)}</title>
 ${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a knife sharpening shop in Lincoln, Nebraska. Visitors check prices with a blade-length slider over a drawn ruler, read how drop-off and mail-in work, and find knife care tips. Black and white design with a large serif headline, like a printed price list.">' : ''}
 <meta name="description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">

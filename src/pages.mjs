@@ -527,7 +527,9 @@ ${h.work.length ? `
           <label id="pickup"><input type="radio" name="method" value="pickup"><span><b>Weekend pickup</b><small>Lincoln only. $${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
           <label id="mail-in"><input type="radio" name="method" value="mail-in"><span><b>Mail in</b><small>From anywhere in the US</small></span></label>
         </fieldset>
-        <div class="order-rows" role="group" aria-label="Knives and extras"></div>
+        <div class="order-rows" role="group" aria-label="Knives and extras">
+          ${h.orderRows()}
+        </div>
         <p class="small order-measure">Not sure of a length? Measure the edge heel to tip, then set the <a href="${h.link('sharpening')}">blade ruler</a> to match.</p>
         <fieldset class="order-details">
           <legend>Your details</legend>

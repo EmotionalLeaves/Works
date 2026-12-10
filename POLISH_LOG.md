@@ -491,3 +491,31 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      nothing — and the FAQPage schema carried no such term either. Added under "What
      I take", with the price pulled from `otherServices` and the garden-shears
      exclusion taken from `notTaken`, so both track the settings.
+
+109. **A gap the site can't close on its own.** Every example is a kitchen knife, and
+     `notTaken` doesn't mention hunting or fixed-blade knives — so someone holding one
+     gets no answer either way, and in Nebraska that is a different customer base from
+     cooks. Added to the owner's pre-launch checklist with both routes spelled out
+     (add to the first band's examples, or add to `notTaken`). Not something to decide
+     for them.
+
+## 110 — the Book page stops jumping as it loads
+
+Measured layout shift on a phone, cold, and the Book page scored **0.70** on Google's
+scale where 0.1 is "good": the order builder's controls were hidden until the scripts ran
+(`.is-live`), and the knife rows were built in JavaScript into an empty container. Both
+arrived around 110ms and shoved everything below them down the page — a thumb already
+heading for "Mail in" could land on "Your details".
+
+Two fixes:
+
+- An inline script in `<head>` adds a `js` class to `<html>` before anything is painted, and
+  the four gates became `html:not(.js) …`. The page now arrives with its controls in place
+  instead of revealing them a moment later.
+- `orderRows()` in `build.mjs` renders the eight rows into the HTML at build time; the client
+  finds each row by `data-id` and wires up its buttons. Without scripting the steppers stay
+  hidden (`html:not(.js) .stepper`), so the page degrades to a clean price list.
+
+Book 0.70 → 0.00–0.06, prices 0.10 → 0.00–0.03. The residue is the font swap and it moves
+around between runs. `check-graphics` now measures five pages part-scrolled at 390px and
+fails over 0.25, Google's "poor" line — proven by a late 700px insert (0.48, caught).

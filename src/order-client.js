@@ -27,33 +27,17 @@
   var rows = root.querySelector('.order-rows');
   var items = d.items.concat(d.addons);
 
+  // The rows are in the HTML already (see orderRows in build.mjs): find each one and wire
+  // it up, rather than building it here and shoving the rest of the page down on arrival.
   items.forEach(function (it) {
-    if (it === d.addons[0]) {
-      var sub = document.createElement('p'); sub.className = 'order-sub';
-      sub.textContent = 'Extras, per knife';
-      rows.appendChild(sub);
-    }
-    var row = document.createElement('div');
-    row.className = 'order-row' + (it.addon ? ' is-addon' : '');
-    var text = document.createElement('div');
-    var name = document.createElement('span'); name.className = 'order-name'; name.textContent = it.name;
-    var note = document.createElement('span'); note.className = 'order-note'; note.textContent = it.note;
-    text.appendChild(name); text.appendChild(note);
-    var price = document.createElement('span'); price.className = 'order-price';
-    price.textContent = (it.addon ? '+' : '') + money(it.price);
-    var step = document.createElement('div'); step.className = 'stepper';
-    var minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−';
-    minus.setAttribute('aria-label', 'One fewer: ' + it.name);
-    var out = document.createElement('output'); out.setAttribute('aria-live', 'polite');
-    out.setAttribute('aria-label', it.name + ' count');
-    var plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+';
-    plus.setAttribute('aria-label', 'One more: ' + it.name);
+    var row = rows.querySelector('.order-row[data-id="' + it.id + '"]');
+    if (!row) return;
+    var step = row.querySelector('.stepper');
+    var btns = step.querySelectorAll('button');
+    var minus = btns[0], plus = btns[1];
     minus.addEventListener('click', function () { counts[it.id] = Math.max(0, (counts[it.id] || 0) - 1); render(); });
     plus.addEventListener('click', function () { counts[it.id] = Math.min(99, (counts[it.id] || 0) + 1); render(); });
-    step.appendChild(minus); step.appendChild(out); step.appendChild(plus);
-    row.appendChild(text); row.appendChild(price); row.appendChild(step);
-    rows.appendChild(row);
-    it.out = out; it.row = row; it.minus = minus;
+    it.out = step.querySelector('output'); it.row = row; it.minus = minus;
   });
 
   root.querySelectorAll('input[name="method"]').forEach(function (r) {

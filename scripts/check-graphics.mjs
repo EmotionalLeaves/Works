@@ -70,6 +70,28 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// Content that arrives after the first paint pushes the rest of the page down, which
+// on a phone means tapping the wrong thing. The order builder used to score 0.70 here —
+// the whole knife list appeared at once. The pages now measure between 0.00 and 0.10,
+// bouncing around with the timing of the font swap, so the gate is Google's 0.25 "poor"
+// line: it catches a regression of the kind above without failing on that noise.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.addInitScript(`window.__cls = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; })
+      .observe({ type: 'layout-shift', buffered: true });`);
+  const page = await ctx.newPage();
+  for (const p of ['index.html', 'sharpening/index.html', 'book/index.html', 'business/index.html', 'how-it-works/index.html']) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
+    await page.waitForTimeout(500);
+    const cls = await page.evaluate(() => window.__cls);
+    if (cls > 0.25) problems.push(`${p}: the layout shifts ${cls.toFixed(2)} after it loads (0.25 is the gate) — something arrives late and pushes the page`);
+  }
+  await ctx.close();
+}
+
 const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'faq/index.html',
   'contact/index.html', 'business/index.html', 'care/index.html', 'how-it-works/index.html',
   'about/index.html', 'terms/index.html', 'privacy/index.html', 'accessibility/index.html', 'print/index.html'];

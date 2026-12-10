@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Book page arrives finished
+
+The order builder no longer jumps as the page loads. Its knife rows and controls are now in the HTML from the first paint instead of appearing once the scripts run, which measured 0.70 on Google's layout-shift scale and now measures under 0.06. Without JavaScript the page is a clean price list. The checks now measure layout shift on five pages and fail over Google's poor line.
+
 ## 2026-12-10: Flag the hunting knife question for the owner
 
 Every knife on the site is a kitchen knife. Someone in Nebraska holding a hunting knife can't tell whether it's welcome, and the guide now asks for a decision either way.
