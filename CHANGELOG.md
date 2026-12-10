@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Prices on the kitchen sheet
+
+The one-page sheet for restaurants now carries the three published rates and the volume terms, so a chef can see the cost without scanning anything, and step two points at the new estimate on the For kitchens page. The sheet still fits one page.
+
 ## 2026-12-10: Printables that fit the paper
 
 The bottom two care cards on every sheet were running off the page, losing their QR code and the next-sharpening line — fixed, all four now fit. The flyer's tear-off tabs were cut by the page edge; they now fit and each tab carries the price. The checks now fail any printable with anything hanging off the sheet.

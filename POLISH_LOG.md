@@ -597,3 +597,21 @@ sits on. It found two defects that had been shipping for weeks, neither visible 
 
 Checked both as rendered PDFs rather than as HTML. The check reports the worst three
 elements per sheet, so one layout mistake doesn't bury the rest.
+
+## 114 — the sheet you leave in a kitchen now has a price on it
+
+The kitchen sheet made the whole argument — the line never waits, better yield, safer
+board, same-day swap, one invoice — and never said what any of it costs. A chef who likes
+it has to scan a code before they know whether to care. The flyer for home cooks has had
+$10 / $14 / $18 across it since the start.
+
+Added the same three bands to the kitchen sheet, with one line beside them: published
+rates per knife, 10% off from 5, pickup free from 10. Every figure comes out of
+`data/site.json`, so it can only say what the site says. Step 2 of "How it works" now
+reads *Scan the code to price a round yourself*, which the For kitchens page can now
+actually do.
+
+Adding a band to a full sheet pushed the knife and the footer off the bottom — caught by
+yesterday's rule, which named `.ks-foot` and the 36px. Took it back out of the title size,
+the band paddings, the step list's leading and the sheet's own margins rather than cutting
+any copy. Checked as a rendered PDF.

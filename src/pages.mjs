@@ -1184,26 +1184,30 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     print: true,
     hint: 'One page to leave with a chef or kitchen manager. Print on plain Letter paper.',
     pageCss: `@page { size: letter; margin: 0; }
-.sheet { padding: 0.7in 0.7in 0.55in; display: flex; flex-direction: column; min-height: 11in; box-sizing: border-box; }
+.sheet { padding: 0.62in 0.7in 0.45in; display: flex; flex-direction: column; min-height: 11in; box-sizing: border-box; }
 .ks-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5pt solid #000; padding-bottom: 0.16in; }
 .ks-head img.logo { height: 0.62in; width: auto; }
 .ks-head .who { text-align: right; font-size: 9.5pt; line-height: 1.5; }
-.ks .ks-title { font: 300 40pt/1.02 'Spectral', Georgia, serif; margin: 0.24in 0 0.13in; letter-spacing: -0.01em; }
+.ks .ks-title { font: 300 38pt/1.02 'Spectral', Georgia, serif; margin: 0.16in 0 0.12in; letter-spacing: -0.01em; }
 .ks .lead { font-size: 13pt; line-height: 1.45; margin: 0 0 0.14in; max-width: 6.1in; }
-.ks-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.28in; border-top: 1pt solid #000; border-bottom: 1pt solid #000; padding: 0.22in 0; }
+.ks-prices { display: grid; grid-template-columns: repeat(3, 1fr) 1.9in; align-items: baseline; gap: 0.2in; border-top: 1.5pt solid #000; padding: 0.11in 0 0.13in; }
+.ks-prices b { font: 400 21pt/1 'Spectral', Georgia, serif; }
+.ks-prices span { display: block; font-size: 9.5pt; }
+.ks-prices .ks-vol { font-size: 10pt; line-height: 1.4; text-align: right; }
+.ks-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.28in; border-top: 1pt solid #000; border-bottom: 1pt solid #000; padding: 0.17in 0; }
 .ks-why strong { display: block; font: 400 13pt 'Spectral', Georgia, serif; margin-bottom: 0.05in; }
-.ks-why p { margin: 0; font-size: 10pt; line-height: 1.45; }
-.ks-how { display: grid; grid-template-columns: 1fr 2.1in; gap: 0.4in; margin-top: 0.26in; }
+.ks-why p { margin: 0; font-size: 10pt; line-height: 1.38; }
+.ks-how { display: grid; grid-template-columns: 1fr 2.1in; gap: 0.4in; margin-top: 0.2in; }
 .ks-how h2 { font: 400 15pt 'Spectral', Georgia, serif; margin: 0 0 0.12in; }
-.ks-how ol { margin: 0; padding-left: 0.26in; font-size: 10.5pt; line-height: 1.5; }
-.ks-how li { margin-bottom: 0.09in; }
+.ks-how ol { margin: 0; padding-left: 0.26in; font-size: 10.5pt; line-height: 1.42; }
+.ks-how li { margin-bottom: 0.05in; }
 .ks-how li b { font-weight: 600; }
 .ks-method { font-size: 11pt; line-height: 1.45; margin: 0 0 0.2in; max-width: 6.3in; }
 .ks-quote { text-align: center; }
 .ks-quote img { width: 1.55in; height: 1.55in; }
 .ks-quote p { margin: 0.08in 0 0; font-size: 9.5pt; line-height: 1.4; }
 .ks-foot { margin-top: auto; border-top: 1pt solid #000; padding-top: 0.14in; display: flex; justify-content: space-between; font-size: 10pt; }
-.ks-knife { width: 100%; height: auto; display: block; margin: auto 0 0.14in; flex: 0 0 auto; }`,
+.ks-knife { width: 100%; height: auto; display: block; margin: auto 0 0.1in; flex: 0 0 auto; }`,
     body: (s, h) => `<div class="sheet ks">
   <div class="ks-head">
     <img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}">
@@ -1212,6 +1216,10 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <p class="ks-title">Your rotation, sharp<br>on a schedule you set.</p>
   <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I collect and return the same day, so the line is never short a blade, and bill once a month.</p>
   <p class="ks-method">Every edge is set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip and only as much steel comes off as the edge needs.</p>
+  <div class="ks-prices">
+    ${s.lengthBands.map((band) => `<div><b>$${band.price}</b><span>${h.esc(band.label)}</span></div>`).join('')}
+    <p class="ks-vol">Published rates, per knife.<br>${h.esc(s.bundle.discount)} off from ${s.bundle.knives}, pickup free from ${s.pickup.freeFromKnives}.</p>
+  </div>
   <div class="ks-why">
     <div><strong>Never a dull line</strong><p>Same-day swap. Your sharp knives go back the same round I pick the dull ones up, so service never waits on a blade.</p></div>
     <div><strong>Less on the floor</strong><p>A clean edge means better yield and cleaner plates — thin, even cuts instead of crushed herbs and torn fish.</p></div>
@@ -1222,7 +1230,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
       <h2>How it works</h2>
       <ol>
         <li><b>Tell me about your kitchen.</b> How many knives, what kinds, and how often they need sharpening.</li>
-        <li><b>Get a quote.</b> A price per knife for your volume, and a pickup schedule.</li>
+        <li><b>Get a quote.</b> Scan the code to price a round yourself; I'll confirm a price for your volume and a pickup schedule.</li>
         <li><b>Swap on schedule.</b> I collect and return on the same day each round.</li>
         <li><b>One invoice a month.</b> Itemized by round, paid by card or bank transfer.</li>
       </ol>
