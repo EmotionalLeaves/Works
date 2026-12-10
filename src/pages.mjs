@@ -17,6 +17,10 @@ const contactLines = (s, h) => {
   if (h.contact.text) lines.push(`<p class="contact-line"><span>Text</span> ${h.contact.text}</p>`);
   if (h.contact.email) lines.push(`<p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" hidden data-copy="${h.esc(s.email)}">Copy</button></p>`);
   lines.push(`<p class="contact-line"><span>Drop-off</span> Outside ${h.esc(s.dropOffPlace)} <a class="map-link" href="${h.mapsHref}">Open in Maps</a></p>`);
+  // Every other sharpener in town lists a phone number. There isn't one here, so say why
+  // rather than leaving a gap where people look for it, and say how fast a reply comes —
+  // the Book page already promises within a day and this page said nothing.
+  lines.push(`<p class="contact-note">${s.phone ? 'I reply within a day.' : "Email is the surest way to reach me — I'm at a cutting board most of the day, and I reply within a day."}</p>`);
   return lines.join('');
 };
 

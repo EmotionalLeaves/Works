@@ -171,6 +171,8 @@ p { margin: 0 0 1rem; }
 
 /* ---------- contact ---------- */
 .contact-line { font: 300 1.375rem/1.3 var(--serif); }
+/* Sits under the contact lines, smaller: it explains them rather than being one. */
+.contact-note { margin-top: 1.1rem; max-width: 34rem; color: var(--steel); }
 .contact-line span { display: block; font: 400 0.875rem/1.4 var(--sans); color: #61666b; }
 
 /* Recent work gallery: renders only once data/work.json has photos. */
