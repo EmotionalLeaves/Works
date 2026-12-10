@@ -331,3 +331,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     things in words; the four plates on How it works show them. Added "See each step
     drawn out" under the list, anchored at #what-i-do, which lands the heading 32px
     below the top thanks to the new scroll-padding.
+
+83. **Mail-in icon is a box.** It was an envelope, next to copy that tells people to
+    pack each edge in cardboard and pad a box so nothing moves. Drew four parcel
+    variants and compared them at 92px and 30px: a box with a lid seam and a single
+    centre join reads as a parcel at both sizes, where versions with two flap lines
+    read as a drawer.

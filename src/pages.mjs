@@ -936,7 +936,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
         <div class="row"><div class="f"><div class="line"></div><span class="label">Name</span></div><div class="f"><div class="line"></div><span class="label">Phone or email</span></div></div>
         <div class="row"><div class="f"><div class="line"></div><span class="label">Knife (type, length)</span></div><div class="f" style="flex:.55"><div class="line"></div><span class="label">Price</span></div></div>
         <div class="row"><div class="f"><div class="line"></div><span class="label">Condition at intake</span></div><div class="f" style="flex:.45"><div class="line"></div><span class="label">In</span></div><div class="f" style="flex:.45"><div class="line"></div><span class="label">Back by</span></div></div>
-        <div class="checks"><span>Told</span><span>Done</span><span>Paid</span><span>Picked up</span></div>
+        <div class="checks"><span>Done</span><span>Told ready</span><span>Paid</span><span>Picked up</span></div>
       </div>`;
       return `<div class="sheet">${tag.repeat(8)}</div>`;
     },

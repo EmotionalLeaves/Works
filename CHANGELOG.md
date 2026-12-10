@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the tag's first checkbox say what it means
+
+The knife tag had a box marked 'Told', which could mean told about extra work or told the knife is ready. It now reads 'Told ready' and sits after 'Done', which is the order the work actually happens in.
+
 ## 2026-12-09: A box, not an envelope
 
 The mail-in icon on the home page was an envelope, which is the one thing you must not post knives in. It is a taped box now.
