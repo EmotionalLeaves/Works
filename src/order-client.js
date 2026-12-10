@@ -90,7 +90,7 @@
     t.total = work + t.adjust.reduce(function (a, b) { return a + b[1]; }, 0);
     // Gentle nudges toward the discounts, only when close.
     var toBundle = d.bundle.knives - knives;
-    if (knives > 0 && toBundle > 0 && toBundle <= 2) t.tips.push('Add ' + toBundle + ' more ' + (toBundle === 1 ? 'knife' : 'knives') + ' and the whole order is ' + d.bundle.percent + '% off.');
+    if (knives > 0 && toBundle > 0 && toBundle <= 2) t.tips.push('Add ' + toBundle + ' more ' + (toBundle === 1 ? 'knife' : 'knives') + ' and the sharpening is ' + d.bundle.percent + '% off.');
     var toFree = d.pickup.freeFrom - knives;
     if (method === 'pickup' && knives > 0 && toFree > 0 && toFree <= 3) t.tips.push('Add ' + toFree + ' more ' + (toFree === 1 ? 'knife' : 'knives') + ' and pickup is free.');
     return t;

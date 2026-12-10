@@ -311,7 +311,7 @@ ${h.work.length ? `
     <div>
       <h2>Good to know</h2>
       <ul class="plain">
-        <li>Bring ${s.bundle.knives} or more knives and the whole order is ${h.esc(s.bundle.discount)} off.</li>
+        <li>Bring ${s.bundle.knives} or more knives and the sharpening is ${h.esc(s.bundle.discount)} off. The pickup fee and return shipping aren't discounted.</li>
         <li>Weekend pickup and return: ${pickupFee(s)}.</li>
         <li>I check every knife first. If it needs more than you booked, I check with you before doing any extra work.</li>
         <li>Mail-in orders add ${money(s.mailIn.returnShipping)} return shipping per box, with a ${s.mailIn.minimumKnives}-knife minimum.</li>
@@ -1083,7 +1083,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <table><tbody>${s.otherServices.map((o) => `<tr><td>${h.esc(o.name)}</td><td class="note">${h.esc(o.detail)}</td><td class="p">${h.esc(o.price)}</td></tr>`).join('')}</tbody></table>
   <h2>Good to know</h2>
   <ul>
-    <li>${s.bundle.knives} or more knives: ${h.esc(s.bundle.discount)} off the whole order.</li>
+    <li>${s.bundle.knives} or more knives: ${h.esc(s.bundle.discount)} off the sharpening.</li>
     <li>Drop-off outside ${h.esc(s.dropOffPlace)}, by arrangement. No extra cost.</li>
     <li>Weekend pickup, Lincoln only: $${s.pickup.fee}, free for ${s.pickup.freeFromKnives} or more knives.</li>
     <li>Mail-in from anywhere in the US: $${s.mailIn.returnShipping} insured return shipping, ${s.mailIn.minimumKnives}-knife minimum.</li>
@@ -1149,7 +1149,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
       return `<div class="sheet il">
   <div class="il-head"><h2>Intake log</h2><span>${h.esc(s.name)} &nbsp; Sheet ____ of ____</span></div>
   <table><thead><tr>${head}</tr></thead><tbody>${row.repeat(17)}</tbody></table>
-  <p class="key">How: D drop-off, P pickup ($${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+, Lincoln only), M mail-in ($${s.mailIn.returnShipping} return, ${s.mailIn.minimumKnives}+ knives). ${s.bundle.knives}+ knives: ${h.esc(s.bundle.discount)} off. Check with the customer before any chip or tip repair.</p>
+  <p class="key">How: D drop-off, P pickup ($${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+, Lincoln only), M mail-in ($${s.mailIn.returnShipping} return, ${s.mailIn.minimumKnives}+ knives). ${s.bundle.knives}+ knives: ${h.esc(s.bundle.discount)} off the sharpening. Check with the customer before any chip or tip repair.</p>
 </div>`;
     },
   },

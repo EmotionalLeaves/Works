@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Say what the multi-knife discount covers
+
+The 10% off said "the whole order" but has always applied to the sharpening, not the pickup fee or postage. The wording now matches the total you see.
+
 ## 2026-12-09: Keep the link preview in step with the site
 
 The picture that shows when someone texts or posts the site's address was still drawing the old knife. It is regenerated with every release now.
