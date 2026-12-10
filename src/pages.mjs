@@ -355,13 +355,15 @@ ${h.work.length ? `
   <div class="wrap two-col">
     <div>
     <h2 id="packing">Packing knives to mail</h2>
-    <ul class="plain">
+    <!-- Numbered because the order matters: washing after you have taped cardboard over
+         every edge is no use, and the printed sheet in the box numbers them the same way. -->
+    <ol class="steps">
       <li>Wash and dry each knife first. They'll be shut in a box for several days.</li>
       <li>Fold a piece of cardboard over each edge and tape it shut, or use the knife's own sheath.</li>
       <li>Tape the knives together or to a piece of cardboard so they can't slide.</li>
       <li>Fill the gaps in the box with paper or bubble wrap. Shake it: nothing should move.</li>
       <li>Put a note inside with your name and phone number, or the printable packing sheet.</li>
-    </ul>
+    </ol>
     <p>A loose blade can cut through a box. Wrapped knives arrive safely and so do the people handling them.</p>
     <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
     </div>

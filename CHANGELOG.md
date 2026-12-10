@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Number the packing steps
+
+They were a bulleted list of things that have to happen in order, and the printed sheet already numbered them. The page matches now.
+
 ## 2026-12-09: Make the three ways comparable at a glance
 
 On the how-it-works page the three columns ended with different kinds of note, and the free option was the only one that never said it was free. All three now state the cost.
