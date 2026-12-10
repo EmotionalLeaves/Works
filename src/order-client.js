@@ -92,7 +92,9 @@
       else t.adjust.push(['Weekend pickup and return', d.pickup.fee]);
     }
     if (method === 'mail-in') {
-      t.adjust.push(['Insured return shipping', d.mailIn.shipping]);
+      // Priced per box, which the prices page says too. Naming it here keeps a big
+      // order from reading as though one box takes the lot.
+      t.adjust.push(['Insured return shipping, one box', d.mailIn.shipping]);
       if (knives && knives < d.mailIn.minimum) t.notes.push('Mail-in orders need at least ' + d.mailIn.minimum + ' knives.');
     }
     t.total = work + t.adjust.reduce(function (a, b) { return a + b[1]; }, 0);

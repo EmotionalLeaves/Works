@@ -448,3 +448,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      bands down. Rebuilt it on the home page's `.hero-grid` with the same knife, and
      added "Ask for a quote" (anchored at the form) and "Single-knife prices". On a
      phone it opens on the knife, like the home page.
+
+102. **Thousands separator in the order total.** 99 chef's knives came to "$1247.40",
+     which reads like a part number — and a kitchen pricing its whole rotation is
+     exactly who gets there. The formatter groups the whole part and still drops the
+     cents when there are none. check-flow adds 99 knives and requires the comma.

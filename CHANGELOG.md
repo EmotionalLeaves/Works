@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Say the return shipping is for one box
+
+The order builder added return shipping once however many knives you picked. The line now says 'one box', which is how the prices page already describes it.
+
 ## 2026-12-10: Put a comma in four-figure totals
 
 A kitchen ordering its whole rotation saw '$1247.40'. It now reads $1,247.40.
