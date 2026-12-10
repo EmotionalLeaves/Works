@@ -297,6 +297,44 @@ for (const file of files) {
   }
 })();
 
+// A picture that says it is one size and is another breaks quietly: an install prompt
+// that never appears because the manifest promised a 512 and the file is a 256, or a link
+// preview cropped by the card because the meta tag lied about the shape. Both are only
+// ever seen somewhere else — a phone's home screen, somebody else's chat window.
+(() => {
+  const pngSize = (f) => {
+    const b = fs.readFileSync(f);
+    if (b.readUInt32BE(0) !== 0x89504e47) return null;
+    return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  };
+  const manifestFile = path.join(dir, 'manifest.webmanifest');
+  if (fs.existsSync(manifestFile)) {
+    const man = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+    for (const icon of man.icons || []) {
+      const f = path.join(dir, icon.src.replace(/^\.?\//, ''));
+      if (!fs.existsSync(f)) { errors.push(`manifest.webmanifest names ${icon.src}, which isn't there`); continue; }
+      const got = pngSize(f);
+      if (!got) { errors.push(`${icon.src}: the manifest lists it as an icon but it isn't a PNG`); continue; }
+      if (icon.sizes && icon.sizes !== `${got.w}x${got.h}`) {
+        errors.push(`${icon.src}: the manifest says ${icon.sizes} and the file is ${got.w}x${got.h} — a phone will refuse it`);
+      }
+    }
+  }
+  const home = path.join(dir, 'index.html');
+  if (fs.existsSync(home)) {
+    const html = fs.readFileSync(home, 'utf8');
+    const w = Number((html.match(/og:image:width" content="(\d+)"/) || [])[1]);
+    const h = Number((html.match(/og:image:height" content="(\d+)"/) || [])[1]);
+    const og = path.join(dir, 'assets/og-image.png');
+    if (w && h && fs.existsSync(og)) {
+      const got = pngSize(og);
+      if (got && (got.w !== w || got.h !== h)) {
+        errors.push(`assets/og-image.png is ${got.w}x${got.h} but the page tells every chat app and search engine it is ${w}x${h}`);
+      }
+    }
+  }
+})();
+
 if (errors.length) {
   console.error(`${errors.length} problem(s) in ${rel(dir) || dir}:\n` + errors.map((e) => '  - ' + e).join('\n'));
   // Easy mistake to make: the printables link to PDFs that a separate step builds,

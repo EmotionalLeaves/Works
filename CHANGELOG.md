@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Pictures that are the size they say
+
+The manifest's icon sizes and the link-preview card's dimensions are now read back out of the files and compared with what the pages claim — the kind of mismatch that only shows up on somebody's home screen or in somebody else's chat window.
+
 ## 2026-12-10: Every printable carries its own type
 
 A PDF can name a typeface without carrying it, and then a print shop substitutes something else. All eleven printables are now checked for embedding every font they name, alongside the existing check that none was rasterised glyph by glyph.

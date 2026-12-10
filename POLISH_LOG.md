@@ -1061,3 +1061,20 @@ breaking one embedded file's name: *4 named, 3 embedded*.
 
 It reads the PDF bytes directly rather than shelling out, so unlike the printed-page check
 it runs everywhere, including on the build runner.
+
+## 137 — pictures that say what size they are
+
+Two more claims nobody had read back. The manifest tells a phone that
+`assets/icon-512.png` is 512 pixels square, and the home page tells every chat app and
+search engine that the link-preview card is 1200 by 630. Both are numbers typed next to a
+file, and both are only ever wrong somewhere you can't see: an install prompt that never
+appears, a preview cropped in somebody else's message thread.
+
+Checked now, by reading the dimensions out of the PNG headers and comparing. All five
+correct — 192, 512, maskable 512, and the card at 1200 by 630 — and they stay that way.
+Proved by telling the manifest an icon was 256: *the manifest says 256x256 and the file is
+192x192 — a phone will refuse it*.
+
+Cost me a minute of my own making: the new block used the directory variable by the name
+the other checkers use, and this one calls it something else. Ran it, read the error,
+fixed it. Which is the argument for running every check you write before you believe it.
