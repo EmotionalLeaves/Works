@@ -235,6 +235,13 @@ p { margin: 0 0 1rem; }
 
 /* ---------- quote form ---------- */
 .quote { display: grid; gap: 0.35rem; max-width: 30rem; }
+.quote .f { display: grid; gap: 0.35rem; }
+/* Two columns of fields once there is room: a single column of six boxes down the
+   left of a wide page reads as a form someone forgot to finish. */
+@media (min-width: 760px) {
+  .quote { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.75rem; max-width: 44rem; }
+  .quote .f-wide, .quote > .btn, .quote > p, .quote > button { grid-column: 1 / -1; }
+}
 .quote label { font-weight: 500; font-size: 0.9375rem; margin-top: 0.85rem; }
 .quote input, .quote select, .quote textarea {
   font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #9aa0a5; border-radius: 2px; background: var(--paper); color: var(--ink); width: 100%;
@@ -247,6 +254,14 @@ p { margin: 0 0 1rem; }
 
 .three-col { display: grid; gap: 2.5rem clamp(1.5rem, 3.5vw, 3rem); }
 .three-col .steps li { padding-left: 2.6rem; }
+/* Four steps read better across the page than stacked in a narrow column: the numbers
+   run left to right, the way the work does. */
+.steps-row { display: grid; gap: 0 clamp(1.5rem, 3.5vw, 3rem); grid-template-columns: minmax(0, 1fr); }
+.steps-row li { padding-left: 2.6rem; max-width: none; }
+/* Two columns, not four: four across a 1120px page leaves each step about 27
+   characters a line, which reads as a thin ribbon. Two keeps the sequence obvious
+   and the measure comfortable. */
+@media (min-width: 620px) { .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- order builder (Book page) ---------- */
 .order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }

@@ -581,46 +581,46 @@ ${h.work.length ? `
   </div>
 </section>
 <section class="band">
-  <div class="wrap two-col">
-    <div>
-      <h2>How it works</h2>
-      <ol class="steps">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps steps-row">
         <li><strong>Tell me about your kitchen.</strong> How many knives, what kinds, and how often they need sharpening.</li>
         <li><strong>Get a quote.</strong> I'll send a price per knife for your volume, and a pickup schedule.</li>
         <li><strong>Swap on schedule.</strong> I collect and return on the same day each round, so the line is never short.</li>
         <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
-      </ol>
-      <p class="small">Prices for single knives are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
-    </div>
-    <div>
+    </ol>
+    <p class="small">Prices for single knives are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
+  </div>
+</section>
+<section class="band band-grey">
+  <div class="wrap narrow">
       <h2>Ask for a quote</h2>
       ${s.email ? `
       <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I'd like a quote for my kitchen:">
-        <label for="q-business">Business name</label>
-        <input type="text" id="q-business" name="business" autocomplete="organization" required>
-        <label for="q-name">Your name</label>
-        <input type="text" id="q-name" name="name" autocomplete="name">
-        <label for="q-contact">Phone or email</label>
-        <input type="text" id="q-contact" name="contact" required>
-        <label for="q-knives">About how many knives?</label>
-        <input type="text" id="q-knives" name="knives" inputmode="numeric">
-        <label for="q-often">How often?</label>
+        <div class="f"><label for="q-business">Business name</label>
+        <input type="text" id="q-business" name="business" autocomplete="organization" required></div>
+        <div class="f"><label for="q-name">Your name</label>
+        <input type="text" id="q-name" name="name" autocomplete="name"></div>
+        <div class="f"><label for="q-contact">Phone or email</label>
+        <input type="text" id="q-contact" name="contact" required></div>
+        <div class="f"><label for="q-knives">About how many knives?</label>
+        <input type="text" id="q-knives" name="knives" inputmode="numeric"></div>
+        <div class="f"><label for="q-often">How often?</label>
         <select id="q-often" name="often">
           <option value="">Choose one</option>
           <option>Every week</option>
           <option>Every two weeks</option>
           <option>Every month</option>
           <option>Just once for now</option>
-        </select>
-        <label for="q-notes">Anything else</label>
-        <textarea id="q-notes" name="notes" rows="4"></textarea>
+        </select></div>
+        <div class="f f-wide"><label for="q-notes">Anything else</label>
+        <textarea id="q-notes" name="notes" rows="4"></textarea></div>
         <button class="btn js-only" type="submit" hidden>Write the email</button>
         <p class="small js-only" hidden>This opens your email app with the details filled in. Nothing is sent until you press send.</p>
         <p class="small no-js">This form writes the email for you, which needs JavaScript. With it switched off, email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> with your kitchen's details and I'll send a quote.</p>
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
       </form>` : `<p><a href="${h.link('contact')}">Get in touch</a> for a quote.</p>`}
-    </div>
   </div>
 </section>`,
   },

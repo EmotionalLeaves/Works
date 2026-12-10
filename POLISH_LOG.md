@@ -181,3 +181,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     type filled the first screen. Under 760px it is now `order: -1` at 88% width:
     knife, headline, lead, facts, buttons, with the first three inside one 844px
     screen. Checked 320/480/600/759/761/900 for overflow and order.
+
+60. **Prices top-aligned on phones.** `.prices .num` spanned both grid rows with
+    `align-self: center`, so beside a two-line description the number landed level with
+    the middle of the text. Changed to `align-self: start` with `padding-top: 0.19rem`,
+    chosen by measuring with a zero-width strut: the price's baseline now matches the
+    service name's to within 0px, instead of sitting a line and a half below it.
