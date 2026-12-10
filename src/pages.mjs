@@ -559,16 +559,16 @@ ${h.work.length ? `
   <div class="wrap">
     <div class="order" id="order" data-order="${h.esc(h.orderData())}">
       <div class="order-main">
+        <div class="order-rows" role="group" aria-label="Knives and extras">
+          ${h.orderRows()}
+        </div>
+        <p class="small order-measure">Not sure of a length? Measure the edge heel to tip, then set the <a href="${h.link('sharpening')}">blade ruler</a> to match.</p>
         <fieldset class="order-method">
           <legend>How you'll hand them over</legend>
           <label id="drop-off"><input type="radio" name="method" value="drop-off" checked><span><b>Drop off</b><small>${h.esc(s.dropOffPlace.split(',')[0])}</small></span></label>
           <label id="pickup"><input type="radio" name="method" value="pickup"><span><b>Weekend pickup</b><small data-fee="pickup">Lincoln only. $${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
           <label id="mail-in"><input type="radio" name="method" value="mail-in"><span><b>Mail in</b><small data-fee="mail-in">From anywhere in the US</small></span></label>
         </fieldset>
-        <div class="order-rows" role="group" aria-label="Knives and extras">
-          ${h.orderRows()}
-        </div>
-        <p class="small order-measure">Not sure of a length? Measure the edge heel to tip, then set the <a href="${h.link('sharpening')}">blade ruler</a> to match.</p>
         <fieldset class="order-details">
           <legend>Your details</legend>
           <div class="od-grid">

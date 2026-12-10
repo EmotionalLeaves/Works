@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Knives first on the Book page
+
+The order builder now opens with the knives instead of asking how you'll hand them over — which is a question you can't answer until you know how many you have, and which the summary beside it was already telling you to do second. Links straight to a hand-over method still work.
+
 ## 2026-12-10: The three ways price your order
 
 Drop off, weekend pickup and mail in now say what each costs for the knives you've actually added — "Free for this order" once you reach ten, "3 knives minimum" if mail-in won't take yours yet — instead of stating the general rule and making you pick to find out.

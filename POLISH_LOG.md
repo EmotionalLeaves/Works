@@ -714,3 +714,19 @@ wrote above the code quoted an example fee. A literal price in a shipped script 
 what that check exists to stop, comment or not — the next person to change the fee would
 leave a stale number in the file. Reworded it to describe the shapes instead of quoting
 one.
+
+## 120 — the Book page asked the wrong question first
+
+The order builder opened with *How you'll hand them over*, then the knives, then your
+details. How, then what, then who. But the summary beside it has always said **"Pick your
+knives to see your total"** — the page was contradicting its own first instruction, and
+asking a question nobody has an answer to yet. You don't know whether weekend pickup is
+worth $15 until you know how many knives you're sending.
+
+Knives first now, then the hand-over, then your details: what, how, who. The ruler hint
+moved up with the rows it belongs to. It matters more since last round, because the
+hand-over cards now price the order — scroll down after adding ten knives and weekend
+pickup already says *Free for this order* rather than making you pick it to find out.
+
+Nothing else moved: the `#drop-off`, `#pickup` and `#mail-in` anchors still land on their
+cards, so a link like `book/#mail-in` opens the builder on mail-in exactly as before.
