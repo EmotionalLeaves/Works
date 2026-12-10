@@ -52,6 +52,9 @@ Common fields:
 - `email`, `phone` (leave `""` to hide)
 - `lengthBands`: the three blade-length prices
 - `otherServices`: serrated, shears, extras (an extra's price starts with `+`)
+- `dropOffPlace`, `dropOffStreet`, `dropOffPostalCode`: the drop-off address, as people read it and split up for the map link and the business record. Change all three together.
+- `shipTo`: the address mail-in customers post to, printed on the packing sheet. Left empty, the sheet says "the address I sent with your payment link" instead.
+- `instagram`: your handle without the @. Adds a link; leave empty and nothing appears.
 - `dropOff`: where drop-off happens. It is a plain setting, so it can be anywhere that suits you — a parking lot, a coffee shop, outside work — not only home. Change it here and the site, the flyer, the price list and the map link all follow.
 - `pickup`: `fee`, `freeFromKnives`, `days`, `from`
 - `mailIn`: `returnShipping`, `minimumKnives`, `redoShipping` (`"owner"`, `"customer"` or leave it out)

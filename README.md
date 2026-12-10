@@ -12,6 +12,12 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 
 | Field | What it does |
 | --- | --- |
+| `name`, `legalName` | "Sotera Works" and "Sotera Works LLC". The short one is used everywhere; the legal one in the footer, the terms and the structured data |
+| `url` | The site's own address. Canonical links, the sitemap and the QR codes are all built from it — change it and regenerate the QR images |
+| `city`, `region`, `serviceArea` | Lincoln / NE / "Lincoln, Nebraska", used in titles, descriptions and the business record search engines read |
+| `notice` | One line shown in a band at the top of every page — holiday closures, a backlog, anything time-limited. Set it back to `""` to take it down |
+| `dropOffPlace` | Where drop-off happens, as people read it ("7110 Van Dorn St, Lincoln"). Shown on the site, the flyer and the price list |
+| `dropOffStreet`, `dropOffPostalCode` | The same address split up, for the business record and the map link. Keep all three in step |
 | `email` | Contact email shown across the site |
 | `phone` | Text number. Leave empty to hide it |
 | `bookingUrl` | Square booking page. While empty, "Book a drop-off" goes to the Book page, which asks people to email |

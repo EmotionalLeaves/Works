@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Write down the settings nobody knew about
+
+Ten settings were missing from the reference, including the banner for holiday closures — a fortnight before Christmas. All documented, and a check keeps the list complete.
+
 ## 2026-12-09: Guard the heading outline
 
 Checked that every page's headings run in order with no levels skipped — that outline is how a screen reader navigates — and added a check so it stays that way.

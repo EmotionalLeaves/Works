@@ -83,6 +83,20 @@ for (const file of files) {
 
 // The QR images are static files with a URL baked into them. If the site URL in
 // settings ever changes, they keep pointing at the old one and nothing shows it
+// A setting nobody has written down is a setting the owner never uses. The banner for
+// holiday closures sat in the settings file undocumented in the reference, which is the
+// same as not having it.
+(() => {
+  if (process.env.SITE_JSON) return;
+  const readme = path.join(ROOT, 'README.md');
+  if (!fs.existsSync(readme)) return;
+  const text = fs.readFileSync(readme, 'utf8');
+  const settings = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+  for (const key of Object.keys(settings)) {
+    if (!text.includes('`' + key + '`')) errors.push(`data/site.json has a \`${key}\` setting that README.md never mentions, so nobody knows it exists.`);
+  }
+})();
+
 // A script nobody has written down is a script nobody knows to run. og.mjs sat
 // undocumented long enough to fall a redesign behind.
 (() => {
