@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the phone menu look like a menu
+
+Open the menu on a phone and it sat on the page in exactly the same black, so the knife and headline underneath looked as though they had vanished. The panel now has its own lighter surface, an edge and a shadow.
+
 ## 2026-12-09: Ship the stylesheet without its notes
 
 The stylesheet carries a lot of explanation of why each rule is the way it is. That stays in the source and no longer goes out with the site, which takes another 4KB off a first visit.

@@ -226,3 +226,11 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     Peucker) and ran it at tolerance 1.6. Verified by rendering original against new at
     110, 300 and 1200px: differences are confined to edge antialiasing, and at 1500px
     the two are indistinguishable from each other's trace noise. Home page 180KB -> 161KB.
+
+67. **Comments stay in the source.** styles.css is 44KB, about a fifth of it notes on
+    why a rule exists. The build now strips whole-line comment blocks from the copied
+    stylesheets — only line-start blocks, so a "/*" inside a value is untouchable —
+    taking the served file to 35KB and 11.8KB to 7.9KB over the wire. Also deleted
+    `.ef-label` and `.ef-note`, dead since the diagram's labels moved into HTML; a
+    scan for class names that appear in no page or script now reports only the five
+    that wait on owner content (portrait, gallery, notice).
