@@ -606,6 +606,12 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
    needed to be. Two columns of items, with the end-on drawing full width between the two
    groups, next to the honing it explains. One column on a phone, where it was always
    right. */
+/* The questions page was twenty-one collapsed rows down the left of the screen with the
+   right half empty for its whole length. Two columns of groups, split by question count in
+   the build, and each column its own block so an answer opening only lengthens its own. */
+.faq-cols { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (min-width: 900px) { .faq-cols { grid-template-columns: 1fr 1fr; } }
+.faq-col > .faq-group:first-child { margin-top: 0; }
 .care-split.prose { max-width: none; }
 .care-pair { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); }
 @media (min-width: 900px) { .care-pair { grid-template-columns: 1fr 1fr; } }

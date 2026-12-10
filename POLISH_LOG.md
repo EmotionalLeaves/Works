@@ -1660,3 +1660,23 @@ finish, and adds that pinning an image is a note to come back to rather than an 
 owner has been told they need do nothing.
 
 Calling it permanent on one data point was one more conclusion than the evidence carried.
+
+## 168 — Twenty-one questions down the left-hand side
+
+The Questions page was the same fault as Knife care and the worst case of it: twenty-one
+collapsed rows in a column down the left of the screen, with the right half empty from the
+header to the footer, and the page nearly three screens long on a laptop.
+
+The four groups are now dealt into two columns. Which groups go where is worked out at build
+time from how many questions each holds — fill the first column while doing so leaves it
+nearer half than stopping would — so adding or removing questions re-balances the page
+instead of lopsiding it. Today that puts Sharpening and What I take on the left, twelve
+questions, and Getting them to me and Paying on the right, nine. If the groups can't be
+split at all, the page goes back to one reading column rather than leaving a column empty.
+
+Each column is a block of its own, which is the reason for doing this in the build rather
+than with CSS columns: in a multi-column layout, opening an answer re-flows both columns and
+can shunt a whole group sideways under your thumb. Here an answer only ever lengthens the
+column it is in.
+
+One column on a phone, as before.

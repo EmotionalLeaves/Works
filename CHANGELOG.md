@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Twenty-one questions down the left-hand side
+
+The Questions page ran twenty-one collapsed rows down the left with the right half of the screen empty for its whole length. The four groups are now dealt into two balanced columns, worked out from how many questions each holds, so editing the questions re-balances the page.
+
 ## 2026-12-10: One data point is not a pattern
 
 Yesterday's README note said the GitHub build was broken for good and told the owner to edit the workflow; the next two runs passed. It was one run on a half-migrated runner image. The note now describes the symptom and keeps the fix on hand for when the rollout finishes.

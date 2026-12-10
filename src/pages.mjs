@@ -54,6 +54,26 @@ const mailInSteps = (s, h) => `
   <li><strong>Get them back.</strong> Insured USPS Priority Mail, with tracking sent to you.</li>
 </ol>`;
 
+// Twenty-one questions in four groups, dealt into two columns of roughly equal length.
+// Which groups go where is worked out from how many questions each holds rather than fixed
+// here, so adding or removing questions re-balances the page instead of lopsiding it. Each
+// column is a block of its own, so opening a question lengthens that column and leaves the
+// other one where it is — the thing a CSS multi-column layout gets wrong, where an answer
+// opening can shunt a whole group into the next column under your thumb.
+const faqColumns = (groups) => {
+  const total = groups.reduce((n, g) => n + g[1].length, 0);
+  const left = [];
+  const right = [];
+  let used = 0;
+  for (const g of groups) {
+    // Keep filling the first column while doing so leaves it nearer half than stopping would.
+    const after = used + g[1].length;
+    if (Math.abs(after - total / 2) <= Math.abs(used - total / 2) && !right.length) { left.push(g); used = after; }
+    else right.push(g);
+  }
+  return right.length ? [left, right] : [left];
+};
+
 const faqGroups = (s) => [
   ['Sharpening', [
     ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used for hours every day, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
@@ -484,19 +504,20 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       // them ends with the email address, and a bare address on a page where every
       // other one is tappable is just a missing link, so linkify it on the way out.
       const withMail = (text) => (s.email ? text.split(h.esc(s.email)).join(h.contact.email) : text);
+      const cols = faqColumns(groups);
       return `
 <section class="page-head">
   <div class="wrap"><h1>Questions</h1><p class="lead">Prices, timing, what I take and how to pay. If yours isn't here, just ask.</p></div>
 </section>
 <section class="band">
-  <div class="wrap narrow">
-    ${groups.map(([group, qa]) => `
+  <div class="wrap ${cols.length > 1 ? 'faq-cols' : 'narrow'}">
+    ${cols.map((col) => `<div class="faq-col">${col.map(([group, qa]) => `
     <h2 class="faq-group">${h.esc(group)}</h2>
     <div class="faq">
       ${qa.map(([q, a]) => `<details class="qa"><summary><h3>${h.esc(q)}</h3></summary><p>${withMail(h.esc(a))}</p></details>`).join('')}
-    </div>`).join('')}
-    <p class="gap">Something else? ${h.contact.email ? `Email ${h.contact.email}` : `<a href="${h.link('contact')}">Get in touch</a>`}.</p>
+    </div>`).join('')}</div>`).join('')}
   </div>
+  <div class="wrap"><p class="gap">Something else? ${h.contact.email ? `Email ${h.contact.email}` : `<a href="${h.link('contact')}">Get in touch</a>`}.</p></div>
 </section>`;
     },
   },
