@@ -5,7 +5,8 @@
 :root {
   --ink: #16171b;
   --paper: #faf8f4;
-  --steel: #85837d;
+  --steel: #85837d;        /* quiet grey for rules, markers and large type */
+  --steel-ink: #6f6d67;    /* the same grey, darkened until body-sized text on paper clears 4.5:1 */
   --steel-soft: #f1efe9;
   --line: #e2ddd3;
   --temper: #27467f;
@@ -172,7 +173,7 @@ p { margin: 0 0 1rem; }
 /* ---------- contact ---------- */
 .contact-line { font: 300 1.375rem/1.3 var(--serif); }
 /* Sits under the contact lines, smaller: it explains them rather than being one. */
-.contact-note { margin-top: 1.1rem; max-width: 34rem; color: var(--steel); }
+.contact-note { margin-top: 1.1rem; max-width: 34rem; color: var(--steel-ink); }
 .contact-line span { display: block; font: 400 0.875rem/1.4 var(--sans); color: #61666b; }
 
 /* Recent work gallery: renders only once data/work.json has photos. */

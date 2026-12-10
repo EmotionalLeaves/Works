@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Fix the contrast on the contact note
+
+The line added to the contact page was too light against the paper to read comfortably. It uses a darker grey now, above the accessibility threshold.
+
 ## 2026-12-09: Say how fast you reply, and why there's no number
 
 The contact page now promises a reply within a day — the same promise the booking page already made — and explains that email beats a phone for someone who cooks all day.
