@@ -1996,3 +1996,20 @@ nowhere to be.
 `check-flow` now runs the Book page in a browser with no `navigator.clipboard`, clicks Copy
 order and fails unless the box appears holding the whole order, name and total included.
 Proved by taking the box away: "with no clipboard, the order is shown to copy by hand".
+
+## 186 — The same button, on the page worth the most
+
+The restaurants page composes a quote from the form and offers to copy it. Without a
+clipboard the button did nothing at all: no box, no message, no change to the label. A chef
+tapping it twice and giving up is the most expensive version of this fault on the site.
+
+Same fix as the order: the message appears in a box, selected, with where to send it. The
+button says why.
+
+Two things came out of testing it in three engines. The site is fine in all three — but
+Playwright's click is swallowed in Firefox after the form sets `window.location` to a
+`mailto:`, because the driver is still waiting on a navigation that will never finish. The
+check dispatches the click from inside the page instead, which exercises the same handler
+through the same event without the driver's navigation machinery in the way. Worth writing
+down: the first reading of that failure was "the site is broken in Firefox", and the second
+was "the test can't click in Firefox", and only the second was true.

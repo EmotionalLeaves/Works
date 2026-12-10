@@ -132,8 +132,30 @@ var announce = (function () {
       var copy = f.querySelector('.quote-copy');
       if (copy) {
         copy.hidden = false;
+        // A browser inside another app often has no clipboard at all, which left this button
+        // doing nothing whatever, with the message it had composed reachable from nowhere.
+        var byHand = function (why) {
+          var box = f.querySelector('[data-quote-text]');
+          if (!box) {
+            box = document.createElement('textarea');
+            box.className = 'order-fallback';
+            box.setAttribute('data-quote-text', '');
+            box.setAttribute('readonly', '');
+            box.setAttribute('rows', '9');
+            box.setAttribute('aria-label', 'Your message, to copy by hand');
+            copy.parentNode.insertBefore(box, copy.nextSibling);
+          }
+          box.value = text;
+          box.hidden = false;
+          copy.textContent = why;
+          if (st) st.textContent = why + ' It is in the box — press and hold to copy it, then send it to ' + to + '.';
+          announce(why);
+          try { box.focus(); box.setSelectionRange(0, box.value.length); } catch (e) {}
+        };
         copy.onclick = function () {
-          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; announce('Copied'); }, function () { copy.textContent = 'Copy didn’t work here'; announce('Copy didn’t work here'); });
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; announce('Copied'); }, function () { byHand('Copy didn’t work here.'); });
+          } else { byHand('This browser has no copy button.'); }
         };
       }
     });

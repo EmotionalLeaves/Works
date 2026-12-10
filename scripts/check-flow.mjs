@@ -603,6 +603,26 @@ for (const f of htmlPages) {
     const text = await box.inputValue();
     check('the hand-copy box holds the whole order', /Estimated total/.test(text) && /Test Name/.test(text), text.slice(0, 60));
   }
+  // The restaurant quote is the same button on the page worth the most per customer, and it
+  // did nothing at all without a clipboard.
+  const qp = await noClip.newPage();
+  await qp.goto(pathToFileURL(path.join(DIR, 'business/index.html')).href);
+  await qp.waitForTimeout(250);
+  await qp.fill('#q-business', 'Test Kitchen');
+  await qp.fill('#q-contact', 'chef@example.invalid');
+  // Sending the form sets window.location to a mailto:, which in Firefox leaves a navigation
+  // in flight that swallows the next driver click. The button is dispatched from inside the
+  // page instead: the same click event reaches the same handler, without the driver waiting
+  // on a navigation that will never finish.
+  await qp.evaluate(() => document.querySelector('form.quote button[type=submit]').click());
+  await qp.waitForTimeout(200);
+  await qp.evaluate(() => document.querySelector('.quote-copy').click());
+  await qp.waitForTimeout(200);
+  const qbox = qp.locator('[data-quote-text]');
+  const qshown = await qbox.count() ? await qbox.isVisible() : false;
+  check('with no clipboard, the quote is shown to copy by hand', qshown);
+  if (qshown) check('the quote box holds what was typed', /Test Kitchen/.test(await qbox.inputValue()));
+  await qp.close();
   await noClip.close();
 }
 

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The same button, on the page worth the most
+
+Without a clipboard the restaurants page's Copy the details button did nothing at all — no box, no message, no label change. The composed quote now appears in a box to press and hold, and the check runs it in all three engines.
+
 ## 2026-12-10: Email it to me instead is no use when the order is inside the page
 
 If the clipboard refused, Copy order told you to email instead — leaving you holding a total you couldn't take anywhere. Browsers inside other apps often have no clipboard, and that is where a scanned QR code lands. The order now appears in a box you can press and hold.
