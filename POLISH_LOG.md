@@ -2328,3 +2328,10 @@ same script stopping one step short of the end of every curve; it now reaches th
 The logo's handle is a pale grey, and drawn that pale beside dark steel it out-shone the
 blade whose gleam is the point of the picture. The handle's greys are two steps darker
 and its outline matches the blade's, so the eye lands on the edge first. Shape untouched.
+
+## 207 — "Heel" is said five times and was shown nowhere
+
+The price depends on measuring "heel to tip", and heel is a cook's word: a customer who
+doesn't know it has to guess where to start. The ruler drawing now has the word at its
+zero, on the number row where a 0 would be, directly under the drawn knife's heel. One
+word, both ruler sizes, no change to anything that moves.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Heel is said five times and was shown nowhere
+
+The blade ruler now names its zero: the word heel sits where a 0 would, under the drawn knife's heel.
+
 ## 2026-12-10: The handle was the brightest thing on the home page
 
 Hero knife: handle greys darkened and its outline matched to the blade's, so the gleam on the steel leads.

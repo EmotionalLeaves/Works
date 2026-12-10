@@ -273,6 +273,9 @@ p { margin: 0 0 1rem; }
 .r-body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
 .r-ticks line { stroke: var(--ink); stroke-width: 1; }
 .r-num { font-family: var(--sans); font-weight: 400; text-anchor: middle; fill: var(--ink); }
+/* The one word of knife jargon the price depends on, named where it is: the ruler's zero
+   is under the heel, and "heel to tip" is how the page asks for a blade to be measured. */
+.r-word { font-family: var(--sans); font-weight: 400; text-anchor: end; fill: var(--muted); }
 .ruler figcaption { margin-top: 1rem; }
 .ruler label { display: block; font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.4rem; }
 .ruler input[type=range] { width: 100%; accent-color: var(--edge); height: 2.25rem; margin: 0; }
@@ -905,6 +908,7 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 /* Ruler text sizes live here, not inline on 25 SVG nodes per page. */
 .r-wide .r-price { font-size: 40px; }
 .r-wide .r-num { font-size: 17px; }
+.r-wide .r-word { font-size: 15px; }
 .r-narrow .r-price { font-size: 38px; }
 /* The ranges were left off the phone ruler because at the shared 15-unit size they
    rendered around 8px. At 23 units in this viewBox they come out near 13px, which is
@@ -912,6 +916,7 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
    yours until you move the slider. */
 .r-narrow .r-label { font-size: 23px; }
 .r-narrow .r-num { font-size: 22px; }
+.r-narrow .r-word { font-size: 21px; }
 
 /* A note on the printables page for the owner only: settings that change what the sheets say. */
 .owner-note { border: 1px solid var(--line); border-left: 3px solid var(--edge); background: #fff; padding: 1.1rem 1.25rem; border-radius: 2px; }

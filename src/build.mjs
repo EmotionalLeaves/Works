@@ -394,6 +394,7 @@ function rulerSvg(g, cls, start, firstI) {
     <line class="r-tip" x1="${x(start)}" y1="${tipY(start, g.PX)}" x2="${x(start)}" y2="228"/>
     <rect class="r-body" x="${g.X0 - 6}" y="222" width="${MAX_IN * g.PX + 12}" height="68"/>
     <g class="r-ticks">${ticks}</g>
+    <text class="r-word" x="${g.X0 - 14}" y="284">heel</text>
   </svg>`;
 }
 
