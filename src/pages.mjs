@@ -877,7 +877,8 @@ h2:not(.sheet-title) { font: 600 10.5pt/1.2 'Hanken Grotesk', sans-serif; margin
 .grid .full { grid-column: 1 / -1; }
 ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .box { border: 1.5pt solid #000; padding: 0.15in 0.2in; margin-top: 0.25in; }
-.notes { height: 1in; border: 1pt solid #000; }
+.notes { height: 0.62in; border: 1pt solid #000; }
+.mi-value { display: block; margin-top: 0.08in; color: #333; }
 .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; font-size: 8.5pt; display: flex; justify-content: space-between; }`,
     body: (s, h) => `
 <div class="sheet">
@@ -909,6 +910,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <div class="box">
     <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent with your payment link.'}
     Keep your tracking number. Your knives come back by insured USPS Priority Mail.
+    <span class="mi-value">Worth more than $${s.liabilityCapPerItem}? Tell me before you post it, so the value goes in writing. Without that the terms cover up to $${s.liabilityCapPerItem} an item.</span>
   </div>
   <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>${h.esc(h.host)}</span></div>
 </div>`,

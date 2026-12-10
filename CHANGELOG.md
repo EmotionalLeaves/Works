@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Say what happens if a mailed knife is worth a lot
+
+The packing sheet now tells people to declare a knife worth more than 50 before posting it, which is what the terms ask for. A check also stops a printable's content sliding under the footer pinned to the bottom of the sheet.
+
 ## 2026-12-09: Tie the log to the tags
 
 The knife tag has a number on it and the intake log had nowhere to write it, so there was no way to match a row to the knives on the bench. The log starts with a No. column now.

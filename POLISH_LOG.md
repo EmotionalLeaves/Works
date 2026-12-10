@@ -342,3 +342,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     box first: the site describes two moments of telling — approval for extra work,
     which happens sometimes, and "ready", which happens on every order. The box now
     tracks the one that always happens, reads "Told ready", and follows "Done".
+
+85. **Intake log gets the tag number.** Each knife tag carries "No. ___" and the log
+    had no column for it, so the two sheets couldn't be matched. Added a 0.4in No.
+    column and trimmed five others by 0.05in each; the widths still total the 10in of
+    usable paper and the sheet is still one landscape page.

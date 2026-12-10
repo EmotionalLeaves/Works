@@ -69,6 +69,31 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// Several printables pin a footer to the bottom of the sheet with position:absolute,
+// which takes it out of the flow: add a line of copy above and the content slides under
+// the footer instead of pushing it down. Nothing about the page looks wrong until you
+// read the PDF. Require a visible gap.
+for (const p of ['print/mail-in-sheet/index.html', 'print/price-list/index.html', 'print/intake-log/index.html']) {
+  const page = await browser.newPage({ viewport: { width: 1000, height: 1500 } });
+  await page.goto(pathToFileURL(path.join(DIR, p)).href);
+  await page.waitForTimeout(250);
+  const worst = await page.evaluate(() => {
+    const foot = document.querySelector('.foot, .pl-foot, .ks-foot');
+    if (!foot) return null;
+    const f = foot.getBoundingClientRect();
+    let out = null;
+    for (const el of foot.parentElement.children) {
+      if (el === foot) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.height) continue;
+      const gap = f.top - r.bottom;
+      if (!out || gap < out.gap) out = { cls: el.className || el.tagName, gap: Math.round(gap) };
+    }
+    return out;
+  });
+  if (worst && worst.gap < 8) problems.push(`${p}: .${worst.cls} comes within ${worst.gap}px of the footer pinned to the bottom of the sheet`);
+}
+
 // The knife across the bottom of the flyer and the kitchen sheet is a flex item on a
 // fixed-height page, so adding a line of copy above it doesn't overflow the sheet: it
 // quietly squeezes the drawing to half width instead. Twice now.
