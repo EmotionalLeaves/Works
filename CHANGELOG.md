@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Put a comma in four-figure totals
+
+A kitchen ordering its whole rotation saw '$1247.40'. It now reads $1,247.40.
+
 ## 2026-12-10: Give the restaurants page a front door
 
 The QR code on the kitchen sheet lands a chef on the restaurants page, and that page opened with a column of type beside an empty half. It now has the same knife and the same two buttons the home page does — ask for a quote, or see single-knife prices.

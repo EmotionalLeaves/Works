@@ -104,6 +104,15 @@ await pg.waitForTimeout(400);
 check('ruler adds to the order', (await summary()).includes('× Knife') && (await summary()).includes('$18'), await summary());
 await pg.click('[data-act="clear"]');
 
+// A kitchen's whole rotation runs into four figures, where an ungrouped total reads
+// like a part number.
+{
+  for (let i = 0; i < 99; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
+  const bar = await pg.innerText('.order-bar');
+  check('four-figure totals carry a comma', /\$1,\d{3}/.test(bar), bar.replace(/\n/g, ' '));
+  await pg.click('[data-act="clear"]');
+}
+
 // The three hand-over cards share one row or they look broken; between 900 and 1000px
 // the sidebar used to squeeze them two-and-one.
 for (const w of [390, 700, 900, 960, 1000, 1060, 1280, 1440]) {

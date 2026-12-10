@@ -15,7 +15,15 @@
   var fromHash = (location.hash || '').slice(1);
   if (['drop-off', 'pickup', 'mail-in'].indexOf(fromHash) >= 0) method = fromHash;
 
-  var money = function (n) { var r = Math.round(n * 100) / 100; return '$' + r.toFixed(r % 1 ? 2 : 0); };
+  // Cents only when there are cents, and a comma in the thousands: a kitchen ordering
+  // its whole rotation can run past $1,000 and "$1247.40" reads like a part number.
+  var money = function (n) {
+    var r = Math.round(n * 100) / 100;
+    var t = r.toFixed(r % 1 ? 2 : 0);
+    var dot = t.indexOf('.');
+    var whole = dot < 0 ? t : t.slice(0, dot);
+    return '$' + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (dot < 0 ? '' : t.slice(dot));
+  };
   var rows = root.querySelector('.order-rows');
   var items = d.items.concat(d.addons);
 

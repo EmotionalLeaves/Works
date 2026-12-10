@@ -441,3 +441,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      band labels had already gone wrong once at 8px. Links inside running text are
      skipped, as WCAG 2.5.8 exempts them, and printables are skipped because they are
      paper shown at a screen scale. Proved by shrinking the Copy button: 18 failures.
+
+101. **Restaurants page opens properly.** It is the page the kitchen sheet's QR code
+     lands on, so for a chef it is the front door, but its head was a column of type
+     next to an empty half with no call to action at all — the quote form was two
+     bands down. Rebuilt it on the home page's `.hero-grid` with the same knife, and
+     added "Ask for a quote" (anchored at the form) and "Single-knife prices". On a
+     phone it opens on the knife, like the home page.
