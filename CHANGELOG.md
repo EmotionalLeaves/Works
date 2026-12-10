@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The state was typed in by hand in sixteen places
+
+Changing the city setting used to move the shop halfway: pages said the new city while titles, descriptions, printable headers, the manifest and the structured data still said Lincoln, Nebraska. The state now comes from the postal code in the address, the city from the setting, and check-settings moves the shop to Iowa to prove nothing is left behind.
+
 ## 2026-12-10: A browser too old is not a browser with scripting off
 
 The ruler shares its drawing code with the build, which is modern JavaScript, so a browser too old to parse it failed the whole file — and the page had already shown the controls. It now checks it can parse before claiming scripting works, and an old browser gets the plain version.

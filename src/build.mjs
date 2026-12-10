@@ -82,6 +82,25 @@ const work = JSON.parse(fs.readFileSync(process.env.WORK_JSON ? path.resolve(pro
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// The state is written out in full on every printable and in most page descriptions, but the
+// setting is the two-letter postal code the address needs. One table, so the long name can
+// never disagree with the short one, and so moving the shop stays a one-line change.
+// An unknown code is shown as given rather than guessed at, so a bad setting reads as wrong
+// instead of reading as some other state.
+const STATES = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado',
+  CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia',
+  HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas',
+  KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts',
+  MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana',
+  NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico',
+  NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+  OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina',
+  SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont',
+  VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
+};
+const stateName = (region) => STATES[String(region || '').toUpperCase()] || String(region || '');
+
 function helpers(root) {
   const link = (slug) => OFFLINE
     ? `${root}${slug ? slug + '/' : ''}index.html`
@@ -103,7 +122,9 @@ function helpers(root) {
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
-  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
+  const state = stateName(site.region);
+  const place = `${site.city}, ${state}`;
+  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, state, place, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -474,9 +495,11 @@ function ruler(id, root) {
 
 // ---------- page shell ----------
 function layout(page, h) {
+  const pageDescription = typeof page.description === 'function' ? page.description(site, h) : page.description;
   const { root, link } = h;
   const canonical = `${site.url}/${page.slug ? page.slug + '/' : ''}`;
-  const title = page.slug ? `${page.title} | ${site.name}` : page.title;
+  const pageTitle = typeof page.title === 'function' ? page.title(site, h) : page.title;
+  const title = page.slug ? `${pageTitle} | ${site.name}` : pageTitle;
   const nav = [
     ['sharpening', 'Prices'],
     ['how-it-works', 'How it works'],
@@ -501,21 +524,21 @@ function layout(page, h) {
      parse test decides it, and an old browser gets the plain version it can use. -->
 <script>try { new Function('()=>{}'); document.documentElement.className += ' js'; } catch (e) {}</script>
 <title>${esc(title)}</title>
-${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a knife sharpening shop in Lincoln, Nebraska. Visitors check prices with a blade-length slider over a drawn ruler, read how drop-off and mail-in work, and find knife care tips. Black and white design with a large serif headline, like a printed price list.">' : ''}
-<meta name="description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
+${OFFLINE && !page.slug ? `<meta name="claude:search" content="Website for a knife sharpening shop in ${h.place}. Visitors check prices with a blade-length slider over a drawn ruler, read how drop-off and mail-in work, and find knife care tips. Black and white design with a large serif headline, like a printed price list.">` : ''}
+<meta name="description" content="${esc(pageDescription)}">
 ${page.slug === '404' ? '' : `<link rel="canonical" href="${canonical}">
 `}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
+<meta property="og:description" content="${esc(pageDescription)}">
 ${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
 `}<meta property="og:image" content="${site.url}/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(site.name)} — knife sharpening in ${esc(site.city)}, ${esc(site.region === 'NE' ? 'Nebraska' : site.region)}">
+<meta property="og:image:alt" content="${esc(site.name)} — knife sharpening in ${esc(h.place)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">
+<meta name="twitter:description" content="${esc(pageDescription)}">
 <meta name="twitter:image" content="${site.url}/assets/og-image.png">
 <meta name="theme-color" content="${THEME_COLOR}">
 <link rel="icon" href="${root}assets/favicon.ico" sizes="any">
@@ -582,7 +605,7 @@ ${page.body(site, h)}
       <p><a href="${link('accessibility')}">Accessibility</a></p>
     </div>
   </div>
-  <div class="wrap footer-legal"><p>&copy; ${year} ${esc(site.legalName)}, ${esc(site.city)}, Nebraska.</p></div>
+  <div class="wrap footer-legal"><p>&copy; ${year} ${esc(site.legalName)}, ${esc(h.place)}.</p></div>
 </footer>
 ${page.ruler ? `<script src="${root}assets/ruler.js" defer></script>` : ''}
 ${page.order ? `<script src="${root}assets/order.js" defer></script>` : ''}
@@ -596,19 +619,20 @@ ${page.script ? `<script>${page.script}</script>` : ''}
 
 // Printables: no header or footer, sized for paper.
 function printLayout(page, h) {
+  const pageTitle = typeof page.title === 'function' ? page.title(site, h) : page.title;
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(page.title)} | ${esc(site.name)}</title>
+<title>${esc(pageTitle)} | ${esc(site.name)}</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="${h.root}assets/favicon.ico" sizes="any">
 <link rel="stylesheet" href="${h.root}assets/print.css">
 ${page.pageCss ? `<style>${page.pageCss}</style>` : ''}
 </head>
 <body class="print print-${page.slug.split('/').pop()}">
-<header class="print-hint"><h1>${esc(page.title)}</h1><p>${page.hint || ''}</p><p><a class="print-pdf" href="sotera-works-${page.slug.split('/').pop()}.pdf" download>Download the PDF</a></p><p class="print-note">Print it from your phone or send it to a print shop. Printing this page from a computer instead? Set margins to none.</p></header>
+<header class="print-hint"><h1>${esc(pageTitle)}</h1><p>${page.hint || ''}</p><p><a class="print-pdf" href="sotera-works-${page.slug.split('/').pop()}.pdf" download>Download the PDF</a></p><p class="print-note">Print it from your phone or send it to a print shop. Printing this page from a computer instead? Set margins to none.</p></header>
 <main>
 ${page.body(site, h)}
 </main>
@@ -703,7 +727,7 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   short_name: site.name,
   // Matches <meta name="theme-color"> and the page itself; it used to say pure
   // black, which is not a colour that appears anywhere on this site.
-  description: `Knife sharpening in ${site.city}, Nebraska.`,
+  description: `Knife sharpening in ${stateName(site.region) ? `${site.city}, ${stateName(site.region)}` : site.city}.`,
   lang: 'en-US',
   start_url: './',
   display: 'browser',

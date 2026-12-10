@@ -1489,3 +1489,28 @@ steppers are visible to it. Proved by putting the old line back: three dead cont
 
 The accessibility page says it now, since the claim it was making — "works with
 JavaScript switched off" — was narrower than what it needed to be true.
+
+## 160 — The one word the settings didn't control
+
+The city is a setting. The state was typed out by hand in sixteen places: the home page
+title, five meta descriptions, the footer on every page, the header of six printables, the
+app manifest, and the machine-readable business card at the top of the home page that tells
+a search engine where this business is.
+
+So changing `city` moved the shop halfway. The pages a person reads would say Dubuque while
+the description a search result shows said Lincoln, Nebraska — and that is the worst kind of
+wrong, because nobody looking at the site can see it.
+
+The state now comes from the two-letter code already in the address, through one table of
+all fifty states and DC. An unrecognised code is printed as given rather than guessed at, so
+a typo reads as a typo instead of reading as some other state. The city name itself was
+hardcoded in nineteen more places, including two page titles and four descriptions; those
+follow the setting now too.
+
+`check-settings` has a fourth build that moves the shop to Dubuque, Iowa and fails if the
+word Lincoln or the word Nebraska survives anywhere in the HTML, the sitemap or the manifest
+— and fails too if the new name never arrives, in case a line gets deleted instead of wired
+up. Proved by putting one "Nebraska" back: it named the file and the sentence.
+
+Titles may now be functions of the settings, as descriptions already could, and both are
+resolved once per page instead of three times.

@@ -144,8 +144,8 @@ export const pages = [
   // ---------------------------------------------------------------- home
   {
     slug: '',
-    title: 'Sotera Works | Knife sharpening in Lincoln, NE',
-    description: (s) => `Knife sharpening in Lincoln, Nebraska. Drop off, weekend pickup or mail-in from anywhere in the US. From $${Math.min(...s.lengthBands.map((b) => b.price))} a knife, usually back in ${s.turnaround}.`,
+    title: (s, h) => `${s.name} | Knife sharpening in ${s.city}, ${s.region}`,
+    description: (s, h) => `Knife sharpening in ${h.place}. Drop off, weekend pickup or mail-in from anywhere in the US. From $${Math.min(...s.lengthBands.map((b) => b.price))} a knife, usually back in ${s.turnaround}.`,
     ruler: true,
     head: (s, h) => {
       const ld = {
@@ -160,8 +160,8 @@ export const pages = [
         url: s.url,
         image: `${s.url}/assets/og-image.png`,
         logo: `${s.url}/assets/icon-512.png`,
-        description: 'Knife sharpening service in Lincoln, Nebraska.',
-        areaServed: [{ '@type': 'City', name: 'Lincoln, Nebraska' }, { '@type': 'Country', name: 'United States' }],
+        description: `Knife sharpening service in ${h.place}.`,
+        areaServed: [{ '@type': 'City', name: h.place }, { '@type': 'Country', name: 'United States' }],
         ...((() => { const also = [...(s.instagram ? [`https://instagram.com/${s.instagram}`] : []), ...s.profiles]; return also.length ? { sameAs: also } : {}; })()),
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/`, itemListElement: offerList(s) },
         address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), ...(s.dropOffPostalCode ? { postalCode: s.dropOffPostalCode } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
@@ -214,7 +214,7 @@ export const pages = [
       <div class="way">
         <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.5h12v11h-12z"/><path d="M13.5 8.5h4l3 3.2v4.8h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
         <h3>Weekend pickup</h3>
-        <p>Anywhere in Lincoln, I collect from your mailbox, your building's mail room or your door, and bring them back the same way.</p>
+        <p>Anywhere in ${h.esc(s.city)}, I collect from your mailbox, your building's mail room or your door, and bring them back the same way.</p>
         <p class="way-cost">$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</p>
       </div>
       <div class="way">
@@ -287,7 +287,7 @@ ${h.work.length ? `
   // ---------------------------------------------------------------- prices
   {
     slug: 'sharpening',
-    title: 'Knife sharpening prices in Lincoln, NE',
+    title: (s) => `Knife sharpening prices in ${s.city}, ${s.region}`,
     head: (s) => `<script type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'OfferCatalog',
@@ -297,7 +297,7 @@ ${h.work.length ? `
       provider: { '@id': `${s.url}/#business` },
       itemListElement: offerList(s),
     })}</script>`,
-    description: (s) => `Knife sharpening prices in Lincoln, NE: ${money(Math.min(...s.lengthBands.map((b) => b.price)))} to ${money(Math.max(...s.lengthBands.map((b) => b.price)))} a knife by blade length, plus serrated knives, shears and small repairs.`,
+    description: (s) => `Knife sharpening prices in ${s.city}, ${s.region}: ${money(Math.min(...s.lengthBands.map((b) => b.price)))} to ${money(Math.max(...s.lengthBands.map((b) => b.price)))} a knife by blade length, plus serrated knives, shears and small repairs.`,
     ruler: true,
     body: (s, h) => `
 <section class="page-head">
@@ -391,7 +391,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'how-it-works',
     title: 'Knife sharpening: how it works',
-    description: 'Drop off your knives in Lincoln, have them picked up on a weekend in Lincoln, or mail them in from anywhere in the US. Steps, packing and turnaround.',
+    description: (s) => `Drop off your knives in ${s.city}, have them picked up on a weekend, or mail them in from anywhere in the US. Steps, packing and turnaround.`,
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -401,7 +401,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
 </section>
 <section class="band">
   <div class="wrap three-col">
-    <div id="drop-off"><h2>Drop off in Lincoln</h2>${dropOffSteps(s, h)}<p class="small">No extra cost.</p></div>
+    <div id="drop-off"><h2>Drop off in ${h.esc(s.city)}</h2>${dropOffSteps(s, h)}<p class="small">No extra cost.</p></div>
     <div id="pickup"><h2>Weekend pickup</h2>${pickupSteps(s, h)}</div>
     <div id="mail-in"><h2>Mail them in</h2>${mailInSteps(s, h)}<p class="small">${money(s.mailIn.returnShipping)} return shipping, from anywhere in the US.</p></div>
   </div>
@@ -442,7 +442,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'about',
     title: 'About the sharpener',
-    description: 'Sotera Works is a one-person knife sharpening shop in Lincoln, Nebraska, run by a cook.',
+    description: (s, h) => `${s.name} is a one-person knife sharpening shop in ${h.place}, run by a cook.`,
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -452,12 +452,12 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
 <section class="band">
   <div class="wrap${s.portrait ? ' about-split' : ' narrow'} prose">
     ${s.portrait ? `<figure class="portrait"><img src="${h.root}assets/${h.esc(s.portrait)}" alt="${h.esc(s.portraitAlt || 'J. Ledbetter')}" loading="lazy" width="900" height="1125"></figure><div class="about-words">` : ''}
-    <p class="lead-dark">I'm J. Ledbetter, the cook behind Sotera Works, here in Lincoln.</p>
+    <p class="lead-dark">I'm J. Ledbetter, the cook behind ${h.esc(s.name)}, here in ${h.esc(s.city)}.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
     <p>Right now I do one thing, sharpening, and I take my time over it: by hand, on a guided system rather than a grinder. Every knife is checked before I start, and if it needs more than you asked for, I check with you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
-    <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend if you're in Lincoln, or mail them in from anywhere in the US.</p>
+    <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend if you're in ${h.esc(s.city)}, or mail them in from anywhere in the US.</p>
     <p class="signature">J. Ledbetter</p>
-    <p class="fine">${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
+    <p class="fine">${h.esc(s.legalName)} is a registered ${h.esc(h.state)} limited liability company.</p>
     ${ctaRow(h)}
     ${s.portrait ? '</div>' : ''}
   </div>
@@ -501,7 +501,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'contact',
     title: 'Contact',
-    description: 'Email Sotera Works, ask a question about knife sharpening, or find the drop-off spot in Lincoln, Nebraska.',
+    description: (s, h) => `Email ${s.name}, ask a question about knife sharpening, or find the drop-off spot in ${h.place}.`,
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -532,7 +532,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     </div>
     <div>
       <h2>Ready to send knives?</h2>
-      <p>Drop off in Lincoln, ask for a weekend pickup, or mail them in from anywhere in the US.</p>
+      <p>Drop off in ${h.esc(s.city)}, ask for a weekend pickup, or mail them in from anywhere in the US.</p>
       <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost" href="${h.mailInHref}">Mail-in order</a></p>
       <h2 class="gap">Restaurants and businesses</h2>
       <p>Regular pickup and volume pricing. <a href="${h.link('business')}">Ask for a quote</a>.</p>
@@ -545,7 +545,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'book',
     title: 'Book knife sharpening',
-    description: 'Build your knife sharpening order, see the total, and book a drop-off in Lincoln, a weekend pickup, or a mail-in.',
+    description: (s) => `Build your knife sharpening order, see the total, and book a drop-off in ${s.city}, a weekend pickup, or a mail-in.`,
     order: true,
     body: (s, h) => `
 <section class="page-head">
@@ -567,7 +567,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
         <fieldset class="order-method">
           <legend>How you'll hand them over</legend>
           <label id="drop-off"><input type="radio" name="method" value="drop-off" checked><span><b>Drop off</b><small>${h.esc(s.dropOffPlace.split(',')[0])}</small></span></label>
-          <label id="pickup"><input type="radio" name="method" value="pickup"><span><b>Weekend pickup</b><small data-fee="pickup">Lincoln only. $${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
+          <label id="pickup"><input type="radio" name="method" value="pickup"><span><b>Weekend pickup</b><small data-fee="pickup">${h.esc(s.city)} only. $${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
           <label id="mail-in"><input type="radio" name="method" value="mail-in"><span><b>Mail in</b><small data-fee="mail-in">From anywhere in the US</small></span></label>
         </fieldset>
         <fieldset class="order-details">
@@ -627,8 +627,8 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'business',
     quote: true,
-    title: 'Knife sharpening for Lincoln restaurants',
-    description: 'Regular knife sharpening for Lincoln restaurants, caterers, butchers and kitchens. Scheduled pickup, volume pricing and monthly invoices.',
+    title: (s) => `Knife sharpening for ${s.city} restaurants`,
+    description: (s) => `Regular knife sharpening for ${s.city} restaurants, caterers, butchers and kitchens. Scheduled pickup, volume pricing and monthly invoices.`,
     body: (s, h) => `
 <section class="page-head hero">
   <!-- The kitchen sheet's QR code lands here, so for a chef this page is the front
@@ -774,7 +774,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'work',
     title: 'Recent work',
-    description: 'Before and after photos of knives sharpened by Sotera Works in Lincoln, Nebraska.',
+    description: (s, h) => `Before and after photos of knives sharpened by ${s.name} in ${h.place}.`,
     when: (s, work) => work.length > 0,
     body: (s, h) => `
 <section class="page-head">
@@ -941,7 +941,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; font-size: 8.5pt; display: flex; justify-content: space-between; }`,
     body: (s, h) => `
 <div class="sheet">
-  <div class="head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
+  <div class="head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(h.place)}</span></div>
   <h2 class="sheet-title">Mail-in packing sheet</h2>
   <p>Fill this in and put it inside the box, on top of the knives.</p>
   <h2>About you</h2>
@@ -1057,7 +1057,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
         return `<span class="br-mark${last ? ' is-end' : ''}" style="left:${last ? MAX : (left + right) / 2}in">$${b.price}${last ? '+' : ''}</span>`;
       }).join('');
       return `<div class="sheet br${s.lengthBands.length > 3 ? ' is-tight' : ''}">
-  <div class="br-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska<br>${h.esc(h.host)}</span></div>
+  <div class="br-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(h.place)}<br>${h.esc(h.host)}</span></div>
   <p class="br-title">Blade ruler</p>
   <p class="br-lead">Lay the blade along the strip with the heel at 0 and read the price above the tip. Measure the blade only, not the handle.</p>
   <div class="br-scale">
@@ -1161,7 +1161,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 <div class="card back">
   <div>
     <p class="serif">${h.esc(s.name)}</p>
-    <p class="what">Knife sharpening in ${h.esc(s.city)}, Nebraska</p>
+    <p class="what">Knife sharpening in ${h.esc(h.place)}</p>
     <p class="terms">From $${h.minPrice} a knife, back in ${h.esc(s.turnaround)}</p>
     ${s.phone ? `<p>Text ${h.esc(s.phone)}</p>` : ''}
     <p>${h.esc(s.email)}</p>
@@ -1195,7 +1195,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
       <div>
         <img class="mark" src="${h.root}assets/logo-on-white.svg" alt="">
         <p class="serif">${h.esc(s.name)}</p>
-        <p class="what">Knife sharpening in ${h.esc(s.city)}, Nebraska</p>
+        <p class="what">Knife sharpening in ${h.esc(h.place)}</p>
         <p class="terms">From $${h.minPrice} a knife, back in ${h.esc(s.turnaround)}</p>
         ${s.phone ? `<p>Text ${h.esc(s.phone)}</p>` : ''}
         <p>${h.esc(s.email)}</p>
@@ -1282,12 +1282,12 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
     const pt = n <= 24 ? 50 : n <= 32 ? 42 : n <= 44 ? 34 : 28;
     return `<p class="fl-title" style="--fl-title:${pt}pt">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>`;
   })()}
-  <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Scan the code to see your total and book.</p>
+  <p class="lead">I sharpen kitchen knives for home cooks and kitchens around ${h.esc(s.city)}. Scan the code to see your total and book.</p>
   <div class="fl-prices" style="--bands:${s.lengthBands.length}">${s.lengthBands.map((b) => `<div><b>$${b.price}</b><span>${h.esc(b.label)}</span></div>`).join('')}</div>
   <p class="fl-claim">Set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip. Free redo within ${h.esc(s.retouchDays)} days if the edge isn't right.</p>
   <div class="fl-ways" style="--fl-ways:${`Outside ${s.dropOffPlace}, at a time we agree.`.length > 62 ? '9pt' : '10.5pt'}">
     <div><strong>Drop off</strong>Outside ${h.esc(s.dropOffPlace)}, at a time we agree.</div>
-    <div><strong>Weekend pickup</strong>From your mailbox, mail room or door. Lincoln only.</div>
+    <div><strong>Weekend pickup</strong>From your mailbox, mail room or door. ${h.esc(s.city)} only.</div>
     <div><strong>Mail in</strong>From anywhere in the US, insured on the way back.</div>
   </div>
   ${(() => {
@@ -1339,7 +1339,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
     body: (s, h) => `<div class="sheet ks">
   <div class="ks-head">
     <img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}">
-    <div class="who">Knife sharpening in ${h.esc(s.city)}, Nebraska<br>${h.esc(s.email)}</div>
+    <div class="who">Knife sharpening in ${h.esc(h.place)}<br>${h.esc(s.email)}</div>
   </div>
   <p class="ks-title">Your rotation, sharp<br>on a schedule you set.</p>
   <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I collect and return the same day, so the line is never short a blade, and bill once a month.</p>
@@ -1407,7 +1407,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
       // Rows on the sheet: the bands, the other work, and the not-taken list.
       const rows = s.lengthBands.length + s.otherServices.length + s.notTaken.length;
       return `<div class="sheet pl${rows > 10 ? ' is-tight' : ''}">
-  <div class="pl-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
+  <div class="pl-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(h.place)}</span></div>
   <p class="pl-title">Prices</p>
   <p class="sub">Per knife, before sales tax. Usually back in ${h.esc(s.turnaround)}.</p>
   <h2>By blade length, heel to tip</h2>
@@ -1418,7 +1418,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
   <ul>
     <li>${s.bundle.knives} or more knives: ${h.esc(s.bundle.discount)} off the sharpening.</li>
     <li>Drop-off outside ${h.esc(s.dropOffPlace)}, by arrangement. No extra cost.</li>
-    <li>Weekend pickup, Lincoln only: $${s.pickup.fee}, free for ${s.pickup.freeFromKnives} or more knives.</li>
+    <li>Weekend pickup, ${h.esc(s.city)} only: $${s.pickup.fee}, free for ${s.pickup.freeFromKnives} or more knives.</li>
     <li>Mail-in from anywhere in the US: $${s.mailIn.returnShipping} insured return shipping, ${s.mailIn.minimumKnives}-knife minimum.</li>
     <li>Free redo within ${s.retouchDays} days if an edge isn't right.</li>
   </ul>
@@ -1487,7 +1487,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
       return `<div class="sheet il">
   <div class="il-head"><h2>Intake log</h2><span>${h.esc(s.name)} &nbsp; Sheet ____ of ____</span></div>
   <table><thead><tr>${head}</tr></thead><tbody>${row.repeat(17)}</tbody></table>
-  <p class="key">How: D drop-off, P pickup ($${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+, Lincoln only), M mail-in ($${s.mailIn.returnShipping} return, ${s.mailIn.minimumKnives}+ knives). ${s.bundle.knives}+ knives: ${h.esc(s.bundle.discount)} off the sharpening. Check with the customer before any chip or tip repair.</p>
+  <p class="key">How: D drop-off, P pickup ($${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+, ${h.esc(s.city)} only), M mail-in ($${s.mailIn.returnShipping} return, ${s.mailIn.minimumKnives}+ knives). ${s.bundle.knives}+ knives: ${h.esc(s.bundle.discount)} off the sharpening. Check with the customer before any chip or tip repair.</p>
 </div>`;
     },
   },
@@ -1533,7 +1533,7 @@ ${(() => {
   {
     slug: '404',
     title: 'Page not found',
-    description: 'This page does not exist. Find knife sharpening prices and booking for Sotera Works in Lincoln, Nebraska.',
+    description: (s, h) => `This page does not exist. Find knife sharpening prices and booking for ${s.name} in ${h.place}.`,
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
@@ -1547,7 +1547,7 @@ ${(() => {
     <ul class="plain nf-list">
       <li><a href="${h.link('sharpening')}">Prices</a> — $${h.minPrice} to $${h.maxPrice} a knife by blade length, with a ruler to measure yours against.</li>
       <li><a href="${h.bookHref}">Book sharpening</a> — add your knives, see the total, send the order.</li>
-      <li><a href="${h.link('how-it-works')}">How it works</a> — drop off in Lincoln, weekend pickup, or mail them in.</li>
+      <li><a href="${h.link('how-it-works')}">How it works</a> — drop off in ${h.esc(s.city)}, weekend pickup, or mail them in.</li>
       <li><a href="${h.link('care')}">Knife care</a> — how to keep an edge between sharpenings.</li>
       <li><a href="${h.link('contact')}">Contact</a> — email me and I'll point you at the right page.</li>
     </ul>
