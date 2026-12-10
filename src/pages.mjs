@@ -349,7 +349,7 @@ ${h.work.length ? `
 <section class="band band-grey">
   <div class="wrap two-col">
     <div>
-    <h2>Packing knives to mail</h2>
+    <h2 id="packing">Packing knives to mail</h2>
     <ul class="plain">
       <li>Fold a piece of cardboard over each edge and tape it shut, or use the knife's own sheath.</li>
       <li>Tape the knives together or to a piece of cardboard so they can't slide.</li>
@@ -360,7 +360,7 @@ ${h.work.length ? `
     <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
     </div>
     <div>
-    <h2>What I do with each knife</h2>
+    <h2 id="what-i-do">What I do with each knife</h2>
     <ol class="steps">
       <li><strong>Tagged and checked.</strong> Each knife gets a tag with your name, and I note any damage before I start.</li>
       <li><strong>Sharpened.</strong> A new, even edge along the full length of the blade.</li>

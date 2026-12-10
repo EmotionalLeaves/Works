@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Link straight to the packing instructions
+
+The packing steps and the what-I-do-with-each-knife section can now be linked to directly, and the mail-in email template points at the packing steps.
+
 ## 2026-12-09: Tell search engines which page actually changed
 
 The sitemap said every page changed whenever anything was released. Each page now carries the date its own content last changed.
