@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The first job, written down once
+
+Every piece of the day-to-day existed — order email, twelve reply templates, intake log, tags, care cards — and nothing said which applies when. The owner's guide now walks one order from the email landing to asking for a review, with every claim checked against the thing it describes.
+
 ## 2026-12-10: The highest-value page had the worst layout
 
 On the restaurants page the round calculator and the quote form sat one under the other in the left half of the band, putting the form below the fold. They are side by side now — the figure and the form that asks about it, visible together.

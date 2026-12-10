@@ -1793,3 +1793,20 @@ figure is the reason to fill the form in.
 The note under the calculator said "send the form below". The form is below it on a phone
 and beside it on a computer, so "below" was wrong half the time — the same trap the order
 builder avoided by naming its sections instead of pointing at them. It names the form now.
+
+## 176 — The first job, written down once
+
+Every piece of the day-to-day exists: the order email arrives itemized with a total, there
+are reply templates for each stage, an intake log, knife tags, a care card, review cards.
+Nothing walked through them in order, so the first job means working out from scratch which
+of eleven printables and twelve templates applies when.
+
+The owner's guide now has one numbered walkthrough of a single order, from the email landing
+to asking for a review ten days later. Nothing in it is new — every step points at something
+already built — and every claim in it was checked against the thing it describes: the subject
+line was read off a real generated order, the log's columns against the printed sheet, the
+tags' D/P/M marks against the log's key, the sharpening steps against the list the home page
+gives a customer, and the payment timing against what the Book page promises.
+
+It ends by naming the three steps that are easy to skip on a busy day and expensive to skip
+twice: write it in the log, tag the knives, put a care card in the bag.

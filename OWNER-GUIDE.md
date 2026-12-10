@@ -108,6 +108,41 @@ Two things worth knowing:
 
 If you'd rather kitchens didn't see a number at all, say so and it comes out.
 
+## Your first order, start to finish
+
+Everything you need for this already exists; nothing here is new work. It is written down
+in one place because the first time is the only time it is hard.
+
+1. **The order email arrives.** Subject: "Sharpening order: 3 knives, weekend pickup (Sam
+   Lee)". The body lists every knife, the extras, the estimated total, how they want to hand
+   them over, and their name and number. You don't have to ask for any of that.
+2. **Reply with a time.** "Confirm a drop-off", "Confirm a weekend pickup" or "Mail-in:
+   address and payment" in [REPLY-TEMPLATES.md](REPLY-TEMPLATES.md), depending on what they
+   picked. This is the only reply you owe them before you see the knives.
+3. **Write the order in the intake log** (`/print/intake-log/`) when the knives are in your
+   hands: date, name, how, how many, the total, and the day you said they'd be back. One row
+   per order, not per knife. The log is the thing that stops two bags of knives becoming one
+   bag of knives.
+4. **Tag each knife** (`/print/knife-tags/`) with their name as you take it. The tags carry
+   the same D / P / M marks the log uses for drop-off, pickup and mail-in.
+5. **Check before you start.** If a knife needs more than they booked — a chip, a tip, a
+   single bevel — stop and write to them: "Something extra came up during the check". The
+   site promises twice that you do this, so it is not optional.
+6. **Sharpen, hone, cut-test, wipe down, wrap.** That is the list the home page gives, in
+   that order, and it is what they have been told to expect.
+7. **Tell them they're ready**: "Your knives are ready".
+8. **Hand them over and take payment.** Card or cash in person, before posting for mail-in.
+   Put a care card (`/print/care-card/`) in with them and write a date on the "next
+   sharpening, around" line — three months out for a home cook.
+9. **Mark the log paid**, and the day they went back.
+10. **A few days later, ask for a review**: "After drop-off or pickup: ask for a review".
+    Until you have a Google Business Profile this points at soteraworksllc.com/review/,
+    which asks them to write to you and to tell someone who cooks. Once the profile is live
+    and `googleReviewUrl` is set, the same cards send them straight there.
+
+Steps 3, 4 and 8 are the three that are easy to skip on a busy day and expensive to skip
+twice.
+
 ## Two things customers can do that you should know about
 
 **They can print their own order.** Printing the Book page with an order built on it gives
