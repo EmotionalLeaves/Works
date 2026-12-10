@@ -2128,3 +2128,19 @@ has to be inside the blade's outline or on it. Proved by putting the straight li
 This is the second time today that a change passed every check and was obviously wrong to
 look at. Both times the answer was the same: write the check that measures what my eye just
 did.
+
+## 192 — The same rule, on the other two knives
+
+The check written yesterday for the hero knife now covers the other two the site draws: the
+one on the ruler, whose blade changes length every time the slider moves, and the four on
+How it works, which are the same drawing with a tag, a stone, a sheet of paper and a wrap
+laid over them. Each knife's grind line and lit edge are sampled along their length and have
+to sit on the blade.
+
+Proved on all three at once by moving the grind line above the spine in the shared geometry:
+the hero, the ruler and the stages each reported it.
+
+They share one geometry, so this is three readings of the same instrument rather than three
+independent checks — but they are drawn at three sizes, with three sets of overlays, and the
+ruler's redraws itself in the browser from code the build stringifies into a separate file.
+That last one is the reason to check it where it is drawn rather than where it is written.

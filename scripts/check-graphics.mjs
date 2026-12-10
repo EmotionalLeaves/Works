@@ -563,6 +563,44 @@ if (hasPoppler) {
     return out;
   });
   for (const t of stray) problems.push(`index.html: ${t}`);
+
+  // The same rule for the other two knives the site draws: the one on the ruler, which has
+  // to keep its marks on a blade that changes length as the slider moves, and the four on
+  // How it works, which are the same drawing with a tag, a stone, a sheet of paper and a
+  // wrap laid over them.
+  for (const [rel, body, marks] of [
+    ['sharpening/index.html', '.r-blade', ['.r-bevel', '.r-edge']],
+    ['how-it-works/index.html', '.sk-blade', ['.sk-bevel', '.sk-edge']],
+  ]) {
+    await kp.goto(pathToFileURL(path.join(DIR, rel)).href);
+    await kp.waitForTimeout(250);
+    const out = await kp.evaluate(([body, marks]) => {
+      const res = [];
+      for (const svg of document.querySelectorAll('svg')) {
+        const blade = svg.querySelector(body);
+        if (!blade || !blade.getTotalLength) continue;
+        if (!svg.getClientRects().length) continue;
+        for (const sel of marks) {
+          for (const el of svg.querySelectorAll(sel)) {
+            const len = el.getTotalLength();
+            if (!len) continue;
+            let worst = 0;
+            for (let i = 0; i <= 30; i++) {
+              const pt = el.getPointAtLength((len * i) / 30);
+              const p = new DOMPoint(pt.x, pt.y);
+              if (blade.isPointInFill(p) || blade.isPointInStroke(p)) continue;
+              let d = 0;
+              while (d < 12 && !blade.isPointInFill(new DOMPoint(pt.x, pt.y + d)) && !blade.isPointInFill(new DOMPoint(pt.x, pt.y - d))) d += 0.5;
+              worst = Math.max(worst, d);
+            }
+            if (worst > 1.5) res.push(`${sel} runs up to ${worst.toFixed(1)} units outside ${body}`);
+          }
+        }
+      }
+      return [...new Set(res)];
+    }, [body, marks]);
+    for (const t of out) problems.push(`${rel}: ${t}`);
+  }
   await kp.close();
 }
 

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The same rule, on the other two knives
+
+The marks-stay-on-the-blade check now covers the ruler's knife, which changes length as the slider moves, and the four on How it works. Proved on all three at once by moving the grind line above the spine.
+
 ## 2026-12-10: A hairline hanging off the tip
 
 Reshaping the blade left the spine highlight drawn as a straight line across a blade that now tapers, so it floated off the tip on the home page's first screen — and every check passed. It is cut from the blade's own geometry now, and each of the four marks on the knife has to lie on the knife.
