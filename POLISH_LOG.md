@@ -290,3 +290,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 
 75. **Honing diagram follows its explanation.** It sat directly under the heading,
     before the sentence that says what it shows.
+
+76. **Fine print in the owner's voice.** Terms and privacy used "we/our/us" for a
+    one-person business, while every other page says "I" — and the terms page mixed
+    both ("Sotera Works may decline" next to "our fault"). Terms now names the company
+    throughout, privacy says "I", and the "we" that means you-and-me ("at a time we
+    agree") is untouched. No change to what either page promises.

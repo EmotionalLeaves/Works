@@ -134,6 +134,27 @@ for (const file of files) {
   }
 })();
 
+// One person does this work, so the pages say "I". "We" crept into the terms and the
+// privacy page as boilerplate and sat there reading like a company with staff. The only
+// legitimate plural is the one that means you-and-me, so those phrases are allowed by
+// name and anything else is flagged.
+(() => {
+  const allowed = [/we'll agree/gi, /if we meet/gi, /a time we agree/gi];
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    let text = fs.readFileSync(f, 'utf8')
+      .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&[a-z]+;|&#\d+;/g, ' ');
+    for (const ok of allowed) text = text.replace(ok, ' ');
+    const m = text.match(/\b(we|We|our|Our|ours|us|Us)\b/);
+    if (m) {
+      const at = text.indexOf(m[0]);
+      const near = text.slice(Math.max(0, at - 40), at + 40).replace(/\s+/g, ' ').trim();
+      errors.push(`${rel(f)} says "${m[0]}" where the rest of the site says "I": ...${near}...`);
+    }
+  }
+})();
+
 // --steel is the quiet grey. On paper it reaches 3.6:1, which is fine for text of 24px or
 // more and not enough below that. axe cannot test generated content — counters, list
 // markers — so the two places this went wrong were invisible to it. This reads the

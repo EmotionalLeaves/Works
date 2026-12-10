@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Keep the site in one voice
+
+A check that fails if 'we' or 'our' ever reappears on a page, except where it means you and me.
+
 ## 2026-12-09: Say I, not we, in the fine print
 
 The terms and privacy pages said 'we' and 'our' throughout, which reads oddly for a one-person shop and doesn't match the rest of the site. Same terms, same promises, written the way the person doing the work would say them.
