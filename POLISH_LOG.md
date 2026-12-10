@@ -354,3 +354,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     `liabilityCapPerItem`. It pushed the box under the absolutely positioned footer, so
     the notes field lost 0.38in, and check-graphics now requires 8px of clearance
     between a sheet's last block and its pinned footer. Proved at -29px.
+
+87. **Every address is a link.** Two were not: the Book page's no-script fallback,
+    where email is the only route left, and the restaurants answer on the questions
+    page. FAQ answers are plain text so they can go straight into the FAQPage schema,
+    so the page now linkifies the address on the way out and the schema stays plain.
+    check.mjs fails on a bare address in any page outside print/, where paper is the
+    point. Proved by taking the linkifier back out.

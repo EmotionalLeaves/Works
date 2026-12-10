@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tell people in a hurry what to do
+
+Someone with a job tomorrow had no answer on the site except '2 to 4 days'. The turnaround question now ends by telling them to say so when they send the order. It promises nothing it can't keep.
+
 ## 2026-12-09: Make every email address tappable
 
 Two addresses on the site were plain text: the one in the questions page answer about restaurants, and the one in the message the Book page shows when JavaScript is off — the page where email is the only way through. Both are links now.

@@ -76,7 +76,7 @@ const faqGroups = (s) => [
     ['How should I bring them?', 'Wrap each blade in a towel, a sheet of cardboard or its own guard, and carry them in a bag or box. Please don\'t hand over loose knives. A quick wash first if they have been sitting dirty, so I can see the edge I am working on. They come back wrapped the same way.'],
     ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
     ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
-    ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
+    ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways. If you need them sooner than that, say so when you send your order and I'll tell you what's possible.`],
   ]],
   ['Paying, and if it isn\'t right', [
     ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you post them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
