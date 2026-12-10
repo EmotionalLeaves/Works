@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Ship the stylesheet without its notes
+
+The stylesheet carries a lot of explanation of why each rule is the way it is. That stays in the source and no longer goes out with the site, which takes another 4KB off a first visit.
+
 ## 2026-12-09: Make the logo files a fifth of the size
 
 The logo was 24KB of traced path data on every page. It is now about 5KB, which takes the home page from 180KB to 161KB — most of a second off a first visit on a slow phone connection. Side by side at every size it is used, the mark is unchanged.

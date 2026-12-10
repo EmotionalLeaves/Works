@@ -414,6 +414,17 @@ ${page.body(site, h)}
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.cpSync(path.join(ROOT, 'src/assets'), path.join(OUT, 'assets'), { recursive: true });
+// The stylesheet is half explanation of why a rule is the way it is, which belongs in
+// src and not in every visitor's download. Only whole-line comment blocks go, so a
+// "/*" inside a value can never be caught by this.
+for (const css of ['styles.css', 'print.css']) {
+  const f = path.join(OUT, 'assets', css);
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8')
+    .replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n/gm, '')
+    .replace(/[ \t]+$/gm, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trimStart());
+}
 // Browsers refuse to load font files from a plain folder, so the offline copy carries the fonts inside its CSS.
 if (OFFLINE) {
   for (const css of ['styles.css', 'print.css']) {

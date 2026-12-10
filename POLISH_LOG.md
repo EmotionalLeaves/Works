@@ -218,3 +218,11 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     the hand-set edge and the free redo (`retouchDays`, so it tracks the settings).
     Tightened five vertical margins to pay for it: the knife is a flex item and had
     been squeezed to about half width by the extra two lines. Still one Letter page.
+
+66. **Logo trimmed from 24KB to 5KB.** Each of logo.svg, logo-on-white.svg and
+    favicon.svg held ~23KB of one- and two-unit segments from the original trace — on a
+    1560-unit canvas drawn 110px wide, a unit is 0.07px. Wrote `scripts/simplify-svg.mjs`
+    (path parser covering M/L/H/V/C/S/Q/A/Z, curve and arc flattening, Ramer-Douglas-
+    Peucker) and ran it at tolerance 1.6. Verified by rendering original against new at
+    110, 300 and 1200px: differences are confined to edge antialiasing, and at 1500px
+    the two are indistinguishable from each other's trace noise. Home page 180KB -> 161KB.
