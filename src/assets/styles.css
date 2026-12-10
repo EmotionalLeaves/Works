@@ -526,7 +526,9 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   /* The narrow drawing bleeds 8px past this column on each side, so its fractions are of
      a box 16px wider than the slider's. That correction is the 16px terms below. */
   .ruler .r-control input[type=range] { margin-left: calc(var(--r-nf2) * 100% + 16px * var(--r-nf2) - 16px); width: calc((var(--r-nf14) - var(--r-nf2)) * 100% + 16px * (var(--r-nf14) - var(--r-nf2)) + 16px); }
-  .ruler .r-control label { margin-left: 0; width: 100%; }
+  /* Align the label with the track on a phone too, so the two read as one control
+     rather than a caption at the far left and a slider floating off to the right. */
+  .ruler .r-control label { margin-left: calc(var(--r-nf2) * 100% + 16px * var(--r-nf2) - 16px); width: auto; }
 }
 body.has-order-bar { padding-bottom: 4.5rem; }
 

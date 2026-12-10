@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Line the slider label up with the slider
+
+On a phone the words 'Blade length, heel to tip' sat at the far left while the slider started a third of the way across. The label now begins where the track does, so the two read as one control.
+
 ## 2026-12-09: Make the phone menu look like a menu
 
 Open the menu on a phone and it sat on the page in exactly the same black, so the knife and headline underneath looked as though they had vanished. The panel now has its own lighter surface, an edge and a shadow.

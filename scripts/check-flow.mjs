@@ -63,6 +63,15 @@ for (const [w, which] of [[390, 'narrow'], [1280, 'wide']]) {
     }, { which, len });
     check(`slider handle under the tip at ${len} in, ${which}`, Math.abs(off) < 3, `${off.toFixed(1)}px off`);
   }
+  // The label is indented to the same place, so the two read as one control instead of
+  // a caption at the far left with a slider floating off to the right.
+  const edges = await pg.evaluate(() => {
+    const l = document.querySelector('#ruler-prices .r-control label').getBoundingClientRect();
+    const i = document.querySelector('#ruler-prices-len').getBoundingClientRect();
+    return { gap: l.left - i.left, over: l.right - (innerWidth - 4) };
+  });
+  check(`slider label starts with the track, ${which}`, Math.abs(edges.gap) < 2, `${edges.gap.toFixed(1)}px apart`);
+  check(`slider label stays on screen, ${which}`, edges.over < 0, `${edges.over.toFixed(1)}px past the edge`);
 }
 await pg.setViewportSize({ width: 390, height: 844 });
 

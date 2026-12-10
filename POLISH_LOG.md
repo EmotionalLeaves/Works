@@ -234,3 +234,11 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     `.ef-label` and `.ef-note`, dead since the diagram's labels moved into HTML; a
     scan for class names that appear in no page or script now reports only the five
     that wait on owner content (portrait, gallery, notice).
+
+68. **Phone menu reads as a panel.** `.menu[open] nav` is absolutely positioned over
+    the hero and used `background: var(--ink)` — the hero's own colour — with only a
+    top border. Measured: the panel covers 62-368px, exactly where the knife (103-215)
+    and the h1 (227-360) are, so opening the menu looked like the top of the page had
+    disappeared. Gave it #202127, a bottom rule and a drop shadow, and dropped the
+    last item's divider. Native `<details>`, so Escape and outside clicks already
+    closed it; both re-verified.
