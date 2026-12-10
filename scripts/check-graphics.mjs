@@ -356,6 +356,76 @@ if (hasPoppler) {
   await page.close();
 }
 
+// The rule above measures the ruler end to end and counts its ticks, which a scale that is
+// nine inches long but unevenly divided would pass. Three more things have to hold for the
+// sheet to be worth printing. Every inch mark has to sit one inch — 96px — from the last
+// one, on the sheet's ruler and on the cut-out strip. The check square, which is the only
+// way to tell your printer shrank the page, has to be exactly an inch. And the price bands
+// drawn along the scale have to end on the inch their band actually ends at in
+// data/site.json, or the sheet quotes a price at the wrong blade length — which is the
+// whole job of the sheet, done wrong, on paper, in somebody's hand.
+{
+  const rp = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+  await rp.emulateMedia({ media: 'print' });
+  const sheet = path.join(DIR, 'print/blade-ruler/index.html');
+  if (fs.existsSync(sheet)) {
+    await rp.goto(pathToFileURL(sheet).href);
+    await rp.waitForTimeout(250);
+    const bands = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8')).lengthBands;
+    const found = await rp.evaluate(() => {
+      const mid = (el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+      // The strip carries a second copy of the same ruler, so measure each by its own root
+      // rather than by a selector that matches both.
+      const marks = (root) => !root ? [] : [...root.querySelectorAll('.br-num')]
+        .map((n) => ({ n: Number(n.textContent.trim()), x: mid(n) }))
+        .filter((m) => Number.isFinite(m.n))
+        .sort((a, b) => a.x - b.x);
+      const gaps = (root) => { const m = marks(root); return m.slice(1).map((v, i) => ({ from: m[i].n, px: v.x - m[i].x })); };
+      const zeroEl = [...document.querySelectorAll('.br-rule .br-num')].find((n) => n.textContent.trim() === '0');
+      const zero = zeroEl ? mid(zeroEl) : null;
+      const sq = document.querySelector('.br-check');
+      const sqr = sq && sq.getBoundingClientRect();
+      return {
+        rule: gaps(document.querySelector('.br-rule')),
+        strip: gaps(document.querySelector('.br-strip')),
+        lastMark: Math.max(0, ...marks(document.querySelector('.br-rule')).map((m) => m.n)),
+        square: sqr ? { w: sqr.width, h: sqr.height } : null,
+        bands: zero === null ? [] : [...document.querySelectorAll('.br-band')].map((b) => {
+          const r = b.getBoundingClientRect();
+          return { from: (r.left - zero) / 96, to: (r.right - zero) / 96 };
+        }),
+      };
+    });
+    for (const [which, list] of [['ruler', found.rule], ['cut-out strip', found.strip]]) {
+      if (!list.length) { problems.push(`print/blade-ruler: the ${which} has no inch marks to measure`); continue; }
+      for (const g of list) {
+        if (Math.abs(g.px - 96) > 0.6) problems.push(`print/blade-ruler: on the ${which}, ${g.from} in to ${g.from + 1} in measures ${(g.px / 96).toFixed(3)} in on paper — the sheet is printed at actual size and used to price a blade`);
+      }
+    }
+    if (!found.square) problems.push('print/blade-ruler: the one-inch check square is gone, so nobody can tell whether their printer shrank the sheet');
+    else for (const [side, v] of [['wide', found.square.w], ['tall', found.square.h]]) {
+      if (Math.abs(v - 96) > 0.6) problems.push(`print/blade-ruler: the check square is ${(v / 96).toFixed(3)} in ${side}, and it is the one thing on the sheet that has to be exactly an inch`);
+    }
+    // Each band should start where the last one ended and end at its own `to`, clipped to
+    // however much ruler fits on the paper.
+    let start = 0;
+    found.bands.forEach((b, i) => {
+      const want = bands[i];
+      if (!want) return;
+      if (Math.abs(b.from - start) > 0.05) problems.push(`print/blade-ruler: the ${want.label} band starts at ${b.from.toFixed(2)} in on the scale, not ${start} in`);
+      // The last band runs off the end of the paper, so it only has to reach the end of the
+      // ruler; the ones before it have to stop exactly where their price stops.
+      if (want.to <= found.lastMark) {
+        if (Math.abs(b.to - want.to) > 0.05) problems.push(`print/blade-ruler: the ${want.label} band ends at ${b.to.toFixed(2)} in on the scale, and data/site.json says that band runs to ${want.to} in`);
+      } else if (b.to < found.lastMark - 0.05) {
+        problems.push(`print/blade-ruler: the ${want.label} band stops at ${b.to.toFixed(2)} in, short of the ${found.lastMark} in mark, so part of the ruler is priced at nothing`);
+      }
+      start = want.to;
+    });
+  }
+  await rp.close();
+}
+
 // Prose that drifts apart. The About page's layout was built around a portrait, and with no
 // portrait set every paragraph became a grid item of its own: the text was all there, in the
 // right order, nothing overflowed and nothing was clipped, so every check passed — and the

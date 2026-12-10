@@ -1891,3 +1891,23 @@ paste in, next to the one that was already there for the accessibility step.
 Until that is pasted in, a change that broke a QR code or the business card a search engine
 reads would go green on GitHub and only fail here — which is the wrong way round, since the
 one that matters is the one that decides whether the site goes out.
+
+## 181 — Nine inches long is not the same as nine inches of inches
+
+The paper ruler was already checked end to end: first tick to last, nine inches, thirty-seven
+ticks. A scale that runs nine inches and divides them unevenly passes that, and a customer
+laying a blade on it would be quoted off the wrong mark.
+
+Three more things now have to hold. Every inch mark sits exactly one inch from the last, on
+the sheet's ruler and on the cut-out strip — the strip carries its own copy, and measuring it
+meant scoping each ruler to its own element rather than to a selector that quietly matched
+both and reported gaps of zero. The check square, which is the only way to tell that a
+printer shrank the page, is exactly an inch on both sides. And each price band drawn along
+the scale ends on the blade length that band ends at in `data/site.json`, with the last one
+only required to reach the end of the ruler, since it runs off the paper.
+
+Measured as it stands: every inch is 96.00px, the square is 96 by 96, and the bands break at
+5.00 and 9.00 in against settings that say 5 and 9.
+
+Proved by moving every inch mark 3% in: eighteen failures, starting "0 in to 1 in measures
+0.970 in on paper".

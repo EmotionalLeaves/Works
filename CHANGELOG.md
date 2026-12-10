@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Nine inches long is not the same as nine inches of inches
+
+The paper ruler was checked end to end, which a nine-inch scale with unevenly divided inches would pass. Every inch mark on both rulers now has to sit an inch from the last, the check square has to be exactly an inch, and each price band has to end on the blade length the settings give it.
+
 ## 2026-12-10: The build checks less than I do
 
 GitHub runs six of the checks; the suite here runs them all. The three missing ones catch what nobody can see — a QR code scanning to the wrong address, structured data that disagrees with the settings, an accessibility failure. The README now has the block to paste in.
