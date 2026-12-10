@@ -27,7 +27,7 @@
       "price": 10
     },
     {
-      "label": "5\u00bd to 9 in",
+      "label": "5½ to 9 in",
       "examples": "Chef's, santoku, nakiri and boning knives",
       "to": 9,
       "price": 14
@@ -63,7 +63,8 @@
   ],
   "mailIn": {
     "returnShipping": 25,
-    "minimumKnives": 3
+    "minimumKnives": 3,
+    "redoShipping": null
   },
   "pickup": {
     "fee": 15,

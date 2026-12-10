@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Say what the free redo means for mail-in
+
+The thirty-day free redo said "bring the knife back", which does not work from another state, and never said who pays the postage. All three places that mention it now answer that.
+
 ## 2026-12-09: Tell search engines who the prices belong to
 
 The price list is now tied to the business record, and the business says it takes card or cash — both things the site already told people but not machines.

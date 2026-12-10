@@ -69,7 +69,7 @@ const faqItems = (s) => [
   ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
   ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you post them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
   ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
-  ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and I'll redo it free.`],
+  ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and I'll redo it free. ${redoMailIn(s)}`],
   ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
 ];
 
@@ -83,6 +83,18 @@ const unitSplit = (value, h) => {
 // The price list as schema.org Offers, used by both the home page's LocalBusiness
 // and the prices page, so the two can never disagree. Add-ons are priced on top of a
 // sharpening ("+$10"), not offered on their own, so they are left out.
+// The free redo is easy to state for a knife handed over in person and easy to leave vague
+// for one that arrived in a box, which is exactly where it would cost somebody money. Who
+// pays the postage on a redo is the owner's call, so it is a setting: until it is set, the
+// site promises the part that is certainly true (the work is free) and says the postage is
+// agreed, rather than implying either answer.
+const redoMailIn = (s) => {
+  const v = s.mailIn && s.mailIn.redoShipping;
+  if (v === 'owner') return `Mailed in? Post it back and I'll cover the return shipping.`;
+  if (v === 'customer') return `Mailed in? Post it back and I'll redo it free; you cover the postage each way.`;
+  return `Mailed in? The redo is free too — write to me and we'll agree the postage.`;
+};
+
 const offerList = (s) => [
   ...s.lengthBands.map((b) => {
     const name = `Knife sharpening, ${b.label.charAt(0).toLowerCase() + b.label.slice(1)}`;
@@ -291,7 +303,7 @@ ${h.work.length ? `
         <li>Weekend pickup and return: ${pickupFee(s)}.</li>
         <li>I check every knife first. If it needs more than you booked, I check with you before doing any extra work.</li>
         <li>Mail-in orders add ${money(s.mailIn.returnShipping)} return shipping per box, with a ${s.mailIn.minimumKnives}-knife minimum.</li>
-        <li>Not happy with an edge? Bring it back within ${s.retouchDays} days for a free redo.</li>
+        <li>Not happy with an edge? Bring it back within ${s.retouchDays} days for a free redo. ${redoMailIn(s)}</li>
       </ul>
     </div>
     <div>
@@ -762,7 +774,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Payment</h2>
     <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped to us. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
-    <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. Refunds are given only for work that wasn't done.</p>
+    <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s)} Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
     <p>If finished work isn't picked up within 60 days, we will contact you at least twice using the details you gave us. Items unclaimed 90 days after completion may be disposed of or sold to cover the cost of the work.</p>
     <h2>Contact</h2>
