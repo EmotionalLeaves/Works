@@ -1216,7 +1216,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .fl-top img.qr { width: 1.3in; height: 1.3in; }
 .fl .fl-title { font: 300 var(--fl-title, 50pt)/0.98 'Spectral', Georgia, serif; margin: 0.22in 0 0.16in; letter-spacing: -0.01em; }
 .fl .lead { font-size: 15pt; line-height: 1.4; margin: 0 0 0.19in; max-width: 6.2in; }
-.fl-prices { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5pt solid #000; border-bottom: 1pt solid #000; }
+.fl-prices { display: grid; grid-template-columns: repeat(var(--bands, 3), minmax(0, 1fr)); border-top: 1.5pt solid #000; border-bottom: 1pt solid #000; }
 .fl-prices div { padding: 0.14in 0.1in 0.16in 0; }
 .fl-prices b { display: block; font: 400 30pt/1 'Spectral', Georgia, serif; }
 .fl-prices span { font-size: 10pt; }
@@ -1277,7 +1277,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
     return `<p class="fl-title" style="--fl-title:${pt}pt">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>`;
   })()}
   <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Scan the code to see your total and book.</p>
-  <div class="fl-prices">${s.lengthBands.map((b) => `<div><b>$${b.price}</b><span>${h.esc(b.label)}</span></div>`).join('')}</div>
+  <div class="fl-prices" style="--bands:${s.lengthBands.length}">${s.lengthBands.map((b) => `<div><b>$${b.price}</b><span>${h.esc(b.label)}</span></div>`).join('')}</div>
   <p class="fl-claim">Set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip. Free redo within ${h.esc(s.retouchDays)} days if the edge isn't right.</p>
   <div class="fl-ways" style="--fl-ways:${`Outside ${s.dropOffPlace}, at a time we agree.`.length > 62 ? '9pt' : '10.5pt'}">
     <div><strong>Drop off</strong>Outside ${h.esc(s.dropOffPlace)}, at a time we agree.</div>
@@ -1312,7 +1312,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .ks-head .who { text-align: right; font-size: 9.5pt; line-height: 1.5; }
 .ks .ks-title { font: 300 38pt/1.02 'Spectral', Georgia, serif; margin: 0.16in 0 0.12in; letter-spacing: -0.01em; }
 .ks .lead { font-size: 13pt; line-height: 1.45; margin: 0 0 0.14in; max-width: 6.1in; }
-.ks-prices { display: grid; grid-template-columns: repeat(3, 1fr) 2.15in; align-items: baseline; gap: 0.2in; border-top: 1.5pt solid #000; padding: 0.11in 0 0.13in; }
+.ks-prices { display: grid; grid-template-columns: repeat(var(--bands, 3), minmax(0, 1fr)) 2.15in; align-items: baseline; gap: 0.2in; border-top: 1.5pt solid #000; padding: 0.11in 0 0.13in; }
 .ks-prices b { font: 400 21pt/1 'Spectral', Georgia, serif; }
 .ks-prices span { display: block; font-size: 9.5pt; }
 .ks-prices .ks-vol { font-size: 10pt; line-height: 1.4; text-align: right; }
@@ -1338,7 +1338,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
   <p class="ks-title">Your rotation, sharp<br>on a schedule you set.</p>
   <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I collect and return the same day, so the line is never short a blade, and bill once a month.</p>
   <p class="ks-method">Every edge is set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip and only as much steel comes off as the edge needs.</p>
-  <div class="ks-prices">
+  <div class="ks-prices" style="--bands:${s.lengthBands.length}">
     ${s.lengthBands.map((band) => `<div><b>$${band.price}</b><span>${h.esc(band.label)}</span></div>`).join('')}
     <p class="ks-vol">Per knife, before tax.<br>${h.esc(s.bundle.discount)} off from ${s.bundle.knives}, pickup free from ${s.pickup.freeFromKnives}.</p>
   </div>

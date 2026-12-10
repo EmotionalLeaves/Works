@@ -284,8 +284,14 @@ if (hasPoppler) {
   long.turnaround = '3 to 5 working days, longer around holidays';
   long.dropOffPlace = 'The loading dock behind Pioneers Park Nature Center, 3201 South Coddington Avenue, Lincoln';
   long.serviceArea = 'Lincoln and the surrounding Lancaster County towns';
-  long.lengthBands[1].examples = "Chef's knives, santoku, nakiri, boning knives, filleting knives and carving knives";
-  long.lengthBands[1].label = '5\u00bd to 9 inches';
+  // A fourth price band is an ordinary thing for an owner to add, and the flyer and the
+  // kitchen sheet both laid their prices out in exactly three columns until it was tried.
+  long.lengthBands = [
+    { label: 'Up to 3 inches', to: 3, price: 8, examples: 'Paring and pocket knives' },
+    { label: '3 to 5 inches', to: 5, price: 10, examples: 'Utility and small knives' },
+    { label: '5\u00bd to 9 inches', to: 9, price: 14, examples: "Chef's knives, santoku, nakiri, boning knives, filleting knives and carving knives" },
+    { label: 'Over 9 inches', to: 14, price: 18, examples: "Slicers, long chef's knives and cleavers" },
+  ];
   long.otherServices[0].name = 'Serrated bread and steak knives';
   long.email = 'sharpening.enquiries@soteraworksllc.com';
   long.name = 'Sotera Works Sharpening';
@@ -351,7 +357,7 @@ if (hasPoppler) {
         .some((p) => p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1));
       if (cut) problems.push('print/flyer with longer settings: a tear-off tab has text cut off to make it fit');
     }
-    if (worst.over > 2) problems.push(`${rel} with longer settings: .${worst.who} hangs ${worst.over}px off the sheet — an owner changing the turnaround or the drop-off address would break this sheet`);
+    if (worst.over > 2) problems.push(`${rel} with longer settings: .${worst.who} hangs ${worst.over}px off the sheet — an owner adding a price band or writing a longer turnaround or address would break this sheet`);
   }
   await page.close();
   fs.rmSync(tmp, { recursive: true, force: true });

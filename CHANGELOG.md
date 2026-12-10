@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Four prices fit as well as three
+
+Adding a price band used to push the flyer's tabs and the kitchen sheet's footer off the paper, because both laid the prices out in exactly three columns. They now follow the list, and the checks build a copy with four bands on every run.
+
 ## 2026-12-10: A longer name still fits the tabs
 
 A business name a word longer used to push the flyer's tear-off tabs off the paper, because sideways text turns a line's length into its height. The tab lines now wrap instead — all but the web address, which stays in one piece — and the checks fail if anything is cut off to make it fit.

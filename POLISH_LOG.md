@@ -1182,3 +1182,18 @@ lines, full address, whole QR code on every tab.
 And since "it fits" can be bought by cutting letters off, the check now also fails if any
 tab's text is clipped rather than wrapped. Proved by squeezing the box: *a tear-off tab
 has text cut off to make it fit*.
+
+## 143 — what happens if there are four prices instead of three
+
+The settings hold a list of price bands. There are three. Both the flyer and the kitchen
+sheet laid them out in a grid with the number three typed into it, so adding a band — "I
+want something under three inches" is a perfectly ordinary thing for an owner to decide —
+wrapped the prices onto a second row and pushed the flyer's tear-off tabs and the kitchen
+sheet's footer clean off the paper. 79px and 65px.
+
+Both rows now take their column count from the list itself. Two bands, three, four: one
+row either way, the cells sharing the width.
+
+The alternative build the checks already make now carries four bands with longer labels,
+so this is measured on every run rather than being something I happened to try. Proved by
+typing the three back in: the tabs hang 29px off the sheet.
