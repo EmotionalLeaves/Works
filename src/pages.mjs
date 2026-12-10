@@ -857,6 +857,7 @@ ${s.googleReviewUrl ? '' : `
       <li>Every page still works with JavaScript switched off. Anything that needs it is hidden until it works, with a plain alternative in its place.</li>
       <li>Nothing relies on color alone to make its point, and text meets the contrast levels the guidelines set.</li>
       <li>The order builder says its running total out loud as you change it, so the figure that matters isn't something you have to go and look for.</li>
+      <li>If your system is set to ask for more contrast, the greys used for secondary text darken to meet the guidelines' strictest level rather than their minimum.</li>
     </ul>
     <h2>What that doesn't cover</h2>
     <p>Automated testing catches a fraction of what matters. It can tell you a button has a name; it can't tell you the name makes sense. The site hasn't been tested by someone who uses a screen reader daily, and that is the gap I'd most like to close.</p>

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: More contrast, for anyone who asks for it
+
+If your system is set to increase contrast, the greys used for secondary text now darken to the guidelines' strictest level instead of staying at their minimum. Checked on five pages against the background actually behind each piece of text.
+
 ## 2026-12-10: Say the site is light
 
 The stylesheet now declares the design as light, so a browser in dark mode stops drawing dropdowns, scrollbars and number spinners from its own dark palette, and Chrome on Android stops inverting the page with its automatic dark theme.

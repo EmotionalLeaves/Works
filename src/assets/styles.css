@@ -13,6 +13,7 @@
   --paper: #faf8f4;
   --steel: #85837d;        /* quiet grey for rules, markers and large type */
   --steel-ink: #6f6d67;    /* the same grey, darkened until body-sized text on paper clears 4.5:1 */
+  --muted: #61666b;        /* secondary prose: 5.5:1 on paper, 4.9:1 on the grey band */
   --steel-soft: #f1efe9;
   --line: #e2ddd3;
   --temper: #27467f;
@@ -69,7 +70,7 @@ p { margin: 0 0 1rem; }
 .lead { font-size: clamp(1.08rem, 1.6vw, 1.22rem); line-height: 1.6; max-width: 36rem; margin-top: 1.25rem; color: #3d4247; }
 .lead-dark { font-family: var(--serif); font-weight: 300; font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.35; }
 .intro { max-width: 40rem; }
-.small { font-size: 0.9375rem; color: #61666b; }
+.small { font-size: 0.9375rem; color: var(--muted); }
 .gap { margin-top: 3rem; }
 .prose { max-width: 40rem; }
 .prose h2 { font-size: 1.375rem; margin-top: 2.25rem; margin-bottom: 0.5rem; }
@@ -214,7 +215,7 @@ p { margin: 0 0 1rem; }
 /* ---------- tables ---------- */
 .prices { width: 100%; border-collapse: collapse; max-width: 52rem; }
 .prices th, .prices td { text-align: left; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
-.prices thead th { font-size: 0.875rem; font-weight: 500; color: #61666b; border-bottom: 1px solid var(--ink); }
+.prices thead th { font-size: 0.875rem; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--ink); }
 .prices tbody th { font-weight: 600; }
 .prices .num { text-align: right; padding-right: 0; white-space: nowrap; }
 .prices tbody .num { font: 400 1.375rem/1 var(--serif); }
@@ -237,7 +238,7 @@ p { margin: 0 0 1rem; }
 .qa h3 { font-size: 1.25rem; font-weight: 400; margin-bottom: 0.5rem; }
 /* Twenty questions in one flat list is a wall; four headings make it scannable. */
 .faq-group { font-size: 1.0625rem; font-weight: 500; font-family: var(--sans); letter-spacing: 0.01em;
-  color: #61666b; margin: 2.75rem 0 0.25rem; }
+  color: var(--muted); margin: 2.75rem 0 0.25rem; }
 .faq-group:first-of-type { margin-top: 0.5rem; }
 .qa p { margin: 0; max-width: 40rem; }
 
@@ -245,7 +246,7 @@ p { margin: 0 0 1rem; }
 .contact-line { font: 300 1.375rem/1.3 var(--serif); }
 /* Sits under the contact lines, smaller: it explains them rather than being one. */
 .contact-note { margin-top: 1.1rem; max-width: 34rem; color: var(--steel-ink); }
-.contact-line span { display: block; font: 400 0.875rem/1.4 var(--sans); color: #61666b; }
+.contact-line span { display: block; font: 400 0.875rem/1.4 var(--sans); color: var(--muted); }
 
 /* Recent work gallery: renders only once data/work.json has photos. */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 2rem; }
@@ -342,7 +343,7 @@ html:not(.js) .order-side, html:not(.js) .order-method, html:not(.js) .order-mea
 .order-method label { position: relative; cursor: pointer; }
 .order-method input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .order-method span { display: block; border: 1px solid var(--line); padding: 0.85rem 1rem; font-weight: 500; line-height: 1.3; min-height: 100%; }
-.order-method small { display: block; font-weight: 400; font-size: 0.875rem; color: #61666b; margin-top: 0.2rem; }
+.order-method small { display: block; font-weight: 400; font-size: 0.875rem; color: var(--muted); margin-top: 0.2rem; }
 .order-method input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .order-method input:focus-visible + span { outline: 3px solid var(--edge); outline-offset: 2px; }
 .order-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem; align-items: center; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
@@ -350,7 +351,7 @@ html:not(.js) .order-side, html:not(.js) .order-method, html:not(.js) .order-mea
 .order-row.is-addon .order-name { font-weight: 400; }
 .order-sub { margin: 2rem 0 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--ink); font-weight: 500; font-size: 0.9375rem; }
 .order-name { display: block; font-weight: 600; }
-.order-note { display: block; font-size: 0.875rem; color: #61666b; }
+.order-note { display: block; font-size: 0.875rem; color: var(--muted); }
 .order-price { font: 400 1.25rem/1 var(--serif); white-space: nowrap; }
 .stepper { display: flex; align-items: center; border: 1px solid var(--line); }
 .order-row.is-on .stepper { border-color: var(--ink); }
@@ -367,7 +368,7 @@ html:not(.js) .order-side, html:not(.js) .order-method, html:not(.js) .order-mea
 .order-summary dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .order-summary .total { border-top: 1px solid var(--ink); padding-top: 0.75rem; margin-top: 0.3rem; font-weight: 600; color: var(--ink); }
 .order-summary dd.total { font: 400 1.6rem/1 var(--serif); }
-.order-empty, .order-tax { color: #61666b; font-size: 0.9375rem; }
+.order-empty, .order-tax { color: var(--muted); font-size: 0.9375rem; }
 .order-tax { margin: 0.85rem 0 0; }
 .order-warn { color: #7a2a0e; font-size: 0.9375rem; margin: 0.6rem 0 0; }
 .order-actions { display: grid; gap: 0.6rem; margin-top: 1.4rem; }
@@ -587,8 +588,8 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .ef-roll { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; }
 .ef-angle { stroke: var(--steel); stroke-width: 1; stroke-dasharray: 3 4; }
 .ef-arc { fill: none; stroke: var(--steel); stroke-width: 1; }
-.ef-t { font: 400 14px var(--sans); fill: #61666b; }
-.edge-fig figcaption { font-size: 0.9375rem; color: #61666b; margin-top: 0.6rem; }
+.ef-t { font: 400 14px var(--sans); fill: var(--muted); }
+.edge-fig figcaption { font-size: 0.9375rem; color: var(--muted); margin-top: 0.6rem; }
 @media (max-width: 560px) { .ef-t { font-size: 17px; } }
 
 /* ---------- order builder: your details ---------- */
@@ -597,7 +598,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .od-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
 .od-wide { grid-column: 1 / -1; }
 .od-grid label { display: block; font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.35rem; }
-.od-why { font-weight: 400; color: #61666b; }
+.od-why { font-weight: 400; color: var(--muted); }
 .od-grid input, .od-grid textarea { width: 100%; font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: 1px solid #9aa0a5; border-radius: 2px; background: var(--paper); color: var(--ink); }
 .od-grid textarea { resize: vertical; }
 .od-grid ::placeholder { color: #666b70; }
@@ -662,7 +663,7 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* ---------- the kitchen estimator ---------- */
 .est { margin: 0 0 2.5rem; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid var(--ink); background: var(--paper); }
 .est h3 { font-size: 1.375rem; margin: 0; }
-.est > .small { margin: 0.3rem 0 1.1rem; color: #61666b; }
+.est > .small { margin: 0.3rem 0 1.1rem; color: var(--muted); }
 .est-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 1rem 1.25rem; }
 .est-row { display: grid; align-content: start; gap: 0.3rem; }
 .est-row label { font-size: 0.9375rem; }
@@ -670,8 +671,8 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 .est-row input:focus-visible { outline: 2px solid var(--edge-ink); outline-offset: 1px; }
 .est-out { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--ink); }
 .est-figure { display: block; font: 400 clamp(1.75rem, 4vw, 2.25rem)/1 var(--serif); }
-.est-figure + .est-work { display: block; margin-top: 0.5rem; font-size: 0.9375rem; color: #61666b; }
-.est-note { margin: 0.75rem 0 0; color: #61666b; }
+.est-figure + .est-work { display: block; margin-top: 0.5rem; font-size: 0.9375rem; color: var(--muted); }
+.est-note { margin: 0.75rem 0 0; color: var(--muted); }
 
 /* ---------- order: the three ways as full-width rows on phones ---------- */
 @media (max-width: 480px) {
@@ -811,3 +812,15 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 .r-bevel { fill: none; stroke: var(--steel); stroke-width: 1; }
 .r-edgeglow { fill: none; stroke: var(--edge); stroke-width: 3.4; opacity: 0.28; stroke-linecap: round; }
 .r-edge { fill: none; stroke: var(--edge); stroke-width: 1.8; stroke-linecap: round; }
+
+/* Some people ask their system for more contrast, and the greys this design uses for
+   secondary prose sit between the AA floor and the AAA one. When that is asked for, give
+   it: the muted greys go to about 9:1 and the lighter one on the dark bands goes to white.
+   Nothing moves, so nothing else about the page changes. */
+@media (prefers-contrast: more) {
+  :root { --muted: #3f4347; --steel-ink: #4a4844; }
+  .footer-legal { color: #c6cace; }
+  .hero .lead, .page-head .lead { color: #f2efe9; }
+  .hero-facts dt { color: #d8d2c7; }
+  .closer .closer-sub { color: #f2efe9; }
+}

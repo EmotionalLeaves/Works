@@ -101,6 +101,54 @@ const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'f
 
 // Printing turns the dark bands white but leaves their text whatever colour it was, so
 // pale type becomes a ghost on paper. That is how the hero's three facts — the price,
+// Somebody who has asked their system for more contrast should get it. Measure every bit
+// of text against the background actually behind it, and require AAA — 7:1 — rather than
+// the 4.5:1 the ordinary design clears, since more contrast is the whole point of asking.
+{
+  const page = await browser.newPage({ viewport: { width: 1100, height: 1000 } });
+  await page.emulateMedia({ contrast: 'more' });
+  for (const p of ['index.html', 'sharpening/index.html', 'book/index.html', 'business/index.html', 'contact/index.html']) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    await page.waitForTimeout(200);
+    const faint = await page.evaluate(() => {
+      const lum = (c) => {
+        const [r, g, b] = c.map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const rgb = (v) => (v.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+      const behind = (el) => {
+        for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+          const c = getComputedStyle(n).backgroundColor;
+          const m = c.match(/[\d.]+/g);
+          if (m && (m[3] === undefined || Number(m[3]) > 0.5)) return rgb(c);
+        }
+        return [250, 248, 244];
+      };
+      const out = [];
+      for (const el of document.querySelectorAll('p,li,dt,dd,figcaption,small,span.order-note')) {
+        if (!el.offsetParent) continue;
+        const txt = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join('');
+        if (txt.length < 8) continue;
+        const st = getComputedStyle(el);
+        const m = st.color.match(/[\d.]+/g);
+        if (!m || (m[3] !== undefined && Number(m[3]) < 0.5)) continue;
+        const [a1, b1] = [lum(rgb(st.color)), lum(behind(el))].sort((x, y) => y - x);
+        const ratio = (a1 + 0.05) / (b1 + 0.05);
+        // The guidelines set a lower bar for large text, and keep it at AAA: 4.5:1 from
+        // 24px, or from 18.66px when it is bold.
+        const px = parseFloat(st.fontSize);
+        const big = px >= 24 || (px >= 18.66 && Number(st.fontWeight) >= 700);
+        const want = big ? 4.5 : 7;
+        if (ratio < want) out.push(`${st.color} is ${ratio.toFixed(1)}:1, wanted ${want}:1 — "${txt.slice(0, 34)}"`);
+      }
+      return [...new Set(out)].slice(0, 4);
+    });
+    for (const f of faint) problems.push(`${p} with more contrast asked for: ${f}`);
+  }
+  await page.emulateMedia({ contrast: null });
+  await page.close();
+}
+
 // the turnaround and the free redo — printed at #b8b2a6 on white. Every background in
 // print resolves light, so any text colour short of 4.5:1 against white is a problem.
 {

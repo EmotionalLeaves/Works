@@ -1301,3 +1301,28 @@ One line, `color-scheme: light`, and a check that it is still there. The page's
 
 Worth saying what this isn't: it is not a refusal to have a dark version. If the site ever
 gets one, this line changes to name both.
+
+## 150 — for anyone who has asked for more contrast
+
+The greys this design uses for secondary prose clear the guidelines' AA floor of 4.5:1 and
+sit short of the AAA bar of 7:1 — which is a reasonable place for a design to live, until
+somebody turns on "increase contrast" in their system settings and the page carries on
+exactly as before.
+
+It doesn't now. Under `prefers-contrast: more` the muted greys go to about 9:1 on paper and
+8.5:1 on the grey bands, the lighter grey on the dark bands goes nearly to white, and the
+footer's legal line comes up with them. Nothing moves and nothing is recoloured in the
+brand sense: the copper, the ink and the paper are untouched.
+
+Two things worth keeping from building it:
+
+- The thirteen hardcoded copies of that grey are now one named token, which is why the
+  override is three lines instead of thirteen.
+- My first attempt did nothing at all, and the check said so. A media query can only
+  override rules written before it, and I had put the block near the top of the stylesheet.
+  Moved to the end.
+
+The check measures every piece of text against the background actually behind it and
+requires AAA, with the guidelines' lower bar for large text so the signature on the home
+page isn't failed for being a signature. The accessibility page gained a line, since it is
+a list of what is tested rather than a list of intentions.
