@@ -505,6 +505,9 @@ p, li { text-wrap: pretty; }
 @media (min-width: 821px) {
   .about-split { grid-template-columns: minmax(0, 1fr) 20rem; }
   .about-split .portrait { grid-column: 2; grid-row: 1; position: sticky; top: 2rem; }
+  /* With no portrait set, the guided-system drawing takes the same column: the page is
+     about how the work is done, and that is the part of it nobody can picture. */
+  .about-split .gs-fig { grid-column: 2; grid-row: 1; }
   .about-split .about-words { grid-column: 1; grid-row: 1; max-width: 38rem; }
 }
 
@@ -612,6 +615,26 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 /* The packing steps had the right half of the band to themselves, while the sheet they end
    by asking you to print was a link and nothing else. Showing it beside them fills the band
    with the one thing on the page that answers "what am I printing?". */
+/* The guided system on the About page, in the same thin-line hand as the end-on sections
+   and the blade ruler. */
+.gs-fig { margin: 0; }
+.gs { width: 100%; height: auto; display: block; }
+.gs-line path, .gs-line circle { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.gs-line .gs-base { stroke: var(--steel); stroke-width: 1.2; }
+.gs-line .gs-post { stroke: var(--steel); stroke-width: 1.6; }
+.gs-line .gs-pivot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.gs-line .gs-rod { stroke-width: 1.4; }
+.gs-line .gs-stone { fill: #d7d3cb; }
+.gs-line .gs-clamp { fill: #d7d3cb; }
+.gs-line .gs-blade { fill: var(--paper); }
+.gs-line .gs-edge { stroke: var(--edge); stroke-width: 2.4; }
+.gs-line .gs-angle { stroke: var(--steel); stroke-width: 1; stroke-dasharray: 3 4; }
+.gs-line .gs-arc { stroke: var(--steel); stroke-width: 1.2; }
+.gs-line .gs-t { font: 400 13px var(--sans); fill: var(--muted); stroke: none; }
+.gs-mid { text-anchor: middle; }
+.gs-end { text-anchor: end; }
+.gs-fig figcaption { font-size: 0.9375rem; color: var(--muted); margin-top: 0.7rem; }
+@media (max-width: 560px) { .gs-t { font-size: 15px; } }
 .pack-split { display: grid; gap: 1.5rem clamp(2rem, 5vw, 3.5rem); align-items: start; }
 @media (min-width: 820px) { .pack-split { grid-template-columns: minmax(0, 34rem) minmax(0, 17rem); justify-content: start; gap: 1.5rem clamp(2rem, 6vw, 5rem); } }
 .pack-split > div > :first-child { margin-top: 0; }

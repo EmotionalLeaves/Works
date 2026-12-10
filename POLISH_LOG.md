@@ -1709,3 +1709,21 @@ site that did.
 
 The knife on the card is lifted from the built home page, so it picked up the new steel on
 its own.
+
+## 171 — The claim nobody outside the trade can picture
+
+Three pages say the edge is set by hand on a guided system rather than a belt grinder, and
+that this is why the angle holds from heel to tip. It is the sentence that justifies the
+price, and for most people it is a sentence about equipment they have never seen.
+
+The About page now draws it: a knife clamped flat with its edge up, a stone on a rod that
+pivots from a post, meeting the edge at one angle, with the angle marked. Nothing in it is a
+particular make or model — a clamp, a rod, a pivot, a stone on one angle is what every guided
+system is. The caption says what it buys you, and what a belt grinder takes away: the same
+angle from heel to tip, rather than whatever the belt and the hand give you.
+
+It also fixes the About page, which had the right half of the screen empty because the
+portrait setting is empty. The layout was built for a portrait and fell apart without one —
+every paragraph became a grid item of its own, scattered across two columns with gaps
+between them. The words are one block now and the right column holds the portrait when there
+is one and this drawing when there isn't.

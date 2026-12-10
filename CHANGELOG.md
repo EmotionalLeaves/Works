@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The claim nobody outside the trade can picture
+
+Three pages say the edge is set on a guided system rather than a belt grinder, which is the sentence that justifies the price and the one most people cannot picture. The About page now draws it — clamp, pivot, rod, stone, one angle — and the page no longer falls apart when no portrait is set.
+
 ## 2026-12-10: The shared link said where, not what it costs
 
 The link-preview card named the city and the three ways to hand knives over, but not the price or the turnaround — the two facts that decide whether a stranger taps. Both are on it now, read from settings, as is the city, which was the last place on the site with a hardcoded Lincoln, Nebraska.

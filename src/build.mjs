@@ -134,7 +134,7 @@ function helpers(root) {
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
   const state = stateName(site.region);
   const place = `${site.city}, ${state}`;
-  return { esc, ld: ldJson, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, state, place, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
+  return { esc, guidedSystem, ld: ldJson, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, state, place, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -354,6 +354,34 @@ function rulerSvg(g, cls, start, firstI) {
 // rounded nose, closer to a santoku than the chef's knife the ruler shows. Same shape now,
 // in steel and wood instead of line art. The translate drops it into the box the layout
 // already reserves; the geometry's own edge line sits at y 215.
+// The guided system, drawn in the same thin-line way as the other diagrams. The About page
+// and the home page both claim the edge is set by hand on a guided system rather than a
+// belt grinder, which is the whole reason the angle holds from heel to tip — and a claim
+// that nobody outside the trade can picture. Nothing here is a particular make or model: a
+// clamped blade, a rod on a pivot, a stone running on the rod at one fixed angle. That is
+// what every guided system is.
+function guidedSystem() {
+  return `<svg class="gs" viewBox="0 0 420 240" role="img" aria-labelledby="gs-t">
+    <title id="gs-t">A knife clamped flat with its edge upwards, and a sharpening stone on a rod pivoting from a post, resting against the edge at a shallow fixed angle</title>
+    <g class="gs-line">
+      <path class="gs-base" d="M24,200 H396"/>
+      <path class="gs-post" d="M350,200 V110"/>
+      <path class="gs-rod" d="M350,110 L210,158"/>
+      <circle class="gs-pivot" cx="350" cy="110" r="5"/>
+      <path class="gs-clamp" d="M74,146 H106 V190 H74 Z"/>
+      <path class="gs-blade" d="M100,176 H290 L314,167 L290,158 H100 Z"/>
+      <path class="gs-stone" d="M210,158 L314,122 L309.5,108.8 L205.5,144.8 Z"/>
+      <path class="gs-edge" d="M100,158 H290"/>
+      <path class="gs-angle" d="M210,158 H282"/>
+      <path class="gs-arc" d="M262,158 A52,52 0 0 0 259.2,141.1"/>
+      <text class="gs-t" x="288" y="151">one fixed angle</text>
+      <text class="gs-t gs-mid" x="90" y="138">clamped</text>
+      <text class="gs-t gs-end" x="306" y="100">stone</text>
+      <text class="gs-t" x="360" y="106">pivot</text>
+    </g>
+  </svg>`;
+}
+
 function heroKnife() {
   // The geometry draws its edge line at EDGE_Y; this box wants it at 135, with room above
   // for the spine and below for the rotation the stylesheet applies.
