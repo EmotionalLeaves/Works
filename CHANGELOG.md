@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A white knife on white paper
+
+On the flyer and the kitchen sheet the blade was pure white with a hairline around it, which prints like a colouring book. It now carries a light flat tint with the sheen left white through it — no gradient to band, almost no ink, and it reads as steel.
+
 ## 2026-12-10: The check that would have caught yesterday's page
 
 Eleven checks passed over an About page that was visibly broken, because nothing measured empty space. Two paragraphs in the same column more than three and a half lines apart is now a failure; the bug it was written for produces 'nine lines of nothing'.

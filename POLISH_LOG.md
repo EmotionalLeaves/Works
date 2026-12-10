@@ -1747,3 +1747,17 @@ J. Ledbetter, the cook behind Sotera…'".
 
 This is the general version of a lesson this project keeps relearning — a layout that only
 holds together when an optional setting is filled in will come apart when it isn't.
+
+## 173 — A white knife on white paper
+
+The flyer and the kitchen sheet both carry a drawing of a chef's knife, and on paper the
+blade was pure white with a hairline around it. On a screen that reads as a clean diagram;
+pinned to a noticeboard it reads as a colouring book.
+
+The blade now carries a light tint with the sheen left white through it. Flat tone and one
+white stroke — no gradient, nothing a home printer or a copy shop will band or blotch, and
+light enough that it costs almost no ink. Under the flat bevel line it reads as steel, which
+is the whole subject of the sheet.
+
+The handle stays solid black and the bolster mid-grey: on a flyer that is being photocopied
+or faxed around a staff room, the contrast between the three has to survive being halved.

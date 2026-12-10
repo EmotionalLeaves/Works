@@ -458,6 +458,10 @@ function heroKnife() {
     </svg>`;
 }
 
+// The knife on the printed sheets. White on white paper leaves the shape to a hairline
+// outline and it prints like a colouring book, so the blade carries a light tint with the
+// sheen left white through it: enough to read as steel under a flat bevel line, light
+// enough that a home printer lays it down evenly and doesn't drink ink.
 function printKnife(cls = 'fl-knife') {
   const PX = 52, X0 = 255, len = 8, hx = 22;
   const hs = handleShapes(hx, X0, len, PX);
@@ -468,7 +472,8 @@ function printKnife(cls = 'fl-knife') {
     <path d="${hs.handle}" fill="#111" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
     ${hs.rivets.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${hs.r}" fill="#fff"/>`).join('')}
     <path d="${hs.bolster}" fill="#8e8e8e" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
-    <path d="${bladePath(len, X0, PX)}" fill="#fff" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="${bladePath(len, X0, PX)}" fill="#eeeeee" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="${sheenPath(len, X0, PX)}" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
     <path d="${bevelPath(len, X0, PX)}" fill="none" stroke="#9a9a9a" stroke-width="1"/>
     <path d="${edgePath(len, X0, PX)}" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
