@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Ask for knives to arrive clean
+
+The site never mentioned it, and every other sharpener in town asks. No surcharge, just the request, with the reason: an edge is hard to judge under dried food.
+
 ## 2026-12-09: Let the price line breathe
 
 The line about hand sharpening was sharing a paragraph with a link to the prices page and breaking awkwardly. It stands on its own now.

@@ -26,7 +26,7 @@ const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
 const dropOffSteps = (s, h) => `
 <ol class="steps">
   <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time that works.</li>
-  <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring the knives in their sheaths.</li>
+  <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring the knives in their sheaths. A quick wash first if they need it, so I can see the edge.</li>
   <li><strong>I text or email you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
 </ol>`;
@@ -36,7 +36,7 @@ const pickupFee = (s) => `$${s.pickup.fee} per order on top of the sharpening, f
 const pickupSteps = (s, h) => `
 <ol class="steps">
   <li><strong>Ask for a pickup.</strong> <a href="${h.bookHref}">Send your order</a> and tell me where to collect: ${h.esc(s.pickup.from)}. ${h.esc(s.pickup.area)} only for now.</li>
-  <li><strong>Leave them ready.</strong> Every blade wrapped, in a bag or box with your name and phone number on it.</li>
+  <li><strong>Leave them ready.</strong> Every blade wrapped and reasonably clean, in a bag or box with your name and phone number on it.</li>
   <li><strong>I collect them on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
   <li><strong>I bring them back the same way.</strong> To the same spot or to you. Pay by card, or cash if we meet.</li>
 </ol>
@@ -63,7 +63,7 @@ const faqItems = (s) => [
   ['Can you fix a chipped edge or a broken tip?', `Small chips and bent or broken tips, yes, for ${s.otherServices.find((o) => /chip/i.test(o.name))?.price || 'a small extra charge'} per knife on top of the sharpening. Bigger repairs will come later.`],
   ['Do I need an appointment?', `Yes, so I'm there when you arrive. Send your order from the Book page and I'll reply with a time.`],
   ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],
-  ['How should I bring them?', 'Wrap each blade in a towel, a sheet of cardboard or its own guard, and carry them in a bag or box. Please don\'t hand over loose knives. They come back wrapped the same way.'],
+  ['How should I bring them?', 'Wrap each blade in a towel, a sheet of cardboard or its own guard, and carry them in a bag or box. Please don\'t hand over loose knives. A quick wash first if they have been sitting dirty, so I can see the edge I am working on. They come back wrapped the same way.'],
   ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
   ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
   ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
