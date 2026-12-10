@@ -338,7 +338,10 @@ ${page.head ? page.head(site, h) : ''}
   </div>
 </header>
 ${site.notice ? `<div class="notice" role="status"><div class="wrap"><p>${esc(site.notice)}</p></div></div>` : ''}
-<main id="main">
+<!-- tabindex="-1" so the skip link moves focus here, not just the scroll position. Without
+     it, activating "Skip to content" scrolls the page and leaves focus at the top of the
+     document, so the next Tab goes back into the header — which is the thing being skipped. -->
+<main id="main" tabindex="-1">
 ${page.body(site, h)}
 </main>
 <footer class="site-footer">

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the skip link's focus explicit
+
+Checked what happens when a keyboard user takes the skip link. It already worked in all three browsers; the page now states where focus should go rather than relying on them, and a check asserts it.
+
 ## 2026-12-09: Check the calendar reminder is a real calendar file
 
 The three-month reminder had no check and had been broken once before. Its structure, link and date are all asserted now.

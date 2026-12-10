@@ -174,6 +174,26 @@ check('review page offers the care page', (await pg.$$('.rev-do a[href*="care"]'
 check('review page offers the reminder', await pg.isVisible('.remind button[data-remind]'));
 check('reminder sentence hides once the button works', !(await pg.isVisible('.remind-fallback')));
 
+// --- the skip link actually skips ---
+// A skip link that only sets the hash scrolls the page and leaves focus at the top of the
+// document, so the next Tab goes straight back into the header — the thing being skipped.
+// Nothing automated catches that: the link is present, labelled and visible on focus, and
+// still useless. Check where focus lands, not whether the link exists.
+for (const page of ['index.html', 'book/index.html', 'sharpening/index.html']) {
+  await pg.goto(url(page));
+  await pg.keyboard.press('Tab');
+  const label = await pg.evaluate(() => (document.activeElement.textContent || '').trim());
+  check(`the first thing a keyboard reaches is the skip link: ${page}`, /skip/i.test(label), label);
+  await pg.keyboard.press('Enter');
+  await pg.waitForTimeout(150);
+  await pg.keyboard.press('Tab');
+  const landed = await pg.evaluate(() => ({
+    inMain: !!document.activeElement.closest('main'),
+    inHeader: !!document.activeElement.closest('.site-header'),
+  }));
+  check(`skipping lands in the content, not back in the header: ${page}`, landed.inMain && !landed.inHeader, JSON.stringify(landed));
+}
+
 // --- the calendar reminder is a real calendar file ---
 // This once wrote "Book at file:///book/" into the description, because it read the site
 // address off the page's own location, which is file:// when the copy is opened from a

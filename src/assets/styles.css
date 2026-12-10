@@ -345,6 +345,10 @@ a[href^="mailto:"], .prose a, .qa a { overflow-wrap: anywhere; }
   .site-footer { padding-top: 3rem; }
 }
 
+/* The skip link's target. It takes focus so the keyboard lands here, but it is a region
+   rather than a control, so it shouldn't draw a focus ring around the whole page. */
+main[tabindex="-1"]:focus { outline: none; }
+
 /* ---------- typographic finish ---------- */
 h1, h2, h3 { text-wrap: balance; }
 /* Headings only. Balancing a paragraph evens its line lengths, which pulls it in narrower
