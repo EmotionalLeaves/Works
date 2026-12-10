@@ -623,6 +623,19 @@ for (const f of htmlPages) {
   check('with no clipboard, the quote is shown to copy by hand', qshown);
   if (qshown) check('the quote box holds what was typed', /Test Kitchen/.test(await qbox.inputValue()));
   await qp.close();
+
+  // "Remind me in 3 months" used to say "Reminder created" whether or not anything had
+  // been. A browser that refuses the download now gets the date in words instead, which is
+  // the part that is useful either way.
+  const rp2 = await noClip.newPage();
+  await rp2.addInitScript(() => { URL.createObjectURL = () => { throw new Error('blocked'); }; });
+  await rp2.goto(pathToFileURL(path.join(DIR, 'care/index.html')).href);
+  await rp2.waitForTimeout(200);
+  await rp2.evaluate(() => document.querySelector('[data-remind]').click());
+  await rp2.waitForTimeout(200);
+  const rNote = await rp2.locator('[data-remind]').locator('xpath=..').locator('.small').innerText();
+  check('a blocked calendar download still gives the date', /\d/.test(rNote) && !/Reminder created/.test(rNote), rNote);
+  await rp2.close();
   await noClip.close();
 }
 

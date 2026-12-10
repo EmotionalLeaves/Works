@@ -78,13 +78,35 @@ var announce = (function () {
       'SUMMARY:Get your knives sharpened', 'DESCRIPTION:Book at ' + site + '/book/',
       'END:VEVENT', 'END:VCALENDAR'
     ].join('\r\n');
-    var a = document.createElement('a');
-    var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-    a.href = url;
-    a.download = 'knife-sharpening-reminder.ics';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    btn.textContent = 'Reminder created';
+    // Say the date either way. A browser inside another app may quietly refuse the
+    // download, and the button used to claim "Reminder created" without knowing whether
+    // anything had been created — a promise it had no way to keep. The date is the part
+    // that is useful even when the file never arrives.
+    var lang = document.documentElement.lang || 'en-US';
+    var when = d.toLocaleDateString(lang, { month: 'long', day: 'numeric' });
+    // There is already a line beside the button saying what it does; once it has been
+    // pressed, what it did is the more useful thing for it to say.
+    var note = btn.parentNode.querySelector('.small') || (function () {
+      var p = document.createElement('span');
+      p.className = 'small';
+      btn.parentNode.insertBefore(p, btn.nextSibling);
+      return p;
+    })();
+    try {
+      var a = document.createElement('a');
+      var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.href = url;
+      a.download = 'knife-sharpening-reminder.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      btn.textContent = 'Reminder file saved';
+      note.textContent = 'Open it to put ' + when + ' in your calendar.';
+      announce('Reminder file saved for ' + when);
+    } catch (err) {
+      btn.textContent = 'Couldn\u2019t make the file here';
+      note.textContent = 'Set yourself a reminder for ' + when + ' instead.';
+      announce('Couldn\u2019t make a calendar file. Set a reminder for ' + when + '.');
+    }
   });
   });
 })();

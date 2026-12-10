@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A button that said it had done something it couldn't check
+
+Remind me in 3 months said 'Reminder created' whether or not the browser accepted the file. It now says what happened and names the date either way — which is the part that survives a browser refusing a download without a word.
+
 ## 2026-12-10: The same button, on the page worth the most
 
 Without a clipboard the restaurants page's Copy the details button did nothing at all — no box, no message, no label change. The composed quote now appears in a box to press and hold, and the check runs it in all three engines.

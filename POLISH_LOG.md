@@ -2013,3 +2013,21 @@ check dispatches the click from inside the page instead, which exercises the sam
 through the same event without the driver's navigation machinery in the way. Worth writing
 down: the first reading of that failure was "the site is broken in Firefox", and the second
 was "the test can't click in Firefox", and only the second was true.
+
+## 187 — A button that said it had done something it couldn't check
+
+"Remind me in 3 months" builds a calendar file and hands it to the browser, then said
+"Reminder created". It had no way of knowing. A browser inside another app can refuse the
+download without a word, and the button would sit there claiming a reminder existed for a
+date it never mentioned.
+
+It now says what actually happened, and the date either way. The file saved: "Reminder file
+saved" and, in the line beside it, "Open it to put March 10 in your calendar." The file
+refused: "Couldn't make the file here" and "Set yourself a reminder for March 10 instead."
+Both are announced, and both reuse the line that was already beside the button saying what
+it does — once it has been pressed, what it did is the more useful thing for it to say.
+
+The date is the point. It survives whatever the browser decides about downloads.
+
+`check-flow` runs it with `URL.createObjectURL` throwing and fails unless the result names a
+date and no longer claims a reminder was created.
