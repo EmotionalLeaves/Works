@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Something in its place without scripting
+
+With JavaScript off, the For kitchens page now shows the published rates and thresholds in a sentence where the estimator would be, instead of nothing — which is what the accessibility page has always promised. The order summary also stops repeating itself when there is only one kind of knife on the list.
+
 ## 2026-12-10: Knives first on the Book page
 
 The order builder now opens with the knives instead of asking how you'll hand them over — which is a question you can't answer until you know how many you have, and which the summary beside it was already telling you to do second. Links straight to a hand-over method still work.

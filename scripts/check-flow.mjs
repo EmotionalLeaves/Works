@@ -419,6 +419,23 @@ for (const f of htmlPages) {
   const r = await pg3.evaluate(visible);
   check(`no dead buttons without scripting: ${path.relative(DIR, f)}`, r.dead.length === 0, r.dead.join(', '));
 }
+// The accessibility page promises that anything needing scripting is hidden until it
+// works, "with a plain alternative in its place". The kitchen estimator was hidden with
+// nothing in its place for two releases. Check both halves of that swap.
+{
+  await pg3.goto(pathToFileURL(path.join(DIR, 'business/index.html')).href);
+  const r = await pg3.evaluate(() => ({
+    est: !!document.querySelector('.est') && getComputedStyle(document.querySelector('.est')).display !== 'none',
+    standIn: !!document.querySelector('.est-noscript') && getComputedStyle(document.querySelector('.est-noscript')).display !== 'none',
+  }));
+  check('without scripting the estimator is hidden', !r.est);
+  check('without scripting something stands in for the estimator', r.standIn);
+  await pg.goto(pathToFileURL(path.join(DIR, 'business/index.html')).href);
+  await pg.waitForTimeout(120);
+  const q = await pg.evaluate(() => getComputedStyle(document.querySelector('.est-noscript')).display);
+  check('with scripting the stand-in gets out of the way', q === 'none', q);
+}
+
 // ...and with scripting on, the stand-in sentences get out of the way.
 for (const f of htmlPages) {
   await pg.goto(pathToFileURL(f).href);

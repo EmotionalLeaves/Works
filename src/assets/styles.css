@@ -558,6 +558,8 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 html:not(.js) .order-details { display: none; }
 html:not(.js) .stepper { display: none; }
 html:not(.js) .est { display: none; }
+.est-noscript { display: none; }
+html:not(.js) .est-noscript { display: block; margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--edge); background: var(--paper); }
 
 /* ---------- home: question teaser and closing line ---------- */
 .faq-teaser { display: grid; gap: 2rem clamp(1.5rem, 4vw, 3rem); margin: 1.5rem 0 1.75rem; }

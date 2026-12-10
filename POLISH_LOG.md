@@ -730,3 +730,26 @@ pickup already says *Free for this order* rather than making you pick it to find
 
 Nothing else moved: the `#drop-off`, `#pickup` and `#mail-in` anchors still land on their
 cards, so a link like `book/#mail-in` opens the builder on mail-in exactly as before.
+
+## 121 — a promise the accessibility page makes, and I had just broken
+
+The accessibility page says: *Every page still works with JavaScript switched off. Anything
+that needs it is hidden until it works, with a plain alternative in its place.* Two
+releases ago I put the kitchen estimator behind that gate and wrote no alternative. With
+scripting off, a chef got a heading, a form, and no prices at all — the page quietly lost
+the thing the round was for, and the statement two clicks away said that couldn't happen.
+
+There is now a stand-in that appears exactly when the estimator doesn't: the published
+rates in a sentence, the discount and the free-pickup thresholds, and "send the form below
+with your counts and I'll do the arithmetic". It's drawn from `data/site.json` like
+everything else, so it can't drift from the figures the estimator uses, and it's a pure
+CSS swap on the same `html:not(.js)` gate — no script has to run to put it there, which is
+the point.
+
+`check-flow` now checks the swap in both directions, with scripting off and on. Proved by
+hiding the stand-in (caught).
+
+Also dropped a line that was saying the same thing twice: when an order has one kind of
+knife on it and a discount applies, the summary printed the line item and then a subtotal
+identical to it. The subtotal is there to show what a discount is applied to; with one
+line that's already on screen.

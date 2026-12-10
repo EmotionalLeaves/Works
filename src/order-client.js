@@ -154,7 +154,9 @@
         dl.appendChild(dt); dl.appendChild(dd);
       };
       t.detail.forEach(function (row) { add(row[0], money(row[1])); });
-      if (t.adjust.length) add(t.knives + noun(t), money(t.work), 'subtotal');
+      // The subtotal is the figure a discount or a fee is applied to. With one kind of
+      // knife on the list it is that line again, word for word, so it isn't shown.
+      if (t.adjust.length && t.detail.length > 1) add(t.knives + noun(t), money(t.work), 'subtotal');
       t.adjust.forEach(function (a) { add(a[0], a[1] === 0 ? 'Free' : (a[1] < 0 ? '−' : '') + money(Math.abs(a[1]))); });
       add('Estimated total', money(t.total), 'total');
       sum.appendChild(dl);
