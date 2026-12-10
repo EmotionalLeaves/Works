@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Three columns, three ragged bottoms
+
+On How it works the three costs — no extra cost, $15 per order, $25 return shipping — sat at three different heights because the three sets of steps are different lengths. The columns now share the section's grid rows, so headings, steps and cost notes each line up.
+
 ## 2026-12-10: The blade didn't look like steel
 
 The knife beside the headline was a flat grey shape with a copper line. It now has a specular band clipped and angled across the flat, a dark spine with a hard highlight along it, a polished bolster, metal rivets instead of what read as three holes, and a handle lit along its top edge.

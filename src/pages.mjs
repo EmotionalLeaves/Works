@@ -400,7 +400,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   </div>
 </section>
 <section class="band">
-  <div class="wrap three-col">
+  <div class="wrap three-col steps-cols">
     <div id="drop-off"><h2>Drop off in ${h.esc(s.city)}</h2>${dropOffSteps(s, h)}<p class="small">No extra cost.</p></div>
     <div id="pickup"><h2>Weekend pickup</h2>${pickupSteps(s, h)}</div>
     <div id="mail-in"><h2>Mail them in</h2>${mailInSteps(s, h)}<p class="small">${money(s.mailIn.returnShipping)} return shipping, from anywhere in the US.</p></div>

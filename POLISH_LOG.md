@@ -1589,3 +1589,22 @@ It is drawn as a photograph of a knife reads, not as a shaded silhouette:
 
 The lit edge, the edge glow and the glint that travels down the edge on load are unchanged —
 they were already the best part, and they land harder now there is steel under them.
+
+## 164 — Three columns, three ragged bottoms
+
+On How it works, the three ways to get knives to me run side by side, and each one ends with
+what it costs: no extra cost, $15 per order, $25 return shipping. Those are the three facts
+someone is comparing, and they sat at three different heights because the three sets of
+steps are three different lengths. The eye had to hunt for the number it came to find.
+
+Each column now spans three rows of the section's grid and borrows the grid's row sizes, so
+the headings sit on one line, the steps all start on another, and the cost notes line up
+with a rule above them — the same way the same three facts are set on the home page. Because
+the rows are shared, a note that wraps to two lines sets the height and the other two follow;
+nothing has to be guessed at or hardcoded.
+
+Where subgrid isn't supported the column falls back to a flex column with the note pushed to
+the bottom, which lines the rules up whenever the notes run to the same number of lines —
+the arrangement this replaces, kept as the floor rather than lost.
+
+On a phone the three stack, and the rule reads as the line between one method and the next.
