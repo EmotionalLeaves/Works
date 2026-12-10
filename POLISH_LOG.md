@@ -2144,3 +2144,19 @@ They share one geometry, so this is three readings of the same instrument rather
 independent checks — but they are drawn at three sizes, with three sets of overlays, and the
 ruler's redraws itself in the browser from code the build stringifies into a separate file.
 That last one is the reason to check it where it is drawn rather than where it is written.
+
+## 193 — The card a link turns into
+
+The link-preview card — the thing anyone sees before they see the site, when the owner sends
+it to a chef or posts it — is built by a script that lifts the hero knife out of the built
+home page and positions it by hand. The knife's shape is not positioned by hand: it comes
+from the geometry everything else is drawn from. So reshaping the blade pushed it off the
+card, and nothing said so, because the card is a PNG and a PNG always looks like a PNG.
+
+The script measures it now. If the knife runs past any edge of the 1200x630 card it refuses
+to write the file and says which edge and by how much. It caught 22 pixels of handle hanging
+off the bottom — not the clipped tip I thought I was looking at, which is the usual reward
+for measuring instead of squinting.
+
+A knife cropped flat at the point is the one crop that reads as a mistake, and this is the
+most-seen image on the site.

@@ -45,7 +45,7 @@ ${knifeCss}
 h1 { font-family: Spectral; font-weight: 300; font-size: 76px; line-height: 1.02; letter-spacing: -0.012em; max-width: 720px; margin-top: 54px; }
 .facts { margin-top: 30px; font-family: Spectral; font-weight: 400; font-size: 34px; letter-spacing: -0.005em; }
 .meta { margin-top: 14px; font-size: 25px; letter-spacing: 0.02em; color: #e3a469; }
-.knife { position: absolute; right: 10px; bottom: 40px; width: 700px; transform: rotate(-11deg); }
+.knife { position: absolute; right: 44px; bottom: 72px; width: 640px; transform: rotate(-11deg); }
 .knife svg { width: 100%; height: auto; display: block; overflow: visible; }
 .edge { position: absolute; left: 0; bottom: 0; width: 100%; height: 6px; background: linear-gradient(90deg, #16171b, #e3a469 55%, #faf8f4); }
 </style>
@@ -60,6 +60,27 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 await page.setContent(html, { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
+// The knife is positioned by hand, and the blade's shape is not: it comes from the same
+// geometry the site draws with, so reshaping the blade can push the tip off the card. A
+// knife cropped flat at the point is the one crop that reads as a mistake, and a link
+// preview is seen more often than any page. Measure it rather than trusting the numbers
+// above to still be right.
+const box = await page.evaluate(() => {
+  const el = document.querySelector('.knife svg');
+  const r = el.getBoundingClientRect();
+  return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+});
+const over = [
+  box.right > 1200 - 6 ? `${Math.ceil(box.right - 1200 + 6)}px past the right edge` : '',
+  box.left < 6 ? `${Math.ceil(6 - box.left)}px past the left edge` : '',
+  box.top < 6 ? `${Math.ceil(6 - box.top)}px past the top` : '',
+  box.bottom > 630 - 6 ? `${Math.ceil(box.bottom - 630 + 6)}px past the bottom` : '',
+].filter(Boolean);
+if (over.length) {
+  console.error(`The knife runs ${over.join(' and ')} of the 1200x630 card. Adjust .knife in this file.`);
+  await browser.close();
+  process.exit(1);
+}
 await page.screenshot({ path: path.join(A, 'og-image.png') });
 await browser.close();
 console.log('Wrote src/assets/og-image.png (1200x630)');

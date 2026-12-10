@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The card a link turns into
+
+The link-preview card positions the knife by hand and gets its shape from the shared geometry, so reshaping the blade pushed it off the card. The script measures it now and refuses to write the file if the knife runs past an edge — it caught 22 pixels of handle hanging off the bottom.
+
 ## 2026-12-10: The same rule, on the other two knives
 
 The marks-stay-on-the-blade check now covers the ruler's knife, which changes length as the slider moves, and the four on How it works. Proved on all three at once by moving the grind line above the spine.
