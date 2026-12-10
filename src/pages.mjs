@@ -878,7 +878,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Inspection</h2>
     <p>Every item is inspected before work starts. Existing damage, such as chips, cracks, bends, rust or loose handles, is noted. If an item needs more work than was booked, you are contacted first and nothing extra is done or charged without your approval.</p>
     <h2>The work</h2>
-    <p>Sharpening removes a small amount of steel. Very old, thin or previously damaged blades can chip or crack during normal sharpening. Sotera Works may decline any item it judges unsafe or unsuitable to sharpen.</p>
+    <p>Sharpening removes a small amount of steel. Very old, thin or previously damaged blades can chip or crack during normal sharpening. Sotera Works may decline any item it judges unsafe or unsuitable to sharpen. Nothing is decided about a declined item without contacting you first.</p>
     <h2>Liability</h2>
     <p>Sotera Works takes care with every item. If an item is damaged through the fault of Sotera Works, that liability is limited to the cost of repair or a replacement of similar make and condition, up to $${s.liabilityCapPerItem} per item, unless a higher value was declared and accepted in writing before work started. Sotera Works is not responsible for damage existing before drop-off, or for sentimental value.</p>
     <h2>Mail-in orders</h2>
@@ -929,13 +929,13 @@ ${s.googleReviewUrl ? '' : `
     pageCss: `@page { size: letter; margin: 0; }
 .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2pt solid #000; padding-bottom: 0.15in; }
 .head img { height: 0.55in; width: auto; }
-.sheet-title { font: 300 28pt/1 'Spectral', Georgia, serif; margin: 0.3in 0 0.08in; }
-h2:not(.sheet-title) { font: 600 10.5pt/1.2 'Hanken Grotesk', sans-serif; margin: 0.22in 0 0.08in; }
+.sheet-title { font: 300 26pt/1 'Spectral', Georgia, serif; margin: 0.22in 0 0.07in; }
+h2:not(.sheet-title) { font: 600 10.5pt/1.2 'Hanken Grotesk', sans-serif; margin: 0.17in 0 0.07in; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12in 0.35in; }
 .grid .full { grid-column: 1 / -1; }
-ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
-.box { border: 1.5pt solid #000; padding: 0.15in 0.2in; margin-top: 0.25in; }
-.notes { height: 0.62in; border: 1pt solid #000; }
+ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
+.box { border: 1.5pt solid #000; padding: 0.13in 0.18in; margin-top: 0.18in; }
+.notes { height: 0.5in; border: 1pt solid #000; }
 .mi-value { display: block; margin-top: 0.08in; color: #333; }
 .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; font-size: 8.5pt; display: flex; justify-content: space-between; }`,
     body: (s, h) => `
@@ -968,6 +968,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <div class="box">
     <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent you when I confirmed your order.'}
     Keep your tracking number. Your knives come back by insured USPS Priority Mail.
+    <span class="mi-value"><b>Please don't post:</b> ${h.esc(s.notTaken.map((t) => t.replace(/\s*\(ask first\)/, '').replace(/, for now$/, '')).join('; ').toLowerCase())}. If one turns up I'll sharpen the rest and write to you about it.</span>
     <span class="mi-value">Worth more than $${s.liabilityCapPerItem}? Tell me before you post it, so the value goes in writing. Without that the terms cover up to $${s.liabilityCapPerItem} an item.</span>
   </div>
   <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>${h.esc(h.host)}</span></div>

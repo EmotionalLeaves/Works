@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: What not to put in the box
+
+The mail-in packing sheet now lists what isn't sharpened here, on the page somebody is holding while the box is still open. The terms also say that nothing is decided about a declined item without contacting you first.
+
 ## 2026-12-10: Two replies that were missing
 
 Reply templates for the two situations the site had taught people to create but never written an answer for: a single-bevel knife that wasn't booked as one, and something arriving in a mail-in box that isn't sharpened here. The second is a decision for the owner, and it is now on the checklist with all three answers written out.

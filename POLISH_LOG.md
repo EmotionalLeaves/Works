@@ -975,3 +975,25 @@ the checklist beside the mail-in redo postage — the other promise the site del
 leaves open. The template carries all three answers in brackets, and a line saying to pick
 one and give the same answer every time, in the same message as the good news about the
 rest of the batch.
+
+## 133 — the last moment to stop a ceramic knife going in the box
+
+Having written the reply for when something unsharpenable arrives, the obvious next
+question is where it could have been prevented. The mail-in packing sheet: the one page
+somebody is holding while the box is still open. It told them how to wash, wrap, tape and
+pad, what to do about a knife worth more than $150, and nothing at all about what not to
+send.
+
+It now carries the not-taken list, drawn from `data/site.json` so it can never disagree
+with the prices page, and the line that follows it: if one turns up I'll sharpen the rest
+and write to you about it. Three words of warning on a sheet somebody is already reading
+beats the best reply template.
+
+Three extra lines of type pushed the sheet's content under its pinned footer — caught, as
+usual, by the check that measures it. Took the space back out of the title, the heading
+margins, the step spacing and the notes box, none of which anybody will notice.
+
+The terms gained one sentence too. They said Sotera Works may decline an item and stopped
+there. They now add that nothing is decided about a declined item without contacting you
+first — which promises nothing about postage, the part that's still the owner's to settle,
+and matches what the rest of the site says about never doing anything unasked.
