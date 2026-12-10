@@ -308,3 +308,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     layout — a grid with a sticky 20rem column — had never been rendered by anything.
     Added all three, with a stub image file written next to the work-gallery stubs.
     Rendered it by hand too, at 390 and 1280: the layout holds.
+
+79. **Three details.** `::selection` in `--edge-bright` with ink on top, which measures
+    8.34:1 and reads the same over paper and over the dark bands; a faint copper
+    `-webkit-tap-highlight-color` in place of the default grey-blue flash; and
+    `scroll-padding-top: 2rem` so a linked heading isn't flush against the window edge
+    (the phone header already set 4.5rem for its sticky bar).

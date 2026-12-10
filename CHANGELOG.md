@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tell chefs how the edge is set
+
+The kitchen sheet now says the edge is set by hand on a guided system rather than a belt grinder, which is the thing a chef with good knives most wants to know. Its knife drawing was also never picking up its own styling; it is now full width again.
+
 ## 2026-12-09: Small things you feel rather than notice
 
 Selected text is now the site's copper instead of the browser's blue, tapping something on a phone flashes the same copper instead of grey, and jumping to a linked heading leaves a little air above it.

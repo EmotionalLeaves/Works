@@ -227,13 +227,13 @@ function heroKnife() {
     </svg>`;
 }
 
-function printKnife() {
+function printKnife(cls = 'fl-knife') {
   const PX = 52, X0 = 255, len = 8, hx = 22;
   const hs = handleShapes(hx, X0, len, PX);
   const H = Math.min(114, Math.max(30, len * PX * 0.225));
   const top = Math.round(EDGE_Y - H - 7), bot = EDGE_Y + 7;
   const x1 = hx - 7, x2 = Math.round(X0 + len * PX + 7);
-  return `<svg class="fl-knife" viewBox="${x1} ${top} ${x2 - x1} ${bot - top}" aria-hidden="true" focusable="false">
+  return `<svg class="${cls}" viewBox="${x1} ${top} ${x2 - x1} ${bot - top}" aria-hidden="true" focusable="false">
     <path d="${hs.handle}" fill="#111" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
     ${hs.rivets.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${hs.r}" fill="#fff"/>`).join('')}
     <path d="${hs.bolster}" fill="#8e8e8e" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>

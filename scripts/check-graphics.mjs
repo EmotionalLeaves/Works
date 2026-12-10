@@ -69,6 +69,28 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// The knife across the bottom of the flyer and the kitchen sheet is a flex item on a
+// fixed-height page, so adding a line of copy above it doesn't overflow the sheet: it
+// quietly squeezes the drawing to half width instead. Twice now.
+for (const [p, sel] of [['print/flyer/index.html', '.fl-knife'], ['print/kitchen-sheet/index.html', '.ks-knife']]) {
+  const page = await browser.newPage({ viewport: { width: 1000, height: 1400 } });
+  await page.goto(pathToFileURL(path.join(DIR, p)).href);
+  await page.waitForTimeout(250);
+  const r = await page.evaluate((s) => {
+    const el = document.querySelector(s);
+    if (!el) return null;
+    const own = el.getBoundingClientRect().width;
+    // The parent is the sheet, whose box includes the page margin; compare against the
+    // width actually available inside it.
+    const cs = getComputedStyle(el.parentElement);
+    const box = el.parentElement.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return { own: Math.round(own), box: Math.round(box), share: own / box };
+  }, sel);
+  if (!r) problems.push(`${p}: no ${sel} to measure`);
+  else if (r.share < 0.85) problems.push(`${p}: ${sel} is squeezed to ${Math.round(r.share * 100)}% of the sheet (${r.own}px of ${r.box}px) — something above it grew`);
+  await page.close();
+}
+
 // Every label has to sit directly above the thing it labels. A form laid out as a grid
 // will happily put the labels in one column and the boxes in the other if the fields
 // aren't wrapped, which is exactly what happened to the contact form when the quote
