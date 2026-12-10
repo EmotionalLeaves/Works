@@ -6,6 +6,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 title="$1"; body="$2"
 node src/build.mjs
+# The link-preview card is drawn from the built home page, so it has to be made after the
+# build and then built in. It used to be a "run it after a design change" script, which is
+# exactly how it ended up showing a knife the site had stopped using.
+node scripts/og.mjs
+node src/build.mjs
 OFFLINE=1 node src/build.mjs
 node scripts/pdfs.mjs dist
 node scripts/pdfs.mjs dist-offline

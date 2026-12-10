@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Keep the link preview in step with the site
+
+The picture that shows when someone texts or posts the site's address was still drawing the old knife. It is regenerated with every release now.
+
 ## 2026-12-09: Accessibility check lives in the project now
 
 The accessibility pass was a script on my machine only. It is part of the project, covers every page including the 404 one, and the README says how to run it on every push.
