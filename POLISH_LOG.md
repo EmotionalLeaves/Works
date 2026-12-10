@@ -2233,7 +2233,7 @@ at 26% of the length, which was the one thing 189 got right.
 Also in this release: a broken edit to `src/pages.mjs` now reports the line and quotes it
 instead of printing a stack trace.
 
-### 198. The knife is traced from the logo, not drawn from a description of it
+## 198 — The knife is traced from the logo, not drawn from a description of it
 
 Twice I described the logo's knife in words and drew the description. The owner's answer
 to 197: "that is definitely not the same knife". Right again: the blade was close, but the
