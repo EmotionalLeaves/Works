@@ -308,6 +308,7 @@ ${h.work.length ? `
 <section class="band">
   <div class="wrap">
     ${h.ruler('ruler-prices')}
+    <p class="small gap-s">No tape measure to hand? <a href="${h.link('print/blade-ruler')}">Print a paper ruler</a> — a real 9 in scale with these prices marked against it.</p>
     <div class="price-tables">
     <div>
     <h2>By blade length</h2>

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Offer the paper ruler on the prices page
+
+Anyone without a tape measure can now print the blade ruler straight from the prices page, instead of it only existing on the owner's printables page.
+
 ## 2026-12-10: A paper ruler for measuring a blade
 
 A new printable: a real 9-inch scale with the three price bands drawn against it, so someone without a tape measure can lay a knife on the page and read the price. It only works printed at full size, so the sheet has a one-inch check square on it.

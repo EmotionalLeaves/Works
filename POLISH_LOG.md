@@ -382,3 +382,11 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     width in between showed them two-and-one. Moved the split to 1000px, matching
     `.two-col`. Swept 640 to 1500 in 20px steps: one row everywhere above 640. check-flow
     asserts it at eight widths.
+
+92. **Blade ruler printable.** The ruler on the site helps someone holding a phone
+    beside the knife; this does the same job on a counter. Landscape, because the
+    $14/$18 line is at 9 in and a portrait sheet cannot hold a 9 in scale under the
+    heading — the first attempt ran 2.3 in off the bottom. Everything is in `in` units
+    so it is exact at 100%; the top band hangs past the end of the rule with an arrow,
+    since "over 9 in" has no right edge; examples sit in a legend because the last band
+    is half an inch wide. A one-inch check square catches a page printed to fit.
