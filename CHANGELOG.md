@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: How it goes back, on the tag
+
+The knife tag now has D, P and M to circle at intake, the same letters the intake log uses for drop-off, pickup and mail-in — so a finished knife says how it gets home without going back to the log sheet.
+
 ## 2026-12-10: What not to put in the box
 
 The mail-in packing sheet now lists what isn't sharpened here, on the page somebody is holding while the box is still open. The terms also say that nothing is decided about a declined item without contacting you first.

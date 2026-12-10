@@ -997,3 +997,18 @@ The terms gained one sentence too. They said Sotera Works may decline an item an
 there. They now add that nothing is decided about a declined item without contacting you
 first — which promises nothing about postage, the part that's still the owner's to settle,
 and matches what the rest of the site says about never doing anything unasked.
+
+## 134 — the question you ask holding a finished knife
+
+The intake log has a **How** column — D for drop-off, P for pickup, M for mail-in — and
+the tag tied to the knife did not. So the moment a knife is finished, the one thing you
+need to know about it (does this wait on a shelf, or go in a box, or get driven across
+Lincoln on Saturday) is on a sheet of paper somewhere else, and you have to match a number
+to find out.
+
+The tag now carries the same three letters in circles, to be ringed at intake, with the
+legend in the hint above the sheet. Same letters as the log, deliberately: two different
+codes for the same thing would be worse than none.
+
+First attempt labelled them "Back by", which is already the name of a date field further
+down the same tag. Renamed to match the log's own column heading.

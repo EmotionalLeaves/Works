@@ -1084,13 +1084,16 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
     slug: 'print/knife-tags',
     title: 'Knife intake tags',
     print: true,
-    hint: 'Print on card stock, cut along the dashed lines, punch the circle, and tie a tag to each knife. The date in matters: the free redo runs from the day the knife goes back, and the log sheet wants the same two dates.',
+    hint: 'Print on card stock, cut along the dashed lines, punch the circle, and tie a tag to each knife. Circle how it goes back — D drop-off, P pickup, M mail-in — the same letters the intake log uses. The date in matters: the free redo runs from the day the knife goes back, and the log sheet wants the same two dates.',
     pageCss: `@page { size: letter; margin: 0; }
 .sheet { padding: 0.5in 0.55in; display: grid; grid-template-columns: repeat(2, 3.7in); grid-template-rows: repeat(4, 2.5in); }
 .tag { border: 1px dashed #777; padding: 0.16in 0.2in 0.16in 0.55in; position: relative; font-size: 8.5pt; }
 .hole { position: absolute; left: 0.18in; top: 50%; width: 0.2in; height: 0.2in; margin-top: -0.1in; border: 1pt solid #000; border-radius: 50%; }
 .tag-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.04in; }
 .tag-head .serif { font-size: 12pt; }
+/* How it goes back, circled: the same D / P / M the intake log uses. Finishing a knife and
+   not knowing whether it waits on a shelf or goes in a box is a question the tag can answer. */
+.tag-head .how b { display: inline-block; width: 0.17in; height: 0.17in; line-height: 0.17in; text-align: center; border: 0.75pt solid #000; border-radius: 50%; font-weight: 500; }
 .row { display: flex; gap: 0.15in; }
 .f { flex: 1; }
 .f .line { height: 0.27in; }
@@ -1098,7 +1101,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .checks span::before { content: ''; display: inline-block; width: 0.11in; height: 0.11in; border: 1pt solid #000; margin-right: 0.05in; vertical-align: -1px; }`,
     body: (s, h) => {
       const tag = `<div class="tag"><span class="hole"></span>
-        <div class="tag-head"><span class="serif">${h.esc(s.name)}</span><span>No. ______</span></div>
+        <div class="tag-head"><span class="serif">${h.esc(s.name)}</span><span class="how">How <b>D</b> &middot; <b>P</b> &middot; <b>M</b> &nbsp; No. ______</span></div>
         <div class="row"><div class="f"><div class="line"></div><span class="label">Name</span></div><div class="f"><div class="line"></div><span class="label">Phone or email</span></div></div>
         <div class="row"><div class="f"><div class="line"></div><span class="label">Knife (type, length)</span></div><div class="f" style="flex:.55"><div class="line"></div><span class="label">Price</span></div></div>
         <div class="row"><div class="f"><div class="line"></div><span class="label">Condition at intake</span></div><div class="f" style="flex:.45"><div class="line"></div><span class="label">In</span></div><div class="f" style="flex:.45"><div class="line"></div><span class="label">Back by</span></div></div>
