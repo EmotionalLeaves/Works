@@ -509,7 +509,7 @@ ${h.work.length ? `
       </div>
       <aside class="order-side" id="order-summary" aria-label="Your order">
         <h2>Your order</h2>
-        <div class="order-summary"><p class="order-empty">Add knives to see your total.</p></div>
+        <div class="order-summary"><p class="order-empty">Pick your knives to see your total.</p></div>
         <div class="order-actions">
           <a class="btn" data-act="email" href="#order">Email this order</a>
           ${s.phone ? `<a class="btn btn-ghost" data-act="text" href="#order">Text this order</a>` : ''}

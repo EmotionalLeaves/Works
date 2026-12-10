@@ -91,6 +91,24 @@ check('email carries the return address', body.includes('Return address: 1 Main 
 check('email has no empty fields', !/^(Name|Phone or email|Return address|Pickup address[^:]*|Times that suit me|Weekend times that suit me|Notes):\s*$/m.test(body), body);
 check('email subject scans in an inbox', (q.get('subject') || '').startsWith('Sharpening order: 3 knives, mail-in'), q.get('subject'));
 
+// --- the empty order box says the same thing before and after the script runs ---
+// The sentence exists twice, once in the markup and once in the script that replaces it.
+// They drifted apart the first time one of them was reworded.
+// Read the markup's version from the file, not the page: by the time the page has loaded,
+// the script has already replaced it, so the browser only ever shows one of the two.
+const bookHtml = fs.readFileSync(path.join(DIR, 'book/index.html'), 'utf8');
+const emptyMarkup = (bookHtml.match(/class="order-empty"[^>]*>([^<]*)</) || [, ''])[1];
+await pg.goto(url('book/index.html'));
+// The builder remembers an order between visits, so clear it or there is no empty state to read.
+await pg.evaluate(() => { try { localStorage.clear(); } catch (e) { /* storage blocked: already empty */ } });
+await pg.reload();
+await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
+await pg.waitForTimeout(150);
+await pg.click('[aria-label="One fewer: Knife, 5½ to 9 in"]');
+await pg.waitForTimeout(200);
+const emptyScript = (await pg.textContent('.order-empty')) || '';
+check('empty order box reads the same before and after scripting', emptyMarkup.trim() === emptyScript.trim(), `${emptyMarkup.trim()} / ${emptyScript.trim()}`);
+
 // --- the page the review cards point at gives people something to do ---
 // Every review card and its QR land here. With no public review page to send them to, the
 // fallback has to be worth arriving at, or the card is sending people to a dead end.

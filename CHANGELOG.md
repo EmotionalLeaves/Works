@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: One sentence, not two, in the empty order box
+
+The order box's "pick your knives" line was written twice in the code and only one copy got reworded. They match again, and a check keeps them that way.
+
 ## 2026-12-09: Make the review cards promise what the page gives
 
 The cards asked for a review while the page they scan to says there is nowhere to leave one yet. They now ask for the thing that page actually offers, and both change together once you add a Google review link.
