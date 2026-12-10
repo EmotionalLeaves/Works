@@ -69,6 +69,8 @@ Builds both copies, runs `scripts/check.mjs` (broken links, missing titles, desc
 
 Publishing is manual until you're ready: turn on GitHub Pages (Settings > Pages > Source: GitHub Actions), then run **Deploy site** from the Actions tab.
 
+Served from a project subpath (`emotionalleaves.github.io/Works/`) every page works, because in-site links are relative. The one exception is `404.html`, which has to link from the site root — a 404 is served for any URL at any depth, so relative links there would resolve against whatever the visitor mistyped. On the subpath it loses its stylesheet and its links; on the custom domain it is correct. Verified by serving `dist` under `/Works/` and following every link.
+
 ## Building locally
 
 ```

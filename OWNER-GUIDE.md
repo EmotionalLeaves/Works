@@ -78,6 +78,7 @@ Do these in order, once you're happy with the site.
 
 1. **Turn on hosting.** Repo > Settings > Pages > Source: **GitHub Actions**.
 2. **Publish.** Actions tab > **Deploy site** > **Run workflow**. A preview appears at emotionalleaves.github.io/Works/.
+   Every page works there, but the "page not found" page will look plain and its links won't go anywhere until step 3. That page has to use links from the site root, which only exist once the domain is pointed here. Nothing else is affected, and I checked the other fourteen pages at that address.
 3. **Point the domain.** Settings > Pages > Custom domain: `soteraworksllc.com` > Save. Then in Squarespace > Domains > soteraworksllc.com > DNS settings, remove Squarespace's default website records and add:
    - four **A** records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - one **CNAME** record: `www` pointing to `emotionalleaves.github.io`

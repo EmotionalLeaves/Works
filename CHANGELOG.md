@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Check the site survives a preview deploy
+
+Confirmed every page works at the temporary GitHub address before the domain is connected, and wrote down the one page that doesn't, so it isn't a surprise.
+
 ## 2026-12-09: One sentence, not two, in the empty order box
 
 The order box's "pick your knives" line was written twice in the code and only one copy got reworded. They match again, and a check keeps them that way.
