@@ -88,11 +88,23 @@ const unitSplit = (value, h) => {
 // pays the postage on a redo is the owner's call, so it is a setting: until it is set, the
 // site promises the part that is certainly true (the work is free) and says the postage is
 // agreed, rather than implying either answer.
-const redoMailIn = (s) => {
+// The terms page is written in the third person the rest of it uses; everywhere else the
+// site speaks as a person. Same promise, two registers.
+const redoMailIn = (s, formal) => {
   const v = s.mailIn && s.mailIn.redoShipping;
-  if (v === 'owner') return `Mailed in? Post it back and I'll cover the return shipping.`;
-  if (v === 'customer') return `Mailed in? Post it back and I'll redo it free; you cover the postage each way.`;
-  return `Mailed in? The redo is free too — write to me and we'll agree the postage.`;
+  if (v === 'owner') {
+    return formal
+      ? 'For a mail-in order, post the item back and Sotera Works pays the return shipping.'
+      : `Mailed in? Post it back and I'll cover the return shipping.`;
+  }
+  if (v === 'customer') {
+    return formal
+      ? 'For a mail-in order, the redo is free and you pay the postage in both directions.'
+      : `Mailed in? Post it back and I'll redo it free; you cover the postage each way.`;
+  }
+  return formal
+    ? 'For a mail-in order, the redo itself is free and the return postage is agreed case by case.'
+    : `Mailed in? The redo is free too — write to me and we'll agree the postage.`;
 };
 
 const offerList = (s) => [
@@ -774,7 +786,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Payment</h2>
     <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped to us. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
-    <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s)} Refunds are given only for work that wasn't done.</p>
+    <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s, true)} Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
     <p>If finished work isn't picked up within 60 days, we will contact you at least twice using the details you gave us. Items unclaimed 90 days after completion may be disposed of or sold to cover the cost of the work.</p>
     <h2>Contact</h2>

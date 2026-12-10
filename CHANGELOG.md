@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Keep the terms page in its own voice
+
+The sentence added about mail-in redos was written in the site's personal voice and had landed on the terms page, which speaks formally throughout.
+
 ## 2026-12-09: Say what the free redo means for mail-in
 
 The thirty-day free redo said "bring the knife back", which does not work from another state, and never said who pays the postage. All three places that mention it now answer that.
