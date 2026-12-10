@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Scan the QR codes
+
+Nothing had ever read the QR codes that go on every printed sheet — only a note saying what they were supposed to contain. They are now decoded on every build and checked against the settings. All four were correct; now they stay that way.
+
 ## 2026-12-10: How it goes back, on the tag
 
 The knife tag now has D, P and M to circle at intake, the same letters the intake log uses for drop-off, pickup and mail-in — so a finished knife says how it gets home without going back to the log sheet.

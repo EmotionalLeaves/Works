@@ -1012,3 +1012,34 @@ codes for the same thing would be worse than none.
 
 First attempt labelled them "Back by", which is already the name of a date field further
 down the same tag. Renamed to match the log's own column heading.
+
+## 135 — nobody had ever scanned the QR codes
+
+Four QR images sit in the repo. They are on the flyer, on each of its eight tear-off tabs,
+on the business cards, the home-printed card sheet, the kitchen sheet, the price list, the
+care cards and the review cards. Everything checked about them was a line in
+`data/qr-encoded.json` saying what each was *meant* to contain, compared against
+`data/site.json`. Two files agreeing about a third file nobody has read.
+
+So I tried to read one. OpenCV is installed and could not decode any of the four, at any
+scale, with or without a quiet zone — which proves nothing either way, because its QR
+detector is poor on crisp synthetic codes, but it is not the answer you want.
+
+Installing a real decoder isn't permitted here, so I wrote one: parse the SVG path back
+into a module grid, read the format information, unmask, walk the data in the zigzag
+order, unpick the interleaved blocks and read the byte-mode payload. Three decoded first
+go. The fourth, the Book code, came out as noise — it is error-correction level Q, which
+splits its data across two blocks, and my first attempt read them in the order they are
+written rather than the order they belong in. With that fixed:
+
+```
+book.svg       v3-Q scans as https://soteraworksllc.com/book/
+business.svg   v3-M scans as https://soteraworksllc.com/business/
+review.svg     v3-M scans as https://soteraworksllc.com/review/
+site.svg       v2-M scans as https://soteraworksllc.com
+```
+
+All four correct. The decoder is now `scripts/check-qr.mjs`, in the suite, comparing what
+each code actually scans as against `data/site.json` — so the day the address changes and
+somebody regenerates three of the four, the fourth says so. Proved by shortening one run
+of modules by a single square: *site.svg: could not be read as a QR code*.
