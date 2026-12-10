@@ -423,6 +423,24 @@ if (hasPoppler) {
       start = want.to;
     });
   }
+
+  // The card sheet is ten business cards on one Letter page, to cut out with scissors. A US
+  // card is 3.5 x 2in; a grid that drifted would give the owner ten cards that don't fit a
+  // card holder, and the only way to find out is to cut one out.
+  const cs = path.join(DIR, 'print/card-sheet/index.html');
+  if (fs.existsSync(cs)) {
+    await rp.goto(pathToFileURL(cs).href);
+    await rp.waitForTimeout(250);
+    const cards = await rp.evaluate(() => [...document.querySelectorAll('.cards > *')]
+      .map((c) => { const r = c.getBoundingClientRect(); return { w: r.width, h: r.height }; }));
+    if (cards.length !== 10) problems.push(`print/card-sheet: ${cards.length} cards on the sheet, not the ten the printables index promises`);
+    for (const c of cards) {
+      if (Math.abs(c.w - 3.5 * 96) > 0.6 || Math.abs(c.h - 2 * 96) > 0.6) {
+        problems.push(`print/card-sheet: a card is ${(c.w / 96).toFixed(3)} x ${(c.h / 96).toFixed(3)} in, and a business card is 3.5 x 2in`);
+        break;
+      }
+    }
+  }
   await rp.close();
 }
 

@@ -1911,3 +1911,22 @@ Measured as it stands: every inch is 96.00px, the square is 96 by 96, and the ba
 
 Proved by moving every inch mark 3% in: eighteen failures, starting "0 in to 1 in measures
 0.970 in on paper".
+
+## 182 — The one mistake here that costs money to find out about
+
+Everything else on this site is wrong on a screen and fixed in a minute. A business card PDF
+with the wrong page size is wrong in a box of five hundred, after money has changed hands,
+and a print shop will have trimmed exactly what the file told it to.
+
+The docs promise a print shop a 3.5 x 2in card with an eighth of an inch of bleed on every
+side. That is 3.75 x 2.25in, two pages. The PDF is now checked against that, by reading the
+page box out of the PDF itself — no tool to install, so it runs everywhere the rest does.
+Every other printable is checked against the paper its own sheet asks for.
+
+The card sheet, the one to print on card stock tonight and cut up with scissors, has to be
+ten cards of 3.5 x 2in. A grid that drifted an eighth of an inch would give the owner ten
+cards that don't sit in a card holder, and the only way to find that out is to cut one out.
+
+Both proved by breaking them: shrinking the card's page size reported the wrong dimensions
+and that the content had spilled to four pages; narrowing the grid reported "a card is 3.400
+x 2.000 in".

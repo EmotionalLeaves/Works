@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The one mistake here that costs money to find out about
+
+A business card PDF with the wrong page size is wrong in a box of five hundred. The PDF is now checked against the 3.75 x 2.25in the docs promise a print shop, every other printable against the paper its sheet asks for, and the ten cards on the card sheet against 3.5 x 2in.
+
 ## 2026-12-10: Nine inches long is not the same as nine inches of inches
 
 The paper ruler was checked end to end, which a nine-inch scale with unevenly divided inches would pass. Every inch mark on both rulers now has to sit an inch from the last, the check square has to be exactly an inch, and each price band has to end on the blade length the settings give it.

@@ -492,6 +492,57 @@ for (const file of files) {
   }
 })();
 
+// Each printable declares the paper it wants in its own `@page size`, and a PDF is made from
+// it to hand to a print shop or send to a phone. Nobody compares the two. The business card
+// asks for 3.75 x 2.25in — a 3.5 x 2in card with an eighth of an inch of bleed all round —
+// and if that PDF ever came out Letter-sized, a print shop would either reject it or trim a
+// card out of the middle of a mostly blank page, and the first anyone would know is a box of
+// them. The page size is in the PDF as a /MediaBox in points, so the two can be compared
+// without anything installed.
+(() => {
+  const pts = (v) => Math.round(v * 72 * 1000) / 1000;
+  const PAPER = { letter: [8.5, 11], legal: [8.5, 14], a4: [8.27, 11.69] };
+  for (const f of files) {
+    if (!/^print\/[^/]+\/index\.html$/.test(rel(f))) continue;
+    const html = fs.readFileSync(f, 'utf8');
+    const m = html.match(/@page\s*\{[^}]*size:\s*([^;}]+)/);
+    if (!m) continue;
+    const spec = m[1].trim().toLowerCase();
+    let want;
+    const inches = spec.match(/^([\d.]+)in\s+([\d.]+)in$/);
+    if (inches) want = [Number(inches[1]), Number(inches[2])];
+    else {
+      const named = spec.replace(/\s*(landscape|portrait)\s*/, '').trim();
+      if (!PAPER[named]) continue;
+      want = PAPER[named].slice();
+      if (/landscape/.test(spec)) want.reverse();
+    }
+    const dirName = path.dirname(f);
+    const pdf = fs.readdirSync(dirName).find((n) => n.endsWith('.pdf'));
+    if (!pdf) continue;
+    const bytes = fs.readFileSync(path.join(dirName, pdf));
+    const boxes = [...bytes.toString('latin1').matchAll(/\/MediaBox\s*\[\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*\]/g)]
+      .map((b) => [Number(b[3]) - Number(b[1]), Number(b[4]) - Number(b[2])]);
+    if (!boxes.length) { errors.push(`${pdf} has no page size in it`); continue; }
+    // The business card is the one with a size a print shop will measure: a US card is
+    // 3.5 x 2in, and a shop wants an eighth of an inch of bleed on every side to trim into.
+    // The docs promise exactly that, so the artifact has to keep the promise.
+    if (/business-card/.test(pdf)) {
+      if (boxes.length !== 2) errors.push(`${pdf} has ${boxes.length} page(s); a card printed both sides is two`);
+      const [w, h] = boxes[0];
+      if (Math.abs(w - pts(3.75)) > 1 || Math.abs(h - pts(2.25)) > 1) {
+        errors.push(`${pdf} is ${(w / 72).toFixed(3)} x ${(h / 72).toFixed(3)} in; a 3.5 x 2in card with the eighth-inch bleed the docs promise a print shop is 3.75 x 2.25in`);
+      }
+    }
+    for (const [w, h] of boxes) {
+      if (Math.abs(w - pts(want[0])) > 1 || Math.abs(h - pts(want[1])) > 1) {
+        errors.push(`${pdf} is ${(w / 72).toFixed(2)} x ${(h / 72).toFixed(2)} in, but the sheet asks for ${want[0]} x ${want[1]} in — a print shop goes by the PDF`);
+        break;
+      }
+    }
+  }
+})();
+
 if (errors.length) {
   console.error(`${errors.length} problem(s) in ${rel(dir) || dir}:\n` + errors.map((e) => '  - ' + e).join('\n'));
   // Easy mistake to make: the printables link to PDFs that a separate step builds,
