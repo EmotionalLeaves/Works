@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A reply for the ones in a hurry
+
+Now that the site tells people to ask when they need knives back sooner, there is a template for answering them — including for saying no.
+
 ## 2026-12-09: Tell people in a hurry what to do
 
 Someone with a job tomorrow had no answer on the site except '2 to 4 days'. The turnaround question now ends by telling them to say so when they send the order. It promises nothing it can't keep.

@@ -361,3 +361,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     so the page now linkifies the address on the way out and the schema stays plain.
     check.mjs fails on a bare address in any page outside print/, where paper is the
     point. Proved by taking the linkifier back out.
+
+88. **A way through for someone in a hurry.** The site answered "how long does it
+    take" with a range and nothing else, so a cook with a job tomorrow had no next
+    step. The answer now tells them to say so with their order. No rush service or
+    price is promised — that is the owner's to decide — only that asking is the way.

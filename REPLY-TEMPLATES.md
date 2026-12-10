@@ -20,6 +20,12 @@ It's a big building, so say where to stand. "Outside 7110 Van Dorn St" is enough
 >
 > Cover every edge, tape it, pad the box so nothing moves, and put a note inside with your name and phone number. Packing it step by step: soteraworksllc.com/how-it-works/#packing — and there's a printable sheet for the box at soteraworksllc.com/print/mail-in-sheet/.
 
+## They need them back sooner
+
+> Hi [name], normally it's 2 to 4 days. For [day] I can [do it / do [number] of them / not manage it this week — the soonest is [day]]. [If yes: drop them off by [time] on [day] and they'll be ready [when].]
+
+The questions page tells people to ask, so some will. Decide once what a rush is worth to you — a day of your evening, or nothing at all — and answer the same way every time.
+
 ## Something extra came up during the check
 
 > Hi [name], before I start: your [knife] has [a chip near the tip / a bent tip / ...]. Fixing it is $8 on top of the sharpening. Want me to go ahead, or just sharpen it as it is?
