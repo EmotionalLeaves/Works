@@ -650,7 +650,12 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 /* Ruler text sizes live here, not inline on 25 SVG nodes per page. */
 .r-wide .r-price { font-size: 40px; }
 .r-wide .r-num { font-size: 17px; }
-.r-narrow .r-price { font-size: 44px; }
+.r-narrow .r-price { font-size: 38px; }
+/* The ranges were left off the phone ruler because at the shared 15-unit size they
+   rendered around 8px. At 23 units in this viewBox they come out near 13px, which is
+   small but readable, and without them the three prices say nothing about which is
+   yours until you move the slider. */
+.r-narrow .r-label { font-size: 23px; }
 .r-narrow .r-num { font-size: 22px; }
 
 /* A note on the printables page for the owner only: settings that change what the sheets say. */

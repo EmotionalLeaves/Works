@@ -135,7 +135,7 @@ const THEME_COLOR = '#16171b', BG_COLOR = '#faf8f4';   // used by the <meta> tag
 // a fifth of its proper size and the knife read as a surfboard.
 const GEOM = {
   wide: { W: 1000, X0: 255, PX: 52, price: 40, label: 16, num: 17, hx: 22 },
-  narrow: { W: 620, X0: 154, PX: 32, price: 44, label: 0, num: 22, hx: 8 },
+  narrow: { W: 620, X0: 154, PX: 32, price: 38, label: 23, num: 22, hx: 8 },
 };
 const X0 = GEOM.wide.X0, PX = GEOM.wide.PX;
 

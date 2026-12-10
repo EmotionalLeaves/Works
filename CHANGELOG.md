@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the lengths back on the phone price bands
+
+On a phone the three prices showed with no ranges, so you could not tell which was yours without moving the slider. Each band now carries its range again, at a size you can actually read.
+
 ## 2026-12-09: Line the slider label up with the slider
 
 On a phone the words 'Blade length, heel to tip' sat at the far left while the slider started a third of the way across. The label now begins where the track does, so the two read as one control.

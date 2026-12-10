@@ -242,3 +242,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     disappeared. Gave it #202127, a bottom rule and a drop shadow, and dropped the
     last item's divider. Native `<details>`, so Escape and outside clicks already
     closed it; both re-verified.
+
+69. **Slider label aligned on phones.** The track is indented so its handle sits under
+    the blade tip; the wide layout indents the label to match, but the narrow one reset
+    it to `margin-left: 0`, leaving the caption at the far left and the track floating
+    a third of the way in. Applied the narrow offset to the label too and measured at
+    320/360/390/430/560/620/700: same left edge, nothing past the viewport. check-flow
+    now asserts both for the narrow and wide layouts.
