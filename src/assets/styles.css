@@ -808,6 +808,14 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 .order-method input:checked + span { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .order-method b::before { transition: none; } }
 @media (forced-colors: active) { .order-method b::before { border-color: CanvasText; } .order-method input:checked + span b::before { background: CanvasText; } }
+/* Windows high contrast forces the header to the system's own background and leaves images
+   alone, so a white-on-nothing logo sat invisible on a white bar: the site had no mark in
+   its header at all for anyone using it. The dark version of the same logo is already in
+   the build for printing, and the path resolves against this stylesheet, so it is the same
+   file from every page. */
+@media (forced-colors: active) {
+  .brand img { content: url(logo-on-white.svg); }
+}
 @media (min-width: 481px) { .order-method small { padding-left: 1.6rem; } }
 
 /* ---------- printables index (owner's page) ---------- */

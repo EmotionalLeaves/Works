@@ -1810,3 +1810,22 @@ gives a customer, and the payment timing against what the Book page promises.
 
 It ends by naming the three steps that are easy to skip on a busy day and expensive to skip
 twice: write it in the log, tag the knives, put a care card in the bag.
+
+## 177 — In Windows high contrast the header had no logo in it
+
+Forced colours — the Windows high contrast setting, used by people who need it — replaces a
+page's colours with the system's own and leaves images alone. The logo is drawn for the
+site's black bar: white letters, a pale grey knife. On the system's forced white background
+nothing in it reached 3:1, so the header had a blank space where the mark should be.
+
+Everything else held up, which was worth finding out: the order builder, its steppers, the
+summary box, the prices and the buttons are all readable and usable with colours forced.
+
+The stylesheet now swaps in the dark version of the logo, which the build already makes for
+printing, and the path resolves against the stylesheet so it is the same file from every
+page.
+
+`check.mjs` fails on any SVG image in the header whose strongest colour manages less than
+3:1 against white unless the stylesheet swaps it under forced colours — 3:1 being the line
+WCAG draws for things that are not text. Proved by taking the rule out: "its strongest
+colour manages 2.1:1".

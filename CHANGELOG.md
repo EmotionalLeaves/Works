@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: In Windows high contrast the header had no logo in it
+
+Forced colours leave images alone, so the white-on-black logo sat invisible on the system's white background. The dark version built for printing is swapped in, and a check now fails any header image with nothing above 3:1 on white that has no such swap.
+
 ## 2026-12-10: The first job, written down once
 
 Every piece of the day-to-day existed — order email, twelve reply templates, intake log, tags, care cards — and nothing said which applies when. The owner's guide now walks one order from the email landing to asking for a review, with every claim checked against the thing it describes.

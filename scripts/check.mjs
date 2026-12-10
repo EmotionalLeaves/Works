@@ -446,6 +446,52 @@ for (const file of files) {
   }
 })();
 
+// Windows high contrast replaces the page's colours with the system's own and leaves images
+// alone. The header logo is drawn for the site's black bar — white letters, a pale grey
+// knife — so under forced colours it sat on the system's white background with nothing in
+// it reaching 3:1 contrast: the site had no mark in its header at all for anyone using it.
+// An image with no part that would show on white needs a forced-colours rule swapping it
+// for one that would, and the build already makes a dark version of the logo for printing.
+(() => {
+  const css = path.join(dir, 'assets/styles.css');
+  if (!fs.existsSync(css)) return;
+  const sheet = fs.readFileSync(css, 'utf8');
+  const forced = (sheet.match(/@media[^{]*\(forced-colors:\s*active\)\s*\{[\s\S]*?\n?\s*\}\s*\}/g) || [])
+    .concat(sheet.match(/@media[^{]*\(forced-colors:\s*active\)\s*\{[^{}]*\}/g) || []);
+  const NAMED = { white: '#ffffff', black: '#000000' };
+  // sRGB relative luminance, the one WCAG defines contrast with.
+  const lum = (hex) => {
+    const h = hex.length === 4 ? '#' + [...hex.slice(1)].map((c) => c + c).join('') : hex;
+    if (!/^#[0-9a-f]{6}$/.test(h)) return null;
+    const ch = [1, 3, 5].map((i) => {
+      const v = parseInt(h.slice(i, i + 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  };
+  const onWhite = (v) => {
+    const l = lum(NAMED[v] || v);
+    return l === null ? null : 1.05 / (l + 0.05);
+  };
+  const home = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  for (const m of home.matchAll(/<img[^>]*src="([^"]+\.svg)"[^>]*>/g)) {
+    const file = path.join(dir, m[1].replace(/^\.\//, ''));
+    if (!fs.existsSync(file)) continue;
+    const art = fs.readFileSync(file, 'utf8');
+    const paints = [...art.matchAll(/(?:fill|stroke)="([^"]+)"/g)].map((x) => x[1].toLowerCase())
+      .filter((v) => v !== 'none' && !v.startsWith('url('));
+    if (!paints.length) continue;
+    const ratios = paints.map(onWhite);
+    // An unreadable colour here means the image might be fine; don't guess.
+    if (ratios.some((r) => r === null)) continue;
+    const best = Math.max(...ratios);
+    if (best >= 3) continue;
+    if (!forced.some((rule) => /content\s*:\s*url\(/.test(rule))) {
+      errors.push(`${path.basename(m[1])} has nothing in it that reaches 3:1 against white (its strongest colour manages ${best.toFixed(1)}:1), and nothing in the stylesheet swaps it under (forced-colors: active) — in Windows high contrast the header has no logo in it`);
+    }
+  }
+})();
+
 if (errors.length) {
   console.error(`${errors.length} problem(s) in ${rel(dir) || dir}:\n` + errors.map((e) => '  - ' + e).join('\n'));
   // Easy mistake to make: the printables link to PDFs that a separate step builds,
