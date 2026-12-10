@@ -43,6 +43,8 @@ if [ -n "${OFFLINE_ZIP:-}" ]; then
   fi
   rm -f "$zip_log"
   echo "Offline copy: $out ($(du -h "$out" | cut -f1)), $(unzip -l "$out" | tail -1 | awk '{print $2}') files"
+  # Open it the way the owner will, before saying it is good.
+  node scripts/check-zip.mjs "$out" || exit 1
 fi
 git add -A
 git -c user.name="EmotionalLeaves" -c user.email="EmotionalLeaves@users.noreply.github.com" commit -q \

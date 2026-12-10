@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Open the offline copy before calling it good
+
+The zip is the site until the domain is connected, and nothing had ever opened it. Releasing now unzips it, opens it in a browser, checks it is styled with the real type and clicks through to two pages — and fails the release if any of that doesn't work.
+
 ## 2026-12-10: Pictures that are the size they say
 
 The manifest's icon sizes and the link-preview card's dimensions are now read back out of the files and compared with what the pages claim — the kind of mismatch that only shows up on somebody's home screen or in somebody else's chat window.

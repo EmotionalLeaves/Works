@@ -1078,3 +1078,26 @@ Proved by telling the manifest an icon was 256: *the manifest says 256x256 and t
 Cost me a minute of my own making: the new block used the directory variable by the name
 the other checkers use, and this one calls it something else. Ran it, read the error,
 fixed it. Which is the argument for running every check you write before you believe it.
+
+## 138 — the one thing nobody opened
+
+Until the domain is connected, the zip *is* the site: it is what the owner has, what the
+printables come out of, what gets opened on a phone to check a price. Every build is
+checked twice over, in three browsers. The zip was weighed — size and file count — and
+never opened.
+
+`check-zip.mjs` now unzips it somewhere temporary and uses it the way a person does:
+double-click `index.html`, see whether it is styled, whether the type is the real type or
+the system fallback, whether the drawing is there, then click through to the Book page and
+the prices page from the links on the home page rather than opening those files by name —
+which is what catches a path written for a web server and not for a folder. It also checks
+one printable really is a PDF, and fails on any console error or any request that never
+loaded.
+
+`release.sh` runs it on the zip it has just written, so a broken copy can't be announced
+as a good one. Proved by deleting the stylesheet from a zip: four problems, including the
+page opening unstyled and nothing loading called styles.css.
+
+First run failed for a reason worth keeping: the click-through found the Prices link
+inside the collapsed phone menu, which exists in the markup and isn't visible. Told it to
+click what a person can see.
