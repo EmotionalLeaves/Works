@@ -69,7 +69,10 @@ function helpers(root) {
   const bookHref = link('book');
   const mailInHref = `${link('book')}#mail-in`;
   // Opens the drop-off spot in the phone's map app (Google Maps on Android, the browser elsewhere).
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.dropOffPlace + ', NE')}`;
+  // Include the ZIP when there is one: "7110 Van Dorn St, Lincoln, NE" is a search, and a
+  // search can land on the wrong Van Dorn. With the postal code it resolves to one place.
+  const mapsQuery = [site.dropOffPlace, site.region || 'NE', site.dropOffPostalCode].filter(Boolean).join(' ');
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');

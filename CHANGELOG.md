@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Point the map at one address, not a street
+
+The Open in Maps link searched without the ZIP, and Van Dorn runs across two of them. It now includes 68506.
+
 ## 2026-12-09: Tell the owner what to do first
 
 The guide now opens with five things in order, including claiming a free Google Business Profile — every other sharpener in Lincoln has one, and the site is already built to use it.
