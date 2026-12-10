@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The knife is traced from the logo
+
+Measured the logo's knife and rebuilt every drawn knife on those numbers: grey hooked handle level with the spine, ringed rivets, no bolster, pointed heel with a notch, deeper blade with a dropped tip. The link-preview card now fails if the knife covers its text.
+
 ## 2026-12-10: I read the logo's knife backwards
 
 Release 189 drew the logo's blade upside down — flat edge, blunt round nose, a putty knife. The side that drops below the handle is the edge, so the straight side is the spine. Redrawn: straight spine to a point, deep heel, one long belly. Also: a broken edit to pages.mjs now names and quotes the line.

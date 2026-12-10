@@ -385,7 +385,7 @@ function rulerSvg(g, cls, start, firstI) {
     <g class="r-knife">
       <path class="r-handle" d="${hs.handle}"/>
       ${hs.rivets.map((c) => `<circle class="r-rivet" cx="${c.cx}" cy="${c.cy}" r="${hs.r}"/>`).join('')}
-      <path class="r-bolster" d="${hs.bolster}"/>
+      ${hs.rivets.map((c) => `<circle class="r-pin" cx="${c.cx}" cy="${c.cy}" r="${Math.round(hs.r * 3) / 10}"/>`).join('')}
       <path class="r-blade" d="${bladePath(start, g.X0, g.PX)}"/>
       <path class="r-bevel" d="${bevelPath(start, g.X0, g.PX)}"/>
       <path class="r-edgeglow" filter="url(#r-soft-${cls})" d="${edgePath(start, g.X0, g.PX)}"/>
@@ -403,7 +403,7 @@ function rulerSvg(g, cls, start, firstI) {
 // The hero knife, drawn from the same geometry as the one on the price ruler. It used to be
 // a separate hand-drawn path, which had drifted into a different knife: deeper, with a
 // rounded nose, closer to a santoku than the chef's knife the ruler shows. Same shape now,
-// in steel and wood instead of line art. The translate drops it into the box the layout
+// in steel instead of line art. The translate drops it into the box the layout
 // already reserves; the geometry's own edge line sits at y 215.
 // The guided system, drawn in the same thin-line way as the other diagrams. The About page
 // and the home page both claim the edge is set by hand on a guided system rather than a
@@ -467,18 +467,11 @@ function heroKnife() {
           <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.16"/>
           <stop offset="0.78" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
-        <linearGradient id="hk-bolster-g" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#8d949c"/>
-          <stop offset="0.22" stop-color="#c8ced4"/>
-          <stop offset="0.5" stop-color="#596069"/>
-          <stop offset="1" stop-color="#23262b"/>
-        </linearGradient>
-        <linearGradient id="hk-wood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1c1711"/>
-          <stop offset="0.06" stop-color="#5a4c3c"/>
-          <stop offset="0.16" stop-color="#2b241c"/>
-          <stop offset="0.6" stop-color="#120f0b"/>
-          <stop offset="1" stop-color="#201a13"/>
+        <linearGradient id="hk-grip" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d3d7dc"/>
+          <stop offset="0.12" stop-color="#b9bec4"/>
+          <stop offset="0.55" stop-color="#9299a1"/>
+          <stop offset="1" stop-color="#6c737b"/>
         </linearGradient>
         <radialGradient id="hk-rivet-g" cx="0.35" cy="0.3" r="0.8">
           <stop offset="0" stop-color="#cfd4d9"/>
@@ -492,7 +485,7 @@ function heroKnife() {
       <g transform="translate(0,${SHIFT})">
         <path class="hk-handle" d="${hs.handle}"/>
         ${hs.rivets.map((c) => `<circle class="hk-rivet" cx="${c.cx}" cy="${c.cy}" r="${hs.r}"/>`).join('')}
-        <path class="hk-bolster" d="${hs.bolster}"/>
+        ${hs.rivets.map((c) => `<circle class="hk-pin" cx="${c.cx}" cy="${c.cy}" r="${Math.round(hs.r * 3) / 10}"/>`).join('')}
         <path class="hk-blade" d="${blade}"/>
         <g clip-path="url(#hk-clip)">
           <path class="hk-spec" d="${blade}"/>
@@ -515,13 +508,12 @@ function heroKnife() {
 function printKnife(cls = 'fl-knife') {
   const PX = 52, X0 = 255, len = 8, hx = 22;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.26));
+  const H = Math.min(114, Math.max(30, len * PX * 0.31));
   const top = Math.round(EDGE_Y - H - 7), bot = EDGE_Y + 7;
   const x1 = hx - 7, x2 = Math.round(X0 + len * PX + 7);
   return `<svg class="${cls}" viewBox="${x1} ${top} ${x2 - x1} ${bot - top}" aria-hidden="true" focusable="false">
-    <path d="${hs.handle}" fill="#111" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
-    ${hs.rivets.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${hs.r}" fill="#fff"/>`).join('')}
-    <path d="${hs.bolster}" fill="#8e8e8e" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="${hs.handle}" fill="#b4b4b4" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
+    ${hs.rivets.map((c) => `<circle cx="${c.cx}" cy="${c.cy}" r="${hs.r}" fill="#dcdcdc" stroke="#111" stroke-width="1.25"/><circle cx="${c.cx}" cy="${c.cy}" r="${Math.round(hs.r * 3) / 10}" fill="#111"/>`).join('')}
     <path d="${bladePath(len, X0, PX)}" fill="#eeeeee" stroke="#111" stroke-width="1.25" stroke-linejoin="round"/>
     <path d="${sheenPath(len, X0, PX)}" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
     <path d="${bevelPath(len, X0, PX)}" fill="none" stroke="#9a9a9a" stroke-width="1"/>
@@ -536,12 +528,12 @@ function printKnife(cls = 'fl-knife') {
 function stageKnife(stage) {
   const PX = 30, X0 = 118, len = 8, hx = 14;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.26));
+  const H = Math.min(114, Math.max(30, len * PX * 0.31));
   const spine = EDGE_Y - H, right = X0 + len * PX;
   const knife = `<g class="sk-knife">
       <path class="sk-handle" d="${hs.handle}"/>
       ${hs.rivets.map((c) => `<circle class="sk-rivet" cx="${c.cx}" cy="${c.cy}" r="${hs.r}"/>`).join('')}
-      <path class="sk-bolster" d="${hs.bolster}"/>
+      ${hs.rivets.map((c) => `<circle class="sk-pin" cx="${c.cx}" cy="${c.cy}" r="${Math.round(hs.r * 3) / 10}"/>`).join('')}
       <path class="sk-blade" d="${bladePath(len, X0, PX)}"/>
       <path class="sk-bevel" d="${bevelPath(len, X0, PX)}"/>
       <path class="sk-edge" d="${edgePath(len, X0, PX)}"/>

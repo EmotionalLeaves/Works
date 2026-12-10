@@ -45,7 +45,7 @@ ${knifeCss}
 h1 { font-family: Spectral; font-weight: 300; font-size: 76px; line-height: 1.02; letter-spacing: -0.012em; max-width: 720px; margin-top: 54px; }
 .facts { margin-top: 30px; font-family: Spectral; font-weight: 400; font-size: 34px; letter-spacing: -0.005em; }
 .meta { margin-top: 14px; font-size: 25px; letter-spacing: 0.02em; color: #e3a469; }
-.knife { position: absolute; right: 44px; bottom: 72px; width: 640px; transform: rotate(-11deg); }
+.knife { position: absolute; right: 40px; bottom: 64px; width: 560px; transform: rotate(-11deg); }
 .knife svg { width: 100%; height: auto; display: block; overflow: visible; }
 .edge { position: absolute; left: 0; bottom: 0; width: 100%; height: 6px; background: linear-gradient(90deg, #16171b, #e3a469 55%, #faf8f4); }
 </style>
@@ -76,6 +76,25 @@ const over = [
   box.top < 6 ? `${Math.ceil(6 - box.top)}px past the top` : '',
   box.bottom > 630 - 6 ? `${Math.ceil(box.bottom - 630 + 6)}px past the bottom` : '',
 ].filter(Boolean);
+// The other way a reshaped knife spoils the card: it grows back over the words. The handle
+// is a pale shape now, so a line of text running under it is simply covered. Compare the
+// drawn parts of the knife with the drawn width of each line, not the boxes around them.
+const covered = await page.evaluate(() => {
+  const parts = [...document.querySelectorAll('.knife .hk-handle, .knife .hk-blade')].map((e) => e.getBoundingClientRect());
+  const hit = [];
+  for (const el of document.querySelectorAll('h1, .facts, .meta')) {
+    const range = document.createRange(); range.selectNodeContents(el);
+    for (const t of range.getClientRects()) {
+      if (parts.some((k) => t.left < k.right + 12 && t.right > k.left - 12 && t.top < k.bottom && t.bottom > k.top)) { hit.push(el.textContent.trim().slice(0, 40)); break; }
+    }
+  }
+  return hit;
+});
+if (covered.length) {
+  console.error(`The knife covers the words on the link-preview card: "${covered.join('", "')}". Adjust .knife in this file.`);
+  await browser.close();
+  process.exit(1);
+}
 if (over.length) {
   console.error(`The knife runs ${over.join(' and ')} of the 1200x630 card. Adjust .knife in this file.`);
   await browser.close();

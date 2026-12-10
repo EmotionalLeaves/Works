@@ -183,9 +183,9 @@ p { margin: 0 0 1rem; }
 .stages strong { display: block; font-weight: 600; margin: 0.65rem 0 0.1rem; }
 .stages strong::before { content: counter(stage) '. '; color: var(--steel-ink); font-weight: 400; }
 .sk { display: block; width: 100%; height: auto; background: var(--steel-soft); border: 1px solid var(--line); }
-.sk-handle { fill: #26272c; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
-.sk-rivet { fill: var(--paper); }
-.sk-bolster { fill: #9b9892; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.sk-handle { fill: #a9a7a2; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.sk-rivet { fill: #d0cec9; stroke: var(--ink); stroke-width: 1.5; }
+.sk-pin { fill: var(--ink); }
 .sk-blade { fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
 .sk-bevel { fill: none; stroke: #b3b0a9; stroke-width: 1.5; }
 .sk-edge { fill: none; stroke: var(--edge-ink); stroke-width: 3; stroke-linecap: round; }
@@ -420,11 +420,11 @@ html:not(.js) .order-side, html:not(.js) .order-method, html:not(.js) .order-mea
 .hero { overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
 .hero-knife { width: 118%; max-width: none; transform: rotate(-11deg) translateX(6%); overflow: visible; }
-.hk-handle { fill: url(#hk-wood); stroke: #9aa0a6; stroke-width: 1; }
+.hk-handle { fill: url(#hk-grip); stroke: #e1e5e9; stroke-width: 0.9; stroke-linejoin: round; }
 /* Rivets are metal discs set into the scales, not holes through them: a flat dark fill
    with a light ring reads as a hole. */
-.hk-rivet { fill: url(#hk-rivet-g); stroke: #1b1d20; stroke-width: 0.8; }
-.hk-bolster { fill: url(#hk-bolster-g); stroke: #d7dce1; stroke-width: 0.9; }
+.hk-rivet { fill: url(#hk-rivet-g); stroke: #1b1d20; stroke-width: 2; }
+.hk-pin { fill: #1b1d20; }
 .hk-blade { fill: url(#hk-steel); stroke: #b9c0c7; stroke-width: 1; stroke-linejoin: round; }
 .hk-spec { fill: url(#hk-spec); stroke: none; }
 /* The thin hard line along the top of the blade: a flat-ground spine catches the light
@@ -922,9 +922,9 @@ ul.checks li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55
 .owner-note .fine { margin: 0; }
 
 /* The ruler's knife, drawn like the hero knife so the two read as one object. */
-.r-handle { fill: var(--ink); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
-.r-rivet { fill: var(--paper); stroke: var(--paper); stroke-width: 0.8; }
-.r-bolster { fill: #6f7681; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+.r-handle { fill: #a4a9b0; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
+.r-rivet { fill: #ccd0d5; stroke: var(--ink); stroke-width: 1.25; }
+.r-pin { fill: var(--ink); }
 .r-blade { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; }
 .r-bevel { fill: none; stroke: var(--steel); stroke-width: 1; }
 .r-edgeglow { fill: none; stroke: var(--edge); stroke-width: 3.4; opacity: 0.28; stroke-linecap: round; }

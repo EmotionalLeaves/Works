@@ -2232,3 +2232,22 @@ at 26% of the length, which was the one thing 189 got right.
 
 Also in this release: a broken edit to `src/pages.mjs` now reports the line and quotes it
 instead of printing a stack trace.
+
+### 198. The knife is traced from the logo, not drawn from a description of it
+
+Twice I described the logo's knife in words and drew the description. The owner's answer
+to 197: "that is definitely not the same knife". Right again: the blade was close, but the
+logo's knife has no bolster, a grey handle level with the spine that swells, pinches and
+ends in a hook, ringed rivets, and a pointed heel with a notch behind it. Mine had a dark
+tapered handle centred on the blade behind a bolster.
+
+This time the logo image itself was measured: the blade and handle were masked out, turned
+so the spine lies level, and the outline sampled every ten pixels. The geometry now follows
+those numbers (depth 0.31 of length, spine straight to 55% then dropping to a tip 30% down,
+neck 0.42 of the depth, rivets at 12/48/84% of the handle) and was laid over the trace to
+confirm it sits on it. Bolster removed everywhere; handles are grey with ringed rivets on
+the site, the ruler, the stages, the printed sheets and the link-preview card.
+
+The pale handle covered the last line on the link-preview card, which no check looked for:
+`scripts/og.mjs` now refuses to write the card if the knife overlaps any line of text
+(proved by putting the old size back).

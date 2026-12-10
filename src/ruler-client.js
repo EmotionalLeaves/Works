@@ -22,16 +22,18 @@
         var ep = edgePath(len, X0, PX);
         svg.querySelector('.r-edge').setAttribute('d', ep);
         svg.querySelector('.r-edgeglow').setAttribute('d', ep);
-        // the handle sits on the heel, so it moves as the blade gets deeper
+        // the handle runs level with the spine, so it moves as the blade gets deeper
         var hx = Number(svg.getAttribute('data-hx'));
         var hs = handleShapes(hx, X0, len, PX);
         svg.querySelector('.r-handle').setAttribute('d', hs.handle);
-        svg.querySelector('.r-bolster').setAttribute('d', hs.bolster);
-        var rivets = svg.querySelectorAll('.r-rivet');
+        var rivets = svg.querySelectorAll('.r-rivet'), pins = svg.querySelectorAll('.r-pin');
         for (var ri = 0; ri < rivets.length && ri < hs.rivets.length; ri++) {
           rivets[ri].setAttribute('cx', hs.rivets[ri].cx);
           rivets[ri].setAttribute('cy', hs.rivets[ri].cy);
           rivets[ri].setAttribute('r', hs.r);
+          pins[ri].setAttribute('cx', hs.rivets[ri].cx);
+          pins[ri].setAttribute('cy', hs.rivets[ri].cy);
+          pins[ri].setAttribute('r', Math.round(hs.r * 3) / 10);
         }
         var tip = svg.querySelector('.r-tip'), xTip = X0 + len * PX;
         tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip); tip.setAttribute('y1', tipY(len, PX));
