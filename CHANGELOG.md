@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tell search engines who the prices belong to
+
+The price list is now tied to the business record, and the business says it takes card or cash — both things the site already told people but not machines.
+
 ## 2026-12-09: No dead buttons when scripting is off
 
 Three buttons — Copy, and the two Write-the-email buttons — were visible but useless without JavaScript. They now stay hidden until they work, with a line giving the email address instead.

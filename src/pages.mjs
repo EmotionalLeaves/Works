@@ -108,6 +108,10 @@ export const pages = [
       const ld = {
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
+        // A stable identifier for the business, so a search engine can tie the offers on the
+        // prices page and the questions on the FAQ page to the same thing rather than
+        // guessing they are related.
+        '@id': `${s.url}/#business`,
         name: s.name,
         legalName: s.legalName,
         url: s.url,
@@ -119,6 +123,9 @@ export const pages = [
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/`, itemListElement: offerList(s) },
         address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), ...(s.dropOffPostalCode ? { postalCode: s.dropOffPostalCode } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
         priceRange: `$${h.minPrice}–$${h.maxPrice}`,
+        // Both stated on the site: card or cash on collection, and prices in dollars.
+        paymentAccepted: 'Cash, Credit Card',
+        currenciesAccepted: 'USD',
         ...(s.email ? { email: s.email } : {}),
         ...(s.phone ? { telephone: s.phone } : {}),
       };
@@ -240,6 +247,9 @@ ${h.work.length ? `
       '@context': 'https://schema.org',
       '@type': 'OfferCatalog',
       name: 'Knife sharpening prices',
+      // Points at the business described on the home page, so these prices are understood
+      // as Sotera Works' prices rather than a loose list.
+      provider: { '@id': `${s.url}/#business` },
       itemListElement: offerList(s),
     })}</script>`,
     description: (s) => `Knife sharpening prices in Lincoln, NE: ${money(Math.min(...s.lengthBands.map((b) => b.price)))} to ${money(Math.max(...s.lengthBands.map((b) => b.price)))} a knife by blade length, plus serrated knives, shears and small repairs.`,
