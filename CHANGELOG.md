@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: No promise the settings can't keep
+
+Mail-in no longer promises a payment link that doesn't exist yet — it says I'll reply with how to pay, which is true with or without Square. The packing sheet and the reply templates match. The checks now fail any page that offers online payment while no payment link is configured.
+
 ## 2026-12-10: Kitchens see a price before they ask
 
 The For kitchens page now works out what one round costs: count your knives by size, see the figure at the published rates with the 5+ discount and free pickup already taken off, and a monthly figure once you pick a frequency. The count carries into the quote form. It quotes only the published prices, and the page says the real quote still comes by mail.

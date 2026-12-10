@@ -14,7 +14,7 @@ It's a big building, so say where to stand. "Outside 7110 Van Dorn St" is enough
 
 ## Mail-in: address and payment
 
-> Hi [name], thanks! Here's the payment link for [number] knives plus $25 insured return shipping: [link]. Once that's paid, ship them to:
+> Hi [name], thanks! That's [number] knives plus $25 insured return shipping, [total] in all. Here's how to pay: [link or details]. Once that's settled, ship them to:
 >
 > [your shipping address]
 >

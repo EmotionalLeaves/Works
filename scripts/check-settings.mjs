@@ -66,6 +66,33 @@ const problems = [];
   }
 })(out);
 
+// A page must never promise something the settings can't deliver. With no Square links in
+// data/site.json there is nothing to pay with online, so "pay online", "payment link",
+// "book online" and "checkout" are promises the owner would have to break by hand — which
+// is what the mail-in steps did until this check went in. Built from the real settings,
+// not the altered ones, so the wording is judged as a visitor sees it today.
+{
+  const live = path.join(tmp, 'live');
+  execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, OUT_DIR: live, NO_PDFS: '1' }, stdio: 'ignore' });
+  // Only the Square wording: a page that says "nowhere public to leave a review yet" is
+  // being honest about a missing setting, not promising one, and a script file carries
+  // strings it only ever shows once the setting exists.
+  const banned = [];
+  if (!real.mailInUrl && !real.bookingUrl) banned.push(/pay online|payment link|book online|checkout/i);
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) { walk(f); continue; }
+      if (!/\.html$/.test(f)) continue;
+      const text = fs.readFileSync(f, 'utf8').replace(/https?:\/\/[^\s"'<>]+/g, '').replace(/<[^>]+>/g, ' ');
+      for (const re of banned) {
+        const m = text.match(re);
+        if (m) problems.push(`${path.relative(live, f)}: promises "${m[0]}" with nothing in data/site.json to deliver it`);
+      }
+    }
+  })(live);
+}
+
 // Second build: every optional setting filled in (phone, Square links, Instagram, review link, notice),
 // so the parts of pages that only appear once you add them get the same checks as the rest.
 const full = { ...real, phone: '(402) 555-0142', bookingUrl: 'https://example.com/book', mailInUrl: 'https://example.com/pay', instagram: 'example', googleReviewUrl: 'https://example.com/review', notice: 'Away Dec 24 to 28.',

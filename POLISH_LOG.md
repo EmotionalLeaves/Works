@@ -548,3 +548,28 @@ Two things it taught me about the rest of the page:
 the pickup fee under the threshold, the discount and free pickup at it, the 26-round year,
 and the two directions of the form prefill. Proved by setting a fortnightly year to 24
 rounds (caught: $252 where $273 was due).
+
+## 112 — a promise the settings can't keep
+
+Reading the mail-in steps as a customer: *"I'll reply with my shipping address and a
+payment link."* There is no payment link. `mailInUrl` is empty, Square isn't set up, and
+the sentence only appears **because** it's empty — the Square branch of that line says
+"pay online" instead. So the one state where the owner has nothing to send is the state
+where the page promises to send it. The packing sheet repeated it: *ship to the address I
+sent with your payment link.*
+
+Now "and how to pay", and "the address I sent you when I confirmed your order" — true
+whether or not Square is ever connected. The reply template and the owner guide follow.
+
+`check-settings` grew a rule for the class of mistake rather than the instance: build the
+site from the **real** settings and fail if a page says "pay online", "payment link",
+"book online" or "checkout" while both Square links are empty. Proved by putting the old
+wording back (caught). I tried the same rule for the review link and the phone number and
+took both out again: the review page's "nowhere public to leave a review yet" is honesty
+about a missing setting, not a promise, and a shared script file carries strings it only
+ever shows once the setting exists. A check that needs an exception on its first run is
+measuring the wrong thing.
+
+Also: step 2 of "How it works" on the For kitchens page still said *I'll send a price per
+knife for your volume* — written before the page could price a round itself. It now points
+at the estimate above it.

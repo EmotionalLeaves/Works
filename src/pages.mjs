@@ -48,7 +48,7 @@ const pickupSteps = (s, h) => `
 
 const mailInSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Send your order.</strong> <a href="${h.mailInHref}">Build it here</a>${s.mailInUrl ? ', pay online,' : ''} and I'll reply with my shipping address${s.mailInUrl ? '' : ' and a payment link'}. Minimum ${s.mailIn.minimumKnives} knives.</li>
+  <li><strong>Send your order.</strong> <a href="${h.mailInHref}">Build it here</a>${s.mailInUrl ? ', pay online,' : ''} and I'll reply with my shipping address${s.mailInUrl ? '' : ' and how to pay'}. Minimum ${s.mailIn.minimumKnives} knives.</li>
   <li><strong>Pack them safely.</strong> Wash and dry them first — they'll be in a box for days. Then cover every edge, tape it, and pad the box so nothing moves.</li>
   <li><strong>Ship them.</strong> Keep your tracking number.</li>
   <li><strong>Get them back.</strong> Insured USPS Priority Mail, with tracking sent to you.</li>
@@ -618,7 +618,7 @@ ${h.work.length ? `
     <h2>How it works</h2>
     <ol class="steps steps-row">
         <li><strong>Tell me about your kitchen.</strong> How many knives, what kinds, and how often they need sharpening.</li>
-        <li><strong>Get a quote.</strong> I'll send a price per knife for your volume, and a pickup schedule.</li>
+        <li><strong>Get a quote.</strong> The estimate below prices a round at my published rates; I'll reply confirming a price for your volume and a pickup schedule.</li>
         <li><strong>Swap on schedule.</strong> I collect and return on the same day each round, so the line is never short.</li>
         <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
     </ol>
@@ -925,7 +925,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <li>Put this sheet on top, inside the box.</li>
   </ol>
   <div class="box">
-    <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent with your payment link.'}
+    <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent you when I confirmed your order.'}
     Keep your tracking number. Your knives come back by insured USPS Priority Mail.
     <span class="mi-value">Worth more than $${s.liabilityCapPerItem}? Tell me before you post it, so the value goes in writing. Without that the terms cover up to $${s.liabilityCapPerItem} an item.</span>
   </div>
