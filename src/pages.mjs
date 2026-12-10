@@ -684,9 +684,32 @@ ${h.work.length ? `
     <h1>Thanks for coming in.</h1>
     ${s.googleReviewUrl
       ? `<p class="lead">Taking you to the review page. <a href="${h.esc(s.googleReviewUrl)}">Tap here if nothing happens</a>.</p>`
-      : `<p class="lead">Reviews are opening soon. In the meantime, a word to a friend who cooks means a lot.</p>`}
+      : `<p class="lead">There's nowhere public to leave a review yet. If the edge is right, telling me directly is the next best thing — and telling someone who cooks is better still.</p>`}
   </div>
-</section>`,
+</section>
+${s.googleReviewUrl ? '' : `
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Three things you can do</h2>
+    <ol class="rev-do">
+      <li>
+        <strong>Tell me how it cut.</strong>
+        <p>A couple of lines is plenty: what you had sharpened and how it went. It is the only way I find out whether the edge held, and with your say-so I'd quote you once there's somewhere to put it.</p>
+        <p><a class="btn" href="mailto:${h.esc(s.email)}?subject=${encodeURIComponent('How the knives turned out')}&amp;body=${encodeURIComponent('What I had sharpened:\n\nHow it cut:\n\nAnything that could be better:\n')}">Write me two lines</a></p>
+      </li>
+      <li>
+        <strong>Keep the edge you paid for.</strong>
+        <p>Most of what dulls a knife happens between sharpenings — the board, the sink, the drawer.</p>
+        <p><a href="${h.link('care')}">How to look after it</a></p>
+      </li>
+      <li>
+        <strong>Catch it before it goes dull again.</strong>
+        <p class="remind" hidden><button class="btn btn-ghost" type="button" data-remind="90">Remind me in 3 months</button> <span class="small">Adds a reminder to your phone's calendar. Nothing is sent anywhere.</span></p>
+        <p class="remind-fallback">Most home kitchens are ready again in three or four months.</p>
+      </li>
+    </ol>
+  </div>
+</section>`}`,
   },
 
   // ---------------------------------------------------------------- accessibility

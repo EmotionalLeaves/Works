@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Give the review page something to do
+
+The page every review card points at now offers a prepared email, the care guide and a three-month reminder, instead of saying reviews are opening soon. It still hands straight over to a Google listing the moment there is one.
+
 ## 2026-12-09: One knife across the whole site
 
 The knife at the top of the page and the one on the price ruler had become different shapes. They are the same drawing now, and so is the one on the printed sheets.

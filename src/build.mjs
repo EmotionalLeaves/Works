@@ -181,7 +181,9 @@ function rulerSvg(g, cls, start, firstI) {
 // in steel and wood instead of line art. The translate drops it into the box the layout
 // already reserves; the geometry's own edge line sits at y 215.
 function heroKnife() {
-  const PX = 50, X0 = 240, len = 8, hx = 10, SHIFT = -80;
+  // The geometry draws its edge line at EDGE_Y; this box wants it at 135, with room above
+  // for the spine and below for the rotation the stylesheet applies.
+  const PX = 50, X0 = 240, len = 8, hx = 10, SHIFT = 135 - EDGE_Y;
   const hs = handleShapes(hx, X0, len, PX);
   const edge = edgePath(len, X0, PX);
   return `<svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">

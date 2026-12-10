@@ -349,6 +349,21 @@ h1, h2, h3 { text-wrap: balance; }
 h1, h2, h3 { overflow-wrap: break-word; }
 p, li { text-wrap: pretty; }
 
+/* ---------- what to do after a sharpening, on the review page ---------- */
+/* Numbered because they are in the order they matter, not for decoration: tell me first,
+   while the edge is fresh in mind; the reminder is for three months from now. */
+.rev-do { list-style: none; counter-reset: rev; margin: 1.75rem 0 0; padding: 0; }
+.rev-do > li { counter-increment: rev; position: relative; padding: 0 0 1.5rem 2.75rem; }
+.rev-do > li + li { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.rev-do > li::before { content: counter(rev); position: absolute; left: 0; top: 0.05rem; font: 400 1.25rem/1 var(--serif); color: var(--steel); }
+.rev-do > li + li::before { top: 1.55rem; }
+.rev-do strong { display: block; font: 400 1.25rem/1.3 var(--serif); margin-bottom: 0.35rem; }
+.rev-do p { margin: 0 0 0.6rem; }
+.rev-do p:last-child { margin-bottom: 0; }
+/* The reminder button needs a calendar download, so the script unhides it; without
+   scripting the sentence beneath says the same thing in words. */
+.remind:not([hidden]) + .remind-fallback { display: none; }
+
 /* ---------- questions as an accordion ---------- */
 details.qa { padding: 0; }
 details.qa summary { list-style: none; cursor: pointer; padding: 1.15rem 2.5rem 1.15rem 0; position: relative; }

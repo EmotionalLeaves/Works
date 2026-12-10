@@ -91,6 +91,16 @@ check('email carries the return address', body.includes('Return address: 1 Main 
 check('email has no empty fields', !/^(Name|Phone or email|Return address|Pickup address[^:]*|Times that suit me|Weekend times that suit me|Notes):\s*$/m.test(body), body);
 check('email subject scans in an inbox', (q.get('subject') || '').startsWith('Sharpening order: 3 knives, mail-in'), q.get('subject'));
 
+// --- the page the review cards point at gives people something to do ---
+// Every review card and its QR land here. With no public review page to send them to, the
+// fallback has to be worth arriving at, or the card is sending people to a dead end.
+await pg.goto(url('review/index.html'));
+const revMail = await pg.getAttribute('.rev-do a[href^="mailto:"]', 'href');
+check('review page offers a prepared email', !!revMail && /subject=/.test(revMail) && /body=/.test(revMail), revMail);
+check('review page offers the care page', (await pg.$$('.rev-do a[href*="care"]')).length === 1);
+check('review page offers the reminder', await pg.isVisible('.remind button[data-remind]'));
+check('reminder sentence hides once the button works', !(await pg.isVisible('.remind-fallback')));
+
 // --- every printable actually has its PDF ---
 await pg.goto(url('print/index.html'));
 const links = await pg.$$eval('.print-index a[download]', (els) => els.map((e) => e.getAttribute('href')));
