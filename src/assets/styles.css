@@ -662,6 +662,12 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 @media (min-width: 900px) { .care-pair { grid-template-columns: 1fr 1fr; } }
 .care-item > :first-child { margin-top: 1.9rem; }
 .care-head { margin-top: 2.6rem; }
+/* One run of paragraphs under one heading, split into two columns where there is room. The
+   columns' first lines are paragraphs, not headings, so they take a paragraph's spacing:
+   with a heading's, the text sat 30px under its own heading and, on a phone where the
+   columns stack, a 30px hole opened in the middle of the explanation. */
+.care-flow .care-item > :first-child { margin-top: 0; }
+.care-flow { margin-top: 0.75rem; }
 .care-after { max-width: 40rem; }
 /* The drawing sits between the two groups of habits rather than inside one of them: put it
    under the honing it explains and the column beside it is left with a hole the height of a

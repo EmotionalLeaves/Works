@@ -2367,3 +2367,15 @@ site's is about 4.3. They now have the same proportion as the others.
 both rulers, the stage drawings and the flyer, and fails if any is outside 2.4 to 3.8
 times as wide as tall (the logo's is about 3.5). Put back at 210's old size, the stage
 drawings fail at 2.1.
+
+## 212 — A two-line hole in the middle of an explanation, on phones only
+
+"What sharpening actually is" on the care page is four paragraphs under one heading, set
+in two columns on a wide screen. Each column's first paragraph carried a heading's top
+margin: on a desktop the text started 30px under its own heading, and on a phone, where
+the columns stack, a 46px gap opened between the second paragraph and the third. Columns
+of running text now start flush, and the four paragraphs are 16px apart everywhere.
+
+`check-graphics.mjs` measures the gap between consecutive like paragraphs in one run of
+text on every page at 390 and 1280px, including across a column seam, and fails on more
+than a paragraph's gap. It fails on the care page as it was and passes on every other page.

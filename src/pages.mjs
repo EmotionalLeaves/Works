@@ -805,7 +805,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <p class="care-after">When honing stops bringing the edge back, the knife needs sharpening. That removes a little steel to make a new edge.</p>
 
     <h2 id="methods" class="care-head">What sharpening actually is</h2>
-    <div class="care-pair">
+    <div class="care-pair care-flow">
     <div class="care-item">
     <p>Every way of sharpening a knife does the same thing: takes steel off until two surfaces
     meet in a clean line. They differ in how much steel comes off, how hot the edge gets, and

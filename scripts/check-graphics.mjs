@@ -880,6 +880,40 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// One paragraph gap. Two paragraphs of the same kind, one straight after the other, are
+// the same distance apart wherever they are. Where a run of text is split into columns that
+// stack on a phone, the seam between the columns is the place this breaks: the care page
+// had a two-line hole in the middle of one explanation, which the prose-drift check (3.5
+// lines) is too coarse to see.
+{
+  const all = fs.readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'print' && fs.existsSync(path.join(DIR, d.name, 'index.html'))).map((d) => `${d.name}/index.html`).concat('index.html');
+  for (const w of [390, 1280]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 860 } });
+    for (const p of all) {
+      await page.goto(pathToFileURL(path.join(DIR, p)).href);
+      const holes = await page.evaluate(() => {
+        const out = [];
+        const ps = [...document.querySelectorAll('main p')].filter((el) => el.getBoundingClientRect().height > 0);
+        const blocks = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main figure, main svg, main ul, main ol, main form, main .actions, main hr')].map((e) => e.getBoundingClientRect());
+        for (let i = 1; i < ps.length; i++) {
+          const a = ps[i - 1], c = ps[i];
+          if (a.className !== c.className || a.querySelector('.btn') || c.querySelector('.btn')) continue;
+          const sameRun = a.parentElement === c.parentElement || (a.parentElement.nextElementSibling === c.parentElement && a.parentElement.className === c.parentElement.className);
+          if (!sameRun) continue;
+          const ra = a.getBoundingClientRect(), rc = c.getBoundingClientRect();
+          if (Math.abs(ra.left - rc.left) > 1) continue;
+          const gap = rc.top - ra.bottom;
+          if (gap <= 0 || gap > 70 || blocks.some((k) => k.top >= ra.bottom - 1 && k.bottom <= rc.top + 1)) continue;
+          if (gap > parseFloat(getComputedStyle(a).fontSize) * 1.45) out.push(`${Math.round(gap)}px between "${a.textContent.trim().slice(0, 36)}…" and the paragraph after it`);
+        }
+        return out;
+      });
+      for (const h of holes) problems.push(`${p} at ${w}px: ${h} — more than a paragraph's gap inside one run of text`);
+    }
+    await page.close();
+  }
+}
+
 // One handle. Every drawn knife is the logo's, and the logo's handle is long and slim. The
 // length of the handle is whatever space each drawing leaves it, so a drawing with too little
 // room draws a stub (the four stage drawings did, after the heel moved). Measured as drawn:
