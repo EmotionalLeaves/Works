@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Say the site is light
+
+The stylesheet now declares the design as light, so a browser in dark mode stops drawing dropdowns, scrollbars and number spinners from its own dark palette, and Chrome on Android stops inverting the page with its automatic dark theme.
+
 ## 2026-12-10: Typeset where the scripts write too
 
 The blade ruler's caption said Chef's while the table below it said Chef’s: text that reaches the page through a data attribute had escaped the typesetting pass. The ruler, the order builder and the kitchen estimator now write the same apostrophes as everything else.

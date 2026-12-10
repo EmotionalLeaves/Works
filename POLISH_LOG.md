@@ -1286,3 +1286,18 @@ the owner typed them.
 `check-flow` now works the ruler and the order builder and fails on a typewriter
 apostrophe in what they wrote. Proved by leaving the examples untouched: *the ruler writes
 typeset apostrophes: 6 in blade: $14 Chef's…*
+
+## 149 — telling the browser the site is light
+
+The design is light: paper, with a near-black header over it. The stylesheet never said so,
+and a browser that isn't told draws the parts it owns — a dropdown's list of options, a
+scrollbar, the spinners on a number field — from its own palette. In dark mode that means
+a dark popup hanging off a light control. Chrome on Android goes further and may invert
+the whole page with its automatic dark theme, which to a site built around one dark band
+and one light one does nothing good.
+
+One line, `color-scheme: light`, and a check that it is still there. The page's
+`theme-color` and the manifest's colours were already set and already match.
+
+Worth saying what this isn't: it is not a refusal to have a dark version. If the site ever
+gets one, this line changes to name both.

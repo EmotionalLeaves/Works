@@ -2,6 +2,12 @@
 @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 300; font-display: swap; src: url(fonts/spectral-300.woff2) format('woff2'); }
 @font-face { font-family: 'Spectral'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/spectral-400.woff2) format('woff2'); }
 @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/hanken-grotesk.woff2) format('woff2-variations'); }
+/* The site is light by design: a near-black header over paper. Saying so stops a browser
+   in dark mode from dressing the parts it draws itself — dropdown lists, scrollbars, the
+   spinners on a number field — in a dark palette the page never asked for, and stops
+   Chrome on Android from inverting the whole thing with its automatic dark theme. */
+:root { color-scheme: light; }
+
 :root {
   --ink: #16171b;
   --paper: #faf8f4;

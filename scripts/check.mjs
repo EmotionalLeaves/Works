@@ -338,6 +338,15 @@ for (const file of files) {
   }
 })();
 
+// A light-only site has to say so, or a browser in dark mode dresses the controls it draws
+// itself in a dark palette and Chrome on Android may invert the page wholesale.
+(() => {
+  const css = path.join(dir, 'assets/styles.css');
+  if (fs.existsSync(css) && !/color-scheme:\s*light/.test(fs.readFileSync(css, 'utf8'))) {
+    errors.push('the stylesheet never says color-scheme: light, so a browser in dark mode is free to redraw the controls and invert the page');
+  }
+})();
+
 // A picture that says it is one size and is another breaks quietly: an install prompt
 // that never appears because the manifest promised a 512 and the file is a 256, or a link
 // preview cropped by the card because the meta tag lied about the shape. Both are only
