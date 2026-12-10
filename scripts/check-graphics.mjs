@@ -285,11 +285,43 @@ if (hasPoppler) {
   long.dropOffPlace = 'The loading dock behind Pioneers Park Nature Center, 3201 South Coddington Avenue, Lincoln';
   long.serviceArea = 'Lincoln and the surrounding Lancaster County towns';
   long.lengthBands[1].examples = "Chef's knives, santoku, nakiri, boning knives, filleting knives and carving knives";
+  long.lengthBands[1].label = '5\u00bd to 9 inches';
+  long.otherServices[0].name = 'Serrated bread and steak knives';
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sotera-long-'));
   const json = path.join(tmp, 'site.json');
   const out = path.join(tmp, 'out');
   fs.writeFileSync(json, JSON.stringify(long, null, 2));
   execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, SITE_JSON: json, OUT_DIR: out, NO_PDFS: '1' }, stdio: 'ignore' });
+  // The screen pages have the same exposure: a long drop-off address in a narrow column,
+  // a band label that no longer fits its box on a phone.
+  for (const w of [320, 390, 768, 1280]) {
+    const sp = await browser.newPage({ viewport: { width: w, height: 860 } });
+    for (const p of PAGES) {
+      await sp.goto(pathToFileURL(path.join(out, p)).href);
+      await sp.waitForTimeout(150);
+      const off = await sp.evaluate((parts) => {
+        const bad = [];
+        for (const sel of parts) for (const el of document.querySelectorAll(sel)) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0) continue;
+          if (r.right > innerWidth + 0.5) bad.push(`${sel} runs ${Math.round(r.right - innerWidth)}px past the right edge`);
+          if (r.left < -0.5) bad.push(`${sel} runs ${Math.round(-r.left)}px past the left edge`);
+        }
+        const bands = [];
+        for (const g of document.querySelectorAll('.r-svg:not([style*="display: none"]) .r-band')) {
+          const box = g.querySelector('rect'), text = g.querySelector('.r-label');
+          if (!text || !box) continue;
+          const b = box.getBoundingClientRect(), t = text.getBoundingClientRect();
+          if (b.width === 0 || t.width === 0) continue;
+          if (t.width > b.width - 4) bands.push(`the band label "${text.textContent}" is wider than its box`);
+        }
+        return bad.concat(bands);
+      }, PARTS);
+      for (const o of off) problems.push(`${p} at ${w}px with longer settings: ${o}`);
+    }
+    await sp.close();
+  }
+
   const page = await browser.newPage({ viewport: { width: 1200, height: 1600 } });
   for (const dirent of fs.readdirSync(path.join(out, 'print'), { withFileTypes: true }).filter((d) => d.isDirectory())) {
     const rel = `print/${dirent.name}/index.html`;

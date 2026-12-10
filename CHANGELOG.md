@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Labels that fit their box whatever they say
+
+Writing "5½ to 9 inches" instead of "5½ to 9 in" used to push the price band's label over the divider on a phone. Long labels now tighten to fit their band, and the screen pages are measured against deliberately longer settings alongside the printed sheets.
+
 ## 2026-12-10: Sheets that survive longer words
 
 Changing the turnaround to something longer than "2 to 4 days" used to push the flyer's tear-off tabs nearly two inches off the paper, and nothing would have said so. The flyer now reflows as the words grow, and every printable is measured a second time against deliberately longer settings.

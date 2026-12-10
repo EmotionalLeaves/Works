@@ -276,7 +276,17 @@ function rulerSvg(g, cls, start, firstI) {
     return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
         <rect x="${x1 + 2}" y="18" width="${x2 - x1 - 4}" height="78"/>
         <text x="${mid}" y="${g.label ? 62 : 72}" class="r-price">$${b.price}</text>
-        ${g.label ? `<text x="${mid}" y="84" class="r-label">${esc(b.label)}</text>` : ''}
+        ${g.label ? (() => {
+          // The label sits in a box as wide as its price band. "5½ to 9 in" fits; an owner
+          // writing "5½ to 9 inches" does not, and on a phone it spilled over the divider
+          // into the next band. Where the words are too long for the box, hand the browser
+          // the width they have to occupy and let it tighten them to fit.
+          const room = x2 - x1 - 22;
+          const size = cls === 'narrow' ? 23 : 15;
+          const guess = b.label.length * size * 0.5;
+          const fit = guess > room ? ` textLength="${Math.round(room)}" lengthAdjust="spacingAndGlyphs"` : '';
+          return `<text x="${mid}" y="84" class="r-label"${fit}>${esc(b.label)}</text>`;
+        })() : ''}
       </g>`;
   }).join('');
   return `<svg class="r-svg r-${cls}" viewBox="0 0 ${g.W} 296" data-x0="${g.X0}" data-px="${g.PX}" data-hx="${g.hx}" aria-hidden="true" focusable="false">

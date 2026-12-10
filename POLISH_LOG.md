@@ -1140,3 +1140,22 @@ And `check-graphics` now builds a second copy with those longer settings and mea
 every printable against its sheet again. Proved by pinning the headline back at 50pt: *the
 tabs hang 150px off the sheet — an owner changing the turnaround or the drop-off address
 would break this sheet*.
+
+## 141 — "5½ to 9 inches" instead of "5½ to 9 in"
+
+Extended the longer-settings build from the printed sheets to the screen pages, at four
+widths, and pushed on the one string that sits in a box it cannot grow: the price band
+labels on the blade ruler. Writing *inches* where the settings say *in* — four characters
+— and on a phone the middle band's label runs over the divider into the band next door.
+
+The ruler now measures each label against the band it has to live in and, where the words
+are too long, hands the browser the width they must occupy and lets it tighten the letter
+spacing to fit. Below that threshold nothing changes at all: today's labels render exactly
+as they did, because the fix only engages when it is needed.
+
+Getting the clearance right took one iteration. The first attempt fitted the label to the
+band's drawn rectangle and left four pixels of air, which on a 320px phone is a label
+touching its own box edge — correct arithmetic, wrong answer. Widened the margin.
+
+Both halves are now checked: the printables and the screen pages, built a second time with
+longer settings, at 320, 390, 768 and 1280.
