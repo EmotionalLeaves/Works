@@ -244,6 +244,7 @@ export const pages = [
         <li>A wipe-down, and a wrapped edge for the trip home.</li>
         <li>A free redo within ${s.retouchDays} days if the edge isn't right.</li>
       </ul>
+      <p class="small gap-s"><a href="${h.link('how-it-works')}#what-i-do">See each step drawn out</a>.</p>
     </div>
   </div>
 </section>

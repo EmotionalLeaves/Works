@@ -194,6 +194,7 @@ p { margin: 0 0 1rem; }
 @media (min-width: 620px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1040px) { .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .checks, .plain { margin: 0; padding: 0 0 0 1.2rem; }
+.gap-s { margin-top: 1rem; }
 .checks li, .plain li { margin-bottom: 0.75rem; padding-left: 0.25rem; max-width: 38rem; }
 .checks li::marker, .plain li::marker { color: var(--steel-ink); }
 

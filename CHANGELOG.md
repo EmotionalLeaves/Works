@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Point the home page at the new drawings
+
+The checklist on the home page now links straight to the four drawings of what happens to a knife.
+
 ## 2026-12-09: Put the free redo on the care card
 
 The card that goes home with every order now says that a redo within 30 days is free. That is the one thing worth knowing at the moment the knives go back, and it was only on the website.

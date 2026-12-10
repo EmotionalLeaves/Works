@@ -321,3 +321,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     own `.ks-knife` rule had never matched anything — it takes a class now. Tightened
     four margins to pay for the extra line, and check-graphics measures both sheets'
     knives against the usable width of the page, failing under 85%. Proved at 60%.
+
+81. **Free redo on the care card.** The card in every finished order listed four care
+    habits and a date line, but never mentioned the guarantee — so someone who thought
+    an edge was off had no reason to believe bringing it back was free. Added under a
+    rule, driven by `retouchDays`. Still four to a Letter sheet, one page.
