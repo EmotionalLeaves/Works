@@ -1646,3 +1646,17 @@ edge, which was the point of drawing it. The caption and the line about when hon
 working keep their own measure underneath.
 
 One column on a phone, where the page was right all along.
+
+## 167 — One data point is not a pattern
+
+Yesterday's note said the GitHub build was broken for good by the Ubuntu 26.04 rollout and
+told the owner to go and edit the workflow. The next two runs passed. The failure was a
+single run that landed on a half-migrated image: 26 seconds, dead at the Playwright
+installer, `Unable to locate package fonts-unifont`.
+
+The note now describes the symptom — a failure in well under a minute, before anything is
+built, naming a missing package — keeps the one-line fix ready for when the rollout does
+finish, and adds that pinning an image is a note to come back to rather than an answer. The
+owner has been told they need do nothing.
+
+Calling it permanent on one data point was one more conclusion than the evidence carried.

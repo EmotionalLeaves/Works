@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: One data point is not a pattern
+
+Yesterday's README note said the GitHub build was broken for good and told the owner to edit the workflow; the next two runs passed. It was one run on a half-migrated runner image. The note now describes the symptom and keeps the fix on hand for when the rollout finishes.
+
 ## 2026-12-10: Knife care was a column down one side
 
 Seven short habits in a single column left half the page empty and made it twice as long as it needed to be. They sit in two columns now, with the end-on drawing across the middle, large enough to actually see the rolled edge.
