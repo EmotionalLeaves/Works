@@ -26,9 +26,13 @@ Copy, paste, and fill in the bits in [brackets]. They match the voice of the web
 
 > Hi [name], your knives are ready. [Drop-off: Same spot, outside 7110 Van Dorn St; when suits you to pick them up?] [Pickup: I'll bring them back on [day].] [Mail-in: They ship today by insured USPS Priority; tracking: [number].] The total is $[amount] plus tax.
 
-## After pickup: ask for a review
+## After drop-off or pickup: ask for a review
 
 > Thanks again, [name]. If the edge is what you hoped for, a short review helps a small shop more than anything: soteraworksllc.com/review. And if anything isn't right, bring it back within 30 days and I'll redo it free.
+
+## After a mail-in order: ask for a review
+
+> Thanks again, [name]. If the edge is what you hoped for, a short review helps a small shop more than anything: soteraworksllc.com/review. And if anything isn't right, write to me within 30 days — the redo is free and we'll sort out the postage.
 
 ## Restaurant quote
 

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Stop the email templates quoting old prices
+
+The templates you paste into customer emails are now checked against the settings file, so a price change cannot leave an old figure sitting in them. Mail-in orders get their own review ask.
+
 ## 2026-12-09: Keep the owner's guide honest about what exists
 
 The guide and the README now list the kitchen sheet and the new redo-postage setting, and a check fails from now on if a printable is added without telling them.

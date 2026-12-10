@@ -72,6 +72,30 @@ for (const file of files) {
 
 // The QR images are static files with a URL baked into them. If the site URL in
 // settings ever changes, they keep pointing at the old one and nothing shows it
+// REPLY-TEMPLATES.md is what gets pasted into real emails to customers, and it quotes
+// prices in plain text. If a price in data/site.json changes and the templates don't, the
+// owner quotes the old number to somebody's face. Check the figures still match.
+(() => {
+  if (process.env.SITE_JSON) return;
+  const file = path.join(ROOT, 'REPLY-TEMPLATES.md');
+  if (!fs.existsSync(file)) return;
+  const text = fs.readFileSync(file, 'utf8');
+  const s = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+  const host = String(s.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const chip = (s.otherServices || []).find((o) => /chip|tip/i.test(o.name));
+  const wants = [
+    [`$${s.pickup.fee}`, 'the weekend pickup fee'],
+    [`${s.pickup.freeFromKnives} or more knives`, 'the knife count where pickup is free'],
+    [`$${s.mailIn.returnShipping}`, 'mail-in return shipping'],
+    [`${s.retouchDays} days`, 'the free-redo window'],
+    [`${host}/review`, 'the review address'],
+    ...(chip ? [[`${chip.price.replace('+', '')} on top`, `the ${chip.name.toLowerCase()} add-on`]] : []),
+  ];
+  for (const [needle, what] of wants) {
+    if (!text.includes(needle)) errors.push(`REPLY-TEMPLATES.md: ${what} doesn't match data/site.json — expected to find "${needle}". Update the templates, or they'll quote the old figure to a customer.`);
+  }
+})();
+
 // The owner's two documents list the printables. A sheet added without a line in them is
 // a sheet she never finds out exists, which is how the kitchen sheet nearly shipped.
 (() => {
