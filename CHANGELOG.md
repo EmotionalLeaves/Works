@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Checks that are still looking at something
+
+A check whose selector matches nothing passes quietly, so renaming a class can switch one off without anyone noticing. The seventeen selectors the suite depends on are now verified to still find something on every run. All seventeen did.
+
 ## 2026-12-10: A favicon drawn for a browser tab
 
 The icon file held one large frame and let browsers shrink it to 16 pixels, where the two letters ran together. It now carries 16, 32 and 48, each drawn at its own size with less padding and less corner rounding so the mark fills the square.

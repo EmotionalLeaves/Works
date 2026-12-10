@@ -1379,3 +1379,19 @@ size rather than resampled from one. The 32px PNG beside it was redrawn the same
 `check.mjs` reads the icon's directory and requires the small frames to be in it. Proved by
 saving a single-frame file: *has no 16px frame (it holds 48), so a browser tab shows a
 shrunk-down version of a larger one*.
+
+## 154 — a check that matches nothing passes
+
+Went looking for checks that had quietly stopped checking. Every one in this suite finds
+its subject with a selector, and a selector that matches nothing doesn't fail — the loop
+runs zero times and the run comes back green. Rename a class and the check is switched
+off, silently, with a tick beside it.
+
+Audited all seventeen of the selectors the suite leans on against the built pages. All
+seventeen still find something, between one and seventy-four of them, so nothing had
+rotted. That was the answer I wanted and not one I could have assumed.
+
+The audit is now part of the run, which is the actual point: the list sits in
+`check-graphics` and each selector has to match at least once. Proved by renaming one
+class: *nothing matches ".order-resumed" any more, so whichever check looks for it is now
+passing without looking at anything.*

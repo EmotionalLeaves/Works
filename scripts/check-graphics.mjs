@@ -101,6 +101,40 @@ const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'f
 
 // Printing turns the dark bands white but leaves their text whatever colour it was, so
 // pale type becomes a ghost on paper. That is how the hero's three facts — the price,
+// Every check in this suite finds its subject with a selector, and a selector that matches
+// nothing passes quietly: the loop runs zero times and the run comes back green. Rename a
+// class and a check stops checking without ever saying so. These are the selectors the
+// rest of the suite depends on; each one has to find something.
+{
+  const expect = [
+    ['.sk', 'how-it-works/index.html'],
+    ['.r-svg:not([style*="display: none"]) .r-band', 'sharpening/index.html'],
+    ['.order-method label', 'book/index.html'],
+    ['.order-row', 'book/index.html'],
+    ['.stepper button', 'book/index.html'],
+    ['[data-spoken]', 'book/index.html'],
+    ['[data-fee="pickup"]', 'book/index.html'],
+    ['.order-resumed', 'book/index.html'],
+    ['label[for]', 'book/index.html'],
+    ['.ef-pair', 'care/index.html'],
+    ['.stages li', 'how-it-works/index.html'],
+    ['.est', 'business/index.html'],
+    ['.no-js', 'business/index.html'],
+    ['.print-index a[download]', 'print/index.html'],
+    ['.tab p', 'print/flyer/index.html'],
+    ['.br-tick', 'print/blade-ruler/index.html'],
+    ['.sheet', 'print/flyer/index.html'],
+  ];
+  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  let at = '';
+  for (const [sel, file] of expect) {
+    if (file !== at) { await page.goto(pathToFileURL(path.join(DIR, file)).href); await page.waitForTimeout(80); at = file; }
+    const n = await page.evaluate((s) => document.querySelectorAll(s).length, sel);
+    if (!n) problems.push(`${file}: nothing matches "${sel}" any more, so whichever check looks for it is now passing without looking at anything`);
+  }
+  await page.close();
+}
+
 // Somebody who has asked their system for more contrast should get it. Measure every bit
 // of text against the background actually behind it, and require AAA — 7:1 — rather than
 // the 4.5:1 the ordinary design clears, since more contrast is the whole point of asking.
