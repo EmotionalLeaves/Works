@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The four stage drawings had a stub for a handle
+
+How it works: the stage drawings' handle is back to the same proportions as every other knife on the site.
+
 ## 2026-12-10: A long knife's spine sat 5 units under the prices
 
 Blade ruler: the price bands moved to the top of the drawing, so the knife no longer reads as touching them.

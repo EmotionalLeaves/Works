@@ -2352,3 +2352,11 @@ With the handle now level with the spine, an 8 in or longer knife ran a straight
 whole width of the drawing 5 units below the price bands, and read as touching them. The
 bands had 18 units of nothing above them; they now sit at the top of the drawing, which
 leaves 19 between them and the tallest knife. Nothing else moves.
+
+## 210 — The four stage drawings had a stub for a handle
+
+Moving the heel onto the ruler's zero (204) took the neck out of the handle's space on
+every drawing. The ruler, the home page and the printed knife had room to spare; the four
+small stage drawings on How it works did not, and their handle came out 3.1 times as long
+as deep with the rivets crowded together, where the logo's is 5.4 and the rest of the
+site's is about 4.3. They now have the same proportion as the others.

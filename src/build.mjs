@@ -533,7 +533,9 @@ function printKnife(cls = 'fl-knife') {
 // recognisably the same knife throughout the site; the overlays stay in the same flat,
 // technical register as the edge diagrams rather than turning into cartoons.
 function stageKnife(stage) {
-  const PX = 30, X0 = 118, len = 8, hx = 14;
+  // X0 is the heel. The neck takes 18 units of the space behind it, so the handle needs
+  // 136 to keep the logo's proportions; at 104 it came out stubby with its rivets crowded.
+  const PX = 30, X0 = 150, len = 8, hx = 14;
   const hs = handleShapes(hx, X0, len, PX);
   const H = Math.min(114, Math.max(30, len * PX * 0.34));
   const spine = EDGE_Y - H, right = X0 + len * PX;
