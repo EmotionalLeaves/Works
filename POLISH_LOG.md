@@ -874,3 +874,22 @@ announced as well as shown.
 `check-flow` runs the whole scenario in a context of its own — build an order, reload,
 assert the note, start again, assert it's gone — and asserts the note stays away on a
 first visit, which is the half that would rot quietly.
+
+## 128 — and whether you already sent it
+
+Last round's note covers the half-finished order. The other half is worse: an order that
+already went out, sitting in the builder, looking exactly like one that didn't. The
+expensive mistake there isn't confusion, it's sending the same three knives twice and both
+of you working out later which order was real.
+
+The builder now remembers the day an order went — on the email button, the copy button and
+the text button alike, since all three are ways of sending it — and says so when you come
+back: *You sent this order on December 10. If you're sending more knives, start a new one
+— otherwise there's nothing to do here.* That last clause is the point. The page's job at
+that moment is to tell you to stop.
+
+Two things that only showed up by running it: the second "start again" button needed
+wiring too (one `querySelector` found the first and left the other dead), and the test
+itself had to learn that contact details aren't stored between visits — so the send it was
+trying to perform was silently refused for missing details, and nothing was ever marked
+sent. The check now fills them after the reload, the way a person would.

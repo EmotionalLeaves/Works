@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Whether you already sent it
+
+Come back to the Book page after sending an order and it now says so, with the day, and offers to start a new one — instead of showing the same knives and letting you send them twice.
+
 ## 2026-12-10: Where that order came from
 
 The Book page remembers an order you started and puts it back when you return. It now says so, instead of showing knives you don't remember adding — with a start again that empties it and forgets it.

@@ -5,11 +5,12 @@
   var d = JSON.parse(root.getAttribute('data-order'));
   var counts = {};
   var resumed = false;
+  var sentOn = '';
   var method = 'drop-off';
   var STORE = 'sotera-order-v1';
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
-    if (saved) { counts = saved.counts || {}; method = saved.method || method; }
+    if (saved) { counts = saved.counts || {}; method = saved.method || method; sentOn = saved.sent || ''; }
     // Knives already in the list a week later, with no word about where they came from,
     // reads either as a mistake or as an order that was already sent.
     resumed = Object.keys(counts).some(function (k) { return counts[k] > 0; });
@@ -227,7 +228,7 @@
       textBtn.href = ready ? 'sms:' + d.phone.replace(/[^0-9+]/g, '') + '?body=' + encodeURIComponent(orderText(t)) : '#order';
     }
     notReady = why;
-    try { localStorage.setItem(STORE, JSON.stringify({ counts: counts, method: method })); } catch (e) {}
+    try { localStorage.setItem(STORE, JSON.stringify({ counts: counts, method: method, sent: sentOn })); } catch (e) {}
   }
 
   function blocked(e) {
@@ -256,6 +257,7 @@
   emailBtn.addEventListener('click', function (e) {
     if (emailBtn.hasAttribute('aria-disabled')) { blocked(e); return; }
     if (detailsMissing(e)) return;
+    markSent();
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     status.textContent = 'Your email app should open with the order filled in. If it doesn\'t, use Copy order and email ' + d.email + '.';
   });
@@ -263,6 +265,7 @@
     if (copyBtn.hasAttribute('aria-disabled')) { blocked(null); return; }
     if (detailsMissing(null)) return;
     var text = orderText(totals());
+    markSent();
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     var done = function () { status.textContent = 'Order copied. Paste it into an email to ' + d.email + ' or a text.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -273,17 +276,34 @@
     textBtn.addEventListener('click', function (e) {
       if (textBtn.hasAttribute('aria-disabled')) { blocked(e); return; }
       if (detailsMissing(e)) return;
-      var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
+      markSent();
+    var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
       status.textContent = 'Your messages app should open with the order filled in. If it doesn\'t, use Copy order.';
     });
   }
+  // An order that went out is a different thing to come back to than one left half
+  // finished: the risk is sending it twice. Remember the day it went, and say so.
+  function markSent() {
+    sentOn = new Date().toISOString().slice(0, 10);
+    try { localStorage.setItem(STORE, JSON.stringify({ counts: counts, method: method, sent: sentOn })); } catch (e) {}
+  }
+
   // Clearing can be undone, in case of a stray tap.
   var resumedNote = root.querySelector('.order-resumed');
   if (resumedNote && resumed) {
+    if (sentOn) {
+      var when = resumedNote.querySelector('[data-sent-day]');
+      var d2 = new Date(sentOn + 'T12:00:00');
+      if (when && !isNaN(d2)) when.textContent = d2.toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+      resumedNote.querySelector('[data-started]').hidden = true;
+      resumedNote.querySelector('[data-sent]').hidden = false;
+    }
     resumedNote.hidden = false;
-    resumedNote.querySelector('[data-act="clear-resumed"]').addEventListener('click', function () {
-      counts = {}; resumedNote.hidden = true; render();
-      try { localStorage.removeItem(STORE); } catch (e) {}
+    resumedNote.querySelectorAll('[data-act="clear-resumed"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        counts = {}; sentOn = ''; resumedNote.hidden = true; render();
+        try { localStorage.removeItem(STORE); } catch (e) {}
+      });
     });
   }
 

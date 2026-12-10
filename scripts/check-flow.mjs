@@ -393,6 +393,20 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
   await fp.click('[data-act="clear-resumed"]');
   await fp.waitForTimeout(150);
   check('starting again empties it', (await fp.textContent('.order-summary')).includes('Pick your knives'), await fp.textContent('.order-summary'));
+
+  // An order that already went out is the one worth not sending twice.
+  if (ENGINE === 'chromium') {
+    const rows2 = await fp.$$('.order-row');
+    for (let k = 0; k < 2; k++) await rows2[1].$eval('.stepper button:last-of-type', (e) => e.click());
+    await fp.fill('#od-name', 'Pat');
+    await fp.fill('#od-reach', 'pat@example.com');
+    await fp.click('[data-act="copy"]');
+    await fp.waitForTimeout(200);
+    await fp.goto(url);
+    await fp.waitForTimeout(200);
+    const said = await fp.evaluate(() => { const n = document.querySelector('.order-resumed'); return n && !n.hidden ? n.innerText.replace(/\s+/g, ' ').trim() : ''; });
+    check('coming back after sending says it was sent, with the day', /^You sent this order on \w+ \d+\./.test(said), said);
+  }
   await fresh.close();
 }
 

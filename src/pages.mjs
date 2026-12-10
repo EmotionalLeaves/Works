@@ -559,7 +559,7 @@ ${h.work.length ? `
   <div class="wrap">
     <div class="order" id="order" data-order="${h.esc(h.orderData())}">
       <div class="order-main">
-        <p class="order-resumed" role="status" hidden>This is the order you started last time. Change anything you like, or <button type="button" class="link-btn" data-act="clear-resumed">start again</button>.</p>
+        <p class="order-resumed" role="status" hidden><span data-started>This is the order you started last time. Change anything you like, or <button type="button" class="link-btn" data-act="clear-resumed">start again</button>.</span><span data-sent hidden>You sent this order on <b data-sent-day>a previous day</b>. If you're sending more knives, <button type="button" class="link-btn" data-act="clear-resumed">start a new one</button> — otherwise there's nothing to do here.</span></p>
         <div class="order-rows" role="group" aria-label="Knives and extras">
           ${h.orderRows()}
         </div>
