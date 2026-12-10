@@ -70,6 +70,10 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'faq/index.html',
+  'contact/index.html', 'business/index.html', 'care/index.html', 'how-it-works/index.html',
+  'about/index.html', 'terms/index.html', 'privacy/index.html', 'accessibility/index.html', 'print/index.html'];
+
 // Printing turns the dark bands white but leaves their text whatever colour it was, so
 // pale type becomes a ghost on paper. That is how the hero's three facts — the price,
 // the turnaround and the free redo — printed at #b8b2a6 on white. Every background in
@@ -77,7 +81,7 @@ for (const w of WIDTHS) {
 {
   const page = await browser.newPage({ viewport: { width: 1100, height: 1000 } });
   await page.emulateMedia({ media: 'print' });
-  for (const p of ['index.html', 'sharpening/index.html', 'care/index.html', 'business/index.html', 'book/index.html', 'how-it-works/index.html']) {
+  for (const p of TEXT_PAGES.concat(['review/index.html', '404.html'])) {
     await page.goto(pathToFileURL(path.join(DIR, p)).href);
     await page.waitForTimeout(200);
     const faint = await page.evaluate(() => {
@@ -224,9 +228,7 @@ for (const w of [390, 1280]) {
 // claims AA, and before this check every page overflowed at 200% — the closed menu
 // laid its links out in a row off-screen, long email addresses had nowhere to break,
 // and "Accessibility" is one word wider than a phone at that size.
-const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'faq/index.html',
-  'contact/index.html', 'business/index.html', 'care/index.html', 'how-it-works/index.html',
-  'about/index.html', 'terms/index.html', 'privacy/index.html', 'accessibility/index.html', 'print/index.html'];
+
 for (const root of ['24px', '32px']) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript(`document.addEventListener('DOMContentLoaded',()=>{document.documentElement.style.fontSize='${root}';});`);

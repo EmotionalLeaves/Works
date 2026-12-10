@@ -515,6 +515,9 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .readyby,
   .closer, .closer .closer-sub, .closer h2 { color: #000 !important; }
   .readyby { border-left-color: #8a4a18 !important; }
+  /* Browsers leave backgrounds out of a print by default, so a filled button prints as
+     white text on nothing. Any button that survives into print becomes an outline. */
+  .btn { color: #000 !important; background: transparent !important; border: 1px solid #555 !important; }
   .closer { background: #fff !important; }
   .hero-facts, .hero-facts > div { border-color: #bbb !important; }
   .band { padding: 1rem 0 !important; }

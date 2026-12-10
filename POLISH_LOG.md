@@ -471,3 +471,11 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      all correctly hidden — except for the new line inviting you to print a paper
      ruler, which is odd on a page you have just printed. Added to the print-hidden
      list beside `.ruler`.
+
+106. **Printed pages are legible.** Printing turns the dark bands white and leaves
+     their text pale: the hero's three facts went to paper at #b8b2a6 on white, 1.9:1,
+     and the Book page's ready-by line at 1.6:1 — both effectively blank. Forced them,
+     the closer band and the facts' dividers to ink in `@media print`. check-graphics
+     now emulates print on six pages and fails on any text colour under 4.5:1 against
+     white, since every print background resolves light. It found the Book page's line
+     on its first run.

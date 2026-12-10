@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Print buttons as outlines, not white on nothing
+
+Browsers leave backgrounds out of a printed page, so a filled button printed as white text on blank paper. Any button that reaches paper is now a dark outline, and every page is checked that way.
+
 ## 2026-12-10: Make the pages readable when printed
 
 Printing the home page produced three near-invisible facts — the price, the turnaround and the free redo — because the dark band turns white but its pale text didn't. Same on the Book page's ready-by line. Both are black on paper now, and a check reads every page as a printer would.
