@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The highest-value page had the worst layout
+
+On the restaurants page the round calculator and the quote form sat one under the other in the left half of the band, putting the form below the fold. They are side by side now — the figure and the form that asks about it, visible together.
+
 ## 2026-12-10: A line with one number on it
 
 The kitchen sheet's volume line ran to three lines with the last holding only '10.' — the sheet most likely to be read by someone deciding on a supplier, looking thrown together. The column is wide enough for the sentence now.

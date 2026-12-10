@@ -1778,3 +1778,18 @@ paragraphs on "plates.", "round." and "wrong.", which are six characters, and th
 catching was three. A rule with two characters between a real fault and good copy is a rule
 that will nag about good copy, so it isn't worth having. The rotated tear-off tabs on the
 flyer flagged as well, because a rotated line measures as a narrow box.
+
+## 175 — The highest-value page had the worst layout
+
+A restaurant is worth twenty home cooks, and the restaurants page ends with the two things
+that turn one into a customer: a calculator that prices a round at the published rates, and
+the form that asks for a quote. They sat one under the other in the left half of the band,
+with the right half empty for most of a screen, so the form was below the fold on a laptop.
+
+Side by side now: what a round costs on the left, the form that asks about it on the right.
+The band is half as tall and both halves are visible at once, which is the point — the
+figure is the reason to fill the form in.
+
+The note under the calculator said "send the form below". The form is below it on a phone
+and beside it on a computer, so "below" was wrong half the time — the same trap the order
+builder avoided by naming its sections instead of pointing at them. It names the form now.

@@ -704,8 +704,9 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   </div>
 </section>
 <section class="band band-grey" id="quote">
-  <div class="wrap narrow">
+  <div class="wrap">
       <h2>Ask for a quote</h2>
+      <div class="quote-split">
       ${h.estimator()}
       ${s.email ? `
       <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I'd like a quote for my kitchen:">
@@ -733,6 +734,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
       </form>` : `<p><a href="${h.link('contact')}">Get in touch</a> for a quote.</p>`}
+      </div>
   </div>
 </section>`,
   },

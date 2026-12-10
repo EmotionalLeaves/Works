@@ -1,5 +1,5 @@
 // The kitchen estimator on the For kitchens page: count your knives, see what one round
-// costs at the published rates, and carry that count into the quote form below.
+// costs at the published rates, and carry that count into the quote form.
 (function () {
   var root = document.getElementById('est');
   if (!root) return;
