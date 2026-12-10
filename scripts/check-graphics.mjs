@@ -6,6 +6,8 @@
 // Run: `node scripts/check-graphics.mjs [dir]`  (defaults to dist-offline)
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
@@ -195,6 +197,34 @@ for (const dir of fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true 
     return out;
   });
   if (worst && worst.gap < 8) problems.push(`${p}: .${worst.cls} comes within ${worst.gap}px of the footer pinned to the bottom of the sheet`);
+}
+
+// People print the prices page. A heading stranded at the foot of a sheet with its
+// section overleaf reads as a mistake in the document, and the browser only avoids it if
+// the print stylesheet asks. Paginate the page for real and look at what each sheet ends
+// on.
+{
+  const page = await browser.newPage({ viewport: { width: 1200, height: 1000 } });
+  for (const f of ['sharpening/index.html', 'faq/index.html', 'how-it-works/index.html', 'care/index.html']) {
+    await page.goto(pathToFileURL(path.join(DIR, f)).href);
+    await page.evaluate(() => document.fonts.ready);
+    const heads = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3')]
+      .map((h) => h.textContent.trim().replace(/\s+/g, ' ')).filter((t) => t.length > 2));
+    // Real browsers fire this before they paginate; page.pdf() does not, and the page
+    // uses it to open every collapsed question so the answers print with them.
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    const pdf = path.join(os.tmpdir(), 'sotera-print-' + path.dirname(f).replace(/\W/g, '') + '.pdf');
+    await page.pdf({ path: pdf, format: 'Letter', printBackground: true });
+    const pages = Number((execFileSync('pdfinfo', [pdf], { encoding: 'utf8' }).match(/^Pages:\s+(\d+)/m) || [])[1] || 0);
+    for (let n = 1; n < pages; n++) {
+      const text = execFileSync('pdftotext', ['-f', String(n), '-l', String(n), pdf, '-'], { encoding: 'utf8' });
+      const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+      const last = lines[lines.length - 1];
+      if (last && heads.includes(last)) problems.push(`${f}: printed page ${n} of ${pages} ends on the heading "${last}", with its section overleaf`);
+    }
+    fs.rmSync(pdf, { force: true });
+  }
+  await page.close();
 }
 
 // Nothing may hang off the edge of a printed sheet. The tear-off tabs are a box of fixed

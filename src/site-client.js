@@ -118,3 +118,19 @@
     });
   });
 })();
+
+// Printing the questions page gave a list of questions and no answers: a closed <details>
+// keeps its content out of the printed page, and no stylesheet can bring it back. Open
+// them for the print and put them back afterwards. The menu is excluded — the print
+// stylesheet hides the header anyway, and an open menu in a PDF is just noise.
+(function () {
+  var wasOpen = [];
+  var all = function () { return document.querySelectorAll('details:not(.menu)'); };
+  addEventListener('beforeprint', function () {
+    wasOpen = [];
+    all().forEach(function (d) { wasOpen.push(d.open); d.open = true; });
+  });
+  addEventListener('afterprint', function () {
+    all().forEach(function (d, i) { if (wasOpen[i] === false) d.open = false; });
+  });
+})();

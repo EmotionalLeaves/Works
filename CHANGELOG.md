@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: What happens when someone prints a page
+
+Printing the questions page produced a list of questions with no answers, because a browser leaves a collapsed section out of the printed page — it now opens them to print and closes them again. Headings no longer strand themselves at the foot of a sheet with their section overleaf, and tables keep their header row on every page.
+
 ## 2026-12-10: Business cards you can print tonight
 
 A new printable puts ten cards on one Letter sheet with cut lines — card stock, print at 100%, cut them up. The press-ready file for a print shop is still there; this is the one for before you have a print shop.

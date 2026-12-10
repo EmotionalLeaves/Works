@@ -796,3 +796,25 @@ ready to have cards properly printed.
 
 A check I'd forgotten about caught the documentation before I did — the build fails if a
 printable exists that the README and the owner guide don't mention.
+
+## 124 — printing the questions page gave questions and no answers
+
+People print price lists, so I printed one. The prices page came out with "Single-bevel,
+or not?" alone at the foot of sheet one and its section overleaf, and "Not taken right
+now" doing the same at the foot of sheet two. Added the print rules that keep a heading
+with what follows it, a figure and a table row whole across a fold, a table's header on
+every sheet, and two lines minimum either side of a break.
+
+Then wrote a check for it — paginate four pages for real and fail if a sheet ends on one
+of that page's own headings — and it found something worse that I had not thought to look
+for. **The questions page printed as a list of questions with no answers.** Each one is a
+collapsed `<details>`, and a browser keeps the contents of a closed one out of the printed
+page. No stylesheet can bring it back; I tried, in a scratch file, before believing it.
+
+So the page now opens every question when the browser says it is about to print, and
+closes again afterwards — the menu excepted, since the print stylesheet drops the header
+anyway. Four sheets of questions and answers where there were two sheets of questions.
+
+The check had to learn the same thing: `page.pdf()` never fires the event a real browser
+fires before it paginates, so it dispatches it first. A check that measured a page a real
+printer would never produce would have been worth nothing.

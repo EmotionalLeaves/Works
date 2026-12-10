@@ -505,6 +505,13 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600; src: url(fonts/hanken-grotesk-600.woff2) format('woff2'); }
   /* .ruler-offer is an invitation to print a sheet, which is noise on a printed sheet. */
   .site-header, .site-footer, .actions, .ruler, .ruler-offer, .order-side, .skip, .hero-knife { display: none !important; }
+  /* A heading at the foot of a sheet with its section on the next one reads as a mistake,
+     and a figure split across the fold is worse. Keep each one with what it belongs to. */
+  h1, h2, h3, .ef-cap strong { break-after: avoid; page-break-after: avoid; }
+  
+  figure, .ef-pair, .ef-panel, table, li, .qa, .stages li, .hero-facts { break-inside: avoid; page-break-inside: avoid; }
+  thead { display: table-header-group; }
+  p { orphans: 2; widows: 2; }
   .print-footer { display: block; margin: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 0; padding-top: 0.6rem; border-top: 1px solid #bbb; font-size: 9pt; color: #333; }
   .hero, .page-head { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; }
   .hero .lead, .page-head .lead { color: #000 !important; }
