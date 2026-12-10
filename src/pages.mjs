@@ -29,7 +29,7 @@ const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
 
 const dropOffSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time that works.</li>
+  <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time and exactly where to meet.</li>
   <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring the knives in their sheaths. A quick wash first if they need it, so I can see the edge.</li>
   <li><strong>I text or email you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
@@ -544,7 +544,7 @@ ${h.work.length ? `
     <div>
       <h2>Good to know</h2>
       <ul class="plain">
-        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Pay by card or cash when you collect them.</li>
+        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). I'll tell you exactly where to meet when I confirm the time. Pay by card or cash when you collect them.</li>
         <li>Pickups and returns are for ${h.esc(s.pickup.area)}, on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
         <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</li>
         <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>

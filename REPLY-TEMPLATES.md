@@ -4,7 +4,9 @@ Copy, paste, and fill in the bits in [brackets]. They match the voice of the web
 
 ## Confirm a drop-off
 
-> Hi [name], thanks for the order. Let's do [day] at [time], outside 7110 Van Dorn St. Text or email me if that stops working for you. See you then.
+> Hi [name], thanks for the order. Let's do [day] at [time], outside 7110 Van Dorn St — [where exactly: by the main entrance / the parking lot off Van Dorn / I'll watch for you]. Text or email me if that stops working for you. See you then.
+
+It's a big building, so say where to stand. "Outside 7110 Van Dorn St" is enough for a map and not enough for a person standing in the parking lot.
 
 ## Confirm a weekend pickup
 
