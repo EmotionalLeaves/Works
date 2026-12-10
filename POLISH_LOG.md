@@ -1876,3 +1876,18 @@ Also removed two print rules for elements that have never existed — `.readyby 
 `.readyby strong`, left over from before that line used a `<time>`. An audit of all 252
 selectors in the stylesheet found nothing else dead, which is a better result than finding a
 pile of it.
+
+## 180 — The build checks less than I do
+
+Every release this week has been verified against the full suite here and then pushed to a
+GitHub workflow that runs a subset of it. The three it leaves out are, between them, the
+checks for mistakes nobody can see: a QR code that scans to the wrong address, structured
+data that disagrees with the settings or the page it sits on, and an accessibility failure.
+
+All three are plain Node or need only the axe file the workflow can download, so there is
+nothing to install. I can't edit workflow files, so the README now carries the block to
+paste in, next to the one that was already there for the accessibility step.
+
+Until that is pasted in, a change that broke a QR code or the business card a search engine
+reads would go green on GitHub and only fail here — which is the wrong way round, since the
+one that matters is the one that decides whether the site goes out.

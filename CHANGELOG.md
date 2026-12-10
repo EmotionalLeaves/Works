@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The build checks less than I do
+
+GitHub runs six of the checks; the suite here runs them all. The three missing ones catch what nobody can see — a QR code scanning to the wrong address, structured data that disagrees with the settings, an accessibility failure. The README now has the block to paste in.
+
 ## 2026-12-10: Three pages used the words and none of them explained them
 
 The site says 'guided system, not a belt grinder' on three pages and never said what either does to a knife. The care page now explains how much steel each method takes, how hot the edge gets and who picks the angle — ranking nothing, because a belt grinder in good hands is a fine tool.

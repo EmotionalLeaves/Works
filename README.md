@@ -152,6 +152,29 @@ Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built
           AXE=/tmp/axe.min.js node scripts/check-a11y.mjs dist
 ```
 
+### Three checks CI doesn't run yet
+
+Not every check in `scripts/check-all.sh` is in `.github/workflows/check.yml`. The
+three it misses are the ones that catch mistakes nobody can see: a QR code that scans to the
+wrong address, structured data that disagrees with the settings, and an accessibility
+failure. All three run on a GitHub runner with no extra setup beyond the axe download above.
+Paste this after the check-flow step to bring the two in line:
+
+```yaml
+      - name: Every QR code scans to the right address
+        run: node scripts/check-qr.mjs
+      - name: The structured data matches the settings and the page
+        run: |
+          node scripts/check-jsonld.mjs dist
+          node scripts/check-jsonld.mjs dist-offline
+      - name: Accessibility, at phone and laptop widths
+        run: |
+          curl -fsSL https://cdn.jsdelivr.net/npm/axe-core@4/axe.min.js -o /tmp/axe.min.js
+          AXE=/tmp/axe.min.js node scripts/check-a11y.mjs dist
+```
+
+(The last step is the same one as above — paste the block once, not twice.)
+
 ### If the build fails without a change to the site
 
 On 10 Dec 2026 one run died in 26 seconds at `npx playwright install --with-deps chromium`
