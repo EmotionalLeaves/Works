@@ -485,3 +485,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      "Write me two lines" on the review page, both white text that only shows if the
      reader has background printing switched on, which is off by default. `.btn` now
      prints as dark text in a hairline outline.
+
+108. **Scissors get an answer.** Kitchen shears were priced on two pages but absent
+     from the twenty questions, so someone searching for scissor sharpening found
+     nothing — and the FAQPage schema carried no such term either. Added under "What
+     I take", with the price pulled from `otherServices` and the garden-shears
+     exclusion taken from `notTaken`, so both track the settings.

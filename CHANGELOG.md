@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Flag the hunting knife question for the owner
+
+Every knife on the site is a kitchen knife. Someone in Nebraska holding a hunting knife can't tell whether it's welcome, and the guide now asks for a decision either way.
+
 ## 2026-12-10: Answer the scissors question
 
 Kitchen shears have been on the price list all along, but nobody searching for scissor sharpening would have found an answer. The questions page says yes, gives the price, and says garden and pruning shears aren't taken yet.
