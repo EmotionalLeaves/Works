@@ -1315,6 +1315,9 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
 .fl-book { margin-top: 0.18in; font-size: var(--fl-book, 12pt); }
 .fl-knife { width: 100%; height: auto; max-height: 1.18in; display: block; margin: auto 0 0.12in; flex: 0 0 auto; }
+/* With long settings the bands, the ways and the tear-off tabs all grow, and the knife is
+   the one thing on the sheet that can give room back. */
+.fl.is-tight .fl-knife { max-height: 0.78in; }
 /* One sheet, fixed height, and several things on it grow with the words in the settings.
    Rather than shave each one separately, the flyer has a tighter setting it switches to
    when the copy is long: a smaller mark and code, and less air between the blocks. */
@@ -1326,13 +1329,13 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .fl.is-tight .fl-ways { margin-top: 0.15in; }
 .fl.is-tight .fl-book { margin-top: 0.13in; }
 .tabs { display: grid; grid-template-columns: repeat(8, 1fr); height: 2.24in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
-.tab { border-right: 0.75pt dashed #666; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.07in; padding-bottom: 0.07in; }
-.tab-qr { width: 0.58in; height: 0.58in; padding: 0.04in; background: #fff; }
+.tab { border-right: 0.75pt dashed #666; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05in; padding-bottom: 0.04in; }
+.tab-qr { width: 0.70in; height: 0.70in; padding: 0.04in; background: #fff; }
 .tab:last-child { border-right: 0; }
 /* Set sideways, a line's length is its height on the sheet, so the longest line decides
    whether the tabs fit the paper. Everything may wrap onto a second sideways line except
    the web address, which has to stay in one piece to be typed. */
-.tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: var(--tab-pt, 9pt); line-height: 1.25; text-align: center; white-space: normal; max-height: 1.45in; }
+.tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: var(--tab-pt, 9pt); line-height: 1.25; text-align: center; white-space: normal; max-height: 1.38in; }
 .tab p .url { white-space: nowrap; }
 .tab p b { font: 400 11pt 'Spectral', Georgia, serif; }`,
     body: (s, h) => {
@@ -1351,8 +1354,11 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
       // plain lines and 7.2 for the name, which is set bold. The tab leaves roughly 146 of
       // those units once the code and the padding have taken theirs.
       const tabRun = Math.max(s.name.length * 7.2, ...['Knife sharpening', `From $${h.minPrice}`, `${host}/book`].map((t) => t.length * 6.0));
-      const tabPt = Math.max(6.5, Math.min(9, Math.floor((9 * 146 / tabRun) * 2) / 2));
-      const tab = `<div class="tab" style="--tab-pt:${tabPt}pt"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>From $${h.minPrice}<br><span class="url">${h.esc(host)}/book</span></p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
+      // The budget below is the length of sideways text a tab has room for. The QR code under it
+      // grew — a 0.44mm module doesn't survive a photocopy — so the text has less of the tab
+      // than it used to, and long settings have to step down a size sooner.
+      const tabPt = Math.max(6.5, Math.min(9, Math.floor((9 * 132 / tabRun) * 2) / 2));
+      const tab = `<div class="tab" style="--tab-pt:${tabPt}pt"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>From $${h.minPrice}<br><span class="url">${h.esc(host)}</span></p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
       const tight = `back in ${s.turnaround}.`.length > 32 || `Outside ${s.dropOffPlace}, at a time we agree.`.length > 62;
       return `<div class="sheet fl${tight ? ' is-tight' : ''}">
   <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>

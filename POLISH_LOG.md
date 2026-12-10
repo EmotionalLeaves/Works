@@ -2079,3 +2079,29 @@ came out with its spine cut off until all four agreed. And a deeper blade is a t
 drawing, which pushed the flyer's tear-off tabs six pixels past the bottom of the paper —
 the check that has been catching that since the beginning caught it again. The flyer caps
 the drawing's height now.
+
+## 190 — A QR code that carries the right address and can't be read
+
+`check-qr` decodes every code on every sheet and proves it scans to the address the settings
+give. It says nothing about whether a phone can read it off paper, and the smallest one on
+the site was the one most likely to be scanned: the tear-off tab on the flyer, pulled out of
+a pocket days later, often off a photocopy.
+
+Measured, those codes were 12.7mm across. Twenty-nine modules in 12.7mm is 0.44mm a module,
+under the half a millimetre a phone camera wants and the first thing a cheap printer's dot
+gain takes away.
+
+The tab's longest line was what set its height, so the code couldn't grow until the line
+shrank. "soteraworksllc.com/book" became "soteraworksllc.com": the code goes to the Book page
+anyway, and the domain on its own still lands on a page with a Book button on it. That bought
+the room for a 15.7mm code — 0.54mm a module, half as big again in area.
+
+`check-graphics` now measures every QR on every sheet against the module count in its own
+SVG and fails under 0.5mm. The rest were already clear: the business card at 0.63mm, the care
+card 0.61, the card sheet 0.56, the kitchen sheet 1.3.
+
+Getting there cost four goes at the flyer, because a sheet of that density has five things
+competing for the same inch: the tabs overflowed their own row by six pixels under the
+longer-settings build, and the thing actually pinning them was a `max-height` on the rotated
+text from an earlier fix, not the font stepping I kept adjusting. Measure the part that isn't
+moving.

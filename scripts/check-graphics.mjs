@@ -485,6 +485,48 @@ if (hasPoppler) {
   await fp.close();
 }
 
+// How big each QR code actually is on paper. check-qr proves the codes carry the right
+// address; this proves a phone can read them. A code's reliability is set by the size of one
+// module, and the sheets put the same 29-module code in boxes from a third of an inch to an
+// inch and a half. The tear-off tabs on the flyer had modules of 0.44mm — the code anyone is
+// most likely to scan, pulled out of a pocket, often off a photocopy, and the first thing a
+// cheap printer's dot gain takes away. Half a millimetre is the practical floor for a phone
+// camera, so that is the line.
+{
+  const qp = await browser.newPage({ viewport: { width: 1200, height: 1600 } });
+  await qp.emulateMedia({ media: 'print' });
+  const modulesOf = (file) => {
+    const src = path.join(DIR, 'assets/qr', path.basename(file));
+    if (!fs.existsSync(src)) return null;
+    const m = fs.readFileSync(src, 'utf8').match(/viewBox="0 0 (\d+) \d+"/);
+    return m ? Number(m[1]) : null;
+  };
+  for (const dirent of fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    const rel = `print/${dirent.name}/index.html`;
+    await qp.goto(pathToFileURL(path.join(DIR, rel)).href);
+    await qp.waitForTimeout(180);
+    const codes = await qp.evaluate(() => [...document.querySelectorAll('img[src*="/qr/"]')].map((el) => {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      const border = parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+      return { src: el.getAttribute('src'), box: r.width, inner: r.width - (cs.boxSizing === 'border-box' ? pad + border : 0) };
+    }));
+    const seen = new Set();
+    for (const c of codes) {
+      if (c.box < 4) continue;
+      const mods = modulesOf(c.src);
+      if (!mods) continue;
+      const mm = (c.inner / 96) * 25.4 / mods;
+      const key = c.src + Math.round(mm * 100);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (mm < 0.5) problems.push(`${rel}: a ${mods}-module QR code prints with ${mm.toFixed(2)}mm modules (${((c.inner / 96) * 25.4).toFixed(1)}mm across) — under the half a millimetre a phone camera needs, so it may not scan off paper`);
+    }
+  }
+  await qp.close();
+}
+
 // Prose that drifts apart. The About page's layout was built around a portrait, and with no
 // portrait set every paragraph became a grid item of its own: the text was all there, in the
 // right order, nothing overflowed and nothing was clipped, so every check passed — and the

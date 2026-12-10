@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A QR code that carries the right address and cannot be read
+
+The tear-off tabs' codes were 12.7mm across — 0.44mm a module, under what a phone camera needs and the first thing lost to a photocopy. Shortening the tab's longest line made room for a code half as big again, and every QR on every sheet is now measured against the half-millimetre floor.
+
 ## 2026-12-10: Every knife on the site is now the knife in the mark
 
 The logo holds a tapering blade with a flat edge and a round nose; every drawing on the site held a pointed Western chef's knife. One profile now, taken off the mark, and since they all share one piece of geometry they all changed together — hero, ruler, stages, flyer, kitchen sheet and the link-preview card.
