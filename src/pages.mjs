@@ -910,7 +910,13 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .rc img.qr { width: 1.05in; height: 1.05in; }
 .rc .url { font-size: 7pt; margin-top: 0.06in; }`,
     body: (s, h) => {
-      const card = `<div class="rc"><div><h2>Your knives are sharp.</h2><p>If you're happy with the edge, a short review helps a small shop more than anything. Scan the code.</p><p class="url">${h.esc(h.host)}/review</p></div><img class="qr" src="${h.root}assets/qr/review.svg" alt="QR code for ${h.esc(h.host)}/review"></div>`;
+      // The card has to promise what the page actually delivers. Until there is a review page
+      // to forward to, scanning this lands somewhere that asks for a word by email instead, so
+      // the card asks for that. Set googleReviewUrl and both change together.
+      const ask = s.googleReviewUrl
+        ? `If you're happy with the edge, a short review helps a small shop more than anything. Scan the code.`
+        : `If you're happy with the edge, tell me — it's how I find out whether it held. Scan the code.`;
+      const card = `<div class="rc"><div><h2>Your knives are sharp.</h2><p>${h.esc(ask)}</p><p class="url">${h.esc(h.host)}/review</p></div><img class="qr" src="${h.root}assets/qr/review.svg" alt="QR code for ${h.esc(h.host)}/review"></div>`;
       return `<div class="sheet">${card.repeat(10)}</div>`;
     },
   },
