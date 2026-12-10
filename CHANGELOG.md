@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Catch the contrast the checker can't
+
+Added a check that reads the stylesheet for text painted in the lighter grey at reading size — the kind of thing the automated accessibility pass is blind to.
+
 ## 2026-12-09: Darken the marks the contrast checker can't see
 
 The numbers and list markers drawn by the stylesheet were too light at reading size. The automated check can't test those, so I checked them by hand.

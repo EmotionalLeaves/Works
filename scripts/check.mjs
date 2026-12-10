@@ -72,6 +72,24 @@ for (const file of files) {
 
 // The QR images are static files with a URL baked into them. If the site URL in
 // settings ever changes, they keep pointing at the old one and nothing shows it
+// --steel is the quiet grey. On paper it reaches 3.6:1, which is fine for text of 24px or
+// more and not enough below that. axe cannot test generated content — counters, list
+// markers — so the two places this went wrong were invisible to it. This reads the
+// stylesheet instead: any rule that paints text with --steel has to declare a size, and
+// that size has to be large enough for 3.6:1 to be allowed.
+(() => {
+  if (process.env.SITE_JSON) return;
+  const css = fs.readFileSync(path.join(ROOT, 'src/assets/styles.css'), 'utf8');
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*color:\s*var\(--steel\)[^{}]*)\}/g)) {
+    const selector = m[1].split('\n').pop().trim();
+    const size = (m[2].match(/font(?:-size)?:[^;]*?([\d.]+)rem/) || [])[1];
+    const px = size ? Number(size) * 16 : 0;
+    if (px < 24) {
+      errors.push(`styles.css: \`${selector}\` paints text with --steel at ${px ? `${px}px` : 'an unstated size'}. That grey is only 3.6:1 on paper, which needs 24px or more; use --steel-ink below that.`);
+    }
+  }
+})();
+
 // Photos of finished work come off a phone, where a single one is three to five megabytes.
 // Nothing in the build resizes them, so one straight from the camera roll would be the
 // heaviest thing on the site by a wide margin, downloaded over mobile data by everyone who
