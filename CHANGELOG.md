@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the reason for the price beside the price
+
+Lincoln sharpeners charge .50 to 0 a knife. Yours is 0 to 8, and the page showed that with no reason next to it. The hand-sharpening line now sits under the price, where people are deciding.
+
 ## 2026-12-09: Stop a phone photo from sinking the work page
 
 Tested the Recent work gallery with real photos. It lays out any shape of picture cleanly, but nothing stopped a five-megabyte phone photo going up, so a check now catches that and says what size to save at.

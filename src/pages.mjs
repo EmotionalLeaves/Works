@@ -177,7 +177,7 @@ export const pages = [
     <h2>What it costs</h2>
     <p class="intro">${money(h.minPrice)} to ${money(h.maxPrice)} a knife, by how long the blade is. Not sure of yours? Measure heel to tip, or slide the ruler to your knife's length.</p>
     ${h.ruler('ruler-home')}
-    <p class="after-ruler">Bread knife, shears or a chipped tip? <a href="${h.link('sharpening')}">See every price</a>.</p>
+    <p class="after-ruler">Every edge is set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip. Bread knife, shears or a chipped tip? <a href="${h.link('sharpening')}">See every price</a>.</p>
   </div>
 </section>
 
@@ -282,7 +282,7 @@ ${h.work.length ? `
 <section class="page-head">
   <div class="wrap">
     <h1>Prices</h1>
-    <p class="lead">Priced per knife by blade length. Prices don't include sales tax.</p>
+    <p class="lead">Priced per knife by blade length. Every edge is set by hand on a guided system, not a belt grinder, and checked with a cut test before it goes back. Prices don't include sales tax.</p>
   </div>
 </section>
 <section class="band">
