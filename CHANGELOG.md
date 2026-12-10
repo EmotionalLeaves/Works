@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tie the log to the tags
+
+The knife tag has a number on it and the intake log had nowhere to write it, so there was no way to match a row to the knives on the bench. The log starts with a No. column now.
+
 ## 2026-12-09: Make the tag's first checkbox say what it means
 
 The knife tag had a box marked 'Told', which could mean told about extra work or told the knife is ready. It now reads 'Told ready' and sits after 'Done', which is the order the work actually happens in.

@@ -1200,7 +1200,9 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .il .key { margin-top: 0.12in; font-size: 8.5pt; color: #333; }
 @media screen and (max-width: 860px) { .sheet.il { zoom: 0.34; } }`,
     body: (s, h) => {
-      const cols = [['Date in', 0.7], ['Name', 1.5], ['Phone or email', 1.6], ['How', 0.75], ['Knives', 0.55], ['Notes: chips, tips, add-ons', 2.6], ['Total', 0.7], ['Paid', 0.5], ['Back on', 0.7]];
+      // The first column is the number written on the knife tag, which is what ties a
+      // row here to the knives on the bench. Widths add up to the 10in of usable paper.
+      const cols = [['No.', 0.4], ['Date in', 0.7], ['Name', 1.45], ['Phone or email', 1.55], ['How', 0.7], ['Knives', 0.55], ['Notes: chips, tips, add-ons', 2.55], ['Total', 0.65], ['Paid', 0.45], ['Back on', 0.7]];
       const head = cols.map(([c, w]) => `<th style="width:${w}in">${h.esc(c)}</th>`).join('');
       const row = `<tr>${cols.map(() => '<td></td>').join('')}</tr>`;
       return `<div class="sheet il">

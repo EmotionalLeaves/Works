@@ -337,3 +337,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     variants and compared them at 92px and 30px: a box with a lid seam and a single
     centre join reads as a parcel at both sizes, where versions with two flap lines
     read as a drawer.
+
+84. **Knife tag checkbox named.** "Told · Done · Paid · Picked up" put an ambiguous
+    box first: the site describes two moments of telling — approval for extra work,
+    which happens sometimes, and "ready", which happens on every order. The box now
+    tracks the one that always happens, reads "Told ready", and follows "Done".
