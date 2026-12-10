@@ -412,12 +412,21 @@ function stageKnife(stage) {
     </g>`,
     // The cut test: a sheet the blade is passing through, the lower half already falling
     // away. Drawn before the knife so the blade crosses in front of the paper.
-    tested: `<g class="sk-mark">
-      <path class="sk-paper" d="M${right - 58},${spine - 34} h74 v${EDGE_Y - spine + 6} l-74,5 z"/>
-      <g transform="rotate(5 ${right - 52} ${EDGE_Y - 14})">
-        <path class="sk-paper sk-paper-fell" d="M${right - 52},${EDGE_Y - 14} l74,-5 v52 l-74,8 z"/>
+    tested: (() => {
+      // A sheet held across the middle of the blade rather than off past the tip, so the
+      // edge is plainly going through it: the top half still held, the lower half already
+      // dropping away and tilting. Both halves share the cut line, which is what makes a
+      // reader see one sheet in two pieces instead of two rectangles.
+      const px = Math.round(X0 + (right - X0) * 0.46);
+      const w = 76;
+      const cut = EDGE_Y - 3;
+      return `<g class="sk-mark">
+      <path class="sk-paper" d="M${px},${spine - 32} h${w} v${cut - (spine - 32)} h-${w} z"/>
+      <g transform="translate(-5 7) rotate(6 ${px} ${cut})">
+        <path class="sk-paper sk-paper-fell" d="M${px},${cut} h${w} v42 h-${w} z"/>
       </g>
-    </g>`,
+    </g>`;
+    })(),
     // Wrapped for the trip home: a sheet folded over the blade from the heel, with the
     // tip still showing, and a crease along the fold.
     wrapped: `<g class="sk-mark">

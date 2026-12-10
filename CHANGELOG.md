@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A cut test that cuts something
+
+The third drawing on the how-it-works page showed two rectangles floating past the knife tip while the caption said the edge was being cut-tested. The sheet now crosses the blade, with the lower half already falling away.
+
 ## 2026-12-10: More contrast, for anyone who asks for it
 
 If your system is set to increase contrast, the greys used for secondary text now darken to the guidelines' strictest level instead of staying at their minimum. Checked on five pages against the background actually behind each piece of text.

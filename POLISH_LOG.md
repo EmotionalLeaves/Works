@@ -1326,3 +1326,19 @@ The check measures every piece of text against the background actually behind it
 requires AAA, with the guidelines' lower bar for large text so the signature on the home
 page isn't failed for being a signature. The accessibility page gained a line, since it is
 a list of what is tested rather than a list of intentions.
+
+## 151 — the cut test that wasn't cutting anything
+
+Four small drawings on the how-it-works page show what happens to a knife: tagged and
+checked, sharpened on the stone, honed and cut-tested, cleaned and wrapped. Looked at the
+third one on a phone and it was two white rectangles floating past the tip of the blade,
+touching nothing. The caption said the edge was being cut-tested; the picture showed a
+knife beside some paper.
+
+Redrawn so the sheet crosses the middle of the blade and the edge plainly goes through it:
+the top half still held, the lower half already dropped and tilted, both halves sharing
+the cut line — which is the thing that makes an eye read one sheet in two pieces rather
+than two rectangles. The blade stays in front of the paper, as it would be.
+
+The other three were fine and are untouched. Checked at the width the four sit side by
+side and at the width they stack on a phone.
