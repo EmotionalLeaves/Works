@@ -1565,3 +1565,27 @@ where it means the LLC is a document saying something slightly different from wh
 The fourth build in `check-settings` renames the business to Keen Edge LLC as well as moving
 it to Iowa, and fails if either old name survives anywhere — or if the new one never shows
 up. Proved by putting the About heading back: it named the file and quoted the heading.
+
+## 163 — The blade didn't look like steel
+
+The headline says sharp enough for a real kitchen and the picture beside it was a flat dark
+grey shape with a thin copper line down one side. At phone size it read as a smudge; at
+desktop it read as clip art. The one picture on the page that has to look like a real object
+was the one thing on the page that didn't.
+
+It is drawn as a photograph of a knife reads, not as a shaded silhouette:
+
+- a specular band angled across the flat of the blade, clipped to the blade's outline. A
+  horizontal gradient reads as shading; a slanted bright band reads as a reflection, and
+  that single change is most of the difference.
+- a dark spine, the grind brightening again towards the edge, and a hard thin highlight
+  along the top of the blade. A flat-ground spine catches light as a line, not a gradient.
+- a polished bolster: near-white at the top through mid grey to almost black, which is how a
+  round piece of steel sits under one light.
+- rivets as metal discs with their own highlight. They were black circles with a light ring,
+  which reads as three holes punched through the handle.
+- a handle with a narrow lit top and a much darker body, so it reads as a rounded scale
+  rather than a brown bar.
+
+The lit edge, the edge glow and the glint that travels down the edge on load are unchanged —
+they were already the best part, and they land harder now there is steel under them.

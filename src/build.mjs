@@ -357,20 +357,57 @@ function rulerSvg(g, cls, start, firstI) {
 function heroKnife() {
   // The geometry draws its edge line at EDGE_Y; this box wants it at 135, with room above
   // for the spine and below for the rotation the stylesheet applies.
+  //
+  // The blade is the one thing on this page that has to look like steel rather than like a
+  // drawing of a knife, so it is built the way a photograph of one reads: a dark spine, a
+  // hard specular band where the light source reflects off the flat, the grind brightening
+  // again towards the edge, and a lit edge on top of all of it. The band is clipped to the
+  // blade and angled across it, because a horizontal gradient reads as a shaded shape and a
+  // slanted one reads as a reflection.
   const PX = 50, X0 = 240, len = 8, hx = 10, SHIFT = 135 - EDGE_Y;
   const hs = handleShapes(hx, X0, len, PX);
   const edge = edgePath(len, X0, PX);
+  const blade = bladePath(len, X0, PX);
+  // The spine: the straight run along the top of the blade, where a real one catches a thin
+  // hard line of light.
+  const H = Math.min(114, Math.max(30, len * PX * 0.225)), spineY = EDGE_Y - H;
+  const spine = `M${X0},${spineY} H${X0 + len * PX * 0.68}`;
   return `<svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="hk-steel" x1="0" y1="0.1" x2="0" y2="1">
-          <stop offset="0" stop-color="#454b54"/>
-          <stop offset="0.45" stop-color="#2b2f36"/>
-          <stop offset="1" stop-color="#191b1f"/>
+        <linearGradient id="hk-steel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#20242a"/>
+          <stop offset="0.18" stop-color="#3c424b"/>
+          <stop offset="0.34" stop-color="#6e767f"/>
+          <stop offset="0.46" stop-color="#454c55"/>
+          <stop offset="0.78" stop-color="#262a30"/>
+          <stop offset="1" stop-color="#3a4048"/>
+        </linearGradient>
+        <linearGradient id="hk-spec" x1="0.1" y1="1" x2="0.72" y2="0">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="0.42" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="0.55" stop-color="#eef3f8" stop-opacity="0.5"/>
+          <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.16"/>
+          <stop offset="0.78" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="hk-bolster-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8d949c"/>
+          <stop offset="0.22" stop-color="#c8ced4"/>
+          <stop offset="0.5" stop-color="#596069"/>
+          <stop offset="1" stop-color="#23262b"/>
         </linearGradient>
         <linearGradient id="hk-wood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2a2622"/>
-          <stop offset="1" stop-color="#17140f"/>
+          <stop offset="0" stop-color="#1c1711"/>
+          <stop offset="0.06" stop-color="#5a4c3c"/>
+          <stop offset="0.16" stop-color="#2b241c"/>
+          <stop offset="0.6" stop-color="#120f0b"/>
+          <stop offset="1" stop-color="#201a13"/>
         </linearGradient>
+        <radialGradient id="hk-rivet-g" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stop-color="#cfd4d9"/>
+          <stop offset="0.55" stop-color="#7d848c"/>
+          <stop offset="1" stop-color="#3a3f45"/>
+        </radialGradient>
+        <clipPath id="hk-clip"><path d="${blade}"/></clipPath>
         <filter id="hk-soft" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
         <filter id="hk-soft2" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
       </defs>
@@ -378,12 +415,16 @@ function heroKnife() {
         <path class="hk-handle" d="${hs.handle}"/>
         ${hs.rivets.map((c) => `<circle class="hk-rivet" cx="${c.cx}" cy="${c.cy}" r="${hs.r}"/>`).join('')}
         <path class="hk-bolster" d="${hs.bolster}"/>
-        <path class="hk-blade" d="${bladePath(len, X0, PX)}"/>
-        <path class="hk-sheen" filter="url(#hk-soft2)" d="${sheenPath(len, X0, PX)}"/>
+        <path class="hk-blade" d="${blade}"/>
+        <g clip-path="url(#hk-clip)">
+          <path class="hk-spec" d="${blade}"/>
+          <path class="hk-sheen" filter="url(#hk-soft2)" d="${sheenPath(len, X0, PX)}"/>
+        </g>
+        <path class="hk-spine" d="${spine}"/>
         <path class="hk-bevel" d="${bevelPath(len, X0, PX)}"/>
         <path class="hk-edgeglow" filter="url(#hk-soft)" d="${edge}"/>
         <path class="hk-edge" d="${edge}"/>
-        <path class="hk-glint-glow" filter="url(#hk-soft)" pathLength="100" d="${edge}"/>
+        <path class="hk-glint-glow" pathLength="100" filter="url(#hk-soft)" d="${edge}"/>
         <path class="hk-glint" pathLength="100" d="${edge}"/>
       </g>
     </svg>`;

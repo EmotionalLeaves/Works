@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The blade didn't look like steel
+
+The knife beside the headline was a flat grey shape with a copper line. It now has a specular band clipped and angled across the flat, a dark spine with a hard highlight along it, a polished bolster, metal rivets instead of what read as three holes, and a handle lit along its top edge.
+
 ## 2026-12-10: Renaming the business left its own terms naming the old one
 
 The business name was typed into a heading, eight descriptions and four paragraphs of the terms — so renaming the company in settings would have left its terms of service and privacy policy naming a company that no longer existed. Both names now come from settings, and the check renames the business to prove it.

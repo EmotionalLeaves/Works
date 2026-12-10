@@ -391,11 +391,17 @@ html:not(.js) .order-side, html:not(.js) .order-method, html:not(.js) .order-mea
 .hero { overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
 .hero-knife { width: 118%; max-width: none; transform: rotate(-11deg) translateX(6%); overflow: visible; }
-.hk-handle { fill: url(#hk-wood); stroke: #b8bcc1; stroke-width: 1.1; }
-.hk-rivet { fill: #000; stroke: #c9cdd1; stroke-width: 1.25; }
-.hk-bolster { fill: #3a3f47; stroke: #c9cdd1; stroke-width: 1.1; }
-.hk-blade { fill: url(#hk-steel); stroke: #cfd3d8; stroke-width: 1.1; stroke-linejoin: round; }
-.hk-bevel { fill: none; stroke: #5d6267; stroke-width: 1; }
+.hk-handle { fill: url(#hk-wood); stroke: #9aa0a6; stroke-width: 1; }
+/* Rivets are metal discs set into the scales, not holes through them: a flat dark fill
+   with a light ring reads as a hole. */
+.hk-rivet { fill: url(#hk-rivet-g); stroke: #1b1d20; stroke-width: 0.8; }
+.hk-bolster { fill: url(#hk-bolster-g); stroke: #d7dce1; stroke-width: 0.9; }
+.hk-blade { fill: url(#hk-steel); stroke: #b9c0c7; stroke-width: 1; stroke-linejoin: round; }
+.hk-spec { fill: url(#hk-spec); stroke: none; }
+/* The thin hard line along the top of the blade: a flat-ground spine catches the light
+   as a line, not a gradient, and without it the blade reads as a shaded silhouette. */
+.hk-spine { fill: none; stroke: #e8edf2; stroke-width: 1.4; opacity: 0.62; }
+.hk-bevel { fill: none; stroke: #868d95; stroke-width: 1; opacity: 0.75; }
 .hk-glint { fill: none; stroke: #fff6ea; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 13 140; stroke-dashoffset: 13; animation: glint 2s 0.45s cubic-bezier(.4,.1,.3,1) forwards; opacity: 0; }
 .hk-glint-glow { fill: none; stroke: var(--edge-bright); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 13 140; stroke-dashoffset: 13; animation: glint 2s 0.45s cubic-bezier(.4,.1,.3,1) forwards; opacity: 0; }
 @keyframes glint { 0% { stroke-dashoffset: 9; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
@@ -747,7 +753,7 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* The honed edge, catching warm light: a permanent brass edge-light on the hero knife. */
 .hk-edge { fill: none; stroke: #fff3e4; stroke-width: 1.1; opacity: 0.85; stroke-linecap: round; }
 .hk-edgeglow { fill: none; stroke: var(--edge-bright); stroke-width: 4; opacity: 0.5; stroke-linecap: round; }
-.hk-sheen { fill: none; stroke: #ffffff; stroke-width: 7; opacity: 0.07; stroke-linecap: round; }
+.hk-sheen { fill: none; stroke: #ffffff; stroke-width: 9; opacity: 0.11; stroke-linecap: round; }
 
 /* Signed by the maker: a name in the maker's hand, in the display serif. */
 .signature { font: 400 1.6rem/1 var(--serif); font-style: italic; color: var(--edge); margin: 1.4rem 0 0; }
