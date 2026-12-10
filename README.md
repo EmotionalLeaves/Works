@@ -76,6 +76,11 @@ Not linked from the menu and hidden from search engines. Open them and print, or
 - `/print/business-card/`: front and back, 3.5 x 2 in with 1/8 in bleed, for a print shop
 - `/print/card-sheet/`: the same card ten to a Letter sheet, one side only, for printing on card stock at home and cutting up
 
+One check needs a tool the GitHub runner doesn't have: the printed-page check paginates a
+few pages for real and reads the result back with `pdfinfo` and `pdftotext` (poppler). It
+runs wherever those are installed and prints a line saying it stood down where they
+aren't, so a missing utility can never fail a build.
+
 Page wording is in `src/pages.mjs`; the look is in `src/assets/styles.css`.
 
 `data/page-dates.json` records a hash of each page's markup and the date it last changed, which is what the sitemap's `lastmod` uses. It's written by the build; commit it along with whatever you changed. Without it every page would claim to be new whenever anything was released, which is not what `lastmod` means.

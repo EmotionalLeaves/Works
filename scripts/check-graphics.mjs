@@ -203,7 +203,15 @@ for (const dir of fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true 
 // section overleaf reads as a mistake in the document, and the browser only avoids it if
 // the print stylesheet asks. Paginate the page for real and look at what each sheet ends
 // on.
-{
+// Reading a PDF back needs poppler (pdfinfo, pdftotext), which is here but is not on the
+// GitHub runner, and the workflow that runs these checks isn't mine to change. So the
+// check runs wherever the tools exist and says plainly when it has stood down, rather
+// than failing a build over a missing utility.
+const hasPoppler = (() => {
+  try { execFileSync('pdfinfo', ['-v'], { stdio: 'ignore' }); return true; } catch { return false; }
+})();
+if (!hasPoppler) console.log('  (skipped the printed-page check: pdfinfo and pdftotext are not installed here)');
+if (hasPoppler) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 1000 } });
   for (const f of ['sharpening/index.html', 'faq/index.html', 'how-it-works/index.html', 'care/index.html']) {
     await page.goto(pathToFileURL(path.join(DIR, f)).href);

@@ -893,3 +893,18 @@ wiring too (one `querySelector` found the first and left the other dead), and th
 itself had to learn that contact details aren't stored between visits — so the send it was
 trying to perform was silently refused for missing details, and nothing was ever marked
 sent. The check now fills them after the reload, the way a person would.
+
+## 129 — the check that only worked on my machine
+
+Four releases went out with a red tick I hadn't gone back to look at. The printed-page
+check reads a PDF back with `pdfinfo` and `pdftotext`, which are installed here and are
+not on the GitHub runner, so every build since has died on `spawnSync pdfinfo ENOENT`
+while `check-all` passed locally every time.
+
+Two things wrong, and only one of them is the missing tool. The workflow that installs
+things isn't mine to edit, so the check now asks whether poppler is there and stands down
+with a printed line when it isn't — a check that can't run is not a build failure. The
+other is that I shipped four releases without reading CI once. Green locally is not green.
+
+The versions in between are all fine; nothing was broken in the site. The builds were
+failing on the checker, not on what it checks.

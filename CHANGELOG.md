@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Fix the check that broke the build
+
+The printed-page check reads a PDF back with poppler, which isn't installed on the build runner, so the last four builds failed on a missing utility rather than on anything wrong with the site. It now runs where the tools exist and says so where they don't. Includes everything from those four releases.
+
 ## 2026-12-10: Whether you already sent it
 
 Come back to the Book page after sending an order and it now says so, with the day, and offers to start a new one — instead of showing the same knives and letting you send them twice.
