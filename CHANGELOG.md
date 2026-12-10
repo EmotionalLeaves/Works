@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the blanks worth filling in one place
+
+Eight settings are empty and each would do something useful. They're now listed together in the guide, in order of what they're worth, instead of scattered through it.
+
 ## 2026-12-09: Let people know when you can meet
 
 The site never said when you're available, so anyone who works office hours had to ask whether an evening was possible. One setting now answers it in three places.

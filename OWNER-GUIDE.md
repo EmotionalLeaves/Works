@@ -35,6 +35,19 @@ The site states these as facts. Each one was a reasonable guess; change any that
 
 Order emails from the Book page arrive with a subject like "Sharpening order: 3 knives, weekend pickup (Sam Lee)", so you can search your inbox for "Sharpening order".
 
+## Worth filling in
+
+These are all empty. Nothing breaks while they are — the site simply leaves out whatever they would have said — but each one does real work. Roughly in order of what it's worth.
+
+- **`availability`** — when you can usually meet, in your own words. Somebody who works nine to five has no way of knowing whether you can do an evening, so right now they have to ask, and asking loses people. Appears in the drop-off steps, the Book page notes, and as the example in the "times that suit you" box.
+- **`portrait`** (and `portraitAlt`) — a photo of you on the About page. A face does more for a one-person shop than anything else on the site, and that half of the page is currently empty. See "Add a photo of yourself".
+- **`googleReviewUrl`** — once your Google Business Profile exists. The review cards and the review page both switch over the moment it's set.
+- **`notice`** — one line across the top of every page. Holiday closures, a backlog, "away this week". Set it back to `""` to take it down.
+- **`phone`** — every other sharpener in Lincoln lists a number, and some people will always ring rather than email. Set it and it appears across the site and on the printed sheets. Left empty, the contact page explains that email is the surest way to reach you, so the absence doesn't read as an oversight.
+- **`instagram`** — your handle, without the @.
+- **`shipTo`** — the address mail-in customers post to, printed on the packing sheet. Until it's set, the sheet says "the address I sent with your payment link".
+- **`bookingUrl`, `mailInUrl`** — Square links, if you ever set Square up. Until then, both buttons go to the Book page, which works.
+
 ## Change a price, the turnaround, or contact details
 
 1. Open the repo, then `data/site.json`.
