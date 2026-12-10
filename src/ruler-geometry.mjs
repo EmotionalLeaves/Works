@@ -59,6 +59,17 @@ export function handleShapes(hx, X0, len, PX) {
   };
 }
 
+// The top edge of the blade on its own: the straight run and the sweep down to the tip.
+// A flat-ground spine catches the light as a line along that edge, and drawing it as a
+// straight line — which it was, until the blade started tapering — leaves it hanging in
+// the air past the point where the blade falls away beneath it.
+export function spinePath(len, X0, PX) {
+  const r = (n) => Math.round(n * 10) / 10;
+  const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = r(edgeY - H);
+  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.42);
+  return `M${X0},${spineY} H${x(0.28)} C${x(0.62)},${r(spineY + H * 0.04)} ${x(0.9)},${r(spineY + H * 0.18)} ${x(1)},${tipY}`;
+}
+
 // Soft highlight down the flat of the blade, like the hero knife's sheen.
 export function sheenPath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;

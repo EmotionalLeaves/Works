@@ -2105,3 +2105,26 @@ competing for the same inch: the tabs overflowed their own row by six pixels und
 longer-settings build, and the thing actually pinning them was a `max-height` on the rotated
 text from an earlier fix, not the font stepping I kept adjusting. Measure the part that isn't
 moving.
+
+## 191 — A hairline hanging off the tip
+
+Reshaping the blade left one mark behind. The spine highlight — the thin bright line along
+the top of the blade, which is most of what makes it read as steel — was drawn as a straight
+horizontal line, because until this morning the spine was straight. The new blade tapers from
+a quarter of the way along, so the line carried on while the steel fell away beneath it, and
+a hairline floated off the tip of the knife on the first screen of the home page.
+
+Everything passed. Nothing was clipped, nothing overflowed, no contrast failed, no text
+moved. I found it by looking at the phone screenshot.
+
+The highlight is now the blade's own top edge, from the same geometry the blade is cut from,
+so it can't come apart from it again.
+
+And a check that would have caught it: each of the four marks drawn on the blade — spine,
+sheen, grind line, lit edge — is sampled at forty points along its length, and every point
+has to be inside the blade's outline or on it. Proved by putting the straight line back:
+".hk-spine runs up to 11.5 units outside the blade it is drawn on".
+
+This is the second time today that a change passed every check and was obviously wrong to
+look at. Both times the answer was the same: write the check that measures what my eye just
+did.

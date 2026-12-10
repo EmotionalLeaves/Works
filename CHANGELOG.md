@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A hairline hanging off the tip
+
+Reshaping the blade left the spine highlight drawn as a straight line across a blade that now tapers, so it floated off the tip on the home page's first screen — and every check passed. It is cut from the blade's own geometry now, and each of the four marks on the knife has to lie on the knife.
+
 ## 2026-12-10: A QR code that carries the right address and cannot be read
 
 The tear-off tabs' codes were 12.7mm across — 0.44mm a module, under what a phone camera needs and the first thing lost to a photocopy. Shortening the tab's longest line made room for a code half as big again, and every QR on every sheet is now measured against the half-millimetre floor.

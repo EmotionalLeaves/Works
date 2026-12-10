@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pages } from './pages.mjs';
-import { bladePath, edgePath, bevelPath, sheenPath, handleShapes, tipY, EDGE_Y } from './ruler-geometry.mjs';
+import { bladePath, edgePath, bevelPath, sheenPath, handleShapes, tipY, EDGE_Y, spinePath } from './ruler-geometry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // OFFLINE=1 builds a copy whose links point at index.html files, so it works opened straight from a folder.
@@ -398,8 +398,7 @@ function heroKnife() {
   const blade = bladePath(len, X0, PX);
   // The spine: the straight run along the top of the blade, where a real one catches a thin
   // hard line of light.
-  const H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = EDGE_Y - H;
-  const spine = `M${X0},${spineY} H${X0 + len * PX * 0.68}`;
+  const spine = spinePath(len, X0, PX);
   return `<svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="hk-steel" x1="0" y1="0" x2="0" y2="1">

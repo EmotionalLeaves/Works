@@ -527,6 +527,45 @@ if (hasPoppler) {
   await qp.close();
 }
 
+// Lines drawn on the knife that aren't on the knife. The hero blade carries four marks on
+// top of its outline — the spine highlight, the sheen, the grind line, the lit edge — and
+// each is its own path. Reshaping the blade left the spine highlight as a straight line
+// across a blade that now tapers, so it hung in the air past the point where the steel fell
+// away beneath it: a hairline floating off the tip, on the first screen of the home page.
+// Nothing measured it, because nothing was clipped, nothing overflowed and nothing moved.
+// Every mark now has to sit inside the blade's own outline, or on it.
+{
+  const kp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await kp.goto(pathToFileURL(path.join(DIR, 'index.html')).href);
+  await kp.waitForTimeout(250);
+  const stray = await kp.evaluate(() => {
+    const svg = document.querySelector('.hero-knife');
+    if (!svg) return ['there is no hero knife to check'];
+    const blade = svg.querySelector('.hk-blade');
+    if (!blade) return ['the hero knife has no blade path'];
+    const out = [];
+    for (const cls of ['hk-spine', 'hk-sheen', 'hk-bevel', 'hk-edge']) {
+      const el = svg.querySelector('.' + cls);
+      if (!el) { out.push(`.${cls} is gone from the hero knife`); continue; }
+      const len = el.getTotalLength();
+      let worst = 0;
+      for (let i = 0; i <= 40; i++) {
+        const pt = el.getPointAtLength((len * i) / 40);
+        const p = new DOMPoint(pt.x, pt.y);
+        if (blade.isPointInFill(p) || blade.isPointInStroke(p)) continue;
+        // how far outside: walk up towards the blade until it is inside
+        let d = 0;
+        while (d < 12 && !blade.isPointInFill(new DOMPoint(pt.x, pt.y + d)) && !blade.isPointInFill(new DOMPoint(pt.x, pt.y - d))) d += 0.5;
+        worst = Math.max(worst, d);
+      }
+      if (worst > 1.5) out.push(`.${cls} runs up to ${worst.toFixed(1)} units outside the blade it is drawn on`);
+    }
+    return out;
+  });
+  for (const t of stray) problems.push(`index.html: ${t}`);
+  await kp.close();
+}
+
 // Prose that drifts apart. The About page's layout was built around a portrait, and with no
 // portrait set every paragraph became a grid item of its own: the text was all there, in the
 // right order, nothing overflowed and nothing was clipped, so every check passed — and the
