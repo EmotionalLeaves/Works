@@ -609,6 +609,16 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 /* The questions page was twenty-one collapsed rows down the left of the screen with the
    right half empty for its whole length. Two columns of groups, split by question count in
    the build, and each column its own block so an answer opening only lengthens its own. */
+/* The packing steps had the right half of the band to themselves, while the sheet they end
+   by asking you to print was a link and nothing else. Showing it beside them fills the band
+   with the one thing on the page that answers "what am I printing?". */
+.pack-split { display: grid; gap: 1.5rem clamp(2rem, 5vw, 3.5rem); align-items: start; }
+@media (min-width: 820px) { .pack-split { grid-template-columns: minmax(0, 34rem) minmax(0, 17rem); justify-content: start; gap: 1.5rem clamp(2rem, 6vw, 5rem); } }
+.pack-split > div > :first-child { margin-top: 0; }
+.pack-sheet { margin: 0; max-width: 17rem; }
+.pack-sheet img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+.pack-sheet a:focus-visible img { outline: 2px solid var(--edge); outline-offset: 2px; }
+.pack-sheet figcaption { font-size: 0.9375rem; color: var(--muted); margin-top: 0.6rem; }
 .faq-cols { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); align-items: start; }
 @media (min-width: 900px) { .faq-cols { grid-template-columns: 1fr 1fr; } }
 .faq-col > .faq-group:first-child { margin-top: 0; }

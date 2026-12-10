@@ -442,7 +442,9 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   </div>
 </section>
 <section class="band band-grey">
-  <div class="wrap narrow">
+  <div class="wrap">
+    <div class="pack-split">
+    <div>
     <h2 id="packing">Packing knives to mail</h2>
     <!-- Numbered because the order matters: washing after you have taped cardboard over
          every edge is no use, and the printed sheet in the box numbers them the same way. -->
@@ -455,6 +457,12 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     </ol>
     <p>A loose blade can cut through a box. Wrapped knives arrive safely and so do the people handling them.</p>
     <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
+    </div>
+    <figure class="pack-sheet">
+      <a href="${h.link('print/mail-in-sheet')}"><img src="${h.root}print/mail-in-sheet/preview.png" width="278" height="360" alt="The printable packing sheet: the same five steps, the address to post to, and a space for your name and what is in the box." loading="lazy" decoding="async"></a>
+      <figcaption>The sheet that goes in the box. It repeats these steps and leaves room for your name, so the box can be matched to your order at this end.</figcaption>
+    </figure>
+    </div>
   </div>
   <div class="wrap">
     ${ctaRow(h)}

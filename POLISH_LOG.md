@@ -1680,3 +1680,18 @@ can shunt a whole group sideways under your thumb. Here an answer only ever leng
 column it is in.
 
 One column on a phone, as before.
+
+## 169 — "Print the packing sheet" without showing the sheet
+
+The last step of packing a box for mail-in is to put a sheet inside with your name on it, and
+the page ended by linking to it. A link is a promise that something exists; it doesn't tell
+you what you are about to print, or why it is worth the paper.
+
+The sheet is beside the steps now — the same preview the printables index uses — with a line
+saying what it is for: it repeats these steps and leaves room for your name, so a box that
+arrives can be matched to the order that was emailed. That is the question the link couldn't
+answer, and it happens to be the question that decides whether anyone prints it.
+
+It also fills the half of the band that the five steps had to themselves. The image carries
+its own width and height so nothing moves as it loads, and it is lazy — it is most of a
+screen down.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Print the packing sheet, without showing the sheet
+
+The mail-in steps ended with a link to a printable and no sight of it. The sheet now sits beside the steps with a line on what it is for — it repeats the steps and leaves room for your name, so a box that arrives can be matched to the order that was emailed.
+
 ## 2026-12-10: Twenty-one questions down the left-hand side
 
 The Questions page ran twenty-one collapsed rows down the left with the right half of the screen empty for its whole length. The four groups are now dealt into two balanced columns, worked out from how many questions each holds, so editing the questions re-balances the page.
