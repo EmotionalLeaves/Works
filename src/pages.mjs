@@ -854,7 +854,7 @@ ${s.googleReviewUrl ? '' : `
       <li>Every page is run through axe, an accessibility testing tool, at phone width and at laptop width.</li>
       <li>Text enlarges to 200% with nothing cut off, overlapped or pushed off the side.</li>
       <li>Everything can be reached and used with a keyboard alone, and the thing you are on is always visibly outlined.</li>
-      <li>Every page still works with JavaScript switched off. Anything that needs it is hidden until it works, with a plain alternative in its place.</li>
+      <li>Every page still works with JavaScript switched off, and on a browser too old to run it: anything that needs scripting is hidden until the page has checked it can run, with a plain alternative in its place.</li>
       <li>Nothing relies on color alone to make its point, and text meets the contrast levels the guidelines set.</li>
       <li>The order builder says its running total out loud as you change it, so the figure that matters isn't something you have to go and look for.</li>
       <li>If your system is set to ask for more contrast, the greys used for secondary text darken to meet the guidelines' strictest level rather than their minimum.</li>

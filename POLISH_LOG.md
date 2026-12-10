@@ -1467,3 +1467,25 @@ a `rushFee` setting to the settings file: two messages, one per document.
 While in there I removed a near-duplicate check I had written a few minutes earlier, which
 would have reported the same problem twice in different words. Two checks for one defect
 is one check too many: the second one only teaches you to skim.
+
+## 159 — "scripting is on" is not the same as "scripting works"
+
+Three of the four client scripts are written in careful old-fashioned JavaScript. The
+fourth, the blade ruler, is not — it reuses the drawing code the build itself uses, which
+is modern, and a browser too old to parse an arrow function fails the whole file.
+
+That is a different failure from scripting being switched off, and a worse one. The page
+had already announced that scripting worked and revealed the controls, so what an old
+browser showed was a slider that does not move and an Add button that does nothing: the
+exact state the site goes to some trouble to avoid everywhere else.
+
+The line in the head that makes that announcement now tries to parse an arrow function
+first and only claims scripting works if it can. An old browser never gets the class, the
+controls stay hidden, and it gets the plain version it can actually use — a price table, a
+form, an address to write to.
+
+`check-flow` pretends to be such a browser and fails if the slider, the Add button or the
+steppers are visible to it. Proved by putting the old line back: three dead controls.
+
+The accessibility page says it now, since the claim it was making — "works with
+JavaScript switched off" — was narrower than what it needed to be true.

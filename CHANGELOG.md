@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A browser too old is not a browser with scripting off
+
+The ruler shares its drawing code with the build, which is modern JavaScript, so a browser too old to parse it failed the whole file — and the page had already shown the controls. It now checks it can parse before claiming scripting works, and an old browser gets the plain version.
+
 ## 2026-12-10: Both documents, not just one
 
 The check that makes sure every setting is written down only read the README. It now reads the owner guide too — the document that is actually opened on a phone — and says which one is missing a setting.

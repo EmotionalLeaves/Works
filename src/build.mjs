@@ -494,8 +494,12 @@ function layout(page, h) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The order builder and the blade ruler hide their controls until scripting is known
      to work. Deciding that in the head, before anything is painted, is the difference
-     between a page that arrives finished and one that jumps as the scripts land. -->
-<script>document.documentElement.className += ' js';</script>
+     between a page that arrives finished and one that jumps as the scripts land.
+     "Works" has to mean more than "scripting is on": the ruler's drawing code is shared
+     with the build and is written in modern JavaScript, so a browser too old to parse it
+     would fail the whole file and leave a slider and an Add button that do nothing. One
+     parse test decides it, and an old browser gets the plain version it can use. -->
+<script>try { new Function('()=>{}'); document.documentElement.className += ' js'; } catch (e) {}</script>
 <title>${esc(title)}</title>
 ${OFFLINE && !page.slug ? '<meta name="claude:search" content="Website for a knife sharpening shop in Lincoln, Nebraska. Visitors check prices with a blade-length slider over a drawn ruler, read how drop-off and mail-in work, and find knife care tips. Black and white design with a large serif headline, like a printed price list.">' : ''}
 <meta name="description" content="${esc(typeof page.description === 'function' ? page.description(site) : page.description)}">

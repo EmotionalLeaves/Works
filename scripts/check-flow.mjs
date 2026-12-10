@@ -432,6 +432,25 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
   }
 }
 
+// A browser old enough to choke on modern syntax is not the same as one with scripting
+// switched off: the file fails to parse, nothing runs, and without care the page is left
+// showing a slider and an Add button that do nothing at all. The head decides by trying to
+// parse an arrow function, so this pretends to be a browser that cannot.
+if (ENGINE === 'chromium') {
+  const old = await browser.newContext({ viewport: { width: 1000, height: 900 } });
+  await old.addInitScript("window.Function = function () { throw new SyntaxError('too old'); };");
+  const op = await old.newPage();
+  for (const [f, sels] of [['sharpening/index.html', ['#ruler-prices-len', '.r-add']], ['book/index.html', ['.stepper button', '.order-side']]]) {
+    await op.goto(pathToFileURL(path.join(DIR, f)).href);
+    await op.waitForTimeout(200);
+    for (const sel of sels) {
+      const shown = await op.evaluate((s) => { const e = document.querySelector(s); if (!e) return false; const st = getComputedStyle(e); const r = e.getBoundingClientRect(); return st.display !== 'none' && r.width > 0 && r.height > 0; }, sel);
+      check(`a browser too old to run the scripts does not see ${sel} on ${f}`, !shown);
+    }
+  }
+  await old.close();
+}
+
 // The pages are typeset, and check.mjs proves that of the markup. Text that arrives
 // through a data attribute escapes that pass entirely — the ruler read its examples from
 // one and put a typewriter apostrophe on screen next to a typeset one in the table below.
