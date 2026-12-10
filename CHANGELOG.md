@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Stop the ruler reading like a tape measure
+
+The page offered the on-screen ruler as an alternative to measuring. It is not to scale, so it now says to measure the blade and set the ruler to match.
+
 ## 2026-12-09: Make sure a saved order can't quote an old price
 
 Tested what happens when someone builds an order, leaves, and comes back after prices change. It re-prices correctly, and a check now guarantees no prices are ever kept in the browser.

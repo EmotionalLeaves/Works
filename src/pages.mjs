@@ -179,7 +179,7 @@ export const pages = [
 <section class="band">
   <div class="wrap">
     <h2>What it costs</h2>
-    <p class="intro">${money(h.minPrice)} to ${money(h.maxPrice)} a knife, by how long the blade is. Not sure of yours? Measure heel to tip, or slide the ruler to your knife's length.</p>
+    <p class="intro">${money(h.minPrice)} to ${money(h.maxPrice)} a knife, by how long the blade is. Not sure of yours? Measure the blade heel to tip, then set the ruler to match.</p>
     ${h.ruler('ruler-home')}
     <p class="after-ruler how">Set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip.</p>
     <p class="after-ruler">Bread knife, shears or a chipped tip? <a href="${h.link('sharpening')}">See every price</a>.</p>
@@ -501,7 +501,7 @@ ${h.work.length ? `
           <label id="mail-in"><input type="radio" name="method" value="mail-in"><span><b>Mail in</b><small>From anywhere in the US</small></span></label>
         </fieldset>
         <div class="order-rows" role="group" aria-label="Knives and extras"></div>
-        <p class="small order-measure">Not sure of a length? Measure the edge from heel to tip, or use the <a href="${h.link('sharpening')}">blade ruler</a>.</p>
+        <p class="small order-measure">Not sure of a length? Measure the edge heel to tip, then set the <a href="${h.link('sharpening')}">blade ruler</a> to match.</p>
         <fieldset class="order-details">
           <legend>Your details</legend>
           <div class="od-grid">
