@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Darken the marks the contrast checker can't see
+
+The numbers and list markers drawn by the stylesheet were too light at reading size. The automated check can't test those, so I checked them by hand.
+
 ## 2026-12-09: Fix the contrast on the contact note
 
 The line added to the contact page was too light against the paper to read comfortably. It uses a darker grey now, above the accessibility threshold.

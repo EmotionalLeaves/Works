@@ -145,7 +145,7 @@ p { margin: 0 0 1rem; }
 .steps strong { font-weight: 600; }
 .checks, .plain { margin: 0; padding: 0 0 0 1.2rem; }
 .checks li, .plain li { margin-bottom: 0.75rem; padding-left: 0.25rem; max-width: 38rem; }
-.checks li::marker, .plain li::marker { color: var(--steel); }
+.checks li::marker, .plain li::marker { color: var(--steel-ink); }
 
 /* ---------- tables ---------- */
 .prices { width: 100%; border-collapse: collapse; max-width: 52rem; }
@@ -361,7 +361,7 @@ p, li { text-wrap: pretty; }
 .rev-do { list-style: none; counter-reset: rev; margin: 1.75rem 0 0; padding: 0; }
 .rev-do > li { counter-increment: rev; position: relative; padding: 0 0 1.5rem 2.75rem; }
 .rev-do > li + li { border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.rev-do > li::before { content: counter(rev); position: absolute; left: 0; top: 0.05rem; font: 400 1.25rem/1 var(--serif); color: var(--steel); }
+.rev-do > li::before { content: counter(rev); position: absolute; left: 0; top: 0.05rem; font: 400 1.25rem/1 var(--serif); color: var(--steel-ink); }
 .rev-do > li + li::before { top: 1.55rem; }
 .rev-do strong { display: block; font: 400 1.25rem/1.3 var(--serif); margin-bottom: 0.35rem; }
 .rev-do p { margin: 0 0 0.6rem; }
