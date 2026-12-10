@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Hold two-column sections in one column until there is room
+
+Pages like How it works and Contact split into two columns only once each column is wide enough to read comfortably. Before, they split at about 768px, which left roughly 38 characters a line next to a numbered list; now they stay in one wide column until 1000px.
+
 ## 2026-12-09: Number the packing steps
 
 They were a bulleted list of things that have to happen in order, and the printed sheet already numbered them. The page matches now.

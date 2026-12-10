@@ -126,7 +126,11 @@ p { margin: 0 0 1rem; }
 .page-head a { color: var(--paper); }
 .band { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
 .band-grey { background: var(--steel-soft); }
-.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(2rem, 6vw, 5rem); }
+/* The floor is 24rem, not 20: at 20 these go two-across from about 768px, which gives
+   each column 330px — and with a numbered list indented 3rem that leaves barely 38
+   characters a line. 24rem holds them in one column until there is room for two, which
+   also lines the switch up with the three-column sections at 900px. */
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 2.5rem clamp(2rem, 6vw, 5rem); }
 .after-ruler { margin-top: 1.5rem; }
 /* The reason for the price, sitting under the price. A separate line from the link
    beneath it, because one is a claim about the work and the other is navigation. */
