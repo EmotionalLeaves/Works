@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Check the settings you haven't filled in yet
+
+The About page's photo layout, the availability line and the mail-in address had never been built by any check, because they are empty in the live settings. They are now part of the run that builds the site with every optional setting filled in.
+
 ## 2026-12-09: Keep the site in one voice
 
 A check that fails if 'we' or 'our' ever reappears on a page, except where it means you and me.

@@ -68,7 +68,9 @@ const problems = [];
 
 // Second build: every optional setting filled in (phone, Square links, Instagram, review link, notice),
 // so the parts of pages that only appear once you add them get the same checks as the rest.
-const full = { ...real, phone: '(402) 555-0142', bookingUrl: 'https://example.com/book', mailInUrl: 'https://example.com/pay', instagram: 'example', googleReviewUrl: 'https://example.com/review', notice: 'Away Dec 24 to 28.' };
+const full = { ...real, phone: '(402) 555-0142', bookingUrl: 'https://example.com/book', mailInUrl: 'https://example.com/pay', instagram: 'example', googleReviewUrl: 'https://example.com/review', notice: 'Away Dec 24 to 28.',
+  availability: 'weekday evenings after 5, and most of Saturday', shipTo: 'Sotera Works LLC, 1 Example St, Lincoln, NE 68506',
+  portrait: 'sample-portrait.jpg', portraitAlt: 'A sample portrait standing in for a photo of the owner' };
 fs.writeFileSync(json, JSON.stringify(full, null, 2));
 const fullOut = path.join(tmp, 'full');
 // Photos too: the "Recent work" gallery and the /work/ page only exist once
@@ -81,6 +83,9 @@ for (const offline of ['', '1']) {
   // the build copies real assets; these stand in for photos that aren't in the repo
   fs.mkdirSync(path.join(fullOut, 'assets/work'), { recursive: true });
   for (const w of sampleWork) fs.writeFileSync(path.join(fullOut, 'assets/work', w.image), '');
+  // The About page's portrait column has no other way to be exercised: the real
+  // data/site.json leaves `portrait` empty, so that whole layout never renders.
+  fs.writeFileSync(path.join(fullOut, 'assets', full.portrait), '');
   try {
     execFileSync(process.execPath, [path.join(ROOT, 'scripts/check.mjs'), fullOut], { env: { ...process.env, NO_PDFS: '1' }, encoding: 'utf8' });
   } catch (e) {

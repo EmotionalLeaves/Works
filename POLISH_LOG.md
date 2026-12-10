@@ -296,3 +296,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     both ("Sotera Works may decline" next to "our fault"). Terms now names the company
     throughout, privacy says "I", and the "we" that means you-and-me ("at a time we
     agree") is untouched. No change to what either page promises.
+
+77. **Voice check.** check.mjs now strips tags from every built page and fails on
+    "we/our/ours/us", with three phrases allowed by name because they mean you-and-me:
+    "we'll agree", "if we meet", "a time we agree". Proved it by putting one "We" back
+    into the privacy page, which it reports with the sentence around it.
