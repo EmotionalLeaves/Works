@@ -1214,14 +1214,14 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .fl-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .fl-top img.logo { height: 0.9in; width: auto; }
 .fl-top img.qr { width: 1.3in; height: 1.3in; }
-.fl .fl-title { font: 300 50pt/0.98 'Spectral', Georgia, serif; margin: 0.22in 0 0.16in; letter-spacing: -0.01em; }
-.fl .lead { font-size: 15pt; line-height: 1.4; margin: 0 0 0.22in; max-width: 6.2in; }
+.fl .fl-title { font: 300 var(--fl-title, 50pt)/0.98 'Spectral', Georgia, serif; margin: 0.22in 0 0.16in; letter-spacing: -0.01em; }
+.fl .lead { font-size: 15pt; line-height: 1.4; margin: 0 0 0.19in; max-width: 6.2in; }
 .fl-prices { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5pt solid #000; border-bottom: 1pt solid #000; }
 .fl-prices div { padding: 0.14in 0.1in 0.16in 0; }
 .fl-prices b { display: block; font: 400 30pt/1 'Spectral', Georgia, serif; }
 .fl-prices span { font-size: 10pt; }
-.fl-claim { font-size: 11.5pt; line-height: 1.45; margin: 0.16in 0 0; max-width: 6.4in; }
-.fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.22in; font-size: 10.5pt; line-height: 1.4; }
+.fl-claim { font-size: 11.5pt; line-height: 1.45; margin: 0.13in 0 0; max-width: 6.4in; }
+.fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.22in; font-size: var(--fl-ways, 10.5pt); line-height: 1.4; }
 .fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
 .fl-book { margin-top: 0.18in; font-size: 12pt; }
 .fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.12in; flex: 0 0 auto; }
@@ -1243,11 +1243,20 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
       const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>From $${h.minPrice}<br>${h.esc(host)}/book</p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
       return `<div class="sheet fl">
   <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>
-  <p class="fl-title">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>
+  ${(() => {
+    // The sheet fits because this line is short. "2 to 4 days" is eleven characters;
+    // "3 to 5 working days, longer around holidays" is forty-three, and at 50pt that
+    // headline runs to four lines and pushes the tear-off tabs 1.7 inches off the paper.
+    // Step the size down as the words get longer, so a change in the settings reflows
+    // rather than breaking the flyer.
+    const n = `back in ${s.turnaround}.`.length;
+    const pt = n <= 24 ? 50 : n <= 32 ? 42 : n <= 44 ? 34 : 28;
+    return `<p class="fl-title" style="--fl-title:${pt}pt">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>`;
+  })()}
   <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Scan the code to see your total and book.</p>
   <div class="fl-prices">${s.lengthBands.map((b) => `<div><b>$${b.price}</b><span>${h.esc(b.label)}</span></div>`).join('')}</div>
   <p class="fl-claim">Set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip. Free redo within ${h.esc(s.retouchDays)} days if the edge isn't right.</p>
-  <div class="fl-ways">
+  <div class="fl-ways" style="--fl-ways:${`Outside ${s.dropOffPlace}, at a time we agree.`.length > 62 ? '9pt' : '10.5pt'}">
     <div><strong>Drop off</strong>Outside ${h.esc(s.dropOffPlace)}, at a time we agree.</div>
     <div><strong>Weekend pickup</strong>From your mailbox, mail room or door. Lincoln only.</div>
     <div><strong>Mail in</strong>From anywhere in the US, insured on the way back.</div>

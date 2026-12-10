@@ -8,9 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
+import { pathToFileURL, fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.resolve(process.argv[2] || 'dist-offline');
 const PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'how-it-works/index.html'];
 const PARTS = ['.hk-blade', '.hk-handle', '.r-blade', '.r-body', '.r-handle'];
@@ -271,6 +272,48 @@ if (hasPoppler) {
     fs.rmSync(pdf, { force: true });
   }
   await page.close();
+}
+
+// The printed sheets fit because the words in data/site.json are short. "2 to 4 days" is
+// eleven characters; an owner who writes "3 to 5 working days, longer around holidays" has
+// changed nothing unreasonable, and before this check the flyer's tear-off tabs went 1.7
+// inches off the paper. Build a copy with plausibly longer settings and measure the sheets
+// again, so the layouts have to survive an ordinary edit.
+{
+  const long = structuredClone(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8')));
+  long.turnaround = '3 to 5 working days, longer around holidays';
+  long.dropOffPlace = 'The loading dock behind Pioneers Park Nature Center, 3201 South Coddington Avenue, Lincoln';
+  long.serviceArea = 'Lincoln and the surrounding Lancaster County towns';
+  long.lengthBands[1].examples = "Chef's knives, santoku, nakiri, boning knives, filleting knives and carving knives";
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sotera-long-'));
+  const json = path.join(tmp, 'site.json');
+  const out = path.join(tmp, 'out');
+  fs.writeFileSync(json, JSON.stringify(long, null, 2));
+  execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, SITE_JSON: json, OUT_DIR: out, NO_PDFS: '1' }, stdio: 'ignore' });
+  const page = await browser.newPage({ viewport: { width: 1200, height: 1600 } });
+  for (const dirent of fs.readdirSync(path.join(out, 'print'), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    const rel = `print/${dirent.name}/index.html`;
+    await page.goto(pathToFileURL(path.join(out, rel)).href);
+    await page.waitForTimeout(200);
+    const worst = await page.evaluate(() => {
+      let over = 0, who = '';
+      for (const sheet of document.querySelectorAll('.sheet')) {
+        const s = sheet.getBoundingClientRect();
+        for (const el of sheet.querySelectorAll('*')) {
+          if (el.tagName === 'SVG' || el.closest('svg')) continue;
+          if (getComputedStyle(el).display === 'none') continue;
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) continue;
+          const d = Math.round(Math.max(s.top - r.top, r.bottom - s.bottom, s.left - r.left, r.right - s.right));
+          if (d > over) { over = d; who = (el.className || el.tagName).toString().slice(0, 24); }
+        }
+      }
+      return { over, who };
+    });
+    if (worst.over > 2) problems.push(`${rel} with longer settings: .${worst.who} hangs ${worst.over}px off the sheet — an owner changing the turnaround or the drop-off address would break this sheet`);
+  }
+  await page.close();
+  fs.rmSync(tmp, { recursive: true, force: true });
 }
 
 // Nothing may hang off the edge of a printed sheet. The tear-off tabs are a box of fixed

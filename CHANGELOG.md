@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Sheets that survive longer words
+
+Changing the turnaround to something longer than "2 to 4 days" used to push the flyer's tear-off tabs nearly two inches off the paper, and nothing would have said so. The flyer now reflows as the words grow, and every printable is measured a second time against deliberately longer settings.
+
 ## 2026-12-10: The sitemap now has to agree with the site
 
 Nothing had ever checked the sitemap. Every page is now required to be either public and listed in it or private and marked noindex — never neither, never both — and robots.txt has to point at the sitemap's real address.

@@ -1119,3 +1119,24 @@ twenty-six pages agree today: twelve public and listed, fourteen private and mar
 Proved by un-marking the flyer (*nothing tells search engines to skip it and it isn't in
 sitemap.xml*) and by inventing a URL (*sitemap.xml lists …/ghost/, which the build doesn't
 make*).
+
+## 140 — the flyer only fitted because the words were short
+
+Built the site with settings an owner could plausibly type — "3 to 5 working days, longer
+around holidays" instead of "2 to 4 days", a drop-off address with a building name in it —
+and the flyer's tear-off tabs went **1.7 inches off the bottom of the paper**. Nothing in
+the suite would have caught it, because every check measured the site with the eleven
+characters that happen to be in `data/site.json` today.
+
+Every number in those sheets has been checked against the settings for months. The
+*lengths* never were. A price going from $14 to $140 changes nothing about a layout; a
+turnaround going from three words to seven changes everything about a flyer.
+
+The flyer now steps its headline down as the sentence grows — 50pt, 42, 34, 28 — and the
+three hand-over columns drop a point and a half when the drop-off address is long. The
+same sheet, reflowed, rather than a sheet that only works with today's words.
+
+And `check-graphics` now builds a second copy with those longer settings and measures
+every printable against its sheet again. Proved by pinning the headline back at 50pt: *the
+tabs hang 150px off the sheet — an owner changing the turnaround or the drop-off address
+would break this sheet*.
