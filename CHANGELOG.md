@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Two pages that have to be exactly true
+
+The terms said mail-in is 'paid before the knives are shipped', which reads either direction; it now says what the rest of the site means. The privacy page said the order builder keeps your knife counts; it keeps three things and the ruler writes to the same store, so it says that, and says what it never keeps.
+
 ## 2026-12-10: The one mistake here that costs money to find out about
 
 A business card PDF with the wrong page size is wrong in a box of five hundred. The PDF is now checked against the 3.75 x 2.25in the docs promise a print shop, every other printable against the paper its sheet asks for, and the ten cards on the card sheet against 3.5 x 2in.

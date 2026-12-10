@@ -962,7 +962,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Weekend pickup</h2>
     <p>Pickup is available for ${h.esc(s.pickup.area)} only. Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
-    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped. Prices are shown before sales tax, which is added at payment.</p>
+    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before you post the knives, once the final total is confirmed. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
     <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s, true)} Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
@@ -989,7 +989,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Payments</h2>
     <p>Card payments are handled by a payment processor. I never see or store your full card number.</p>
     <h2>This website</h2>
-    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page remembers your knife counts on your own phone or computer, so you don't lose them if you leave the page. Nothing you type there reaches me until you send the email yourself.</p>
+    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page, and the Add to my order button beside the ruler, remember what you added, how you chose to hand the knives over, and the day you sent the order, all on your own phone or computer, so you don't lose them if you leave the page. The name, contact and notes boxes are not kept. Nothing you type there reaches me until you send the email yourself.</p>
     <h2>Your information</h2>
     <p>To see, correct or delete what I hold about you, contact ${h.contact.email || 'me through the contact page'}.</p>
   </div>

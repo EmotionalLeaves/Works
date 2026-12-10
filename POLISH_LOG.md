@@ -1930,3 +1930,29 @@ cards that don't sit in a card holder, and the only way to find that out is to c
 Both proved by breaking them: shrinking the card's page size reported the wrong dimensions
 and that the content had spilled to four pages; narrowing the grid reported "a card is 3.400
 x 2.000 in".
+
+## 183 — Two pages that have to be exactly true
+
+The terms and the privacy page are the two where "close enough" is the wrong standard, and
+both had a line that wasn't quite right.
+
+The terms said mail-in orders are "paid before the knives are shipped", which can be read in
+either direction — before the customer posts them, or before they come back. The Book page
+and the mail-in steps both mean the first, so the terms say it: paid before you post them,
+once the final total is confirmed. That is not a new policy, it is the one the rest of the
+site already states, written down where it has to be unambiguous.
+
+The privacy page said the order builder "remembers your knife counts". It keeps three things
+— what you added, how you chose to hand them over, and the day you sent the order — and the
+ruler's Add to my order button writes to the same store from two other pages. It says all of
+that now, and says what is not kept: the name, contact and notes boxes never leave the page
+until the email is sent.
+
+Read against the code rather than against the old sentence, which is the only way a privacy
+page is worth anything.
+
+Also looked hard at the logo and decided against redrawing it. Its knife is a hand-drawn
+sketch and the site's other knives are a rendering and a technical outline; three registers,
+each right where it is. The letters are traced from handwriting, and a crisp geometric knife
+beside them would read worse, not better. It is the owner's own mark, and changing it is
+theirs to ask for.
