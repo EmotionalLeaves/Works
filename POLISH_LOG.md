@@ -818,3 +818,21 @@ anyway. Four sheets of questions and answers where there were two sheets of ques
 The check had to learn the same thing: `page.pdf()` never fires the event a real browser
 fires before it paginates, so it dispatches it first. A check that measured a page a real
 printer would never produce would have been worth nothing.
+
+## 125 — the one number that was never spoken
+
+Every stepper on the Book page announces its own count: an `<output>` with `aria-live`,
+so tapping + says "two". The total is in the summary beside them, and the summary is not a
+live region. So somebody using the page by ear heard one, two, three — and never heard
+what it cost. The number the whole page exists to produce was the one number they had to
+go hunting for, and axe can't see that, which is the gap the accessibility page already
+admits in writing.
+
+There is now a clipped, never-shown `role="status"` carrying one sentence, rewritten on
+every change: *5 knives, $78 estimated total, weekend pickup*. Short on purpose — making
+the whole summary a live region would read the entire list of lines back on every tap,
+which is worse than silence. It says the hand-over method too, because that is the other
+thing that moves the figure and the cards that show it sit further down the page.
+
+`check-flow` asserts both halves of the sentence, and the accessibility page gained a line
+saying it, since that page is a list of what is actually tested rather than a claim.

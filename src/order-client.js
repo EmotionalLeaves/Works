@@ -17,6 +17,7 @@
 
   // Cents only when there are cents, and a comma in the thousands: a kitchen ordering
   // its whole rotation can run past $1,000 and "$1247.40" reads like a part number.
+  var methodWords = { 'drop-off': 'dropping off', pickup: 'weekend pickup', 'mail-in': 'mail-in' };
   var money = function (n) {
     var r = Math.round(n * 100) / 100;
     var t = r.toFixed(r % 1 ? 2 : 0);
@@ -183,6 +184,16 @@
     // rather than in general — the fee for this order, or free, or the minimum it hasn't
     // reached yet. Every figure comes from the settings, never from a number typed here.
     // The static wording is the right answer at zero knives, so it comes back then.
+    // The steppers each announce their own count. The total is the thing that changes on
+    // every tap and belongs to none of them, so it is spoken here instead of leaving a
+    // listener to go and find it.
+    var spoken = root.querySelector('[data-spoken]');
+    if (spoken) {
+      spoken.textContent = t.knives
+        ? t.knives + noun(t) + ', ' + money(t.total) + ' estimated total, ' + methodWords[method]
+        : '';
+    }
+
     var fee = root.querySelector('[data-fee="pickup"]');
     if (fee) {
       fee.textContent = !t.knives ? 'Lincoln only. $' + d.pickup.fee + ', free for ' + d.pickup.freeFrom + '+ knives'

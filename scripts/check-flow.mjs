@@ -135,6 +135,15 @@ await pg.setViewportSize({ width: 390, height: 844 });
 
 // --- arithmetic: bundle discount, pickup fee, free pickup ---
 for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
+// Somebody listening to the page hears each stepper announce its own count. The total
+// belongs to no stepper, so it is announced separately — without this it is the one thing
+// that changes on every tap and is never spoken.
+{
+  const said = async () => (await pg.textContent('[data-spoken]')).trim();
+  check('the running total is announced', /knives?, \$\d/.test(await said()), await said());
+  check('the announcement names the hand-over', /dropping off|weekend pickup|mail-in/.test(await said()), await said());
+}
+
 check('bundle discount applies', (await summary()).includes('−$7') && (await summary()).includes('$63'), await summary());
 await pg.click('input[value=pickup]');
 check('pickup fee added', (await summary()).includes('$15') && (await summary()).includes('$78'), await summary());

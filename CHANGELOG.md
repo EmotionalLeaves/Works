@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The total, said out loud
+
+The order builder announced each knife count to a screen reader and never the total — the one figure the page exists to produce. It now says "5 knives, $78 estimated total, weekend pickup" as you change it, in a line that is heard and never seen.
+
 ## 2026-12-10: What happens when someone prints a page
 
 Printing the questions page produced a list of questions with no answers, because a browser leaves a collapsed section out of the printed page — it now opens them to print and closes them again. Headings no longer strand themselves at the foot of a sheet with their section overleaf, and tables keep their header row on every page.
