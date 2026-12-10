@@ -11,6 +11,10 @@
 //     in a hook that drops towards the edge side; three rivets sit a little above its middle;
 //   - there is no bolster.
 //
+// The neck, and with it the handle, stops shrinking at 28 units: a paring knife's handle is
+// about as deep as its blade, not 0.42 of it, and a handle scaled down with a 2 in blade
+// came out as a stick.
+//
 // The blade gets deeper as it gets longer up to a cap that keeps it clear of the price
 // bands above the ruler. The edge stays on the same line just above the ruler, so the
 // spine and the handle move instead.
@@ -22,12 +26,12 @@ export const EDGE_Y = 215;
 export function bladePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.31)), spineY = r(edgeY - H);
-  const N = Math.min(48, Math.max(20, H * 0.42));
+  const N = Math.min(48, Math.max(28, H * 0.42));
   const L = len * PX, x = (f) => r(X0 + L * f), y = (g) => r(spineY + H * g);
   return `M${X0},${spineY} H${x(0.55)}`
     + ` C${x(0.78)},${spineY} ${x(0.93)},${y(0.12)} ${x(1)},${y(0.305)}`
     + ` C${x(0.86)},${y(0.82)} ${x(0.55)},${edgeY} ${x(0.2)},${edgeY} H${x(0.085)}`
-    + ` C${x(0.083)},${y(0.7)} ${x(0.06)},${r(spineY + N * 1.14)} ${X0},${r(spineY + N)}Z`;
+    + ` C${x(0.083)},${y(0.7)} ${x(0.06)},${r(Math.min(edgeY, spineY + N * 1.14))} ${X0},${r(spineY + N)}Z`;
 }
 
 // The cutting edge on its own, heel to tip, so it can carry the copper edge-light.
@@ -51,7 +55,7 @@ export function bevelPath(len, X0, PX) {
 export function handleShapes(hx, X0, len, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.31)), spineY = r(edgeY - H);
-  const N = Math.min(48, Math.max(20, H * 0.42));
+  const N = Math.min(48, Math.max(28, H * 0.42));
   const hw = X0 - hx;
   const P = (p, q) => `${r(hx + hw * p)},${r(spineY + N * q)}`;
   return {

@@ -2278,3 +2278,11 @@ failed on both pages before the fix.
 Also: the owner guide now says what a broken edit to `src/pages.mjs` looks like in the
 Actions tab (the message itself shipped in 197), and that the drawn knife is traced from
 the logo.
+
+## 201 — A paring knife's handle is not a stick
+
+On the price ruler the handle scaled with the blade, so at 2 in it was 20 units deep and
+233 long: a rod with rivets. Real short knives keep a full-size handle — about as deep as
+the blade itself. The neck now stops shrinking at 28 units, and the heel's curve is kept
+from dipping below the edge line when the neck is nearly the whole blade. Knives of 5 in
+and over are unchanged; the logo check still passes at the same figures.

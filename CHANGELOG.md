@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A paring knife's handle is not a stick
+
+On the price ruler, short knives drew a handle 20 units deep and 233 long. The handle now keeps a real depth below 5 in.
+
 ## 2026-12-10: Two pages hung off the edge of the window
 
 About and Knife care started their words left of the logo on wide screens (384px at 1920). Fixed, with a check that measures every section against the logo's edge. Owner guide: what a broken pages.mjs edit looks like.
