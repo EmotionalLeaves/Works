@@ -76,7 +76,7 @@ function helpers(root) {
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
-  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, orderData };
+  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -241,6 +241,64 @@ function printKnife() {
     <path d="${bevelPath(len, X0, PX)}" fill="none" stroke="#9a9a9a" stroke-width="1"/>
     <path d="${edgePath(len, X0, PX)}" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
+}
+
+// The four stages a knife goes through, drawn as one knife seen from the side with a
+// different overlay on each. Same geometry as the hero and the flyer, so the blade is
+// recognisably the same knife throughout the site; the overlays stay in the same flat,
+// technical register as the edge diagrams rather than turning into cartoons.
+function stageKnife(stage) {
+  const PX = 30, X0 = 118, len = 8, hx = 14;
+  const hs = handleShapes(hx, X0, len, PX);
+  const H = Math.min(114, Math.max(30, len * PX * 0.225));
+  const spine = EDGE_Y - H, right = X0 + len * PX;
+  const knife = `<g class="sk-knife">
+      <path class="sk-handle" d="${hs.handle}"/>
+      ${hs.rivets.map((c) => `<circle class="sk-rivet" cx="${c.cx}" cy="${c.cy}" r="${hs.r}"/>`).join('')}
+      <path class="sk-bolster" d="${hs.bolster}"/>
+      <path class="sk-blade" d="${bladePath(len, X0, PX)}"/>
+      <path class="sk-bevel" d="${bevelPath(len, X0, PX)}"/>
+      <path class="sk-edge" d="${edgePath(len, X0, PX)}"/>
+    </g>`;
+  const overlay = {
+    // A paper tag on the handle, and a dashed ring over the part of the edge being read.
+    checked: `<g class="sk-mark">
+      <path class="sk-thread" d="M${hx + 10},${EDGE_Y - H / 2} C${hx - 6},${EDGE_Y + 14} ${hx + 4},${EDGE_Y + 26} ${hx + 22},${EDGE_Y + 30}"/>
+      <rect class="sk-tag" x="${hx + 20}" y="${EDGE_Y + 16}" width="62" height="30" rx="3"/>
+      <line class="sk-tagline" x1="${hx + 30}" y1="${EDGE_Y + 26}" x2="${hx + 72}" y2="${EDGE_Y + 26}"/>
+      <line class="sk-tagline" x1="${hx + 30}" y1="${EDGE_Y + 36}" x2="${hx + 62}" y2="${EDGE_Y + 36}"/>
+      <circle class="sk-ring" cx="${X0 + 170}" cy="${EDGE_Y - 4}" r="26"/>
+    </g>`,
+    // The guided system: a flat abrasive held against the edge at the grinding angle.
+    sharpened: `<g class="sk-mark">
+      <g transform="rotate(-6 ${X0 + 120} ${EDGE_Y + 20})">
+        <rect class="sk-stone" x="${X0 + 20}" y="${EDGE_Y + 12}" width="210" height="22" rx="2"/>
+        <line class="sk-stoneline" x1="${X0 + 26}" y1="${EDGE_Y + 18}" x2="${X0 + 224}" y2="${EDGE_Y + 18}"/>
+      </g>
+      <path class="sk-angle" d="M${X0 + 60},${EDGE_Y + 4} l-16,16"/>
+      <path class="sk-angle" d="M${X0 + 92},${EDGE_Y + 4} l-16,16"/>
+      <path class="sk-angle" d="M${X0 + 124},${EDGE_Y + 4} l-16,16"/>
+    </g>`,
+    // The cut test: a sheet the blade is passing through, the lower half already falling
+    // away. Drawn before the knife so the blade crosses in front of the paper.
+    tested: `<g class="sk-mark">
+      <path class="sk-paper" d="M${right - 58},${spine - 34} h74 v${EDGE_Y - spine + 6} l-74,5 z"/>
+      <g transform="rotate(5 ${right - 52} ${EDGE_Y - 14})">
+        <path class="sk-paper sk-paper-fell" d="M${right - 52},${EDGE_Y - 14} l74,-5 v52 l-74,8 z"/>
+      </g>
+    </g>`,
+    // Wrapped for the trip home: a sheet folded over the blade from the heel, with the
+    // tip still showing, and a crease along the fold.
+    wrapped: `<g class="sk-mark">
+      <path class="sk-wrap" d="M${X0 - 18},${spine - 16} H${X0 + 120} L${X0 + 150},${spine + 14} V${EDGE_Y + 26} H${X0 - 18} z"/>
+      <path class="sk-wrapfold" d="M${X0 + 120},${spine - 16} V${spine + 14} H${X0 + 150} z"/>
+      <path class="sk-wrapline" d="M${X0 - 10},${spine + 22} H${X0 + 142} M${X0 - 10},${EDGE_Y + 4} H${X0 + 142}"/>
+    </g>`,
+  }[stage];
+  // The cut test only reads if the blade is in front of the paper; everything else
+  // sits on top of the knife.
+  const body = stage === 'tested' ? overlay + knife : knife + overlay;
+  return `<svg class="sk" viewBox="0 ${spine - 50} ${right + 44} ${H + 122}" aria-hidden="true" focusable="false">${body}</svg>`;
 }
 
 function ruler(id, root) {

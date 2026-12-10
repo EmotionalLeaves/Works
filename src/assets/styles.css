@@ -154,6 +154,35 @@ p { margin: 0 0 1rem; }
   width: 1.6rem; text-align: right;
 }
 .steps strong { font-weight: 600; }
+/* The four stages, each with the same knife and a different overlay. A counter rather
+   than a list marker, so the number sits beside the caption and not the drawing. */
+.stages { list-style: none; counter-reset: stage; margin: 1.25rem 0 0; padding: 0;
+  display: grid; gap: 2rem clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: minmax(0, 1fr); }
+.stages li { counter-increment: stage; }
+.stages strong { display: block; font-weight: 600; margin: 0.65rem 0 0.1rem; }
+.stages strong::before { content: counter(stage) '. '; color: var(--steel-ink); font-weight: 400; }
+.sk { display: block; width: 100%; height: auto; background: var(--steel-soft); border: 1px solid var(--line); }
+.sk-handle { fill: #26272c; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.sk-rivet { fill: var(--paper); }
+.sk-bolster { fill: #9b9892; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.sk-blade { fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.sk-bevel { fill: none; stroke: #b3b0a9; stroke-width: 1.5; }
+.sk-edge { fill: none; stroke: var(--edge-ink); stroke-width: 3; stroke-linecap: round; }
+.sk-mark { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.sk-tag { fill: var(--paper); }
+.sk-thread { stroke-width: 1.5; }
+.sk-tagline { stroke: #b3b0a9; stroke-width: 2; stroke-linecap: round; }
+.sk-ring { stroke: var(--edge-ink); stroke-width: 2; stroke-dasharray: 7 6; fill: none; }
+.sk-stone { fill: #d9d6ce; }
+.sk-stoneline { stroke: #b3b0a9; stroke-width: 1.5; }
+.sk-angle { stroke: var(--edge-ink); stroke-width: 2; stroke-linecap: round; }
+.sk-paper { fill: #ffffff; }
+.sk-paper-fell { fill: #f6f4ef; }
+.sk-wrap { fill: #e4e0d5; }
+.sk-wrapline { stroke: #b3b0a9; stroke-width: 1.5; }
+.sk-wrapfold { fill: #cfcabd; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+@media (min-width: 620px) { .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .checks, .plain { margin: 0; padding: 0 0 0 1.2rem; }
 .checks li, .plain li { margin-bottom: 0.75rem; padding-left: 0.25rem; max-width: 38rem; }
 .checks li::marker, .plain li::marker { color: var(--steel-ink); }

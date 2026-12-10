@@ -365,9 +365,19 @@ ${h.work.length ? `
     <div id="mail-in"><h2>Mail them in</h2>${mailInSteps(s, h)}<p class="small">${money(s.mailIn.returnShipping)} return shipping, from anywhere in the US.</p></div>
   </div>
 </section>
+<section class="band">
+  <div class="wrap">
+    <h2 id="what-i-do">What I do with each knife</h2>
+    <ol class="stages">
+      <li>${h.stageKnife('checked')}<strong>Tagged and checked.</strong> Each knife gets a tag with your name, and I note any damage before I start.</li>
+      <li>${h.stageKnife('sharpened')}<strong>Sharpened.</strong> A new, even edge along the full length of the blade.</li>
+      <li>${h.stageKnife('tested')}<strong>Honed and tested.</strong> I remove the burr, then cut-test the edge.</li>
+      <li>${h.stageKnife('wrapped')}<strong>Cleaned and wrapped.</strong> Ready for pickup or the box home.</li>
+    </ol>
+  </div>
+</section>
 <section class="band band-grey">
-  <div class="wrap two-col">
-    <div>
+  <div class="wrap narrow">
     <h2 id="packing">Packing knives to mail</h2>
     <!-- Numbered because the order matters: washing after you have taped cardboard over
          every edge is no use, and the printed sheet in the box numbers them the same way. -->
@@ -380,16 +390,6 @@ ${h.work.length ? `
     </ol>
     <p>A loose blade can cut through a box. Wrapped knives arrive safely and so do the people handling them.</p>
     <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
-    </div>
-    <div>
-    <h2 id="what-i-do">What I do with each knife</h2>
-    <ol class="steps">
-      <li><strong>Tagged and checked.</strong> Each knife gets a tag with your name, and I note any damage before I start.</li>
-      <li><strong>Sharpened.</strong> A new, even edge along the full length of the blade.</li>
-      <li><strong>Honed and tested.</strong> I remove the burr, then cut-test the edge.</li>
-      <li><strong>Cleaned and wrapped.</strong> Ready for pickup or the box home.</li>
-    </ol>
-    </div>
   </div>
   <div class="wrap">
     ${ctaRow(h)}

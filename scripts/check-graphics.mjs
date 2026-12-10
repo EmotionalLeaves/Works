@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
 const DIR = path.resolve(process.argv[2] || 'dist-offline');
-const PAGES = ['index.html', 'sharpening/index.html', 'book/index.html'];
+const PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'how-it-works/index.html'];
 const PARTS = ['.hk-blade', '.hk-handle', '.r-blade', '.r-body', '.r-handle'];
 const WIDTHS = [320, 360, 390, 480, 560, 640, 768, 900, 1024, 1180, 1241, 1280, 1330, 1366, 1440, 1680, 1920, 2560];
 
@@ -47,6 +47,25 @@ for (const w of WIDTHS) {
       return out;
     });
     for (const o of spill) problems.push(`${p} at ${w}px: ${o}`);
+    // The stage plates are drawn from the shared knife geometry with an overlay on top,
+    // so moving a tag or a stone a few units can push it outside the frame, where it is
+    // silently clipped rather than wrong. Compare each drawing's bounds with its viewBox.
+    const outside = await page.evaluate(() => {
+      const out = [];
+      for (const svg of document.querySelectorAll('.sk')) {
+        const v = svg.viewBox.baseVal, g = svg.getBBox();
+        if (!g.width) continue;
+        const over = [
+          g.x < v.x - 1 && `${Math.round(v.x - g.x)}px past the left`,
+          g.y < v.y - 1 && `${Math.round(v.y - g.y)}px past the top`,
+          g.x + g.width > v.x + v.width + 1 && `${Math.round(g.x + g.width - v.x - v.width)}px past the right`,
+          g.y + g.height > v.y + v.height + 1 && `${Math.round(g.y + g.height - v.y - v.height)}px past the bottom`,
+        ].filter(Boolean);
+        if (over.length) out.push(`a stage drawing runs ${over.join(' and ')} of its frame`);
+      }
+      return out;
+    });
+    for (const o of outside) problems.push(`${p} at ${w}px: ${o}`);
   }
   await page.close();
 }

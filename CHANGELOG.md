@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Draw what happens to your knife
+
+How it works now shows the four stages — tagged, sharpened, tested, wrapped — as four drawings of the same knife, one for each step, instead of a bare numbered list. The page had no pictures on it at all before.
+
 ## 2026-12-09: Catch a price band that outgrows its box
 
 A check that would have caught the phone price labels spilling over their dividers, at every width the site is tested at.
