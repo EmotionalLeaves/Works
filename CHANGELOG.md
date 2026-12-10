@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Telling someone their order went when it may not have
+
+The Book page told anyone coming back that they had sent their order and there was nothing more to do. It knows the Email button was tapped, not that a mail app opened. It now says what to do if the order never arrived, and keeps the part that stops it going twice.
+
 ## 2026-12-10: A button that said it had done something it couldn't check
 
 Remind me in 3 months said 'Reminder created' whether or not the browser accepted the file. It now says what happened and names the date either way — which is the part that survives a browser refusing a download without a word.

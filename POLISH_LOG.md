@@ -2031,3 +2031,21 @@ The date is the point. It survives whatever the browser decides about downloads.
 
 `check-flow` runs it with `URL.createObjectURL` throwing and fails unless the result names a
 date and no longer claims a reminder was created.
+
+## 188 — Telling someone their order went when it may not have
+
+Coming back to the Book page after sending, the note said: "You sent this order on December
+10. If you're sending more knives, start a new one — otherwise there's nothing to do here."
+
+The page doesn't know the order was sent. It knows the Email button was tapped. If the mail
+app never opened, or the draft was abandoned, the site was telling someone their order was
+with me and that there was nothing more for them to do — and the first either of us would
+know is that it never came.
+
+The note keeps its job, which is to stop the same order going twice, and loses the part that
+could cost an order: "If it never arrived — some phones don't open a mail app — send it
+again. Sending more knives? Start a new one."
+
+That is three buttons in two days that claimed something they had no way to check. The
+pattern is worth naming: anything this page says happened outside the browser is a guess,
+and the honest version of a guess is to say what to do if it was wrong.

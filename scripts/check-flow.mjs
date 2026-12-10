@@ -415,6 +415,7 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
     await fp.waitForTimeout(200);
     const said = await fp.evaluate(() => { const n = document.querySelector('.order-resumed'); return n && !n.hidden ? n.innerText.replace(/\s+/g, ' ').trim() : ''; });
     check('coming back after sending says it was sent, with the day', /^You sent this order on \w+ \d+\./.test(said), said);
+    check('and says what to do if it never arrived', /never arrived/.test(said), said);
   }
   await fresh.close();
 }
