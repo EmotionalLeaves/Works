@@ -2049,3 +2049,33 @@ again. Sending more knives? Start a new one."
 That is three buttons in two days that claimed something they had no way to check. The
 pattern is worth naming: anything this page says happened outside the browser is a guess,
 and the honest version of a guess is to say what to do if it was wrong.
+
+## 189 — Every knife on the site is now the knife in the mark
+
+Asked for, and right. The logo's knife and the site's knives were two different knives: the
+mark holds a blade that tapers the whole way from heel to tip, with a flat edge and a round
+nose, and every drawing on the site held a Western chef's knife — parallel sides, a belly,
+a point.
+
+One profile now, taken off the mark:
+
+- the spine runs straight for a quarter of the blade and then sweeps down the whole way, so
+  the blade narrows from heel to tip instead of running parallel and then stopping;
+- the edge stays flat on its line to nine tenths of the length — the logo's edge is straight
+  and that is what makes it read as that knife;
+- the tip is a soft asymmetric nose rather than a point;
+- the blade is deeper: 26% of its length against 22.5%, which is the proportion in the mark
+  and most of why the old one didn't look like it.
+
+Every knife comes through the same geometry, so all of them changed together: the hero, the
+one on the ruler, the four on How it works, the one on the flyer and the kitchen sheet, the
+one on the link-preview card. The guided-system drawing on the About page is hand-drawn and
+was redrawn to match by hand. The bevel line, the sheen and the lit edge follow the new
+shape rather than sitting across it.
+
+Two things it broke, both caught: the depth is written out in four places, three of them in
+`build.mjs` where the hero and the printed knife size their own boxes, so the printed blade
+came out with its spine cut off until all four agreed. And a deeper blade is a taller
+drawing, which pushed the flyer's tear-off tabs six pixels past the bottom of the paper —
+the check that has been catching that since the beginning caught it again. The flyer caps
+the drawing's height now.

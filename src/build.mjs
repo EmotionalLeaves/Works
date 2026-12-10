@@ -369,9 +369,9 @@ function guidedSystem() {
       <path class="gs-rod" d="M350,110 L210,158"/>
       <circle class="gs-pivot" cx="350" cy="110" r="5"/>
       <path class="gs-clamp" d="M74,146 H106 V190 H74 Z"/>
-      <path class="gs-blade" d="M100,176 H290 L314,167 L290,158 H100 Z"/>
+      <path class="gs-blade" d="M100,176 H248 C280,176 303,172 314,167 C303,162 280,158 248,158 H100 Z"/>
       <path class="gs-stone" d="M210,158 L314,122 L309.5,108.8 L205.5,144.8 Z"/>
-      <path class="gs-edge" d="M100,158 H290"/>
+      <path class="gs-edge" d="M100,158 H248 C280,158 303,162 314,167"/>
       <path class="gs-angle" d="M210,158 H282"/>
       <path class="gs-arc" d="M262,158 A52,52 0 0 0 259.2,141.1"/>
       <text class="gs-t" x="288" y="151">one fixed angle</text>
@@ -398,7 +398,7 @@ function heroKnife() {
   const blade = bladePath(len, X0, PX);
   // The spine: the straight run along the top of the blade, where a real one catches a thin
   // hard line of light.
-  const H = Math.min(114, Math.max(30, len * PX * 0.225)), spineY = EDGE_Y - H;
+  const H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = EDGE_Y - H;
   const spine = `M${X0},${spineY} H${X0 + len * PX * 0.68}`;
   return `<svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
       <defs>
@@ -465,7 +465,7 @@ function heroKnife() {
 function printKnife(cls = 'fl-knife') {
   const PX = 52, X0 = 255, len = 8, hx = 22;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.225));
+  const H = Math.min(114, Math.max(30, len * PX * 0.26));
   const top = Math.round(EDGE_Y - H - 7), bot = EDGE_Y + 7;
   const x1 = hx - 7, x2 = Math.round(X0 + len * PX + 7);
   return `<svg class="${cls}" viewBox="${x1} ${top} ${x2 - x1} ${bot - top}" aria-hidden="true" focusable="false">
@@ -486,7 +486,7 @@ function printKnife(cls = 'fl-knife') {
 function stageKnife(stage) {
   const PX = 30, X0 = 118, len = 8, hx = 14;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.225));
+  const H = Math.min(114, Math.max(30, len * PX * 0.26));
   const spine = EDGE_Y - H, right = X0 + len * PX;
   const knife = `<g class="sk-knife">
       <path class="sk-handle" d="${hs.handle}"/>

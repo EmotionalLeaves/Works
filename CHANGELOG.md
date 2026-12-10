@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Every knife on the site is now the knife in the mark
+
+The logo holds a tapering blade with a flat edge and a round nose; every drawing on the site held a pointed Western chef's knife. One profile now, taken off the mark, and since they all share one piece of geometry they all changed together — hero, ruler, stages, flyer, kitchen sheet and the link-preview card.
+
 ## 2026-12-10: Telling someone their order went when it may not have
 
 The Book page told anyone coming back that they had sent their order and there was nothing more to do. It knows the Email button was tapped, not that a mail app opened. It now says what to do if the order never arrived, and keeps the part that stops it going twice.

@@ -1314,7 +1314,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.22in; font-size: var(--fl-ways, 10.5pt); line-height: 1.4; }
 .fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
 .fl-book { margin-top: 0.18in; font-size: var(--fl-book, 12pt); }
-.fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.12in; flex: 0 0 auto; }
+.fl-knife { width: 100%; height: auto; max-height: 1.18in; display: block; margin: auto 0 0.12in; flex: 0 0 auto; }
 /* One sheet, fixed height, and several things on it grow with the words in the settings.
    Rather than shave each one separately, the flyer has a tighter setting it switches to
    when the copy is long: a smaller mark and code, and less air between the blocks. */
