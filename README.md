@@ -23,6 +23,7 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 | `dropOff` | One line on where drop-off happens |
 | `pickup` | Weekend pickup: fee, knife count where it becomes free, days, and where you collect from |
 | `retouchDays` | Days for a free redo |
+| `liabilityCapPerItem` | What's covered per item if something goes wrong, in the terms and in the question about expensive knives |
 | `lengthBands` | Prices by blade length. `to` is the longest blade (inches) in that band |
 | `otherServices` | Serrated, shears, add-ons |
 | `mailIn` | Return shipping price, minimum knife count, and `redoShipping`: who pays postage on a mail-in redo (`"owner"`, `"customer"`, or omit to say it's agreed case by case) |

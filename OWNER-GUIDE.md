@@ -27,7 +27,7 @@ The site states these as facts. Each one was a reasonable guess; change any that
 - [ ] **Who pays postage on a mail-in redo** (`mailIn.redoShipping`). Unset, the site says the redo is free and the postage is agreed. Set it to `"owner"` and the site promises you'll cover the return shipping — that's $25 of your money each time. Set it to `"customer"` and they pay both ways.
 - [ ] Not taken: ceramic, regrinds, swords, axes, garden tools (`notTaken`)
 - [ ] Payment "by card or cash": you'll need a card reader (Square's free app with a reader, for example) to take cards
-- [ ] Terms of service: $150 per-item liability cap, unclaimed items kept 90 days. Worth one look from a lawyer (`src/pages.mjs`, search "Liability")
+- [ ] Terms of service: $150 per-item liability cap (`liabilityCapPerItem`), unclaimed items kept 90 days. Worth one look from a lawyer (`src/pages.mjs`, search "Liability")
 - [ ] About page: "run by a cook" and "most of my day is spent at a cutting board"
 - [ ] Restaurants page: collect on a schedule, one monthly invoice, paid by card or bank transfer
 - [ ] What every knife gets: "honing and a cut test" and "a wrapped edge for the trip home" (home page), and the questions page answer on wrapping knives to bring them

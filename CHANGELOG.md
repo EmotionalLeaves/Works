@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Tell people how to cover an expensive knife
+
+The terms let you agree a higher value in writing before handing over a costly knife. That was buried in the terms; the question about expensive knives now says so.
+
 ## 2026-12-09: Write down the tools that were missing from the notes
 
 Two scripts weren't documented, including the one that draws the link-preview picture — which is how it fell behind earlier. A check now catches an undocumented script.

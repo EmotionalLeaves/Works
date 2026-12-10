@@ -62,7 +62,7 @@ const faqItems = (s) => [
   ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'on the prices page'}.`],
   ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
   ['What don\'t you take?', s.notTaken.join('. ') + '.'],
-  ['Will you sharpen an expensive knife?', 'Yes. German and Japanese knives, carbon and stainless steel, cheap and costly alike. I check each one first and tell you before doing anything beyond a normal sharpening.'],
+  ['Will you sharpen an expensive knife?', `Yes. German and Japanese knives, carbon and stainless steel, cheap and costly alike. I check each one first and tell you before doing anything beyond a normal sharpening. If a knife is worth more than $${s.liabilityCapPerItem}, tell me what it's worth before you hand it over and I'll put that in writing — without it, the terms cap what I cover at $${s.liabilityCapPerItem} an item.`],
   ['Is my knife even worth sharpening?', 'Almost always, yes. Even an inexpensive stainless knife cuts beautifully once it is properly sharp, so don\'t write one off. The exceptions are ceramic blades and the rare knife too far gone to save. If yours is one of those, I\'ll tell you before you pay, not after.'],
   ['Can you fix a chipped edge or a broken tip?', `Small chips and bent or broken tips, yes, for ${s.otherServices.find((o) => /chip/i.test(o.name))?.price || 'a small extra charge'} per knife on top of the sharpening. Bigger repairs will come later.`],
   ['Do I need an appointment?', `Yes, so I'm there when you arrive. Send your order from the Book page and I'll reply with a time.`],
@@ -794,7 +794,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>The work</h2>
     <p>Sharpening removes a small amount of steel. Very old, thin or previously damaged blades can chip or crack during normal sharpening. Sotera Works may decline any item it judges unsafe or unsuitable to sharpen.</p>
     <h2>Liability</h2>
-    <p>Sotera Works takes care with every item. If an item is damaged through our fault, our liability is limited to the cost of repair or a replacement of similar make and condition, up to $150 per item, unless a higher value was declared and accepted in writing before work started. We are not responsible for damage existing before drop-off, or for sentimental value.</p>
+    <p>Sotera Works takes care with every item. If an item is damaged through our fault, our liability is limited to the cost of repair or a replacement of similar make and condition, up to $${s.liabilityCapPerItem} per item, unless a higher value was declared and accepted in writing before work started. We are not responsible for damage existing before drop-off, or for sentimental value.</p>
     <h2>Mail-in orders</h2>
     <p>You are responsible for packing and insuring knives sent to us. Return shipping is by insured USPS Priority Mail. Mail-in is available from anywhere in the US.</p>
     <h2>Weekend pickup</h2>

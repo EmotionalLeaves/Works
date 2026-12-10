@@ -81,5 +81,6 @@
     "Ceramic blades",
     "Knives that need a new edge profile ground from scratch (ask first)",
     "Swords, axes and garden tools, for now"
-  ]
+  ],
+  "liabilityCapPerItem": 150
 }
