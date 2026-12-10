@@ -94,7 +94,10 @@ check('email subject scans in an inbox', (q.get('subject') || '').startsWith('Sh
 // --- every printable actually has its PDF ---
 await pg.goto(url('print/index.html'));
 const links = await pg.$$eval('.print-index a[download]', (els) => els.map((e) => e.getAttribute('href')));
-check('every printable is listed', links.length === 8, links.length);
+// Count the printable folders the build actually made rather than writing the number here:
+// a hardcoded count only ever fails on the day somebody adds a sheet, which is not a fault.
+const printDirs = fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true }).filter((e) => e.isDirectory()).length;
+check('every printable is listed', links.length === printDirs, `${links.length} links for ${printDirs} printables`);
 for (const l of links) {
   const f = path.resolve(path.join(DIR, 'print'), l);
   const bytes = fs.existsSync(f) ? fs.readFileSync(f) : null;

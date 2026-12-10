@@ -1,6 +1,7 @@
 {
   "_comment": "The exact URL each QR image encodes, read back by decoding the rendered images. scripts/check.mjs compares these against data/site.json, because a QR code pointing at an old domain is invisible until somebody scans a printed card. If you change the site URL, regenerate these images and update this file.",
-  "site.svg": "https://soteraworksllc.com",
   "book.svg": "https://soteraworksllc.com/book/",
-  "review.svg": "https://soteraworksllc.com/review/"
+  "business.svg": "https://soteraworksllc.com/business/",
+  "review.svg": "https://soteraworksllc.com/review/",
+  "site.svg": "https://soteraworksllc.com"
 }

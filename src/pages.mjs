@@ -95,7 +95,7 @@ const offerList = (s) => [
   })),
 ];
 
-const PRINT_ORDER = ['business-card', 'flyer', 'price-list', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
+const PRINT_ORDER = ['business-card', 'flyer', 'kitchen-sheet', 'price-list', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
 
 export const pages = [
   // ---------------------------------------------------------------- home
@@ -957,6 +957,66 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <div class="tabs">${tab.repeat(8)}</div>
 </div>`;
     },
+  },
+
+  {
+    // Something to leave with a chef. The flyer is written for a home cook — tear-off tabs,
+    // mail your knives in — which is the wrong pitch for a kitchen, where the argument is
+    // the line never waits and nobody reaches for a dull blade.
+    slug: 'print/kitchen-sheet',
+    title: 'Sheet for kitchens',
+    print: true,
+    hint: 'One page to leave with a chef or kitchen manager. Print on plain Letter paper.',
+    pageCss: `@page { size: letter; margin: 0; }
+.sheet { padding: 0.7in 0.7in 0.55in; display: flex; flex-direction: column; min-height: 11in; box-sizing: border-box; }
+.ks-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5pt solid #000; padding-bottom: 0.16in; }
+.ks-head img.logo { height: 0.62in; width: auto; }
+.ks-head .who { text-align: right; font-size: 9.5pt; line-height: 1.5; }
+.ks .ks-title { font: 300 40pt/1.02 'Spectral', Georgia, serif; margin: 0.34in 0 0.14in; letter-spacing: -0.01em; }
+.ks .lead { font-size: 13pt; line-height: 1.45; margin: 0 0 0.34in; max-width: 6.1in; }
+.ks-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.28in; border-top: 1pt solid #000; border-bottom: 1pt solid #000; padding: 0.22in 0; }
+.ks-why strong { display: block; font: 400 13pt 'Spectral', Georgia, serif; margin-bottom: 0.05in; }
+.ks-why p { margin: 0; font-size: 10pt; line-height: 1.45; }
+.ks-how { display: grid; grid-template-columns: 1fr 2.1in; gap: 0.4in; margin-top: 0.32in; }
+.ks-how h2 { font: 400 15pt 'Spectral', Georgia, serif; margin: 0 0 0.12in; }
+.ks-how ol { margin: 0; padding-left: 0.26in; font-size: 10.5pt; line-height: 1.5; }
+.ks-how li { margin-bottom: 0.09in; }
+.ks-how li b { font-weight: 600; }
+.ks-quote { text-align: center; }
+.ks-quote img { width: 1.55in; height: 1.55in; }
+.ks-quote p { margin: 0.08in 0 0; font-size: 9.5pt; line-height: 1.4; }
+.ks-foot { margin-top: auto; border-top: 1pt solid #000; padding-top: 0.14in; display: flex; justify-content: space-between; font-size: 10pt; }
+.ks-knife { width: 100%; height: auto; display: block; margin: auto 0 0.2in; }`,
+    body: (s, h) => `<div class="sheet ks">
+  <div class="ks-head">
+    <img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}">
+    <div class="who">Knife sharpening in ${h.esc(s.city)}, Nebraska<br>${h.esc(s.email)}</div>
+  </div>
+  <p class="ks-title">Your rotation, sharp<br>on a schedule you set.</p>
+  <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I collect and return the same day, so the line is never short a blade, and bill once a month.</p>
+  <div class="ks-why">
+    <div><strong>Never a dull line</strong><p>Same-day swap. Your sharp knives go back the same round I pick the dull ones up, so service never waits on a blade.</p></div>
+    <div><strong>Less on the floor</strong><p>A clean edge means better yield and cleaner plates — thin, even cuts instead of crushed herbs and torn fish.</p></div>
+    <div><strong>Safer on the board</strong><p>A dull knife has to be forced, and a forced knife skids. A sharp one goes where the cook points it.</p></div>
+  </div>
+  <div class="ks-how">
+    <div>
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Tell me about your kitchen.</b> How many knives, what kinds, and how often they need sharpening.</li>
+        <li><b>Get a quote.</b> A price per knife for your volume, and a pickup schedule.</li>
+        <li><b>Swap on schedule.</b> I collect and return on the same day each round.</li>
+        <li><b>One invoice a month.</b> Itemized by round, paid by card or bank transfer.</li>
+      </ol>
+    </div>
+    <div class="ks-quote">
+      <img src="${h.root}assets/qr/business.svg" alt="QR code for ${h.esc(h.host)}/business">
+      <p>Scan for a quote<br>${h.esc(h.host)}/business</p>
+    </div>
+  </div>
+  ${h.printKnife()}
+  <div class="ks-foot"><span>${h.esc(s.name)} LLC</span><span>${h.esc(s.email)}</span><span>${h.esc(h.host)}</span></div>
+</div>`,
   },
 
   {

@@ -84,7 +84,7 @@ for (const file of files) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const site = JSON.parse(fs.readFileSync(process.env.SITE_JSON ? path.resolve(process.env.SITE_JSON) : path.join(ROOT, 'data/site.json'), 'utf8'));
   const base = String(site.url).replace(/\/$/, '');
-  const expected = { 'site.svg': base, 'book.svg': `${base}/book/`, 'review.svg': `${base}/review/` };
+  const expected = { 'site.svg': base, 'book.svg': `${base}/book/`, 'review.svg': `${base}/review/`, 'business.svg': `${base}/business/` };
   for (const [file, encodes] of Object.entries(manifest)) {
     if (file.startsWith('_')) continue;
     const want = expected[file];
