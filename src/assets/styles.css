@@ -395,7 +395,9 @@ p { margin: 0 0 1rem; }
 /* On a phone the two halves stack, and with the knife second it landed below the
    buttons, where the first screenful is nothing but type. Put it first instead:
    the page opens on the thing being sold, with the headline right under it. */
-@media (max-width: 760px) {
+/* Whenever the hero stacks — which is the same 900px where the grid collapses — the
+   knife goes first. Stopping at 760 left tablets opening on a screen of type. */
+@media (max-width: 900px) {
   .hero-knife { order: -1; width: 88%; margin: -0.5rem auto 0; }
   .hero-grid { gap: 1.75rem; }
 }

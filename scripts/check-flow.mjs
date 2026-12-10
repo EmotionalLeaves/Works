@@ -305,6 +305,22 @@ if (quoteText) {
 const firstField = await pg.$eval('form[data-mailto] input', (el) => el.id);
 check('quote subject names the business', firstField === 'q-business', firstField);
 
+// Wherever the hero stacks, the page has to open on the knife rather than a screen of
+// type. Stacked means the knife and the headline share a column.
+{
+  await pg.goto(url('index.html'));
+  for (const w of [360, 390, 600, 768, 880, 899, 1100, 1440]) {
+    await pg.setViewportSize({ width: w, height: 900 });
+    const r = await pg.evaluate(() => {
+      const k = document.querySelector('.hero-knife').getBoundingClientRect();
+      const h = document.querySelector('.hero h1').getBoundingClientRect();
+      return { stacked: k.left < h.right && h.left < k.right, knifeFirst: k.top < h.top };
+    });
+    check(`hero opens on the knife at ${w}px`, !r.stacked || r.knifeFirst, r.stacked ? 'stacked, headline first' : 'side by side');
+  }
+  await pg.setViewportSize({ width: 390, height: 844 });
+}
+
 check('no script errors', errs.length === 0, errs.join(' | '));
 
 // --- it all still works where storage is blocked (private browsing) ---

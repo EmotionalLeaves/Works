@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Open on the knife on tablets too
+
+The hero put the knife first only below 760 pixels, so a tablet held upright still opened on a screen of type. It now leads with the knife wherever the two halves stack.
+
 ## 2026-12-10: Describe the checks as they now are
 
 The README still described the layout check as one that only looks for drawings running off the side. It does a good deal more than that now.

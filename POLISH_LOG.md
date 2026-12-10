@@ -423,3 +423,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     is the business name, since the subject line is built from it. Firefox doesn't know
     the clipboard permission by that name, so the permission and the three assertions
     are Chromium-only.
+
+98. **README caught up with the checks.** check-graphics has grown from "nothing runs
+    off the side" to seven measurements; the README still described the first. Rewrote
+    that passage to list what it actually covers, so the next person changing a layout
+    knows what will stop them.
