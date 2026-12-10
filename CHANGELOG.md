@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A line with one number on it
+
+The kitchen sheet's volume line ran to three lines with the last holding only '10.' — the sheet most likely to be read by someone deciding on a supplier, looking thrown together. The column is wide enough for the sentence now.
+
 ## 2026-12-10: A white knife on white paper
 
 On the flyer and the kitchen sheet the blade was pure white with a hairline around it, which prints like a colouring book. It now carries a light flat tint with the sheen left white through it — no gradient to band, almost no ink, and it reads as steel.

@@ -1761,3 +1761,20 @@ is the whole subject of the sheet.
 
 The handle stays solid black and the bolster mid-grey: on a flyer that is being photocopied
 or faxed around a staff room, the contrast between the three has to survive being halved.
+
+## 174 — A line with one number on it
+
+On the kitchen sheet — the one for restaurant kitchens, the sheet most likely to be read by
+someone deciding whether to put a supplier on a monthly invoice — the volume line ran to
+three lines and the third held nothing but "10." A sheet that is otherwise set carefully
+looks thrown together the moment it does that.
+
+The column it sits in is wide enough for the sentence now, and asks the browser to balance
+the break where it can.
+
+I also wrote a check for this and threw it away. A widow is easy to measure — the last line
+of a paragraph against the width of its own characters — but the sheets legitimately end
+paragraphs on "plates.", "round." and "wrong.", which are six characters, and the line I was
+catching was three. A rule with two characters between a real fault and good copy is a rule
+that will nag about good copy, so it isn't worth having. The rotated tear-off tabs on the
+flyer flagged as well, because a rotated line measures as a narrow box.

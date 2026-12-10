@@ -1369,10 +1369,13 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .ks-head .who { text-align: right; font-size: 9.5pt; line-height: 1.5; }
 .ks .ks-title { font: 300 38pt/1.02 'Spectral', Georgia, serif; margin: 0.16in 0 0.12in; letter-spacing: -0.01em; }
 .ks .lead { font-size: 13pt; line-height: 1.45; margin: 0 0 0.14in; max-width: 6.1in; }
-.ks-prices { display: grid; grid-template-columns: repeat(var(--bands, 3), minmax(0, 1fr)) 2.15in; align-items: baseline; gap: 0.2in; border-top: 1.5pt solid #000; padding: 0.11in 0 0.13in; }
+.ks-prices { display: grid; grid-template-columns: repeat(var(--bands, 3), minmax(0, 1fr)) 2.5in; align-items: baseline; gap: 0.2in; border-top: 1.5pt solid #000; padding: 0.11in 0 0.13in; }
 .ks-prices b { font: 400 21pt/1 'Spectral', Georgia, serif; }
 .ks-prices span { display: block; font-size: 9.5pt; }
-.ks-prices .ks-vol { font-size: 10pt; line-height: 1.4; text-align: right; }
+/* The volume line ran to three lines with the last of them holding one number, which is
+     the kind of thing that makes a sheet look thrown together. Wide enough for the sentence,
+     and balanced where the browser can do it. */
+.ks-prices .ks-vol { font-size: 10pt; line-height: 1.4; text-align: right; text-wrap: pretty; }
 .ks-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.28in; border-top: 1pt solid #000; border-bottom: 1pt solid #000; padding: 0.17in 0; }
 .ks-why strong { display: block; font: 400 13pt 'Spectral', Georgia, serif; margin-bottom: 0.05in; }
 .ks-why p { margin: 0; font-size: 10pt; line-height: 1.38; }
