@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: A box, not an envelope
+
+The mail-in icon on the home page was an envelope, which is the one thing you must not post knives in. It is a taped box now.
+
 ## 2026-12-09: Point the home page at the new drawings
 
 The checklist on the home page now links straight to the four drawings of what happens to a knife.

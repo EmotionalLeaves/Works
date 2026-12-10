@@ -217,7 +217,7 @@ export const pages = [
         <p class="way-cost">$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</p>
       </div>
       <div class="way">
-        <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5h19v13h-19z"/><path d="M2.5 6.5l9.5 7 9.5-7"/></svg>
+        <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12h-18z"/><path d="M3 12h18"/><path d="M12 8v4"/></svg>
         <h3>Mail in</h3>
         <p>Ship them from anywhere in the US. They come back insured, with tracking.</p>
         <p class="way-cost">$${s.mailIn.returnShipping} return shipping</p>

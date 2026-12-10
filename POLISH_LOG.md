@@ -326,3 +326,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     habits and a date line, but never mentioned the guarantee — so someone who thought
     an edge was off had no reason to believe bringing it back was free. Added under a
     rule, driven by `retouchDays`. Still four to a Letter sheet, one page.
+
+82. **Home page links to the stage drawings.** "What every knife gets" lists the five
+    things in words; the four plates on How it works show them. Added "See each step
+    drawn out" under the list, anchored at #what-i-do, which lands the heading 32px
+    below the top thanks to the new scroll-padding.
