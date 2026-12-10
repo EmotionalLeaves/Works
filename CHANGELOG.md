@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Typeset in the email too
+
+The order email opened with a typewriter apostrophe in its first line and typeset ones in the knife names below it. The prose inside the scripts — the email's opening line and the messages after you press send — now matches the rest of the site.
+
 ## 2026-12-10: Checks that are still looking at something
 
 A check whose selector matches nothing passes quietly, so renaming a class can switch one off without anyone noticing. The seventeen selectors the suite depends on are now verified to still find something on every run. All seventeen did.

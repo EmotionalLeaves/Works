@@ -128,12 +128,12 @@ var announce = (function () {
       var text = (intro ? intro + '\n\n' : '') + lines.join('\n');
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       var st = f.querySelector('.quote-status');
-      if (st) st.textContent = 'Your email app should open with this filled in. If it doesn\'t, copy the details and send them to ' + to + '.';
+      if (st) st.textContent = 'Your email app should open with this filled in. If it doesn’t, copy the details and send them to ' + to + '.';
       var copy = f.querySelector('.quote-copy');
       if (copy) {
         copy.hidden = false;
         copy.onclick = function () {
-          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; announce('Copied'); }, function () { copy.textContent = 'Copy didn\'t work here'; announce('Copy didn\'t work here'); });
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; announce('Copied'); }, function () { copy.textContent = 'Copy didn’t work here'; announce('Copy didn’t work here'); });
         };
       }
     });

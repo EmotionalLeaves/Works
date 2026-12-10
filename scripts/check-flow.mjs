@@ -450,6 +450,13 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
   await pg.waitForTimeout(150);
   const sum = (await pg.textContent('.order-summary')).trim();
   check('the order summary writes typeset apostrophes', !/[\p{L}\p{N}]'[\p{L}]/u.test(sum), sum.slice(0, 80));
+
+  // And the email the customer sends, and the line that tells them it opened.
+  await pg.fill('#od-name', 'Pat');
+  await pg.fill('#od-reach', 'pat@example.com');
+  await pg.waitForTimeout(120);
+  const mailBody = new URL(await pg.getAttribute('[data-act="email"]', 'href')).searchParams.get('body') || '';
+  check('the order email is typeset too', !/[\p{L}\p{N}]'[\p{L}]/u.test(mailBody), mailBody.slice(0, 70));
 }
 
 // The sentence around the ready-by date is English, so the date has to be too, whatever

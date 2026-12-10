@@ -1395,3 +1395,17 @@ The audit is now part of the run, which is the actual point: the list sits in
 `check-graphics` and each selector has to match at least once. Proved by renaming one
 class: *nothing matches ".order-resumed" any more, so whichever check looks for it is now
 passing without looking at anything.*
+
+## 155 — the last typewriter apostrophes on the site
+
+Two rounds ago the pages were typeset and the data attributes followed. What neither
+touched was the prose written inside the scripts themselves: *Hello, I'd like to book this
+order*, at the top of every order email a customer sends, and the lines that appear after
+they press the button — *If it doesn't, use Copy order*, *Copy didn't work here*.
+
+So an order email arrived with a typewriter apostrophe in its first line and typeset ones
+in the knife names three lines below. Eight strings, all now the same mark as the rest of
+the site.
+
+`check-flow` reads the email the Book page builds and fails on a typewriter apostrophe in
+it, alongside the ruler and the summary it already checked.

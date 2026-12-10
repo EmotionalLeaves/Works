@@ -115,7 +115,7 @@
   }
   var field = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
   function orderText(t) {
-    var out = ['Hello, I\'d like to book this order:', ''].concat(t.lines.map(function (l) { return '- ' + l; }));
+    var out = ['Hello, I’d like to book this order:', ''].concat(t.lines.map(function (l) { return '- ' + l; }));
     t.adjust.forEach(function (a) { out.push('- ' + a[0] + ': ' + (a[1] < 0 ? '-' : '') + money(Math.abs(a[1]))); });
     out.push('', 'Estimated total: ' + money(t.total) + ' plus sales tax', 'How: ' + methodName[method], '');
     out.push('Name: ' + field('od-name'), 'Phone or email: ' + field('od-reach'));
@@ -265,7 +265,7 @@
     if (detailsMissing(e)) return;
     markSent();
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
-    status.textContent = 'Your email app should open with the order filled in. If it doesn\'t, use Copy order and email ' + d.email + '.';
+    status.textContent = 'Your email app should open with the order filled in. If it doesn’t, use Copy order and email ' + d.email + '.';
   });
   copyBtn.addEventListener('click', function () {
     if (copyBtn.hasAttribute('aria-disabled')) { blocked(null); return; }
@@ -275,8 +275,8 @@
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     var done = function () { status.textContent = 'Order copied. Paste it into an email to ' + d.email + ' or a text.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Copy didn\'t work here. Email ' + d.email + ' instead.'; });
-    } else { status.textContent = 'Copy isn\'t available here. Email ' + d.email + ' instead.'; }
+      navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Copy didn’t work here. Email ' + d.email + ' instead.'; });
+    } else { status.textContent = 'Copy isn’t available here. Email ' + d.email + ' instead.'; }
   });
   if (textBtn) {
     textBtn.addEventListener('click', function (e) {
@@ -284,7 +284,7 @@
       if (detailsMissing(e)) return;
       markSent();
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
-      status.textContent = 'Your messages app should open with the order filled in. If it doesn\'t, use Copy order.';
+      status.textContent = 'Your messages app should open with the order filled in. If it doesn’t, use Copy order.';
     });
   }
   // An order that went out is a different thing to come back to than one left half
