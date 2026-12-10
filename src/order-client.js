@@ -4,11 +4,15 @@
   if (!root) return;
   var d = JSON.parse(root.getAttribute('data-order'));
   var counts = {};
+  var resumed = false;
   var method = 'drop-off';
   var STORE = 'sotera-order-v1';
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
     if (saved) { counts = saved.counts || {}; method = saved.method || method; }
+    // Knives already in the list a week later, with no word about where they came from,
+    // reads either as a mistake or as an order that was already sent.
+    resumed = Object.keys(counts).some(function (k) { return counts[k] > 0; });
   } catch (e) {}
 
   // A link like book/#mail-in opens the builder with that way of handing knives over picked.
@@ -274,6 +278,15 @@
     });
   }
   // Clearing can be undone, in case of a stray tap.
+  var resumedNote = root.querySelector('.order-resumed');
+  if (resumedNote && resumed) {
+    resumedNote.hidden = false;
+    resumedNote.querySelector('[data-act="clear-resumed"]').addEventListener('click', function () {
+      counts = {}; resumedNote.hidden = true; render();
+      try { localStorage.removeItem(STORE); } catch (e) {}
+    });
+  }
+
   root.querySelector('[data-act="clear"]').addEventListener('click', function () {
     var before = JSON.parse(JSON.stringify(counts));
     if (!Object.keys(before).some(function (k) { return before[k]; })) { status.textContent = 'The order is already empty.'; return; }

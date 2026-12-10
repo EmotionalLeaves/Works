@@ -618,6 +618,8 @@ body.has-order-bar { padding-bottom: 4.5rem; }
   .order-row .order-price { grid-area: price; }
   .order-row .stepper { grid-area: step; }
 }
+.order-resumed { margin: 0 0 1.25rem; padding: 0.8rem 1rem; border-left: 3px solid var(--edge); background: var(--steel-soft); font-size: 0.9375rem; }
+.order-resumed .link-btn { font-size: inherit; padding: 0; }
 .order-remind { margin: 0.2rem 0 0; }
 .order-status .link-btn { padding: 0; font-size: inherit; }
 

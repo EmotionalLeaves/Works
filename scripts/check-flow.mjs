@@ -375,6 +375,27 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
 // --- nothing on any page is a dead control when scripting is off ---
 // A button that is visible but cannot do anything is worse than no button: it looks like
 // the site is broken. Anything that needs scripting ships hidden with a sentence in its
+// An order waiting in the builder a week later, with nothing to say where it came from,
+// reads as a mistake or as something already sent. Say so, and offer a way out.
+{
+  const url = pathToFileURL(path.join(DIR, 'book/index.html')).href;
+  const fresh = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+  const fp = await fresh.newPage();
+  await fp.goto(url);
+  await fp.waitForTimeout(150);
+  check('a first visit says nothing about a previous order', !(await fp.isVisible('.order-resumed')));
+  const rows = await fp.$$('.order-row');
+  for (let k = 0; k < 2; k++) await rows[1].$eval('.stepper button:last-of-type', (e) => e.click());
+  await fp.waitForTimeout(120);
+  await fp.goto(url);
+  await fp.waitForTimeout(200);
+  check('coming back says where the order came from', await fp.isVisible('.order-resumed'));
+  await fp.click('[data-act="clear-resumed"]');
+  await fp.waitForTimeout(150);
+  check('starting again empties it', (await fp.textContent('.order-summary')).includes('Pick your knives'), await fp.textContent('.order-summary'));
+  await fresh.close();
+}
+
 // Copy buttons relabel themselves, which only helps somebody looking at them. The same
 // words have to reach a status line as well.
 {

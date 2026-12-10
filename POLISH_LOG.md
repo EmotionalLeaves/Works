@@ -857,3 +857,20 @@ mine: it navigated the shared page away from the review page in the middle of th
 two later checks failed on a page that was no longer there. Moved it to where it does no
 harm. Both are the same lesson as last time: a sequential test script is a flow, not a
 pile of independent assertions.
+
+## 127 — knives in the list that nobody put there this time
+
+The builder saves what you picked and puts it back when you return — which is right, and
+was silent. Come back on Thursday to an order you started on Monday and the page shows
+three knives already counted, with nothing to say where they came from. The two readings
+available are "this is broken" and "I already sent this", and the second one loses an
+order.
+
+A line above the list now says it: *This is the order you started last time. Change
+anything you like, or start again.* It appears only when something was actually restored,
+and "start again" empties the list and forgets it. It's a `role="status"`, so it is
+announced as well as shown.
+
+`check-flow` runs the whole scenario in a context of its own — build an order, reload,
+assert the note, start again, assert it's gone — and asserts the note stays away on a
+first visit, which is the half that would rot quietly.

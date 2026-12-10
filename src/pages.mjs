@@ -559,6 +559,7 @@ ${h.work.length ? `
   <div class="wrap">
     <div class="order" id="order" data-order="${h.esc(h.orderData())}">
       <div class="order-main">
+        <p class="order-resumed" role="status" hidden>This is the order you started last time. Change anything you like, or <button type="button" class="link-btn" data-act="clear-resumed">start again</button>.</p>
         <div class="order-rows" role="group" aria-label="Knives and extras">
           ${h.orderRows()}
         </div>
