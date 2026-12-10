@@ -168,3 +168,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 - A page printed from the site carried no way of reaching anybody. Printing hides the header and the footer, which is right — nobody wants a navigation bar on paper — but it also took the email and the web address with them, so a price list stuck on somebody's fridge was a dead end. Every page now ends with one printed line: the name, what it is, the email and the address. It is hidden on screen and only ever appears on paper. Checked by printing the prices page to PDF and reading the text back out of it.
 - Lined up the three columns on the how-it-works page so they can be compared rather than read in full. Each one ends in a note, and the three notes were saying different kinds of thing: pickup gave its fee, mail-in gave its coverage area, and drop-off gave nothing at all — so the free one was the only one that never said it was free. All three now state the cost, the way the three cards on the home page already did, and the steps above them say what happens rather than repeating a price. The $25 moved out of the mail-in steps into its note, so it appears once per column instead of twice.
 - Numbered the packing instructions, which were bulleted. They are a sequence and the order matters — washing a knife after you have taped cardboard over every edge is no use — and the printed sheet that goes in the box has always numbered them. Same steps, same order, same look in both places now.
+
+58. **Two-column sections held together until there is room.** `.two-col` used
+    `minmax(min(100%, 20rem), 1fr)`, so it split in two at about 768px, giving each
+    column 330px — roughly 38 characters a line once the numbered steps' 3rem indent
+    is taken off, while `.three-col` right below it was still stacked. Raised the floor
+    to 26rem: one 496px column up to 960px, two 382px columns from 1000px. Measured at
+    700/768/834/880/900/960/1000/1100/1280.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Open the phone layout on the knife
+
+On a phone the hero's knife used to sit below the buttons, so the first screen was nothing but type. It now comes first, with the headline, the lead and both buttons under it — the page opens on the work itself.
+
 ## 2026-12-09: Hold two-column sections in one column until there is room
 
 Pages like How it works and Contact split into two columns only once each column is wide enough to read comfortably. Before, they split at about 768px, which left roughly 38 characters a line next to a numbered list; now they stay in one wide column until 1000px.
