@@ -121,6 +121,12 @@ one has to find something.
 
 Each printable PDF is compared with the page size its sheet asks for, and the business card PDF has to be two pages of 3.75 x 2.25in — a 3.5 x 2in card with the eighth-inch bleed the docs promise a print shop, since a print run is the one mistake here that costs money to find out about. `node scripts/check-qr.mjs` reads each QR image back and decodes it — it is a small QR decoder, because none is installed here — and fails if one scans as anything other than the address `data/site.json` gives. The codes are on the flyer and its tear-off tabs, the business cards, the kitchen sheet, the price list, the care cards and the review cards: a wrong one is wrong on paper, in somebody's hand, and nothing on a screen would ever show it. Finally `node scripts/check-flow.mjs`, which drives the blade ruler and the order builder in a real browser and fails if the arithmetic, the rules (mail-in minimum, add-ons alone), the order email or the quote form stop behaving — including with browser storage blocked, as in private browsing. All of these run on every push. `ENGINE=webkit` or `ENGINE=firefox` runs the same behavioural checks in those engines; `check-all.sh` does all three when their browsers are installed, and says so when they aren't.
 
+`node scripts/check-knife.mjs` holds every drawn knife to the knife in the logo. The
+logo's knife was traced into `scripts/fixtures/logo-knife.json`, and the blade and handle in
+`src/ruler-geometry.mjs` have to sit on that outline, with three rivets and no bolster. It
+needs no build and no browser. If the logo's knife is ever redrawn, the fixture has to be
+traced again from the new one, and the geometry fitted to it.
+
 `node scripts/check-jsonld.mjs dist` reads the schema.org blocks — the machine-readable
 business card on the home page, the offer catalog on the prices page, the questions on the
 FAQ page — and fails if any of them disagrees with `data/site.json` or with the page it sits
@@ -152,15 +158,18 @@ Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built
           AXE=/tmp/axe.min.js node scripts/check-a11y.mjs dist
 ```
 
-### Three checks CI doesn't run yet
+### Four checks CI doesn't run yet
 
 Not every check in `scripts/check-all.sh` is in `.github/workflows/check.yml`. The
-three it misses are the ones that catch mistakes nobody can see: a QR code that scans to the
-wrong address, structured data that disagrees with the settings, and an accessibility
-failure. All three run on a GitHub runner with no extra setup beyond the axe download above.
+four it misses are the ones that catch mistakes nobody can see, or that only the owner
+would: a QR code that scans to the wrong address, structured data that disagrees with the
+settings, an accessibility failure, and a drawn knife that has drifted away from the one in
+the logo. All four run on a GitHub runner with no extra setup beyond the axe download above.
 Paste this after the check-flow step to bring the two in line:
 
 ```yaml
+      - name: The drawn knife is the knife in the logo
+        run: node scripts/check-knife.mjs
       - name: Every QR code scans to the right address
         run: node scripts/check-qr.mjs
       - name: The structured data matches the settings and the page

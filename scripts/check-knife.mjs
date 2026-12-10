@@ -1,0 +1,71 @@
+// The drawn knife has to be the knife in the logo. Twice it was drawn from a description
+// of the logo instead of from the logo, and twice the owner had to say so. This holds the
+// geometry against the traced outline (scripts/fixtures/logo-knife.json), so a later
+// "tidy-up" of the blade or handle can't quietly turn it back into some other knife.
+//
+// No browser needed: the paths are only M, H, L, C and Z with absolute coordinates, so
+// they are sampled here and each traced point is measured to the nearest point drawn.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { bladePath, handleShapes, edgePath, spinePath } from '../src/ruler-geometry.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const trace = JSON.parse(fs.readFileSync(path.join(here, 'fixtures/logo-knife.json'), 'utf8'));
+
+function sample(d) {
+  const out = [];
+  const toks = d.match(/[MHLCZ]|-?\d*\.?\d+/g);
+  let i = 0, x = 0, y = 0, sx = 0, sy = 0, cmd = '';
+  const num = () => Number(toks[i++]);
+  const line = (x2, y2) => { for (let t = 0; t <= 1; t += 0.02) out.push([x + (x2 - x) * t, y + (y2 - y) * t]); x = x2; y = y2; };
+  while (i < toks.length) {
+    if (/[MHLCZ]/.test(toks[i])) cmd = toks[i++];
+    if (cmd === 'M') { x = sx = num(); y = sy = num(); out.push([x, y]); cmd = 'L'; }
+    else if (cmd === 'H') line(num(), y);
+    else if (cmd === 'L') line(num(), num());
+    else if (cmd === 'C') {
+      const [x1, y1, x2, y2, x3, y3] = [num(), num(), num(), num(), num(), num()];
+      for (let t = 0; t <= 1; t += 0.01) {
+        const u = 1 - t;
+        out.push([u * u * u * x + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3, u * u * u * y + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3]);
+      }
+      x = x3; y = y3;
+    } else if (cmd === 'Z') { line(sx, sy); }
+    else throw new Error(`check-knife can't read "${cmd}" in a knife path`);
+  }
+  return out;
+}
+const nearest = (pts, px, py) => Math.sqrt(pts.reduce((m, [x, y]) => Math.min(m, (x - px) ** 2 + (y - py) ** 2), Infinity));
+
+// A reference knife long enough that the depth isn't capped: 360 units of blade, 111.6 deep.
+const L = 360, X0 = 300, HW = 230, hx = X0 - HW, H = L * 0.31, spineY = 215 - H, N = H * 0.42;
+const fails = [];
+
+const blade = sample(bladePath(1, X0, L));
+let worst = 0;
+for (const [f, g] of trace.blade) worst = Math.max(worst, nearest(blade, X0 + f * L, spineY + g * H) / H);
+if (worst > 0.08) fails.push(`the blade strays ${(worst * 100).toFixed(0)}% of its depth from the logo's blade (8% allowed)`);
+
+// The handle's trace is its grey fill, inside an outline about 0.12 neck-heights thick, and
+// the drawn handle is the outside of that outline: so the allowance is wider here.
+const handle = sample(handleShapes(hx, X0, 1, L).handle);
+let worstH = 0;
+for (const [p, q] of trace.handle) worstH = Math.max(worstH, nearest(handle, hx + p * HW, spineY + q * N) / N);
+if (worstH > 0.3) fails.push(`the handle strays ${worstH.toFixed(2)} neck-heights from the logo's handle (0.30 allowed)`);
+
+// The parts drawn on top of the blade have to follow the same outline.
+const offBlade = (d) => Math.max(...sample(d).map(([x, y]) => nearest(blade, x, y)));
+if (offBlade(edgePath(1, X0, L)) > 0.6) fails.push('the lit edge is no longer on the blade\'s edge');
+if (offBlade(spinePath(1, X0, L)) > 0.6) fails.push('the spine highlight is no longer on the blade\'s spine');
+
+const hs = handleShapes(hx, X0, 1, L);
+if (hs.rivets.length !== 3) fails.push(`the logo's handle has three rivets; this one has ${hs.rivets.length}`);
+if (hs.bolster) fails.push("the logo's knife has no bolster");
+
+if (fails.length) {
+  console.error('The drawn knife is not the knife in the logo:\n  ' + fails.join('\n  '));
+  console.error('The outline it is held to is scripts/fixtures/logo-knife.json, traced from the logo.');
+  process.exit(1);
+}
+console.log(`OK: the drawn knife sits on the logo's knife (blade within ${(worst * 100).toFixed(1)}% of its depth, handle within ${worstH.toFixed(2)} neck-heights)`);

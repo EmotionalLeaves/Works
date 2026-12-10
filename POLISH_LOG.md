@@ -2251,3 +2251,15 @@ the site, the ruler, the stages, the printed sheets and the link-preview card.
 The pale handle covered the last line on the link-preview card, which no check looked for:
 `scripts/og.mjs` now refuses to write the card if the knife overlaps any line of text
 (proved by putting the old size back).
+
+## 199 — A check that the knife is still the logo's knife
+
+Two wrong knives got through every check the site has, because none of them knew what the
+knife was supposed to look like. The trace taken for 198 is now a fixture
+(`scripts/fixtures/logo-knife.json`), and `scripts/check-knife.mjs` measures the blade and
+handle against it: blade within 8% of its depth (the trace's own JPEG fuzz is about 4%),
+handle within 0.30 neck-heights (its trace is the fill inside a dark outline), three
+rivets, no bolster, lit edge and spine highlight on the outline. Proved against release
+197's geometry, which fails on all of blade (25%), handle (0.98) and bolster. The heel
+notch was refitted while writing it: the check found it 7% out. Runs first in
+`check-all.sh`; the README's paste-in CI block carries it too.

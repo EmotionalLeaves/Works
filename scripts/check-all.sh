@@ -25,6 +25,7 @@ node scripts/pdfs.mjs dist-offline
 step "Checking"
 node scripts/check.mjs dist
 node scripts/check.mjs dist-offline
+node scripts/check-knife.mjs
 node scripts/check-qr.mjs
 node scripts/check-jsonld.mjs dist
 node scripts/check-jsonld.mjs dist-offline

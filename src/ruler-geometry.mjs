@@ -27,7 +27,7 @@ export function bladePath(len, X0, PX) {
   return `M${X0},${spineY} H${x(0.55)}`
     + ` C${x(0.78)},${spineY} ${x(0.93)},${y(0.12)} ${x(1)},${y(0.305)}`
     + ` C${x(0.86)},${y(0.82)} ${x(0.55)},${edgeY} ${x(0.2)},${edgeY} H${x(0.085)}`
-    + ` C${x(0.075)},${y(0.8)} ${x(0.045)},${r(spineY + N * 1.25)} ${X0},${r(spineY + N)}Z`;
+    + ` C${x(0.083)},${y(0.7)} ${x(0.06)},${r(spineY + N * 1.14)} ${X0},${r(spineY + N)}Z`;
 }
 
 // The cutting edge on its own, heel to tip, so it can carry the copper edge-light.

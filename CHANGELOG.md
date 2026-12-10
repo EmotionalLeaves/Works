@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A check that the knife is still the logo's knife
+
+The traced outline of the logo's knife is now a fixture, and a new check measures the drawn blade and handle against it. Release 197's knife fails it on three counts. Heel notch refitted to the trace.
+
 ## 2026-12-10: The knife is traced from the logo
 
 Measured the logo's knife and rebuilt every drawn knife on those numbers: grey hooked handle level with the spine, ringed rivets, no bolster, pointed heel with a notch, deeper blade with a dropped tip. The link-preview card now fails if the knife covers its text.
