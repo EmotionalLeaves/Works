@@ -60,7 +60,28 @@ for (const vp of [{ width: 360, height: 780 }, { width: 1366, height: 900 }]) {
     // The printables are paper-sized sheets scaled down for the screen, so a wider-than-window
     // layout is what they are supposed to do.
     const overflow = !rel.startsWith('print/') && await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    // Two things axe leaves alone. Text under 12px, which nobody reads on a phone and
+    // which is how the ruler's band labels went wrong once already; and pointer targets
+    // under 24x24 (WCAG 2.2, 2.5.8), skipping links that sit inside running text, which
+    // the rule exempts. Printables are paper at a screen scale, so they are skipped.
+    const tiny = rel.startsWith('print/') ? [] : await pg.evaluate(() => {
+      const out = [];
+      for (const el of document.querySelectorAll('h1,h2,h3,p,li,a,button,strong,span,label,dt,dd,figcaption')) {
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        if (size && size < 12 && el.textContent.trim().length > 2) out.push(`${Math.round(size * 10) / 10}px text: "${el.textContent.trim().slice(0, 36)}"`);
+      }
+      for (const el of document.querySelectorAll('a[href], button, input, select, summary, [role=button]')) {
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        if (el.tagName === 'A' && el.closest('p,li,figcaption,dd')) continue;
+        if (r.width < 24 || r.height < 24) out.push(`${Math.round(r.width)}x${Math.round(r.height)} target: "${(el.textContent || el.value || '').trim().slice(0, 30)}"`);
+      }
+      return out.slice(0, 6);
+    });
     for (const v of violations) problems.push(`${vp.width}px ${rel || 'home'}: ${v}`);
+    for (const t of tiny) problems.push(`${vp.width}px ${rel || 'home'}: ${t}`);
     if (overflow) problems.push(`${vp.width}px ${rel || 'home'}: the page scrolls sideways`);
   }
   for (const e of errs.slice(0, 5)) problems.push(`${vp.width}px: script error — ${e}`);

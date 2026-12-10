@@ -428,3 +428,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     off the side" to seven measurements; the README still described the first. Rewrote
     that passage to list what it actually covers, so the next person changing a layout
     knows what will stop them.
+
+99. **Tablets open on the knife as well.** The knife-first rule stopped at 760px, but
+    the hero's two halves stack from 900, so 768 — a tablet held upright — still opened
+    on type with the knife below the buttons. Moved the rule to the same 900px. A
+    check-flow pass at eight widths now fails if the hero is stacked and the headline
+    comes first. Proved by removing the order.

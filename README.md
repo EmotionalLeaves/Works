@@ -106,7 +106,7 @@ The link-preview card — the picture that appears when someone texts or posts t
 
 Screenshots while working on the look: `node scripts/shot.js [page] [tag]` writes full-page shots at phone, tablet and desktop widths to `/tmp/shots/` and reports any console errors. `node scripts/shot.js book before` takes the Book page; with no arguments it takes the home page.
 
-Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built page at 360px and 1366px and fails on any violation, a page that scrolls sideways, or a script error. axe-core isn't a dependency — point `AXE` at an `axe.min.js`. To run it on every push too, add this step to `.github/workflows/check.yml` after the check-flow step:
+Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built page at 360px and 1366px and fails on any violation, a page that scrolls sideways, or a script error. It also checks two things axe leaves alone: no visible text under 12px, and no pointer target under 24x24 (WCAG 2.2, 2.5.8), skipping links inside running text, which that rule exempts. axe-core isn't a dependency — point `AXE` at an `axe.min.js`. To run it on every push too, add this step to `.github/workflows/check.yml` after the check-flow step:
 
 ```yaml
       - name: Accessibility, at phone and laptop widths

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Check nothing is too small to read or tap
+
+Every page is now checked for text under 12 pixels and for anything tappable smaller than 24 by 24, which is the size the accessibility guidelines ask for. Nothing on the site failed, and now nothing can start to.
+
 ## 2026-12-10: Open on the knife on tablets too
 
 The hero put the knife first only below 760 pixels, so a tablet held upright still opened on a screen of type. It now leads with the knife wherever the two halves stack.
