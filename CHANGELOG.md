@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Email it to me instead is no use when the order is inside the page
+
+If the clipboard refused, Copy order told you to email instead — leaving you holding a total you couldn't take anywhere. Browsers inside other apps often have no clipboard, and that is where a scanned QR code lands. The order now appears in a box you can press and hold.
+
 ## 2026-12-10: Six figures in the hero, drawn twice
 
 The hero's figures — from $10 a knife, back in 2 to 4 days — are set in a font the page didn't preload, so they drew in a fallback and jumped when the real one arrived. Preloaded now on the three pages whose first screen uses it, and a check compares preloads against first-screen usage in both directions.

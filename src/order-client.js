@@ -274,9 +274,29 @@
     markSent();
     var later = document.querySelector('[data-after-send]'); if (later) later.hidden = false;
     var done = function () { status.textContent = 'Order copied. Paste it into an email to ' + d.email + ' or a text.'; };
+    // Some browsers — the ones inside other apps, mostly, which is where a scanned QR code
+    // often lands — have no clipboard API and sometimes swallow a mailto as well. Telling
+    // someone to email the order instead is no use when the order only exists inside this
+    // page. Put it in a box they can press and hold.
+    var byHand = function (why) {
+      var box = root.querySelector('[data-order-text]');
+      if (!box) {
+        box = document.createElement('textarea');
+        box.className = 'order-fallback';
+        box.setAttribute('data-order-text', '');
+        box.setAttribute('readonly', '');
+        box.setAttribute('rows', '10');
+        box.setAttribute('aria-label', 'Your order, to copy by hand');
+        status.parentNode.insertBefore(box, status.nextSibling);
+      }
+      box.value = text;
+      box.hidden = false;
+      status.textContent = why + ' Your order is in the box — press and hold to copy it, then email it to ' + d.email + '.';
+      try { box.focus(); box.setSelectionRange(0, box.value.length); } catch (e) {}
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Copy didn’t work here. Email ' + d.email + ' instead.'; });
-    } else { status.textContent = 'Copy isn’t available here. Email ' + d.email + ' instead.'; }
+      navigator.clipboard.writeText(text).then(done, function () { byHand('Copy didn’t work here.'); });
+    } else { byHand('This browser has no copy button.'); }
   });
   if (textBtn) {
     textBtn.addEventListener('click', function (e) {

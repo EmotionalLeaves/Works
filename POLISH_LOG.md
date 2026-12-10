@@ -1978,3 +1978,21 @@ While measuring this I checked something I had assumed: the three static Hanken 
 weights sitting next to the variable file. A browser that understands variable fonts never
 fetches them — they are the fallback for one that doesn't, which is the reason they are in
 the offline copy too. Nothing to remove.
+
+## 185 — "Email it to me instead" is no use when the order is inside the page
+
+The Copy order button had a failure path: if the clipboard refused, it said copy didn't work
+and gave the email address. Which leaves someone holding a phone, looking at a total they
+can't take anywhere, being told to write it out themselves from memory.
+
+That is not a hypothetical browser. Browsers inside other apps often have no clipboard API
+at all, and a flyer's QR code lands in one about as often as it lands in Safari or Chrome —
+which is the whole point of putting a QR code on a flyer.
+
+When the clipboard is missing or refuses, the order now appears in a box, selected, with
+"press and hold to copy it, then email it to…". The order was always there; it just had
+nowhere to be.
+
+`check-flow` now runs the Book page in a browser with no `navigator.clipboard`, clicks Copy
+order and fails unless the box appears holding the whole order, name and total included.
+Proved by taking the box away: "with no clipboard, the order is shown to copy by hand".

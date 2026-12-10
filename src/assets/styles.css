@@ -557,6 +557,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
      the quote form becomes "email me and I'll send a quote", the estimator becomes the
      published rates — instead of printing a dropdown reading "Choose one". */
   form[data-mailto] .f, form[data-mailto] .js-only, form[data-mailto] button { display: none !important; }
+  .order-fallback { display: none !important; }
   form[data-mailto] .no-js { display: block !important; }
   .est { display: none !important; }
   .est-noscript { display: block !important; margin: 0 0 1.5rem; padding: 0; border: 0; }
@@ -727,6 +728,10 @@ html:not(.js) .est-noscript { display: block; margin: 0 0 2.5rem; padding: 1.25r
 .order-tip { font-size: 0.9375rem; margin: 0.6rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--edge); color: #2f3439; }
 
 /* ---------- order builder: running total pinned to the bottom on small screens ---------- */
+/* The order, written out, for a browser with no clipboard: press and hold to copy. It only
+   appears when copying failed, so it is styled to be read and selected rather than typed in. */
+.order-fallback { width: 100%; margin-top: 0.75rem; padding: 0.7rem 0.8rem; font: 400 0.9375rem/1.5 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; resize: vertical; }
+.order-fallback[hidden] { display: none; }
 .order-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem clamp(1.25rem, 4vw, 2.5rem) calc(0.75rem + env(safe-area-inset-bottom)); background: var(--ink); color: var(--paper); }
 .order-bar[hidden] { display: none; }
 .ob-text { font: 400 1.125rem/1.2 var(--serif); }

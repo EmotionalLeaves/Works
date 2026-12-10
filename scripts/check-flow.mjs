@@ -580,6 +580,32 @@ for (const f of htmlPages) {
   check(`no leftover no-script text: ${path.relative(DIR, f)}`, r.fallback === 0, String(r.fallback));
 }
 
+// A browser with no clipboard API. The ones inside other apps often have none, and a
+// scanned QR code lands in one about as often as it lands in Safari or Chrome. "Email it to
+// me instead" is no use when the order only exists inside the page, so it has to be put
+// somewhere a thumb can reach it.
+{
+  const noClip = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await noClip.addInitScript(() => { try { Object.defineProperty(navigator, 'clipboard', { get: () => undefined }); } catch (e) {} });
+  const np = await noClip.newPage();
+  await np.goto(pathToFileURL(path.join(DIR, 'book/index.html')).href);
+  await np.waitForTimeout(250);
+  await np.locator('[data-id] .stepper button:last-child').nth(1).click();
+  await np.fill('#od-name', 'Test Name');
+  await np.fill('#od-reach', 'test@example.invalid');
+  await np.waitForTimeout(120);
+  await np.locator('[data-act="copy"]').click();
+  await np.waitForTimeout(200);
+  const box = np.locator('[data-order-text]');
+  const shown = await box.count() ? await box.isVisible() : false;
+  check('with no clipboard, the order is shown to copy by hand', shown);
+  if (shown) {
+    const text = await box.inputValue();
+    check('the hand-copy box holds the whole order', /Estimated total/.test(text) && /Test Name/.test(text), text.slice(0, 60));
+  }
+  await noClip.close();
+}
+
 await browser.close();
 if (fails.length) {
   console.error(`${fails.length} problem(s):\n  - ${fails.join('\n  - ')}`);
