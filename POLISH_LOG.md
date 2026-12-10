@@ -479,3 +479,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      now emulates print on six pages and fails on any text colour under 4.5:1 against
      white, since every print background resolves light. It found the Book page's line
      on its first run.
+
+107. **Buttons survive the printer.** Widened the print-contrast check from six pages
+     to all fourteen and it found two more: "Download PDF" on the printables index and
+     "Write me two lines" on the review page, both white text that only shows if the
+     reader has background printing switched on, which is off by default. `.btn` now
+     prints as dark text in a hairline outline.

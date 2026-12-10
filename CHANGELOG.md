@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Answer the scissors question
+
+Kitchen shears have been on the price list all along, but nobody searching for scissor sharpening would have found an answer. The questions page says yes, gives the price, and says garden and pruning shears aren't taken yet.
+
 ## 2026-12-10: Print buttons as outlines, not white on nothing
 
 Browsers leave backgrounds out of a printed page, so a filled button printed as white text on blank paper. Any button that reaches paper is now a dark outline, and every page is checked that way.

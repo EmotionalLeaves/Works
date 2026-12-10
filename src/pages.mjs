@@ -64,6 +64,7 @@ const faqGroups = (s) => [
   ['What I take', [
     ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'on the prices page'}.`],
     ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
+    ['Do you sharpen scissors?', `Kitchen shears and scissors, yes \u2014 ${s.otherServices.find((o) => /shears|scissor/i.test(o.name))?.price || 'see the prices page'} a pair. Garden and pruning shears are on the not-taken list for now.`],
     ['What don\'t you take?', s.notTaken.join('. ') + '.'],
     ['Will you sharpen an expensive knife?', `Yes. German and Japanese knives, carbon and stainless steel, cheap and costly alike. I check each one first and tell you before doing anything beyond a normal sharpening. If a knife is worth more than $${s.liabilityCapPerItem}, tell me what it's worth before you hand it over and I'll put that in writing — without it, the terms cap what I cover at $${s.liabilityCapPerItem} an item.`],
     ['Is my knife even worth sharpening?', 'Almost always, yes. Even an inexpensive stainless knife cuts beautifully once it is properly sharp, so don\'t write one off. The exceptions are ceramic blades and the rare knife too far gone to save. If yours is one of those, I\'ll tell you before you pay, not after.'],
