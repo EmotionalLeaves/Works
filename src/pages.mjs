@@ -29,7 +29,7 @@ const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
 
 const dropOffSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time and exactly where to meet.</li>
+  <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time and exactly where to meet.${s.availability ? ` I'm usually free ${h.esc(s.availability)}.` : ''}</li>
   <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring the knives in their sheaths. A quick wash first if they need it, so I can see the edge.</li>
   <li><strong>I text or email you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
@@ -510,7 +510,7 @@ ${h.work.length ? `
             <div><label for="od-name">Name</label><input type="text" id="od-name" name="name" autocomplete="name"></div>
             <div><label for="od-reach">Phone or email</label><input type="text" id="od-reach" name="reach" autocomplete="off"></div>
             <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to collect from</span><span class="od-why" data-for="mail-in">for the return</span></label><input type="text" id="od-address" name="address" autocomplete="address-line1"></div>
-            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input type="text" id="od-times" name="times" placeholder="e.g. Thursday after 5, Saturday morning"></div>
+            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input type="text" id="od-times" name="times" placeholder="${s.availability ? h.esc('e.g. ' + s.availability) : 'e.g. Thursday after 5, Saturday morning'}"></div>
             <div class="od-wide"><label for="od-notes">Anything I should know?</label><textarea id="od-notes" name="notes" rows="3" placeholder="A chip, a favorite knife, a finish you prefer"></textarea></div>
           </div>
         </fieldset>
@@ -546,7 +546,7 @@ ${h.work.length ? `
     <div>
       <h2>Good to know</h2>
       <ul class="plain">
-        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). I'll tell you exactly where to meet when I confirm the time. Pay by card or cash when you collect them.</li>
+        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>).${s.availability ? ` Usually free ${h.esc(s.availability)}.` : ''} I'll tell you exactly where to meet when I confirm the time. Pay by card or cash when you collect them.</li>
         <li>Pickups and returns are for ${h.esc(s.pickup.area)}, on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
         <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</li>
         <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>

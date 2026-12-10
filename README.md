@@ -36,6 +36,7 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 | `bundle` | Multi-knife discount |
 | `notTaken` | What isn't accepted |
 
+| `availability` | When you can usually meet, e.g. `"weekday evenings after 5 and most of the weekend"`. Appears in the drop-off steps, in the Book page's notes, and as the example in the "times that suit you" box. Leave it empty and none of that appears |
 | `portrait`, `portraitAlt` | A photo of you for the About page: the filename inside `src/assets/`, and a short description of it for screen readers. Set it and the page becomes two columns, words beside the photo; leave it empty and the page is exactly as it is now |
 
 ## Photos of your work

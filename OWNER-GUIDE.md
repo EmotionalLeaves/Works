@@ -48,6 +48,7 @@ Common fields:
 
 - `notice`: a one-line message shown at the top of every page, for example `"Away Dec 24 to 28. Orders placed now will be ready Dec 31."` Set it back to `""` to remove it.
 
+- `availability`: when you can usually meet people, in your own words — "weekday evenings after 5 and most of the weekend". Worth filling in: somebody who works nine to five has no way of knowing whether you can do an evening, and right now they have to ask.
 - `turnaround`: "2 to 4 days"
 - `email`, `phone` (leave `""` to hide)
 - `lengthBands`: the three blade-length prices
