@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A long knife's spine sat 5 units under the prices
+
+Blade ruler: the price bands moved to the top of the drawing, so the knife no longer reads as touching them.
+
 ## 2026-12-10: The printed ruler's numbers were slanted and two sat on its border
 
 Blade-ruler sheet: numerals upright, the frame drawn wider than the scale so the 0 and 9 sit inside it under their own ticks, the strip's row clear of its bottom line. Checked from now on.

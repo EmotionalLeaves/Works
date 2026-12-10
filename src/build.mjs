@@ -358,12 +358,14 @@ function rulerSvg(g, cls, start, firstI) {
   }
   let from = 0;
   const lastBand = site.lengthBands.length - 1;
+  // The bands sit at the very top of the drawing. They used to start 18 units down, which
+  // left a long knife's spine 5 units under them: the blade read as touching the prices.
   const bands = site.lengthBands.map((b, i) => {
     const x1 = i === 0 ? 2 : x(from), x2 = i === lastBand ? g.W - 2 : x(b.to), mid = (x1 + x2) / 2;
     from = b.to;
     return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
-        <rect x="${x1 + 2}" y="18" width="${x2 - x1 - 4}" height="78"/>
-        <text x="${mid}" y="${g.label ? 62 : 72}" class="r-price">$${b.price}</text>
+        <rect x="${x1 + 2}" y="4" width="${x2 - x1 - 4}" height="78"/>
+        <text x="${mid}" y="${g.label ? 48 : 58}" class="r-price">$${b.price}</text>
         ${g.label ? (() => {
           // The label sits in a box as wide as its price band. "5½ to 9 in" fits; an owner
           // writing "5½ to 9 inches" does not, and on a phone it spilled over the divider
@@ -373,7 +375,7 @@ function rulerSvg(g, cls, start, firstI) {
           const size = cls === 'narrow' ? 23 : 15;
           const guess = b.label.length * size * 0.5;
           const fit = guess > room ? ` textLength="${Math.round(room)}" lengthAdjust="spacingAndGlyphs"` : '';
-          return `<text x="${mid}" y="84" class="r-label"${fit}>${esc(b.label)}</text>`;
+          return `<text x="${mid}" y="70" class="r-label"${fit}>${esc(b.label)}</text>`;
         })() : ''}
       </g>`;
   }).join('');

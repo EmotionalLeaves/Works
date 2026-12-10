@@ -2345,3 +2345,10 @@ the bottom line. Numerals are upright, the rule's frame is drawn a little wider 
 two sit inside it while staying centred under their ticks (nudging them inward failed the
 existing check that every numeral is under its own inch), and the strip's row is lifted clear. `check-graphics.mjs` now fails if any numeral crosses the rule's border or is
 slanted.
+
+## 209 — A long knife's spine sat 5 units under the prices
+
+With the handle now level with the spine, an 8 in or longer knife ran a straight line the
+whole width of the drawing 5 units below the price bands, and read as touching them. The
+bands had 18 units of nothing above them; they now sit at the top of the drawing, which
+leaves 19 between them and the tallest knife. Nothing else moves.
