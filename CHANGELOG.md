@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Guard the heading outline
+
+Checked that every page's headings run in order with no levels skipped — that outline is how a screen reader navigates — and added a check so it stays that way.
+
 ## 2026-12-09: Tell people how to cover an expensive knife
 
 The terms let you agree a higher value in writing before handing over a costly knife. That was buried in the terms; the question about expensive knives now says so.

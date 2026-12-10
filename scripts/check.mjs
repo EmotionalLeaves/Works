@@ -31,6 +31,17 @@ for (const file of files) {
   if (!isPrint && titleText.length > 60) errors.push(`${where}: title is ${titleText.length} characters, over the 60 that search results show — "${titleText}"`);
   if (!isPrint && !/<meta name="description" content="[^"]{30,}"/.test(html)) errors.push(`${where}: missing or short description`);
   if (!isPrint && count(/<h1[\s>]/g) !== 1) errors.push(`${where}: expected one h1, found ${count(/<h1[\s>]/g)}`);
+  // Headings are how anyone using a screen reader moves around a page. Skipping a level —
+  // an h4 under an h2 — turns that outline into nonsense, and it is the kind of thing that
+  // creeps in when a section is pasted from somewhere else.
+  {
+    const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    if (!levels.length) errors.push(`${where}: no headings at all`);
+    else if (levels[0] !== 1) errors.push(`${where}: starts at h${levels[0]} — the first heading on a page should be its h1`);
+    for (let i = 1; i < levels.length; i++) {
+      if (levels[i] > levels[i - 1] + 1) errors.push(`${where}: heading order jumps from h${levels[i - 1]} to h${levels[i]}, skipping a level`);
+    }
+  }
   // Every image needs alt text, except a decorative one, which is written alt="" — that is
   // the spec's way of saying "skip this, it adds nothing a screen reader has not heard".
   // alt="" already gives the image a presentational role, so adding aria-hidden on top is
