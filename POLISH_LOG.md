@@ -615,3 +615,25 @@ Adding a band to a full sheet pushed the knife and the footer off the bottom —
 yesterday's rule, which named `.ks-foot` and the 36px. Took it back out of the title size,
 the band paddings, the step list's leading and the sheet's own margins rather than cutting
 any copy. Checked as a rendered PDF.
+
+## 115 — an empty setting is not a valid setting
+
+The settings file is checked on every save, which is what keeps a phone edit from taking
+the site down. It checks types. It did not check that anything was actually there.
+
+Clearing `email` built 25 pages without complaint: no address anywhere, no contact form,
+no order links — and the contact page still saying *Email is the surest way to reach me*.
+A business with no way to reach it, green tick and all. The same was true of `name`,
+`url` (every canonical link, the sitemap and all four QR codes are built from it), `city`,
+`turnaround` and `dropOffPlace`.
+
+Nine settings are now required, each with a message saying what it's for rather than what
+type it should be: *"url" is empty. It's the address of the site — the canonical links, the
+sitemap and all the QR codes are built from it, so the site can't go out without it.*
+Two format rules went in beside them, since both of those settings are only ever used as
+links: an email that isn't an address, a url without https://.
+
+Everything genuinely optional — the phone, the Square links, the notice, the review link,
+the portrait — stays optional on purpose, and the pages that use it still disappear
+quietly until it's filled in. The owner guide now has a short section on reading a failed
+run.

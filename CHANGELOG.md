@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A setting you cleared by accident now stops the build
+
+Clearing the email address used to build a site with no way to contact the business, and a green tick. Nine settings the site can't work without are now required, each with a message saying what it's for, and the email and web address are checked for being an address and a URL at all.
+
 ## 2026-12-10: Prices on the kitchen sheet
 
 The one-page sheet for restaurants now carries the three published rates and the volume terms, so a chef can see the cost without scanning anything, and step two points at the new estimate on the For kitchens page. The sheet still fits one page.

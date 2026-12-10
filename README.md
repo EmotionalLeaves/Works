@@ -22,7 +22,7 @@ a restaurant's round costs from those same figures. You never type a price twice
 | `notice` | One line shown in a band at the top of every page — holiday closures, a backlog, anything time-limited. Set it back to `""` to take it down |
 | `dropOffPlace` | Where drop-off happens, as people read it ("7110 Van Dorn St, Lincoln"). Shown on the site, the flyer and the price list |
 | `dropOffStreet`, `dropOffPostalCode` | The same address split up, for the business record and the map link. Keep all three in step |
-| `email` | Contact email shown across the site |
+| `email` | Contact email shown across the site. Required — the forms and every order link are built from it, so the build stops if it's empty or malformed |
 | `phone` | Text number. Leave empty to hide it |
 | `bookingUrl` | Square booking page. While empty, "Book a drop-off" goes to the Book page, which asks people to email |
 | `mailInUrl` | Square checkout link for mail-in orders. While empty, mail-in goes to the Book page |

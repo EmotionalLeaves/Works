@@ -36,6 +36,19 @@ The site states these as facts. Each one was a reasonable guess; change any that
 
 Order emails from the Book page arrive with a subject like "Sharpening order: 3 knives, weekend pickup (Sam Lee)", so you can search your inbox for "Sharpening order".
 
+## If a change stops the site building
+
+Every save is checked. A red X in the Actions tab means the site didn't go out, and the
+old one is still up — nothing is broken for a customer. Open the run and read the first
+red line; it names the setting and what's wrong with it in plain words, for example:
+
+> "email" is empty. It's the only way customers can reach you — the forms and every order
+> link are built from it, so the site can't go out without it.
+
+Nine settings can't be left empty: `name`, `legalName`, `url`, `city`, `region`,
+`serviceArea`, `email`, `turnaround` and `dropOffPlace`. Everything else can be, and the
+pages that use it quietly disappear until you fill it in.
+
 ## Worth filling in
 
 These are all empty. Nothing breaks while they are — the site simply leaves out whatever they would have said — but each one does real work. Roughly in order of what it's worth.

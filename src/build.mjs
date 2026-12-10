@@ -35,6 +35,28 @@ for (const [k, t] of Object.entries(need)) {
   if (!(k in site)) fail(`"${k}" is missing.`);
   if (typeof site[k] !== t) fail(`"${k}" should be ${t === 'number' ? 'a number without quotes' : t === 'string' ? 'text in quotes' : 'a list or group'}.`);
 }
+// Typing is only half of it: an empty string passes every type check and still breaks the
+// site. Clearing "email" built 25 pages with no address anywhere, no contact form and no
+// way to send an order — while the contact page went on saying email was the surest way to
+// reach me. These are the settings the site cannot stand up without. Anything genuinely
+// optional (phone, the Square links, the notice) is left out of this list on purpose.
+const mustHave = {
+  name: 'the business name, shown on every page',
+  legalName: 'the registered name, used in the footer and the terms',
+  url: 'the address of the site — the canonical links, the sitemap and all the QR codes are built from it',
+  city: 'the city, used in titles and the business record',
+  region: 'the state, as two letters',
+  serviceArea: 'where you work, in words',
+  email: 'the only way customers can reach you — the forms and every order link are built from it',
+  turnaround: 'how long a knife takes, quoted all over the site',
+  dropOffPlace: 'where drop-off happens, as people read it',
+};
+for (const [k, why] of Object.entries(mustHave)) {
+  if (!String(site[k]).trim()) fail(`"${k}" is empty. It's ${why}, so the site can't go out without it.`);
+}
+if (!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(site.email.trim())) fail(`"email" doesn't look like an address: "${site.email}".`);
+if (!/^https?:\/\/[^\s/]+\./.test(site.url.trim())) fail(`"url" should start with https:// and name the site, like "https://soteraworksllc.com".`);
+
 site.lengthBands.forEach((b, i) => {
   if (typeof b.price !== 'number') fail(`blade price ${i + 1} ("${b.label}") should be a number without quotes or a $ sign, like 14.`);
   if (typeof b.to !== 'number') fail(`blade length ${i + 1} ("${b.label}") needs "to": a number of inches.`);
