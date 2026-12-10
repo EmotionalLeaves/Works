@@ -219,10 +219,12 @@ for (const [p, sel] of [['print/flyer/index.html', '.fl-knife'], ['print/kitchen
   await page.close();
 }
 
-// Every label has to sit directly above the thing it labels. A form laid out as a grid
-// will happily put the labels in one column and the boxes in the other if the fields
-// aren't wrapped, which is exactly what happened to the contact form when the quote
-// form on another page gained two columns.
+// A label has to read as belonging to its box: either directly above it, or beside it and
+// close. A form laid out as a grid will happily put the labels in one column and the boxes
+// in the other if the fields aren't wrapped, which is exactly what happened to the contact
+// form when the quote form on another page gained two columns — labels stranded a column
+// away from what they named. The estimator's short number boxes sit beside their labels on
+// purpose, so the rule is distance, not alignment: level is fine within 56px.
 const FORM_PAGES = ['book/index.html', 'contact/index.html', 'business/index.html'];
 for (const w of [390, 1280]) {
   const page = await browser.newPage({ viewport: { width: w, height: 900 } });
@@ -236,7 +238,9 @@ for (const w of [390, 1280]) {
         if (!c || !c.offsetParent) continue;
         const a = l.getBoundingClientRect(), b = c.getBoundingClientRect();
         if (!a.width || !b.width) continue;
-        if (a.bottom > b.top + 1) out.push(`"${l.textContent.trim()}" is level with its box, not above it`);
+        const level = a.bottom > b.top + 1;
+        const gap = b.left - a.right;
+        if (level && (gap > 56 || gap < -1)) out.push(`"${l.textContent.trim()}" is ${Math.round(gap)}px from its box and level with it, not above it`);
         else if (Math.abs(a.left - b.left) > 2) out.push(`"${l.textContent.trim()}" is ${Math.round(Math.abs(a.left - b.left))}px out of line with its box`);
       }
       return out;

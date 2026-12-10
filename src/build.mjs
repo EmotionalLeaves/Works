@@ -76,7 +76,7 @@ function helpers(root) {
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
-  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows };
+  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -124,6 +124,39 @@ function orderRows() {
         </div>`;
   const sub = d.addons.length ? `<p class="order-sub">Extras, per knife</p>` : '';
   return d.items.map(row).join('\n        ') + '\n        ' + sub + '\n        ' + d.addons.map(row).join('\n        ');
+}
+
+// A chef asking for a quote has to wait for a reply before they know whether this is
+// worth a conversation. The estimator does the arithmetic the published prices already
+// imply — band prices, the 5+ discount, free pickup from 10 — so the number on screen is
+// the real rate, not a guess, and the quote I send can only confirm or beat it.
+function estimatorData() {
+  const bands = site.lengthBands.map((b, i) => ({ id: `b${i}`, label: `Knives, ${b.label.toLowerCase()}`, price: b.price }));
+  const extras = [];
+  for (const o of site.otherServices) {
+    if (o.price.trim().startsWith('+')) continue;
+    extras.push({ id: slug(o.name), label: o.name, price: num(o.price) });
+  }
+  return JSON.stringify({
+    rows: bands.concat(extras),
+    bundle: { knives: site.bundle.knives, percent: num(site.bundle.discount) },
+    pickupFreeFrom: site.pickup.freeFromKnives,
+    pickupFee: site.pickup.fee,
+  });
+}
+
+function estimator() {
+  const d = JSON.parse(estimatorData());
+  const row = (r) => `<div class="est-row"><label for="est-${esc(r.id)}">${esc(r.label)}</label><input id="est-${esc(r.id)}" data-id="${esc(r.id)}" type="number" min="0" max="999" step="1" value="0" inputmode="numeric" autocomplete="off"></div>`;
+  return `<div class="est" id="est" data-est="${esc(estimatorData())}">
+      <h3>What a round costs</h3>
+      <p class="small">Count the knives you'd hand over in one pickup.</p>
+      <div class="est-rows">
+        ${d.rows.map(row).join('\n        ')}
+      </div>
+      <p class="est-out" role="status">Add a few knives to see a figure.</p>
+      <p class="small est-note">Published rates, with the ${d.bundle.percent}% off from ${d.bundle.knives} knives and free pickup from ${d.pickupFreeFrom} already counted. Send the form below and I'll confirm a price for your volume and schedule.</p>
+    </div>`;
 }
 
 // ---------- the blade-length ruler (the price guide) ----------
@@ -465,6 +498,7 @@ ${page.body(site, h)}
 </footer>
 ${page.ruler ? `<script src="${root}assets/ruler.js" defer></script>` : ''}
 ${page.order ? `<script src="${root}assets/order.js" defer></script>` : ''}
+${page.quote ? `<script src="${root}assets/quote.js" defer></script>` : ''}
 ${page.script ? `<script>${page.script}</script>` : ''}
 <script src="${root}assets/site.js" defer></script>
 </body>
@@ -537,6 +571,7 @@ const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
   ].join('\n'));
 fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
+fs.copyFileSync(path.join(ROOT, 'src/quote-client.js'), path.join(OUT, 'assets/quote.js'));
 const siteJs = fs.readFileSync(path.join(ROOT, 'src/site-client.js'), 'utf8')
   .replace('/*SITE_URL*/', `var SITE_URL = ${JSON.stringify(String(site.url).replace(/\/$/, ''))};`);
 fs.writeFileSync(path.join(OUT, 'assets/site.js'), siteJs);

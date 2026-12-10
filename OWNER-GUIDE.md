@@ -75,6 +75,24 @@ Common fields:
 - `mailIn`: `returnShipping`, `minimumKnives`, `redoShipping` (`"owner"`, `"customer"` or leave it out)
 - `bundle`: `knives` and `discount`
 
+## What a restaurant sees before they write to you
+
+The For kitchens page now does the arithmetic for them. A chef types how many knives of
+each kind they'd hand over in one round, and the page shows what that round costs at your
+published rates, with the discount from five knives and the free pickup from ten already
+taken off, plus a rough monthly figure once they pick how often. Their knife count then
+drops into the quote form, so the mail you get already says how big the job is.
+
+Two things worth knowing:
+
+- **It can only ever quote your published prices.** It has no separate rate card. If you
+  want to charge a kitchen less than the list, the figure they see is the ceiling, and your
+  reply beats it — which is a good position to be in.
+- **The page says so.** Underneath the figure: "Send the form below and I'll confirm a
+  price for your volume and schedule." Nothing on the page is a binding quote.
+
+If you'd rather kitchens didn't see a number at all, say so and it comes out.
+
 ## Add a photo of yourself
 
 The About page has room for one beside the words, and a face does more for a one-person shop than anything else on the site.

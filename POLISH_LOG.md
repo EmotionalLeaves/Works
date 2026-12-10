@@ -519,3 +519,32 @@ Two fixes:
 Book 0.70 → 0.00–0.06, prices 0.10 → 0.00–0.03. The residue is the font swap and it moves
 around between runs. `check-graphics` now measures five pages part-scrolled at 390px and
 fails over 0.25, Google's "poor" line — proven by a late 700px insert (0.48, caught).
+
+## 111 — a kitchen can see the number before it writes to you
+
+The For kitchens page asked a chef to fill in a form and wait. Step two of its own "How it
+works" said *I'll send a price per knife for your volume* — so the one thing a kitchen
+decides on, whether this is worth a conversation, was the one thing the page withheld.
+
+Added **What a round costs** above the quote form: a count per price band, plus serrated
+and shears, and a figure for one round. It is not a new rate card. It takes `lengthBands`,
+`otherServices`, `bundle` and `pickup.freeFromKnives` straight out of `data/site.json`, so
+it can only ever quote the published prices — the discount from 5 knives and the free
+pickup from 10 are applied, and the note under it says the real quote still comes by mail.
+Picking a frequency in the form below adds a monthly figure (a fortnightly kitchen is 26
+rounds a year, not 24), and the knife count drops into the form's own field unless the
+chef has typed one.
+
+Two things it taught me about the rest of the page:
+
+- My own label-alignment check fired on it five times. The first draft put each label beside
+  its box, and at 1280px that left "Serrated knives" 534px from the box it named — the same
+  defect the check was written for, so the check was right and the layout was wrong. Labels
+  now sit above their boxes, three across, like every other form on the site.
+- The rows are rendered at build time and the whole block is behind the `html:not(.js)`
+  gate, so it costs nothing in layout shift and degrades to nothing.
+
+`check-flow` proves the arithmetic against `data/site.json` rather than against itself:
+the pickup fee under the threshold, the discount and free pickup at it, the 26-round year,
+and the two directions of the form prefill. Proved by setting a fortnightly year to 24
+rounds (caught: $252 where $273 was due).

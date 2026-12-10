@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Kitchens see a price before they ask
+
+The For kitchens page now works out what one round costs: count your knives by size, see the figure at the published rates with the 5+ discount and free pickup already taken off, and a monthly figure once you pick a frequency. The count carries into the quote form. It quotes only the published prices, and the page says the real quote still comes by mail.
+
 ## 2026-12-10: Book page arrives finished
 
 The order builder no longer jumps as the page loads. Its knife rows and controls are now in the HTML from the first paint instead of appearing once the scripts run, which measured 0.70 on Google's layout-shift scale and now measures under 0.06. Without JavaScript the page is a clean price list. The checks now measure layout shift on five pages and fail over Google's poor line.

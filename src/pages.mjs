@@ -586,6 +586,7 @@ ${h.work.length ? `
   // ---------------------------------------------------------------- business
   {
     slug: 'business',
+    quote: true,
     title: 'Knife sharpening for Lincoln restaurants',
     description: 'Regular knife sharpening for Lincoln restaurants, caterers, butchers and kitchens. Scheduled pickup, volume pricing and monthly invoices.',
     body: (s, h) => `
@@ -627,6 +628,7 @@ ${h.work.length ? `
 <section class="band band-grey" id="quote">
   <div class="wrap narrow">
       <h2>Ask for a quote</h2>
+      ${h.estimator()}
       ${s.email ? `
       <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I'd like a quote for my kitchen:">
         <div class="f"><label for="q-business">Business name</label>

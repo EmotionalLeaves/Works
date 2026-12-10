@@ -357,6 +357,37 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
 // --- nothing on any page is a dead control when scripting is off ---
 // A button that is visible but cannot do anything is worse than no button: it looks like
 // the site is broken. Anything that needs scripting ships hidden with a sentence in its
+// The kitchen estimator quotes real money, so its arithmetic is checked against
+// data/site.json rather than against itself: band prices, the discount from five knives,
+// the free pickup from ten, and the months-not-four-weeks conversion.
+{
+  const s = JSON.parse(fs.readFileSync(path.resolve(process.env.SITE_JSON || 'data/site.json'), 'utf8'));
+  const num = (v) => Number(String(v).replace(/[^0-9.]/g, ''));
+  const chef = s.lengthBands[1].price, paring = s.lengthBands[0].price;
+  await pg.goto(pathToFileURL(path.join(DIR, 'business/index.html')).href);
+  const out = async () => (await pg.textContent('.est-out')).replace(/\s+/g, ' ').trim();
+
+  await pg.fill('#est-b1', '2');
+  const small = 2 * chef + s.pickup.fee;
+  check('estimator charges pickup under the free threshold', (await out()).includes('$' + small), await out());
+
+  await pg.fill('#est-b1', String(s.pickup.freeFromKnives));
+  const gross = s.pickup.freeFromKnives * chef;
+  const net = gross - gross * num(s.bundle.discount) / 100;
+  const want = '$' + (net % 1 ? net.toFixed(2) : String(net));
+  check('estimator drops the pickup fee and takes the discount', (await out()).includes(want), `${want} / ${await out()}`);
+
+  await pg.selectOption('#q-often', 'Every two weeks');
+  check('a fortnightly round is 26 a year, not 24',
+    (await out()).includes('$' + Math.round(net * 26 / 12).toLocaleString('en-US')), await out());
+
+  check('the estimate fills in the knife count for the quote',
+    (await pg.inputValue('#q-knives')) === String(s.pickup.freeFromKnives), await pg.inputValue('#q-knives'));
+  await pg.fill('#q-knives', '40');
+  await pg.fill('#est-b0', String(paring > 0 ? 1 : 1));
+  check('a hand-typed knife count is left alone', (await pg.inputValue('#q-knives')) === '40', await pg.inputValue('#q-knives'));
+}
+
 // place, and the script swaps them over. Check both halves of that on every page.
 const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
 const pg3 = await ctx3.newPage();

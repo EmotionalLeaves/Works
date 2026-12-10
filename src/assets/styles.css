@@ -557,6 +557,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 @media (max-width: 560px) { .od-grid { grid-template-columns: minmax(0, 1fr); } }
 html:not(.js) .order-details { display: none; }
 html:not(.js) .stepper { display: none; }
+html:not(.js) .est { display: none; }
 
 /* ---------- home: question teaser and closing line ---------- */
 .faq-teaser { display: grid; gap: 2rem clamp(1.5rem, 4vw, 3rem); margin: 1.5rem 0 1.75rem; }
@@ -606,6 +607,20 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 }
 .order-remind { margin: 0.2rem 0 0; }
 .order-status .link-btn { padding: 0; font-size: inherit; }
+
+/* ---------- the kitchen estimator ---------- */
+.est { margin: 0 0 2.5rem; padding: 1.5rem 1.5rem 1.25rem; border: 1px solid var(--ink); background: var(--paper); }
+.est h3 { font-size: 1.375rem; margin: 0; }
+.est > .small { margin: 0.3rem 0 1.1rem; color: #61666b; }
+.est-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 1rem 1.25rem; }
+.est-row { display: grid; align-content: start; gap: 0.3rem; }
+.est-row label { font-size: 0.9375rem; }
+.est-row input { width: 100%; max-width: 6rem; min-height: 2.75rem; padding: 0.4rem 0.55rem; border: 1px solid var(--line); background: #fff; font: inherit; font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+.est-row input:focus-visible { outline: 2px solid var(--edge-ink); outline-offset: 1px; }
+.est-out { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--ink); }
+.est-figure { display: block; font: 400 clamp(1.75rem, 4vw, 2.25rem)/1 var(--serif); }
+.est-figure + .est-work { display: block; margin-top: 0.5rem; font-size: 0.9375rem; color: #61666b; }
+.est-note { margin: 0.75rem 0 0; color: #61666b; }
 
 /* ---------- order: the three ways as full-width rows on phones ---------- */
 @media (max-width: 480px) {

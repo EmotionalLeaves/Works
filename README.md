@@ -10,6 +10,10 @@ Plain HTML and CSS, built by a small Node script with no dependencies, hosted fr
 
 Everything that changes lives in **`data/site.json`**. On a phone: open the file on github.com, tap the pencil, edit, and commit. The site updates in about a minute.
 
+Change a price and three places follow it on their own: the price list, the order builder
+on the Book page, and the kitchen estimator on the For kitchens page, which works out what
+a restaurant's round costs from those same figures. You never type a price twice.
+
 | Field | What it does |
 | --- | --- |
 | `name`, `legalName` | "Sotera Works" and "Sotera Works LLC". The short one is used everywhere; the legal one in the footer, the terms and the structured data |
