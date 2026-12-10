@@ -25,6 +25,9 @@
     d.rows.forEach(function (r) {
       var el = root.querySelector('input[data-id="' + r.id + '"]');
       var n = Math.max(0, Math.min(999, parseInt(el.value, 10) || 0));
+      // A box reading -5 beside a figure worked out from 0 is the page disagreeing with
+      // itself. Put the number it actually used back in the box.
+      if (el.value !== '' && String(n) !== el.value) el.value = String(n);
       knives += n; gross += n * r.price;
     });
     if (!knives) {

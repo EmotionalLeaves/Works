@@ -1233,3 +1233,17 @@ All three are conditional now, and the single-bevel band appears only when a sin
 service is actually in the settings. `check-settings` builds a third copy with both lists
 emptied and fails on any of the three headings surviving. Proved by pinning one of them
 open.
+
+## 146 — a box reading -5 beside a figure worked out from 0
+
+The kitchen estimator is the one place on the site where somebody types a number rather
+than tapping a button, so it is the one place that can be given something silly. It
+clamped properly — nothing broke, no negative totals, 9999 knives became 999 — but it
+clamped *silently*. The box went on reading -5, or 9999, or 3.7, next to a figure worked
+out from 0, 999 and 3. The page disagreeing with itself in two places a foot apart.
+
+It now writes back the number it actually used. Type -5 and the box says 0; type 9999 and
+it says 999; type 3.7 and it says 3. Only when the two differ, so nothing fights you while
+you are still typing.
+
+`check-flow` types all three and checks what is left in the box.

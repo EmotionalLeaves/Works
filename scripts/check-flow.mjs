@@ -456,6 +456,17 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
   check('a fortnightly round is 26 a year, not 24',
     (await out()).includes('$' + Math.round(net * 26 / 12).toLocaleString('en-US')), await out());
 
+  // Typed numbers, unlike tapped ones, can be anything. Whatever the page works the
+  // figure out from has to be what the box shows.
+  for (const [typed, shown] of [['-5', '0'], ['9999', '999'], ['3.7', '3']]) {
+    await pg.fill('#est-b1', typed);
+    await pg.waitForTimeout(100);
+    const now = await pg.inputValue('#est-b1');
+    check(`typing ${typed} into the estimator leaves ${shown} in the box`, now === shown, now);
+  }
+  await pg.fill('#est-b1', String(s.pickup.freeFromKnives));
+  await pg.waitForTimeout(100);
+
   check('the estimate fills in the knife count for the quote',
     (await pg.inputValue('#q-knives')) === String(s.pickup.freeFromKnives), await pg.inputValue('#q-knives'));
   await pg.fill('#q-knives', '40');

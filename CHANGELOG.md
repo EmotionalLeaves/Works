@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The number in the box is the number used
+
+The kitchen estimator quietly clamped silly numbers — a box reading -5 or 9999 sat next to a figure worked out from 0 or 999. It now shows the number it actually used.
+
 ## 2026-12-10: Sections that leave with their contents
 
 Emptying the extras left the prices page with an Other work heading over an empty table, a Not taken heading over nothing, and a band explaining a single-bevel surcharge that no longer existed. All three now go when their contents do, and the checks build a copy with the lists emptied.
