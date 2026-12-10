@@ -2217,3 +2217,18 @@ megabytes it builds and leaves a note.
 I can't resize them in the build: it has no image library and can't be given one. So the
 next best thing is to say so at the moment it matters, in the place the mistake is made,
 with the fix in the sentence.
+
+## 197 — I read the logo's knife backwards
+
+The owner's verdict on release 189 was that it was one messed-up looking knife, and it was.
+I had the logo's blade the wrong way up: I took its straight side for the edge and its
+curved side for the spine, and drew a flat-edged blade with a blunt round nose — a putty
+knife. The heel gives it away: the side that drops below the handle is the edge, so the
+straight side is the spine and the long curve is the belly.
+
+Redrawn as what the mark actually holds: a straight spine running to the tip, a deep heel,
+an edge that is flat near the heel and rises in one long belly to a point. The depth stays
+at 26% of the length, which was the one thing 189 got right.
+
+Also in this release: a broken edit to `src/pages.mjs` now reports the line and quotes it
+instead of printing a stack trace.

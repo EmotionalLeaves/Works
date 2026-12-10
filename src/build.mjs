@@ -4,7 +4,6 @@ import { execSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pages } from './pages.mjs';
 import { bladePath, edgePath, bevelPath, sheenPath, handleShapes, tipY, EDGE_Y, spinePath } from './ruler-geometry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,6 +22,26 @@ function failWork(msg) {
   console.error(`\nProblem in data/work.json: ${msg}\nFix it on github.com (pencil icon), commit, and the site rebuilds.\n`);
   process.exit(1);
 }
+// The owner is pointed at src/pages.mjs by name for a few edits — the liability cap, a
+// sentence of the terms. A broken quote or bracket there throws before anything else runs,
+// and what Node prints is a stack trace, which on a phone is a wall of nothing. Load it
+// here instead so the file and the line can be said in a sentence.
+let pages;
+try {
+  ({ pages } = await import('./pages.mjs'));
+} catch (e) {
+  // The error itself carries no location — Node prints that separately and throws it away.
+  // Asking Node to parse the file on its own gets it back, with the offending line quoted.
+  let where = '';
+  try {
+    const out = execSync(`${process.execPath} --check ${JSON.stringify(path.join(ROOT, 'src/pages.mjs'))} 2>&1 || true`, { encoding: 'utf8' });
+    const m = out.match(/pages\.mjs:(\d+)\n([^\n]*)\n/);
+    if (m) where = ` line ${m[1]}, which reads:\n\n    ${m[2].trim()}\n\n`;
+  } catch { /* the message below is still useful without it */ }
+  console.error(`\nProblem in src/pages.mjs:${where || ' '}${e.message}\nThat is almost always a missing or extra quote, backtick, bracket or brace in a line you changed. Compare it with the line above and below it.\nFix it on github.com (pencil icon), commit, and the site rebuilds.\n`);
+  process.exit(1);
+}
+
 let site;
 try {
   site = JSON.parse(fs.readFileSync(process.env.SITE_JSON ? path.resolve(process.env.SITE_JSON) : path.join(ROOT, 'data/site.json'), 'utf8'));
@@ -401,9 +420,9 @@ function guidedSystem() {
       <path class="gs-rod" d="M350,110 L210,158"/>
       <circle class="gs-pivot" cx="350" cy="110" r="5"/>
       <path class="gs-clamp" d="M74,146 H106 V190 H74 Z"/>
-      <path class="gs-blade" d="M100,176 H248 C280,176 303,172 314,167 C303,162 280,158 248,158 H100 Z"/>
+      <path class="gs-blade" d="M100,176 H300 L314,172 C300,163 280,158 250,158 H100 Z"/>
       <path class="gs-stone" d="M210,158 L314,122 L309.5,108.8 L205.5,144.8 Z"/>
-      <path class="gs-edge" d="M100,158 H248 C280,158 303,162 314,167"/>
+      <path class="gs-edge" d="M100,158 H250 C280,158 300,163 314,172"/>
       <path class="gs-angle" d="M210,158 H282"/>
       <path class="gs-arc" d="M262,158 A52,52 0 0 0 259.2,141.1"/>
       <text class="gs-t" x="288" y="151">one fixed angle</text>

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: I read the logo's knife backwards
+
+Release 189 drew the logo's blade upside down — flat edge, blunt round nose, a putty knife. The side that drops below the handle is the edge, so the straight side is the spine. Redrawn: straight spine to a point, deep heel, one long belly. Also: a broken edit to pages.mjs now names and quotes the line.
+
 ## 2026-12-10: Four photos off a phone is twenty megabytes
 
 Nothing in the chain resizes a photo between a phone's camera and the Recent work page. Over 4MB the build now stops and says how to shrink it on a phone; over a megabyte it leaves a note. The guide says it before the upload step rather than after.

@@ -1,9 +1,9 @@
 // The knife on the ruler, drawn the same way as the hero knife: tapered handle,
 // bolster, a bevel line and a lit edge.
 //
-// The profile is the one in the logo: a flat edge that stays on the line almost the whole
-// length, a spine that runs straight and then sweeps down, and a round tip rather than a
-// point. Every knife the site draws comes through here, so the mark and the drawings are
+// The profile is the one in the logo: a straight spine that runs to the tip, a deep heel,
+// and an edge that is flat near the heel and then rises in one long belly to meet the
+// spine at a point. Every knife the site draws comes through here, so the mark and the drawings are
 // the same knife.
 //
 // The blade gets deeper as it gets longer, the way real knives do — a 3 in paring
@@ -18,18 +18,18 @@ export const EDGE_Y = 215;
 export function bladePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = r(edgeY - H);
-  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.42);
-  return `M${X0},${spineY} H${x(0.28)}`
-    + ` C${x(0.62)},${r(spineY + H * 0.04)} ${x(0.9)},${r(spineY + H * 0.18)} ${x(1)},${tipY}`
-    + ` C${x(0.993)},${r(edgeY - H * 0.21)} ${x(0.962)},${edgeY} ${x(0.9)},${edgeY} H${X0}Z`;
+  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.14);
+  return `M${X0},${spineY} H${x(0.8)}`
+    + ` C${x(0.92)},${spineY} ${x(0.98)},${r(spineY + H * 0.05)} ${x(1)},${tipY}`
+    + ` C${x(0.9)},${r(edgeY - H * 0.3)} ${x(0.68)},${edgeY} ${x(0.38)},${edgeY} H${X0}Z`;
 }
 
 // The cutting edge on its own, so it can carry the copper edge-light.
 export function edgePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = r(edgeY - H);
-  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.42);
-  return `M${X0},${edgeY} H${x(0.9)} C${x(0.962)},${edgeY} ${x(0.993)},${r(edgeY - H * 0.21)} ${x(1)},${tipY}`;
+  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.14);
+  return `M${X0},${edgeY} H${x(0.38)} C${x(0.68)},${edgeY} ${x(0.9)},${r(edgeY - H * 0.3)} ${x(1)},${tipY}`;
 }
 
 // The grind line just above the edge.
@@ -37,7 +37,7 @@ export function bevelPath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = r(edgeY - H);
   const L = len * PX, x = (f) => r(X0 + L * f);
-  return `M${r(X0 + 3)},${r(edgeY - H * 0.18)} H${x(0.86)} C${x(0.925)},${r(edgeY - H * 0.19)} ${x(0.958)},${r(edgeY - H * 0.33)} ${x(0.962)},${r(spineY + H * 0.56)}`;
+  return `M${r(X0 + 3)},${r(edgeY - H * 0.18)} H${x(0.4)} C${x(0.66)},${r(edgeY - H * 0.19)} ${x(0.85)},${r(edgeY - H * 0.44)} ${x(0.95)},${r(spineY + H * 0.3)}`;
 }
 
 // Handle, bolster and rivets. They sit on the blade's heel, so they move with it.
@@ -66,8 +66,8 @@ export function handleShapes(hx, X0, len, PX) {
 export function spinePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = r(edgeY - H);
-  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.42);
-  return `M${X0},${spineY} H${x(0.28)} C${x(0.62)},${r(spineY + H * 0.04)} ${x(0.9)},${r(spineY + H * 0.18)} ${x(1)},${tipY}`;
+  const L = len * PX, x = (f) => r(X0 + L * f), tipY = r(spineY + H * 0.14);
+  return `M${X0},${spineY} H${x(0.8)} C${x(0.92)},${spineY} ${x(0.98)},${r(spineY + H * 0.05)} ${x(1)},${tipY}`;
 }
 
 // Soft highlight down the flat of the blade, like the hero knife's sheen.
@@ -75,12 +75,12 @@ export function sheenPath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.26)), spineY = r(edgeY - H);
   const L = len * PX, x = (f) => r(X0 + L * f);
-  return `M${x(0.05)},${r(spineY + H * 0.2)} C${x(0.4)},${r(spineY + H * 0.22)} ${x(0.72)},${r(spineY + H * 0.3)} ${x(0.93)},${r(spineY + H * 0.47)}`;
+  return `M${x(0.05)},${r(spineY + H * 0.2)} H${x(0.6)} C${x(0.76)},${r(spineY + H * 0.21)} ${x(0.86)},${r(spineY + H * 0.25)} ${x(0.93)},${r(spineY + H * 0.31)}`;
 }
 
 // Where the tip sits, so the marker line can start at the point and not cross the blade.
 export function tipY(len, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.26));
-  return r(edgeY - H + H * 0.42);
+  return r(edgeY - H + H * 0.14);
 }
