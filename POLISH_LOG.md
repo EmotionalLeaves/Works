@@ -908,3 +908,26 @@ other is that I shipped four releases without reading CI once. Green locally is 
 
 The versions in between are all fine; nothing was broken in the site. The builds were
 failing on the checker, not on what it checks.
+
+## 130 — what you get if you print the page you built your order on
+
+Tried it. Three sheets of stepper buttons: a minus, a count, a plus, for every row
+including the five with nothing in them, and no total anywhere, because the print
+stylesheet hid the summary along with the rest of the furniture. Anyone printing their
+order to put in the box with their knives — the obvious thing to do for a mail-in — got
+a picture of a web form.
+
+It prints as an order slip now. The controls go, the rows nobody touched go, the two
+hand-over methods you didn't choose go, the "add one more knife and it's 10% off" prompt
+goes, and the counts stay as **× 3** beside each line. The fields you filled in print as
+underlined values rather than as boxes. The summary comes back and takes the rest of the
+sheet: every line, the shipping, the total, and the paragraph about what happens next.
+Two sheets, and the second one carries the drop-off address and the mail-in minimum.
+
+The ready-by date was printing in near-white on white, invisible, which the earlier print
+contrast fix had missed because it set the colour on the paragraph and the date sits in a
+`<time>` inside it.
+
+The mail-in line on the Book page now mentions it: printing the page gives you the order
+itself to go in the box. `check-graphics` asserts the slip under print media — no
+steppers, no empty rows, summary present — and I proved it by turning the rule off.

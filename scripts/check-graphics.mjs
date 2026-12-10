@@ -213,9 +213,32 @@ const hasPoppler = (() => {
 if (!hasPoppler) console.log('  (skipped the printed-page check: pdfinfo and pdftotext are not installed here)');
 if (hasPoppler) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 1000 } });
-  for (const f of ['sharpening/index.html', 'faq/index.html', 'how-it-works/index.html', 'care/index.html']) {
+  for (const f of ['sharpening/index.html', 'faq/index.html', 'how-it-works/index.html', 'care/index.html', 'book/index.html']) {
     await page.goto(pathToFileURL(path.join(DIR, f)).href);
     await page.evaluate(() => document.fonts.ready);
+    if (f === 'book/index.html') {
+      // An empty builder prints nothing worth looking at: put an order in it first.
+      const rows = await page.$$('.order-row');
+      for (let k = 0; k < 3; k++) await rows[1].$eval('.stepper button:last-of-type', (e) => e.click());
+      await page.fill('#od-name', 'Pat');
+      await page.evaluate(() => document.activeElement.blur());
+      await page.waitForTimeout(120);
+      const printed = await page.evaluate(() => {
+        const vis = (sel) => { const e = document.querySelector(sel); return !!e && getComputedStyle(e).display !== 'none'; };
+        return { steppers: vis('.stepper button'), summary: vis('.order-side'), empty: [...document.querySelectorAll('.order-row:not(.is-on)')].some((e) => getComputedStyle(e).display !== 'none') };
+      });
+      // Measured under print rules below; these are the screen values, kept for contrast.
+      await page.emulateMedia({ media: 'print' });
+      const p2 = await page.evaluate(() => {
+        const vis = (sel) => { const e = document.querySelector(sel); return !!e && getComputedStyle(e).display !== 'none'; };
+        return { steppers: vis('.stepper button'), summary: vis('.order-side'), empty: [...document.querySelectorAll('.order-row:not(.is-on)')].some((e) => getComputedStyle(e).display !== 'none') };
+      });
+      if (!printed.steppers || !printed.summary) problems.push('book: the order builder is not showing its controls or summary on screen');
+      if (p2.steppers) problems.push('book printed: the + and − buttons are on the slip');
+      if (!p2.summary) problems.push('book printed: the order summary is missing from the slip');
+      if (p2.empty) problems.push('book printed: rows with no knives in them are on the slip');
+      await page.emulateMedia({ media: null });
+    }
     const heads = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3')]
       .map((h) => h.textContent.trim().replace(/\s+/g, ' ')).filter((t) => t.length > 2));
     // Real browsers fire this before they paginate; page.pdf() does not, and the page

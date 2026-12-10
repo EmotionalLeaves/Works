@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Print your order
+
+Printing the Book page used to give you three sheets of plus and minus buttons and no total. It now prints as an order slip: the knives you chose with their counts, the way you're handing them over, your details, and the full total — the thing to put in the box with a mail-in.
+
 ## 2026-12-10: Fix the check that broke the build
 
 The printed-page check reads a PDF back with poppler, which isn't installed on the build runner, so the last four builds failed on a missing utility rather than on anything wrong with the site. It now runs where the tools exist and says so where they don't. Includes everything from those four releases.

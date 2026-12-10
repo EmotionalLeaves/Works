@@ -615,7 +615,7 @@ ${h.work.length ? `
       <ul class="plain">
         <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>).${s.availability ? ` Usually free ${h.esc(s.availability)}.` : ''} I'll tell you exactly where to meet when I confirm the time. Pay by card or cash when you collect them.</li>
         <li>Pickups and returns are for ${h.esc(s.pickup.area)}, on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
-        <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>.</li>
+        <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>, and printing this page gives you the order itself to go in the box.</li>
         <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>
       </ul>
     </div>

@@ -48,6 +48,8 @@
 
   root.querySelectorAll('input[name="method"]').forEach(function (r) {
     r.checked = r.value === method;
+    // Printed, the page keeps the way you chose and drops the other two.
+    if (r.parentElement) r.parentElement.classList.toggle('is-chosen', r.checked);
     r.addEventListener('change', function () { method = r.value; render(); });
   });
 
@@ -198,6 +200,10 @@
         ? t.knives + noun(t) + ', ' + money(t.total) + ' estimated total, ' + methodWords[method]
         : '';
     }
+
+    root.querySelectorAll('input[name="method"]').forEach(function (r) {
+      if (r.parentElement) r.parentElement.classList.toggle('is-chosen', r.value === method);
+    });
 
     var fee = root.querySelector('[data-fee="pickup"]');
     if (fee) {

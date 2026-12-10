@@ -508,7 +508,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 500; src: url(fonts/hanken-grotesk-500.woff2) format('woff2'); }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600; src: url(fonts/hanken-grotesk-600.woff2) format('woff2'); }
   /* .ruler-offer is an invitation to print a sheet, which is noise on a printed sheet. */
-  .site-header, .site-footer, .actions, .ruler, .ruler-offer, .order-side, .skip, .hero-knife { display: none !important; }
+  .site-header, .site-footer, .actions, .ruler, .ruler-offer, .skip, .hero-knife { display: none !important; }
   /* A heading at the foot of a sheet with its section on the next one reads as a mistake,
      and a figure split across the fold is worse. Keep each one with what it belongs to. */
   h1, h2, h3, .ef-cap strong { break-after: avoid; page-break-after: avoid; }
@@ -516,6 +516,26 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   figure, .ef-pair, .ef-panel, table, li, .qa, .stages li, .hero-facts { break-inside: avoid; page-break-inside: avoid; }
   thead { display: table-header-group; }
   p { orphans: 2; widows: 2; }
+  /* Somebody printing the Book page wants the order, not the machinery that built it: a
+     slip to put in the box with the knives. Drop the controls and the rows they never
+     touched, keep the counts, and let the summary off the bench it sits on. */
+  .stepper button, .order-measure, .order-resumed, .order-remind, .order-status,
+  .order-actions, .order-bar, .order-empty, .order-tip, .link-btn, .copy-btn { display: none !important; }
+  .order-row:not(.is-on) { display: none; }
+  .stepper { border: 0; }
+  .stepper output { font: 600 1rem/1 var(--sans); min-width: 0; }
+  .stepper output::before { content: '\00d7\00a0'; font-weight: 400; }
+  .order-method label:not(.is-chosen) { display: none; }
+  .order-method { border: 0; padding: 0; }
+  .order-method legend { font-weight: 600; }
+  .order-details input, .order-details textarea, .od-grid input, .od-grid textarea {
+    border: 0 !important; border-bottom: 1px solid #999 !important; padding-left: 0 !important;
+    outline: 0 !important; box-shadow: none !important; background: transparent !important; color: #000 !important; }
+  .order-details ::placeholder { color: transparent !important; }
+  .order-details textarea { min-height: 1.6rem; height: 1.6rem; resize: none; }
+  .order-rows .order-sub:last-of-type:not(:has(~ .order-row.is-on)) { display: none; }
+  .order-side { position: static !important; border-color: #000 !important; margin-top: 1.5rem; }
+  .order { display: block !important; }
   .print-footer { display: block; margin: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 0; padding-top: 0.6rem; border-top: 1px solid #bbb; font-size: 9pt; color: #333; }
   .hero, .page-head { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; }
   .hero .lead, .page-head .lead { color: #000 !important; }
@@ -525,6 +545,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .hero-facts dt, .hero-facts dd, .hero-facts dd span,
   .readyby,
   .closer, .closer .closer-sub, .closer h2 { color: #000 !important; }
+  .readyby, .readyby time, .readyby b, .readyby strong { color: #000 !important; }
   .readyby { border-left-color: #8a4a18 !important; }
   /* Browsers leave backgrounds out of a print by default, so a filled button prints as
      white text on nothing. Any button that survives into print becomes an outline. */
