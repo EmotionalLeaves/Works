@@ -1342,3 +1342,21 @@ than two rectangles. The blade stays in front of the paper, as it would be.
 
 The other three were fine and are untouched. Checked at the width the four sit side by
 side and at the width they stack on a phone.
+
+## 152 — the icon that could have been a window
+
+Three icons mark the three ways to hand knives over: a map pin, a truck, and — for mail-in
+— a rectangle with a horizontal line near the top and a short vertical one above it.
+Blown up six times it is obviously meant to be a taped box. At the size it actually
+appears, it is a rectangle with lines in it, and a window or a drawer front are as good a
+reading as a parcel.
+
+First attempt made it worse in an instructive way: adding a small chevron above the lid to
+suggest the flaps turned it into a **gift box with a ribbon**, which is both wrong and
+something this business is explicitly not offering yet.
+
+It is now an isometric parcel — top face, two side faces, the join down the front — which
+is the one drawing of a box nobody has to think about. Slightly different projection from
+the flat pin and truck beside it, which I went back and forth on; the set still holds
+together on stroke weight, colour and grid, and being understood beats being consistent
+about an axis.

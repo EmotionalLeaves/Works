@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A parcel that looks like a parcel
+
+The mail-in icon was a rectangle with two lines in it, which at its real size reads as easily as a window as a box. It is now an isometric parcel.
+
 ## 2026-12-10: A cut test that cuts something
 
 The third drawing on the how-it-works page showed two rectangles floating past the knife tip while the caption said the edge was being cut-tested. The sheet now crosses the blade, with the lower half already falling away.
