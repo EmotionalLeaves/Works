@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the forms write a message, not a form dump
+
+The email the contact and quote forms prepare now opens with a line of greeting, instead of starting straight into labelled fields.
+
 ## 2026-12-09: Say what the multi-knife discount covers
 
 The 10% off said "the whole order" but has always applied to the sharpening, not the pickup fee or postage. The wording now matches the total you see.

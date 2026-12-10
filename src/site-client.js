@@ -101,7 +101,10 @@
       var to = f.getAttribute('data-mailto');
       var first = f.querySelector('input');
       var subject = (f.getAttribute('data-subject') || 'Message') + (first && first.value ? ': ' + first.value : '');
-      var text = lines.join('\n');
+      // The person filling this in sees the draft in their mail app before they send it, and
+      // a bare list of labelled fields reads like a form dump rather than a message from them.
+      var intro = f.getAttribute('data-intro');
+      var text = (intro ? intro + '\n\n' : '') + lines.join('\n');
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       var st = f.querySelector('.quote-status');
       if (st) st.textContent = 'Your email app should open with this filled in. If it doesn\'t, copy the details and send them to ' + to + '.';

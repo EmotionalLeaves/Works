@@ -445,12 +445,12 @@ ${h.work.length ? `
       ${contactLines(s, h)}
       ${s.email ? `
       <h2 class="gap">Ask a question</h2>
-      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Question">
-        <label for="c-name">Your name</label>
+      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Question" data-intro="Hello,">
+        <label for="c-name">Name</label>
         <input type="text" id="c-name" name="name" autocomplete="name">
         <label for="c-reach">Phone or email</label>
         <input type="text" id="c-reach" name="reach" required>
-        <label for="c-question">Your question</label>
+        <label for="c-question">Question</label>
         <textarea id="c-question" name="question" rows="4" required></textarea>
         <button class="btn js-only" type="submit" hidden>Write the email</button>
         <p class="small js-only" hidden>This opens your email app with your question filled in. Nothing is sent until you press send.</p>
@@ -585,7 +585,7 @@ ${h.work.length ? `
     <div>
       <h2>Ask for a quote</h2>
       ${s.email ? `
-      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote">
+      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I'd like a quote for my kitchen:">
         <label for="q-business">Business name</label>
         <input type="text" id="q-business" name="business" autocomplete="organization" required>
         <label for="q-name">Your name</label>
