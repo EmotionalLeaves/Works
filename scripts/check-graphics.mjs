@@ -444,6 +444,47 @@ if (hasPoppler) {
   await rp.close();
 }
 
+// Fonts on the first screen. A face the first screen needs and the page hasn't preloaded is
+// discovered only after the stylesheet parses, so the text draws in a fallback and jumps
+// when the real one lands — six figures beside the hero did exactly that, because only two
+// of the three faces they use were preloaded. The other way round is waste: a file fetched
+// at high priority for text nobody has scrolled to yet. Both are failures here. The Hanken
+// weights all come out of one variable file, so this compares files rather than faces.
+{
+  const fp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const FILE = (fam, weight) => fam.startsWith('Spectral')
+    ? `spectral-${Number(weight) <= 350 ? 300 : 400}.woff2`
+    : fam.startsWith('Hanken') ? 'hanken-grotesk.woff2' : null;
+  for (const rel of PAGES.concat(['care/index.html', 'faq/index.html', 'about/index.html', 'contact/index.html', 'business/index.html'])) {
+    const file = path.join(DIR, rel);
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, 'utf8');
+    const preloaded = new Set([...html.matchAll(/<link rel="preload" href="[^"]*?\/([^/"]+\.woff2)"/g)].map((m) => m[1]));
+    if (!preloaded.size) continue;   // the offline copy inlines its fonts and preloads none
+    const needed = new Set();
+    for (const w of [390, 1280]) {
+      await fp.setViewportSize({ width: w, height: w === 390 ? 844 : 900 });
+      await fp.goto(pathToFileURL(file).href);
+      await fp.waitForTimeout(200);
+      const faces = await fp.evaluate(() => {
+        const out = [];
+        for (const el of document.querySelectorAll('*')) {
+          const b = el.getBoundingClientRect();
+          if (b.top > innerHeight || b.bottom < 0 || !b.height) continue;
+          if (!el.firstChild || el.firstChild.nodeType !== 3 || !el.textContent.trim()) continue;
+          const cs = getComputedStyle(el);
+          out.push([cs.fontFamily.split(',')[0].replace(/['"]/g, ''), cs.fontWeight]);
+        }
+        return out;
+      });
+      for (const [fam, weight] of faces) { const f = FILE(fam, weight); if (f) needed.add(f); }
+    }
+    for (const f of needed) if (!preloaded.has(f)) problems.push(`${rel}: the first screen is set in ${f} and the page doesn't preload it, so that text lands in a fallback and jumps when the real one arrives`);
+    for (const f of preloaded) if (!needed.has(f)) problems.push(`${rel}: preloads ${f} at high priority and nothing on the first screen is set in it`);
+  }
+  await fp.close();
+}
+
 // Prose that drifts apart. The About page's layout was built around a portrait, and with no
 // portrait set every paragraph became a grid item of its own: the text was all there, in the
 // right order, nothing overflowed and nothing was clipped, so every check passed — and the

@@ -164,6 +164,9 @@ export const pages = [
   // ---------------------------------------------------------------- home
   {
     slug: '',
+    // Spectral 400 is on this page's first screen — the figures beside the hero, over the
+    // ruler, or against the rows — so it is preloaded rather than swapped in late.
+    serif400: true,
     title: (s, h) => `${s.name} | Knife sharpening in ${s.city}, ${s.region}`,
     description: (s, h) => `Knife sharpening in ${h.place}. Drop off, weekend pickup or mail-in from anywhere in the US. From $${Math.min(...s.lengthBands.map((b) => b.price))} a knife, usually back in ${s.turnaround}.`,
     ruler: true,
@@ -307,6 +310,9 @@ ${h.work.length ? `
   // ---------------------------------------------------------------- prices
   {
     slug: 'sharpening',
+    // Spectral 400 is on this page's first screen — the figures beside the hero, over the
+    // ruler, or against the rows — so it is preloaded rather than swapped in late.
+    serif400: true,
     title: (s) => `Knife sharpening prices in ${s.city}, ${s.region}`,
     head: (s, h) => `<script type="application/ld+json">${h.ld({
       '@context': 'https://schema.org',
@@ -582,6 +588,9 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   // ---------------------------------------------------------------- book
   {
     slug: 'book',
+    // Spectral 400 is on this page's first screen — the figures beside the hero, over the
+    // ruler, or against the rows — so it is preloaded rather than swapped in late.
+    serif400: true,
     title: 'Book knife sharpening',
     description: (s) => `Build your knife sharpening order, see the total, and book a drop-off in ${s.city}, a weekend pickup, or a mail-in.`,
     order: true,

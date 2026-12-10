@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Six figures in the hero, drawn twice
+
+The hero's figures — from $10 a knife, back in 2 to 4 days — are set in a font the page didn't preload, so they drew in a fallback and jumped when the real one arrived. Preloaded now on the three pages whose first screen uses it, and a check compares preloads against first-screen usage in both directions.
+
 ## 2026-12-10: Two pages that have to be exactly true
 
 The terms said mail-in is 'paid before the knives are shipped', which reads either direction; it now says what the rest of the site means. The privacy page said the order builder keeps your knife counts; it keeps three things and the ruler writes to the same store, so it says that, and says what it never keeps.

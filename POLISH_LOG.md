@@ -1956,3 +1956,25 @@ sketch and the site's other knives are a rendering and a technical outline; thre
 each right where it is. The letters are traced from handwriting, and a crisp geometric knife
 beside them would read worse, not better. It is the owner's own mark, and changing it is
 theirs to ask for.
+
+## 184 — Six figures in the hero, drawn twice
+
+The home page preloads two font files. Its first screen is set in three. The third —
+Spectral at 400 — is what the figures beside the headline are set in: $10 a knife, 2 to 4
+days, 30 days, and the three prices over the ruler. Six pieces of text, all of them numbers
+someone came to read, drawn first in a fallback serif and redrawn when the real file arrived
+a round trip later.
+
+It is preloaded now on the three pages whose first screen uses it: the home page, the prices
+page and the Book page. Not on the other seven, where it is below the fold and a preload
+would be a high-priority fetch for text nobody has scrolled to.
+
+`check-graphics` now compares the two directly — the faces the first screen actually uses at
+390 and 1280 against the files the page preloads — and fails in both directions. Proved both
+ways: dropping the preload reported the home page jumping, and adding one to the care page
+reported a file fetched at priority for nothing.
+
+While measuring this I checked something I had assumed: the three static Hanken Grotesk
+weights sitting next to the variable file. A browser that understands variable fonts never
+fetches them — they are the fallback for one that doesn't, which is the reason they are in
+the offline copy too. Nothing to remove.

@@ -629,8 +629,8 @@ ${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
-${OFFLINE ? '' : `<link rel="preload" href="${root}assets/fonts/spectral-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${root}assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>`}
+${OFFLINE ? '' : [`spectral-300.woff2`, `hanken-grotesk.woff2`].concat(page.serif400 ? [`spectral-400.woff2`] : [])
+  .map((f) => `<link rel="preload" href="${root}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${root}assets/styles.css">
 ${page.noindex || page.slug === '404' ? '<meta name="robots" content="noindex">' : ''}
 ${page.redirect && page.redirect(site) ? `<meta http-equiv="refresh" content="0; url=${esc(page.redirect(site))}">` : ''}
