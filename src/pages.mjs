@@ -393,7 +393,8 @@ ${h.work.length ? `
   </div>
 </section>
 <section class="band">
-  <div class="wrap narrow prose">
+  <div class="wrap${s.portrait ? ' about-split' : ' narrow'} prose">
+    ${s.portrait ? `<figure class="portrait"><img src="${h.root}assets/${h.esc(s.portrait)}" alt="${h.esc(s.portraitAlt || 'J. Ledbetter')}" loading="lazy" width="900" height="1125"></figure><div class="about-words">` : ''}
     <p class="lead-dark">I'm J. Ledbetter, the cook behind Sotera Works, here in Lincoln.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
     <p>Right now I do one thing, sharpening, and I take my time over it: by hand, on a guided system rather than a grinder. Every knife is checked before I start, and if it needs more than you asked for, I check with you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
@@ -401,6 +402,7 @@ ${h.work.length ? `
     <p class="signature">J. Ledbetter</p>
     <p class="fine">${h.esc(s.legalName)} is a registered Nebraska limited liability company.</p>
     ${ctaRow(h)}
+    ${s.portrait ? '</div>' : ''}
   </div>
 </section>`,
   },

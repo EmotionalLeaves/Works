@@ -156,13 +156,22 @@ for (const file of files) {
 // opens the page. Catch it here, where the message can say what to do about it.
 (() => {
   if (process.env.SITE_JSON) return;
-  const dir = path.join(ROOT, 'src/assets/work');
-  if (!fs.existsSync(dir)) return;
   const LIMIT = 800 * 1024;
-  for (const f of fs.readdirSync(dir)) {
-    if (!/\.(jpe?g|png|webp|avif)$/i.test(f)) continue;
-    const bytes = fs.statSync(path.join(dir, f)).size;
-    if (bytes > LIMIT) errors.push(`src/assets/work/${f} is ${(bytes / 1024 / 1024).toFixed(1)}MB — too heavy for a web page. Save it about 1600px across, which is more than the page ever shows, and it will come out under ${Math.round(LIMIT / 1024)}KB.`);
+  const photos = [];
+  const workDir = path.join(ROOT, 'src/assets/work');
+  if (fs.existsSync(workDir)) {
+    for (const f of fs.readdirSync(workDir)) if (/\.(jpe?g|png|webp|avif)$/i.test(f)) photos.push(['src/assets/work/' + f, path.join(workDir, f)]);
+  }
+  // The portrait on the About page comes off a phone the same way the work photos do.
+  const settings = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+  if (settings.portrait) {
+    const pf = path.join(ROOT, 'src/assets', settings.portrait);
+    if (!fs.existsSync(pf)) errors.push(`data/site.json points at a portrait, src/assets/${settings.portrait}, that isn't there.`);
+    else photos.push(['src/assets/' + settings.portrait, pf]);
+  }
+  for (const [label, file] of photos) {
+    const bytes = fs.statSync(file).size;
+    if (bytes > LIMIT) errors.push(`${label} is ${(bytes / 1024 / 1024).toFixed(1)}MB — too heavy for a web page. Save it about 1600px across, which is more than the page ever shows, and it will come out under ${Math.round(LIMIT / 1024)}KB.`);
   }
 })();
 

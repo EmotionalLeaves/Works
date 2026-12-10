@@ -359,6 +359,24 @@ h1, h2, h3 { text-wrap: balance; }
 h1, h2, h3 { overflow-wrap: break-word; }
 p, li { text-wrap: pretty; }
 
+/* ---------- the About page, once there is a photo to put on it ---------- */
+/* Without a portrait the page is a single measure, like the other prose pages. With one,
+   the words and the picture share the width that was empty beside them. */
+/* .prose caps the measure at 40rem, which is right for a single column and wrong here:
+   the grid has to span the full wrap so the words keep their measure beside the photo. */
+.about-split.prose { max-width: none; }
+.about-split { display: grid; gap: 2.5rem 3rem; align-items: start; }
+.about-split .portrait { margin: 0; }
+.about-split .portrait img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; background: var(--steel-soft); }
+/* Stacked on a phone the portrait comes first, which is right — a face before the words —
+   but at full width a 4:5 photo is half the screen before anything is readable. */
+@media (max-width: 820px) { .about-split .portrait img { max-height: 40vh; } }
+@media (min-width: 821px) {
+  .about-split { grid-template-columns: minmax(0, 1fr) 20rem; }
+  .about-split .portrait { grid-column: 2; grid-row: 1; position: sticky; top: 2rem; }
+  .about-split .about-words { grid-column: 1; grid-row: 1; max-width: 38rem; }
+}
+
 /* ---------- what to do after a sharpening, on the review page ---------- */
 /* Numbered because they are in the order they matter, not for decoration: tell me first,
    while the edge is fresh in mind; the reminder is for three months from now. */

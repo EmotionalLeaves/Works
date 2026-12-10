@@ -36,6 +36,8 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 | `bundle` | Multi-knife discount |
 | `notTaken` | What isn't accepted |
 
+| `portrait`, `portraitAlt` | A photo of you for the About page: the filename inside `src/assets/`, and a short description of it for screen readers. Set it and the page becomes two columns, words beside the photo; leave it empty and the page is exactly as it is now |
+
 ## Photos of your work
 
 Put photos in `src/assets/work/` and list them in `data/work.json`:
@@ -47,6 +49,8 @@ Put photos in `src/assets/work/` and list them in `data/work.json`:
 ```
 
 The Recent work page and its footer link appear as soon as the list has an entry.
+
+The same goes for the About-page portrait: `check.mjs` holds it to the same 800KB, and tells you if `portrait` names a file that isn't there. A tall photo suits it — the page crops to 4:5 — and on a phone it is capped at 40% of the screen so the words still start above the fold.
 
 Save photos about 1600px across before adding them — the page never shows one larger, and a picture straight off a phone is three to five megabytes, which everyone who opens the page would download. `check.mjs` fails on anything over 800KB and says so. Tiles are cropped to 4:3, so any shape of photo sits in the grid without shifting the layout; a before-and-after pair of the same knife reads best.
 

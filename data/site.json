@@ -27,7 +27,7 @@
       "price": 10
     },
     {
-      "label": "5½ to 9 in",
+      "label": "5\u00bd to 9 in",
       "examples": "Chef's, santoku, nakiri and boning knives",
       "to": 9,
       "price": 14
@@ -82,5 +82,7 @@
     "Knives that need a new edge profile ground from scratch (ask first)",
     "Swords, axes and garden tools, for now"
   ],
-  "liabilityCapPerItem": 150
+  "liabilityCapPerItem": 150,
+  "portrait": "",
+  "portraitAlt": ""
 }

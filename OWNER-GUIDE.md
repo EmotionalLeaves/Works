@@ -60,6 +60,16 @@ Common fields:
 - `mailIn`: `returnShipping`, `minimumKnives`, `redoShipping` (`"owner"`, `"customer"` or leave it out)
 - `bundle`: `knives` and `discount`
 
+## Add a photo of yourself
+
+The About page has room for one beside the words, and a face does more for a one-person shop than anything else on the site.
+
+1. Take a portrait-shaped photo — taller than wide. In the kitchen, at the bench, holding a knife: anything that looks like you at work.
+2. Save it about 1600px on the long side (under 800KB) and put it in `src/assets/`.
+3. Set `portrait` in `data/site.json` to the filename, and `portraitAlt` to a short description of what's in it, for people using a screen reader.
+
+Leave `portrait` empty and the page stays exactly as it is.
+
 ## Add photos of your work
 
 1. Take photos in daylight on a plain dark surface. Before and after of the same knife works best.

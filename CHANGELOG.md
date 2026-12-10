@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the About page ready for your photo
+
+Drop a portrait in the settings and the About page becomes words beside photo, filling the space that is currently empty. Nothing changes until you add one.
+
 ## 2026-12-09: Write down the settings nobody knew about
 
 Ten settings were missing from the reference, including the banner for holiday closures — a fortnight before Christmas. All documented, and a check keeps the list complete.
