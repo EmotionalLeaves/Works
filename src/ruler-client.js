@@ -43,6 +43,9 @@
       span.textContent = bands[i].examples;
       out.textContent = '';
       out.appendChild(strong); out.appendChild(document.createTextNode(' ')); out.appendChild(span);
+      // Without this a screen reader reads the slider as a bare number — "9.5" — and the
+      // price, which is the whole point of moving it, is only in the caption beneath.
+      input.setAttribute('aria-valuetext', fmt(len) + ' inch blade, $' + bands[i].price + ': ' + bands[i].examples);
       current = i;
     }
     // "Add to my order" puts a knife of this length into the order kept by the Book page.

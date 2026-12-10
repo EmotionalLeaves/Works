@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Have the ruler say the price out loud
+
+Dragging the blade ruler changes a price, but a screen reader only announced the number — '9.5'. It now reads '9½ inch blade, $18: slicers, long chef's knives and cleavers'.
+
 ## 2026-12-10: Say the return shipping is for one box
 
 The order builder added return shipping once however many knives you picked. The line now says 'one box', which is how the prices page already describes it.

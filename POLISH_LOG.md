@@ -453,3 +453,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      which reads like a part number — and a kitchen pricing its whole rotation is
      exactly who gets there. The formatter groups the whole part and still drops the
      cents when there are none. check-flow adds 99 knives and requires the comma.
+
+103. **Mail-in shipping names its unit.** The prices page says "$25 return shipping
+     per box"; the order builder's line just said "Insured return shipping" and was
+     added once however many knives were in the order, so a kitchen pricing thirty of
+     them would read an estimate that one box could never cover. The line now says
+     "one box" — the figure is unchanged and the owner still confirms on sight.

@@ -104,6 +104,16 @@ await pg.waitForTimeout(400);
 check('ruler adds to the order', (await summary()).includes('× Knife') && (await summary()).includes('$18'), await summary());
 await pg.click('[data-act="clear"]');
 
+// Moving the slider changes a price, and a screen reader only hears the number unless
+// the slider says otherwise.
+{
+  await pg.goto(url('sharpening/index.html'));
+  await setLen(11);
+  const vt = await pg.getAttribute('#ruler-prices-len', 'aria-valuetext');
+  check('slider announces the price it lands on', /\$18/.test(vt || '') && /11/.test(vt || ''), vt);
+  await pg.goto(url('book/index.html'));
+}
+
 // A kitchen's whole rotation runs into four figures, where an ungrouped total reads
 // like a part number.
 {
