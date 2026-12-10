@@ -72,6 +72,22 @@ for (const file of files) {
 
 // The QR images are static files with a URL baked into them. If the site URL in
 // settings ever changes, they keep pointing at the old one and nothing shows it
+// Photos of finished work come off a phone, where a single one is three to five megabytes.
+// Nothing in the build resizes them, so one straight from the camera roll would be the
+// heaviest thing on the site by a wide margin, downloaded over mobile data by everyone who
+// opens the page. Catch it here, where the message can say what to do about it.
+(() => {
+  if (process.env.SITE_JSON) return;
+  const dir = path.join(ROOT, 'src/assets/work');
+  if (!fs.existsSync(dir)) return;
+  const LIMIT = 800 * 1024;
+  for (const f of fs.readdirSync(dir)) {
+    if (!/\.(jpe?g|png|webp|avif)$/i.test(f)) continue;
+    const bytes = fs.statSync(path.join(dir, f)).size;
+    if (bytes > LIMIT) errors.push(`src/assets/work/${f} is ${(bytes / 1024 / 1024).toFixed(1)}MB — too heavy for a web page. Save it about 1600px across, which is more than the page ever shows, and it will come out under ${Math.round(LIMIT / 1024)}KB.`);
+  }
+})();
+
 // REPLY-TEMPLATES.md is what gets pasted into real emails to customers, and it quotes
 // prices in plain text. If a price in data/site.json changes and the templates don't, the
 // owner quotes the old number to somebody's face. Check the figures still match.

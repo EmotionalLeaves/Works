@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Stop a phone photo from sinking the work page
+
+Tested the Recent work gallery with real photos. It lays out any shape of picture cleanly, but nothing stopped a five-megabyte phone photo going up, so a check now catches that and says what size to save at.
+
 ## 2026-12-09: Link straight to the packing instructions
 
 The packing steps and the what-I-do-with-each-knife section can now be linked to directly, and the mail-in email template points at the packing steps.

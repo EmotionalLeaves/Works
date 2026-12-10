@@ -41,6 +41,8 @@ Put photos in `src/assets/work/` and list them in `data/work.json`:
 
 The Recent work page and its footer link appear as soon as the list has an entry.
 
+Save photos about 1600px across before adding them — the page never shows one larger, and a picture straight off a phone is three to five megabytes, which everyone who opens the page would download. `check.mjs` fails on anything over 800KB and says so. Tiles are cropped to 4:3, so any shape of photo sits in the grid without shifting the layout; a before-and-after pair of the same knife reads best.
+
 ## Printables
 
 Not linked from the menu and hidden from search engines. Open them and print, or save as PDF:
