@@ -177,6 +177,23 @@
     root.querySelectorAll('.od-why').forEach(function (el) { el.hidden = el.getAttribute('data-for') !== method; });
     // The label says "weekends" for a pickup, so the example beside it should not
     // suggest a Thursday. Only swaps when the site has no availability line of its own.
+    // Each way of handing knives over says what it costs for the order in front of you
+    // rather than in general — the fee for this order, or free, or the minimum it hasn't
+    // reached yet. Every figure comes from the settings, never from a number typed here.
+    // The static wording is the right answer at zero knives, so it comes back then.
+    var fee = root.querySelector('[data-fee="pickup"]');
+    if (fee) {
+      fee.textContent = !t.knives ? 'Lincoln only. $' + d.pickup.fee + ', free for ' + d.pickup.freeFrom + '+ knives'
+        : t.knives >= d.pickup.freeFrom ? 'Lincoln only. Free for this order'
+        : 'Lincoln only. $' + d.pickup.fee + ' for this order';
+    }
+    var mi = root.querySelector('[data-fee="mail-in"]');
+    if (mi) {
+      mi.textContent = !t.knives ? 'From anywhere in the US'
+        : t.knives < d.mailIn.minimum ? 'From anywhere in the US. ' + d.mailIn.minimum + ' knives minimum'
+        : 'From anywhere in the US. $' + d.mailIn.shipping + ' return';
+    }
+
     root.querySelectorAll('[data-ph-pickup]').forEach(function (el) {
       el.placeholder = method === 'pickup' ? el.getAttribute('data-ph-pickup') : el.getAttribute('data-ph');
     });

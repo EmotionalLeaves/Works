@@ -693,3 +693,24 @@ before doing anything that costs more than you asked for — which is what the s
 promises everywhere else, said at the moment it matters.
 
 The questions page now points at it.
+
+## 119 — the three ways now price the order in front of you
+
+The hand-over cards said what each way costs in general: *$15, free for 10+ knives*, *From
+anywhere in the US*. True, and no use at the moment of choosing, because the thing you
+want to know is what it costs for **your** order. Somebody with ten knives had to pick
+weekend pickup before finding out it was free for them.
+
+The cards now read the current count: *$15 for this order*, *Free for this order*, and for
+mail-in either *$25 return* or *3 knives minimum* — which is the first time that minimum
+appears before you commit to mail-in rather than after. At zero knives they go back to the
+general wording, which is also what somebody without scripting reads.
+
+Every number comes from the same `data-order` the totals use, and `check-flow` now asserts
+the free-at-threshold and return-shipping wording.
+
+One thing it taught me: `check-settings` failed the first attempt because the comment I
+wrote above the code quoted an example fee. A literal price in a shipped script is exactly
+what that check exists to stop, comment or not — the next person to change the fee would
+leave a stale number in the file. Reworded it to describe the shapes instead of quoting
+one.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The three ways price your order
+
+Drop off, weekend pickup and mail in now say what each costs for the knives you've actually added — "Free for this order" once you reach ten, "3 knives minimum" if mail-in won't take yours yet — instead of stating the general rule and making you pick to find out.
+
 ## 2026-12-10: Single-bevel, or not?
 
 The prices page now draws the difference between a knife ground on both sides and one ground on one side, because the single-bevel surcharge is the price people get wrong about their own knife. Two cross-sections, plain captions, and a line saying to leave it off if you're unsure.

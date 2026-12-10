@@ -141,6 +141,15 @@ check('pickup fee added', (await summary()).includes('$15') && (await summary())
 for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
 check('pickup free at the threshold', (await summary()).includes('Free'), await summary());
 
+// Each way of handing knives over prices the order in front of you, so somebody can see
+// what pickup would cost before choosing it. At zero knives it falls back to the general
+// wording, which is also what a visitor without scripting reads.
+{
+  const feeText = async (k) => (await pg.textContent(`[data-fee="${k}"]`)).trim();
+  check('pickup card shows it is free at the threshold', /Free for this order/.test(await feeText('pickup')), await feeText('pickup'));
+  check('mail-in card names the return shipping', /\$\d+ return/.test(await feeText('mail-in')), await feeText('mail-in'));
+}
+
 // The times field's label reads "weekends" for a pickup, so its example must not
 // name a weekday. Read both placeholders rather than hard-coding either one.
 const timesPh = () => pg.$eval('#od-times', (el) => el.placeholder);
