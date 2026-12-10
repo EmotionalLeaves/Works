@@ -142,6 +142,39 @@ await pg2.waitForTimeout(250);
 check('order builder works with storage blocked', (await pg2.innerText('.order-summary')).includes('× Knife'), await pg2.innerText('.order-summary'));
 check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
 
+// --- nothing on any page is a dead control when scripting is off ---
+// A button that is visible but cannot do anything is worse than no button: it looks like
+// the site is broken. Anything that needs scripting ships hidden with a sentence in its
+// place, and the script swaps them over. Check both halves of that on every page.
+const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
+const pg3 = await ctx3.newPage();
+const htmlPages = [];
+(function walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) walk(full);
+    else if (e.name === 'index.html') htmlPages.push(full);
+  }
+})(DIR);
+const visible = () => {
+  const vis = (e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect();
+    return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+  return { dead: [...document.querySelectorAll('button')].filter(vis).map((e) => e.textContent.trim().slice(0, 30)),
+           fallback: [...document.querySelectorAll('.no-js')].filter(vis).length };
+};
+for (const f of htmlPages) {
+  await pg3.goto(pathToFileURL(f).href);
+  const r = await pg3.evaluate(visible);
+  check(`no dead buttons without scripting: ${path.relative(DIR, f)}`, r.dead.length === 0, r.dead.join(', '));
+}
+// ...and with scripting on, the stand-in sentences get out of the way.
+for (const f of htmlPages) {
+  await pg.goto(pathToFileURL(f).href);
+  await pg.waitForTimeout(80);
+  const r = await pg.evaluate(visible);
+  check(`no leftover no-script text: ${path.relative(DIR, f)}`, r.fallback === 0, String(r.fallback));
+}
+
 await browser.close();
 if (fails.length) {
   console.error(`${fails.length} problem(s):\n  - ${fails.join('\n  - ')}`);

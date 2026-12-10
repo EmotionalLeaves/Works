@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: No dead buttons when scripting is off
+
+Three buttons — Copy, and the two Write-the-email buttons — were visible but useless without JavaScript. They now stay hidden until they work, with a line giving the email address instead.
+
 ## 2026-12-09: Give the review page something to do
 
 The page every review card points at now offers a prepared email, the care guide and a three-month reminder, instead of saying reviews are opening soon. It still hands straight over to a Google listing the moment there is one.

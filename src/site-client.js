@@ -79,6 +79,13 @@
 
 // Forms that write an email (restaurant quotes, questions): fill in the email app, with a Copy fallback.
 (function () {
+  // These controls only do anything with scripting, so the markup ships them hidden and a
+  // plain sentence stands in. Turn them on here and take the sentence away.
+  document.querySelectorAll('.copy-btn[hidden]').forEach(function (b) { b.hidden = false; });
+  document.querySelectorAll('form[data-mailto]').forEach(function (f) {
+    f.querySelectorAll('.js-only').forEach(function (e) { e.hidden = false; });
+    f.querySelectorAll('.no-js').forEach(function (e) { e.hidden = true; });
+  });
   document.querySelectorAll('form[data-mailto]').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();

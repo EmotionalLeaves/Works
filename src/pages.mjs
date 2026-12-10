@@ -15,7 +15,7 @@ const otherRows = (s, h) =>
 const contactLines = (s, h) => {
   const lines = [];
   if (h.contact.text) lines.push(`<p class="contact-line"><span>Text</span> ${h.contact.text}</p>`);
-  if (h.contact.email) lines.push(`<p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" data-copy="${h.esc(s.email)}">Copy</button></p>`);
+  if (h.contact.email) lines.push(`<p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" hidden data-copy="${h.esc(s.email)}">Copy</button></p>`);
   lines.push(`<p class="contact-line"><span>Drop-off</span> Outside ${h.esc(s.dropOffPlace)} <a class="map-link" href="${h.mapsHref}">Open in Maps</a></p>`);
   return lines.join('');
 };
@@ -418,8 +418,9 @@ ${h.work.length ? `
         <input type="text" id="c-reach" name="reach" required>
         <label for="c-question">Your question</label>
         <textarea id="c-question" name="question" rows="4" required></textarea>
-        <button class="btn" type="submit">Write the email</button>
-        <p class="small">This opens your email app with your question filled in. Nothing is sent until you press send.</p>
+        <button class="btn js-only" type="submit" hidden>Write the email</button>
+        <p class="small js-only" hidden>This opens your email app with your question filled in. Nothing is sent until you press send.</p>
+        <p class="small no-js">This form writes the email for you, which needs JavaScript. With it switched off, email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> and tell me what you'd like to know.</p>
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
       </form>` : ''}
@@ -497,7 +498,7 @@ ${h.work.length ? `
     <div>
       <h2>Rather write it yourself?</h2>
       <p>Email me how many knives you have, how you'd like to hand them over, and a few times that suit you.</p>
-      <p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" data-copy="${h.esc(s.email)}">Copy</button></p>
+      <p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" hidden data-copy="${h.esc(s.email)}">Copy</button></p>
       ${h.contact.text ? `<p class="contact-line"><span>Text</span> ${h.contact.text}</p>` : ''}
     </div>
     <div>
@@ -569,8 +570,9 @@ ${h.work.length ? `
         </select>
         <label for="q-notes">Anything else</label>
         <textarea id="q-notes" name="notes" rows="4"></textarea>
-        <button class="btn" type="submit">Write the email</button>
-        <p class="small">This opens your email app with the details filled in. Nothing is sent until you press send.</p>
+        <button class="btn js-only" type="submit" hidden>Write the email</button>
+        <p class="small js-only" hidden>This opens your email app with the details filled in. Nothing is sent until you press send.</p>
+        <p class="small no-js">This form writes the email for you, which needs JavaScript. With it switched off, email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> with your kitchen's details and I'll send a quote.</p>
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
       </form>` : `<p><a href="${h.link('contact')}">Get in touch</a> for a quote.</p>`}
@@ -1134,7 +1136,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 ${(() => {
   // A note to myself: settings that aren't filled in yet change what these sheets say.
   const todo = [];
-  if (!s.googleReviewUrl) todo.push('The review cards point at <b>' + h.esc(h.host) + '/review</b>, which says reviews are opening soon. Add <b>googleReviewUrl</b> in <b>data/site.json</b> and the card sends people straight to Google.');
+  if (!s.googleReviewUrl) todo.push('The review cards point at <b>' + h.esc(h.host) + '/review</b>. With no review page to send people to, that page asks them to write to you instead, points them at the care guide and offers a reminder. Add <b>googleReviewUrl</b> in <b>data/site.json</b> and it hands them straight to Google instead.');
   if (!s.phone) todo.push('No phone number is set, so every sheet gives the email address only. Add <b>phone</b> in <b>data/site.json</b> to put a number on them.');
   return todo.length
     ? `<section class="band"><div class="wrap"><div class="owner-note"><h2>Before you print these</h2><ul>${todo.map((t) => `<li>${t}</li>`).join('')}</ul><p class="fine">Only you see this note. It disappears once both are filled in.</p></div></div></section>`
