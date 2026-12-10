@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Catch a price band that outgrows its box
+
+A check that would have caught the phone price labels spilling over their dividers, at every width the site is tested at.
+
 ## 2026-12-09: Put the lengths back on the phone price bands
 
 On a phone the three prices showed with no ranges, so you could not tell which was yours without moving the slider. Each band now carries its range again, at a size you can actually read.

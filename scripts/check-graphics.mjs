@@ -33,6 +33,20 @@ for (const w of WIDTHS) {
       return out;
     }, PARTS);
     for (const o of off) problems.push(`${p} at ${w}px: ${o}`);
+    // A price band's range has to stay inside its own box. The narrow bands are tight
+    // enough that rewording one, or a new band, would quietly spill it over the divider.
+    const spill = await page.evaluate(() => {
+      const out = [];
+      for (const g of document.querySelectorAll('.r-svg:not([style*="display: none"]) .r-band')) {
+        const box = g.querySelector('rect'), text = g.querySelector('.r-label');
+        if (!text || !box) continue;
+        const b = box.getBoundingClientRect(), t = text.getBoundingClientRect();
+        if (b.width === 0 || t.width === 0) continue;
+        if (t.width > b.width - 4) out.push(`"${text.textContent}" is ${Math.round(t.width)}px in a ${Math.round(b.width)}px band`);
+      }
+      return out;
+    });
+    for (const o of spill) problems.push(`${p} at ${w}px: ${o}`);
   }
   await page.close();
 }

@@ -249,3 +249,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     a third of the way in. Applied the narrow offset to the label too and measured at
     320/360/390/430/560/620/700: same left edge, nothing past the viewport. check-flow
     now asserts both for the narrow and wide layouts.
+
+70. **Phone price bands say what they cover.** The narrow ruler had `label: 0` — the
+    ranges were dropped after an earlier attempt rendered them at about 8px, which left
+    three bare prices with no way to tell which applied. Gave the narrow layout its own
+    sizes (price 44 -> 38 units, label 23 units) so the range lands near 13px at 390px
+    and 11px at 320px. Measured each label against its band: the tightest, "5½ to 9 in",
+    is 62px in a 73px band at 390 and 50 in 59 at 320.
