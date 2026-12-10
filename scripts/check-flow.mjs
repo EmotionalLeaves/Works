@@ -311,6 +311,15 @@ for (const l of links) {
   // which print shops' RIPs handle badly. Chromium does that to variable fonts, so
   // print.css must keep using the static instances.
   if (ok) check(`PDF ${path.basename(l)} embeds real fonts`, !bytes.includes('/Type3'), 'contains a Type 3 font');
+  // Embedded is not the same as referenced. A PDF that names a typeface it does not carry
+  // prints in whatever the shop's machine substitutes, which is how a careful sheet comes
+  // back set in something else. Every font named must have its file alongside it.
+  if (ok) {
+    const txt = bytes.toString('latin1');
+    const named = new Set((txt.match(/\/BaseFont\s*\/[A-Za-z0-9+_-]+/g) || []).map((x) => x.replace(/\s+/g, '')));
+    const files = (txt.match(/\/FontFile2?3?\b/g) || []).length;
+    check(`PDF ${path.basename(l)} carries every font it names`, files >= named.size, `${named.size} named, ${files} embedded`);
+  }
 }
 
 // --- the quote form ---

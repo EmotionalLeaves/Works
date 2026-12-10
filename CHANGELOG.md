@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Every printable carries its own type
+
+A PDF can name a typeface without carrying it, and then a print shop substitutes something else. All eleven printables are now checked for embedding every font they name, alongside the existing check that none was rasterised glyph by glyph.
+
 ## 2026-12-10: Scan the QR codes
 
 Nothing had ever read the QR codes that go on every printed sheet — only a note saying what they were supposed to contain. They are now decoded on every build and checked against the settings. All four were correct; now they stay that way.

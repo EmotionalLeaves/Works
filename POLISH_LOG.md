@@ -1043,3 +1043,21 @@ All four correct. The decoder is now `scripts/check-qr.mjs`, in the suite, compa
 each code actually scans as against `data/site.json` — so the day the address changes and
 somebody regenerates three of the four, the fourth says so. Proved by shortening one run
 of modules by a single square: *site.svg: could not be read as a QR code*.
+
+## 136 — the fonts are in the file, and now that's checked
+
+Same question as the QR codes, asked of the other thing that is only ever wrong on paper.
+The print stylesheet carries static cuts of both typefaces for one reason, written in a
+comment: Chromium rasterises a variable font into a PDF glyph by glyph, and a sheet set
+that way comes back from a print shop looking like something else. There was already a
+check that no Type 3 font appears, which catches exactly that.
+
+It does not catch the other half. A PDF can name a typeface it does not carry, and then
+the shop's machine substitutes whatever it has. So every printable is now also checked for
+carrying the fonts it names — count the `/BaseFont` names, count the embedded font files,
+fail if there are fewer files than names. All eleven are clean: four fonts named and four
+carried on the flyer and the kitchen sheet, two on the cards, and so on. Proved by
+breaking one embedded file's name: *4 named, 3 embedded*.
+
+It reads the PDF bytes directly rather than shelling out, so unlike the printed-page check
+it runs everywhere, including on the build runner.
