@@ -1829,3 +1829,22 @@ page.
 3:1 against white unless the stylesheet swaps it under forced colours — 3:1 being the line
 WCAG draws for things that are not text. Proved by taking the rule out: "its strongest
 colour manages 2.1:1".
+
+## 178 — The biggest hole is the one I can't fill
+
+Everything on this site is drawn. There are no photographs, because there are none to use,
+and a sharpening business is judged on what the steel looks like afterwards. Four good
+before-and-after pairs would do more for it than anything I have shipped this week.
+
+The guide's photo section was three lines: daylight, dark surface, before and after. It is
+now the specific advice the job actually needs, because a blade is a mirror and that is what
+makes it hard — no flash, soft window light rather than sun, a matte dark surface, wipe the
+fingerprints off, check your own reflection isn't in the steel, fill the frame on the
+diagonal and shoot slightly from above so the whole edge holds focus. And the one that makes
+a pair worth anything: shoot before and after from the same place, same height, same light,
+so the knife is the only thing that changed.
+
+Landscape, because the gallery crops to 4:3 across and a portrait photo loses its ends.
+
+It also documents the `alt` field, which the page has always supported and the example never
+showed: what is in the picture, for someone who can't see it, as opposed to what the job was.

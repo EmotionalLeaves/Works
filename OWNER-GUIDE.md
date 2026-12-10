@@ -167,17 +167,54 @@ Leave `portrait` empty and the page stays exactly as it is.
 
 ## Add photos of your work
 
-1. Take photos in daylight on a plain dark surface. Before and after of the same knife works best.
-2. In the repo, open `src/assets/work/` (create it with **Add file > Upload files** if it isn't there) and upload the photos. Use simple names like `chef-knife-1.jpg`.
-3. Edit `data/work.json` and list them:
+This is the biggest thing missing from the site. Everything on it is drawn, because there
+are no photographs yet, and a sharpening business is judged on what the steel looks like
+afterwards. Four good pairs would do more for it than anything else on this list.
+
+**Taking them.** A blade is a mirror, which is what makes it hard and what makes it worth
+doing properly.
+
+- Near a window, out of direct sun. Soft daylight gives an even sheen; hard sun gives a
+  white stripe where the edge should be.
+- No flash. It blows out the edge and puts a hotspot in the middle of the blade.
+- A dark, matte surface underneath — a dark board, dark cloth, a slate placemat. Anything
+  shiny ends up in the reflection.
+- The blade reflects whatever is above it, including you. Check the picture before you move
+  on; a phone and a face in the steel is the usual spoiled shot.
+- Wipe the blade first. Fingerprints and water spots read as a dirty knife, not a sharp one.
+- Fill the frame with the knife, on the diagonal, shot slightly from above rather than
+  end-on, so the whole edge stays in focus.
+- **Shoot before and after from the same place.** Same height, same angle, same distance,
+  same light. Mark where the phone was. A pair only says anything if the knife is the only
+  thing that changed between the two.
+- Landscape, not portrait: the gallery crops to 4:3 across, so a portrait photo loses its
+  ends.
+- An "after" that shows the edge doing something — through a tomato skin, through a sheet of
+  paper — is read by people who know nothing about knives. A close-up of a shiny edge is
+  read by people who already do.
+
+**Putting them on the site.**
+
+1. In the repo, open `src/assets/work/` (create it with **Add file > Upload files** if it
+   isn't there) and upload the photos. Use simple names like `chef-knife-1.jpg`.
+2. Edit `data/work.json` and list them:
 
 ```json
 [
-  { "image": "chef-knife-1.jpg", "caption": "8 in chef's knife, chipped edge fixed and resharpened" }
+  {
+    "image": "chef-knife-1.jpg",
+    "caption": "8 in chef's knife, chipped edge fixed and resharpened",
+    "alt": "An 8 inch chef's knife on a dark board, the chip at the heel gone and the edge even from heel to tip"
+  }
 ]
 ```
 
-The **Recent work** page and its footer link appear automatically.
+`caption` is what people read under the photo. `alt` is what gets read aloud to someone who
+can't see it, and what shows if the photo fails to load — describe what is in the picture,
+not what the job was. Leave `alt` out and the caption is used for both, which is better than
+nothing and worse than a sentence written for the job.
+
+The **Recent work** page and its footer link appear automatically once there is one entry.
 
 ## If you ever change the web address
 

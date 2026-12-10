@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The biggest hole is the one I can't fill
+
+Everything on the site is drawn because there are no photographs yet, and that is the largest thing missing from it. The guide's three-line photo note is now the advice the job needs: a blade is a mirror, and a before-and-after pair only says anything if the knife is the only thing that changed between the two shots.
+
 ## 2026-12-10: In Windows high contrast the header had no logo in it
 
 Forced colours leave images alone, so the white-on-black logo sat invisible on the system's white background. The dark version built for printing is swapped in, and a check now fails any header image with nothing above 3:1 on white that has no such swap.
