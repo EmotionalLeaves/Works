@@ -14,6 +14,7 @@ The site states these as facts. Each one was a reasonable guess; change any that
 - [ ] Mail-in: $25 insured return shipping, 3-knife minimum (`mailIn`)
 - [ ] 10% off for 5 or more knives (`bundle`)
 - [ ] Free redo within 30 days (`retouchDays`)
+- [ ] **Who pays postage on a mail-in redo** (`mailIn.redoShipping`). Unset, the site says the redo is free and the postage is agreed. Set it to `"owner"` and the site promises you'll cover the return shipping — that's $25 of your money each time. Set it to `"customer"` and they pay both ways.
 - [ ] Not taken: ceramic, regrinds, swords, axes, garden tools (`notTaken`)
 - [ ] Payment "by card or cash": you'll need a card reader (Square's free app with a reader, for example) to take cards
 - [ ] Terms of service: $150 per-item liability cap, unclaimed items kept 90 days. Worth one look from a lawyer (`src/pages.mjs`, search "Liability")
@@ -42,7 +43,7 @@ Common fields:
 - `lengthBands`: the three blade-length prices
 - `otherServices`: serrated, shears, extras (an extra's price starts with `+`)
 - `pickup`: `fee`, `freeFromKnives`, `days`, `from`
-- `mailIn`: `returnShipping`, `minimumKnives`
+- `mailIn`: `returnShipping`, `minimumKnives`, `redoShipping` (`"owner"`, `"customer"` or leave it out)
 - `bundle`: `knives` and `discount`
 
 ## Add photos of your work
@@ -100,7 +101,8 @@ Open these on the site. Each one has a **Download the PDF** button at the top: t
 - `/print/business-card/`: front and back, with print-shop bleed
 - `/print/knife-tags/`: 8 intake tags per sheet
 - `/print/review-cards/`: 10 review cards per sheet
-- `/print/flyer/`: a Letter-size flyer with tear-off tabs, for bulletin boards
+- `/print/flyer/`: a Letter-size flyer with tear-off tabs, for bulletin boards. Each tab has the booking QR code on it, so nobody has to type the address
+- `/print/kitchen-sheet/`: one page to leave with a chef or kitchen manager. Different argument from the flyer — the line never waits, nobody reaches for a dull blade — with a code that opens the quote form
 - `/print/price-list/`: a one-page price list with a QR code to the Book page
 - `/print/care-card/`: four knife-care cards per sheet, to put in with finished orders
 - `/print/intake-log/`: a landscape log sheet for you, one row per order (who, how, what, price, paid, back on)

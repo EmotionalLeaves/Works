@@ -25,7 +25,7 @@ Everything that changes lives in **`data/site.json`**. On a phone: open the file
 | `retouchDays` | Days for a free redo |
 | `lengthBands` | Prices by blade length. `to` is the longest blade (inches) in that band |
 | `otherServices` | Serrated, shears, add-ons |
-| `mailIn` | Return shipping price and minimum knife count |
+| `mailIn` | Return shipping price, minimum knife count, and `redoShipping`: who pays postage on a mail-in redo (`"owner"`, `"customer"`, or omit to say it's agreed case by case) |
 | `bundle` | Multi-knife discount |
 | `notTaken` | What isn't accepted |
 
@@ -45,7 +45,8 @@ The Recent work page and its footer link appear as soon as the list has an entry
 
 Not linked from the menu and hidden from search engines. Open them and print, or save as PDF:
 
-- `/print/flyer/`: a Letter-size flyer with tear-off tabs, for bulletin boards
+- `/print/flyer/`: a Letter-size flyer with tear-off tabs, each carrying the booking QR code
+- `/print/kitchen-sheet/`: a one-page leave-behind for restaurants, with a QR code to the quote form
 - `/print/price-list/`: a one-page price list with a QR code to the Book page
 - `/print/care-card/`: four knife-care cards per sheet, to put in with finished orders
 - `/print/intake-log/`: a landscape log sheet for you, one row per order (who, how, what, price, paid, back on)

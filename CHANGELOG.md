@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Keep the owner's guide honest about what exists
+
+The guide and the README now list the kitchen sheet and the new redo-postage setting, and a check fails from now on if a printable is added without telling them.
+
 ## 2026-12-09: Keep the terms page in its own voice
 
 The sentence added about mail-in redos was written in the site's personal voice and had landed on the terms page, which speaks formally throughout.

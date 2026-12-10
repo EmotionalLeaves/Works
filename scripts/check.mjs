@@ -72,6 +72,22 @@ for (const file of files) {
 
 // The QR images are static files with a URL baked into them. If the site URL in
 // settings ever changes, they keep pointing at the old one and nothing shows it
+// The owner's two documents list the printables. A sheet added without a line in them is
+// a sheet she never finds out exists, which is how the kitchen sheet nearly shipped.
+(() => {
+  if (process.env.SITE_JSON) return;
+  const printDir = path.join(dir, 'print');
+  if (!fs.existsSync(printDir)) return;
+  const sheets = fs.readdirSync(printDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  for (const doc of ['README.md', 'OWNER-GUIDE.md']) {
+    const text = fs.existsSync(path.join(ROOT, doc)) ? fs.readFileSync(path.join(ROOT, doc), 'utf8') : '';
+    if (!text) continue;
+    for (const sheet of sheets) {
+      if (!text.includes(`/print/${sheet}/`)) errors.push(`${doc}: doesn't mention the ${sheet} printable, so nobody reading it knows that sheet exists`);
+    }
+  }
+})();
+
 // until somebody scans a printed card. src/assets/qr/encoded.json records what
 // each one encodes (confirmed by decoding the rendered images); check it matches.
 // It lives in data/ so it isn't copied into the published site.
