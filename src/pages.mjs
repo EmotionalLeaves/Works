@@ -472,12 +472,12 @@ ${h.work.length ? `
       ${s.email ? `
       <h2 class="gap">Ask a question</h2>
       <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Question" data-intro="Hello,">
-        <label for="c-name">Name</label>
-        <input type="text" id="c-name" name="name" autocomplete="name">
-        <label for="c-reach">Phone or email</label>
-        <input type="text" id="c-reach" name="reach" required>
-        <label for="c-question">Question</label>
-        <textarea id="c-question" name="question" rows="4" required></textarea>
+        <div class="f"><label for="c-name">Name</label>
+        <input type="text" id="c-name" name="name" autocomplete="name"></div>
+        <div class="f"><label for="c-reach">Phone or email</label>
+        <input type="text" id="c-reach" name="reach" required></div>
+        <div class="f f-wide"><label for="c-question">Question</label>
+        <textarea id="c-question" name="question" rows="4" required></textarea></div>
         <button class="btn js-only" type="submit" hidden>Write the email</button>
         <p class="small js-only" hidden>This opens your email app with your question filled in. Nothing is sent until you press send.</p>
         <p class="small no-js">This form writes the email for you, which needs JavaScript. With it switched off, email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> and tell me what you'd like to know.</p>
@@ -659,6 +659,7 @@ ${h.work.length ? `
     <p>Try slicing a ripe tomato with no downward pressure. A sharp knife bites into the skin straight away. A dull one slides, then squashes. Another test: hold a sheet of printer paper by one corner and slice down through it. A sharp edge cuts cleanly; a dull one tears or snags.</p>
 
     <h2 id="honing">Honing is not sharpening</h2>
+    <p>With use, the very edge of a knife bends over slightly. A honing rod pushes it back into line. Hone often, before each cooking session if you like: a few light strokes per side, at the same angle as the edge, from heel to tip.</p>
     <figure class="edge-fig">
       <div class="ef-pair">
         <div class="ef-panel">
@@ -689,7 +690,6 @@ ${h.work.length ? `
       </div>
       <figcaption id="edge-fig-cap">A knife edge seen end-on. Use bends the thin edge over; honing pushes it back into line. Most Western kitchen knives are sharpened at about 15 to 20 degrees each side.</figcaption>
     </figure>
-    <p>With use, the very edge of a knife bends over slightly. A honing rod pushes it back into line. Hone often, before each cooking session if you like: a few light strokes per side, at the same angle as the edge, from heel to tip.</p>
     <p>When honing stops bringing the edge back, the knife needs sharpening. That removes a little steel to make a new edge.</p>
 
     <h2 id="boards">Cut on wood or plastic</h2>

@@ -271,3 +271,11 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     with the tip showing. One column, two from 620px, four from 1040. check-graphics now
     compares each plate's bounds with its viewBox at all 18 widths — proved by shifting
     the tag 90 units left, which produces 18 failures.
+
+73. **Printables index shows the sheets.** Nine printables were listed by name and a
+    sentence each; picking one meant opening it. pdfs.mjs now saves a `preview.png`
+    beside each PDF, drawn from the same page zoomed to 0.34 so a Letter sheet is about
+    20KB instead of 60. The business card has no `.sheet`, just two faces, so that one
+    clips to the union of the two card boxes. check.mjs treats a missing preview the
+    same way it treats a missing PDF under NO_PDFS, since check-settings rebuilds
+    without running pdfs.mjs.

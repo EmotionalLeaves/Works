@@ -69,6 +69,33 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// Every label has to sit directly above the thing it labels. A form laid out as a grid
+// will happily put the labels in one column and the boxes in the other if the fields
+// aren't wrapped, which is exactly what happened to the contact form when the quote
+// form on another page gained two columns.
+const FORM_PAGES = ['book/index.html', 'contact/index.html', 'business/index.html'];
+for (const w of [390, 1280]) {
+  const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+  for (const p of FORM_PAGES) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    await page.waitForTimeout(200);
+    const bad = await page.evaluate(() => {
+      const out = [];
+      for (const l of document.querySelectorAll('label[for]')) {
+        const c = document.getElementById(l.getAttribute('for'));
+        if (!c || !c.offsetParent) continue;
+        const a = l.getBoundingClientRect(), b = c.getBoundingClientRect();
+        if (!a.width || !b.width) continue;
+        if (a.bottom > b.top + 1) out.push(`"${l.textContent.trim()}" is level with its box, not above it`);
+        else if (Math.abs(a.left - b.left) > 2) out.push(`"${l.textContent.trim()}" is ${Math.round(Math.abs(a.left - b.left))}px out of line with its box`);
+      }
+      return out;
+    });
+    for (const o of bad) problems.push(`${p} at ${w}px: ${o}`);
+  }
+  await page.close();
+}
+
 // Text at 200% must not push a page sideways (WCAG 1.4.4). The accessibility page
 // claims AA, and before this check every page overflowed at 200% — the closed menu
 // laid its links out in a row off-screen, long email addresses had nowhere to break,

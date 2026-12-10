@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Fix the contact form and the honing diagram's place
+
+The contact form had its labels in one column and its boxes in another on a wide screen — a change to the quote form on the restaurants page had reached it. Fixed, and a check now fails if a label ever ends up level with its box. The honing diagram also now comes after the sentence that explains it, not before.
+
 ## 2026-12-09: Show each printable instead of describing it
 
 The printables page now shows a picture of every sheet — the flyer, the tags, the price list, both faces of the business card — so you can see which one you want before opening it.

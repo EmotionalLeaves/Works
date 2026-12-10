@@ -279,7 +279,10 @@ p { margin: 0 0 1rem; }
 /* Two columns of fields once there is room: a single column of six boxes down the
    left of a wide page reads as a form someone forgot to finish. */
 @media (min-width: 760px) {
-  .quote { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.75rem; max-width: 44rem; }
+  /* Only a form whose fields are wrapped in .f can go two across. Without that guard a
+     form of bare labels and inputs puts its labels in one column and its boxes in the
+     other, which is what happened to the contact form the first time. */
+  .quote:has(> .f) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.75rem; max-width: 44rem; }
   .quote .f-wide, .quote > .btn, .quote > p, .quote > button { grid-column: 1 / -1; }
 }
 .quote label { font-weight: 500; font-size: 0.9375rem; margin-top: 0.85rem; }
