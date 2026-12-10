@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The check that would have caught yesterday's page
+
+Eleven checks passed over an About page that was visibly broken, because nothing measured empty space. Two paragraphs in the same column more than three and a half lines apart is now a failure; the bug it was written for produces 'nine lines of nothing'.
+
 ## 2026-12-10: The claim nobody outside the trade can picture
 
 Three pages say the edge is set on a guided system rather than a belt grinder, which is the sentence that justifies the price and the one most people cannot picture. The About page now draws it — clamp, pivot, rod, stone, one angle — and the page no longer falls apart when no portrait is set.

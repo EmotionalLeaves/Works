@@ -1727,3 +1727,23 @@ portrait setting is empty. The layout was built for a portrait and fell apart wi
 every paragraph became a grid item of its own, scattered across two columns with gaps
 between them. The words are one block now and the right column holds the portrait when there
 is one and this drawing when there isn't.
+
+## 172 — The check that would have caught yesterday's page
+
+The About page came apart because its layout was built around a portrait and the portrait
+setting is empty. Every paragraph became a grid item of its own. All the text was there, in
+the right order, nothing overflowed, nothing was clipped, nothing scrolled sideways, every
+contrast ratio held — and the page was a scatter of paragraphs with a hundred and fifty
+pixels of nothing between them. Eleven checks passed over a page that was obviously broken to
+anyone looking at it, which is the kind of gap worth closing properly.
+
+`check-graphics` now measures the symptom rather than the cause: two paragraphs that follow
+each other, in the same column, should not be more than three and a half lines of their own
+text apart. The widest gap on the site on purpose is two and a half lines, where a card
+pushes its price to the bottom, so there is room above it without room for a scatter.
+
+Proved by putting the bug back: "about/index.html at 1280px: 9 lines of nothing after 'I'm
+J. Ledbetter, the cook behind Sotera…'".
+
+This is the general version of a lesson this project keeps relearning — a layout that only
+holds together when an optional setting is filled in will come apart when it isn't.

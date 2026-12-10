@@ -356,6 +356,46 @@ if (hasPoppler) {
   await page.close();
 }
 
+// Prose that drifts apart. The About page's layout was built around a portrait, and with no
+// portrait set every paragraph became a grid item of its own: the text was all there, in the
+// right order, nothing overflowed and nothing was clipped, so every check passed — and the
+// page was a scatter of paragraphs with a hundred and fifty pixels of nothing between them.
+// A layout that only holds together when an optional setting is filled in will come apart
+// again, so the symptom is checked rather than the cause: two paragraphs that follow each
+// other, in the same column, should not be further apart than a few lines of their own text.
+// The widest gap the site has on purpose is 2.5 lines, where a card pushes its price to the
+// bottom, so the bar is set well above that.
+{
+  const GAP_LINES = 3.5;
+  const dirs = fs.readdirSync(DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && d.name !== 'assets' && d.name !== 'print')
+    .map((d) => `${d.name}/index.html`)
+    .concat(['index.html']);
+  for (const w of [390, 1280]) {
+    const gp = await browser.newPage({ viewport: { width: w, height: 900 } });
+    for (const rel of dirs) {
+      await gp.goto(pathToFileURL(path.join(DIR, rel)).href);
+      await gp.waitForTimeout(120);
+      const drift = await gp.evaluate((lines) => {
+        const out = [];
+        for (const el of document.querySelectorAll('p')) {
+          const next = el.nextElementSibling;
+          if (!next || next.tagName !== 'P') continue;
+          const a = el.getBoundingClientRect(), b = next.getBoundingClientRect();
+          if (!a.height || !b.height) continue;
+          if (Math.abs(a.left - b.left) > 2) continue;   // a deliberate second column, not a gap
+          const lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
+          const gap = b.top - a.bottom;
+          if (gap > lh * lines) out.push(`${Math.round(gap / lh)} lines of nothing after "${el.textContent.trim().slice(0, 40)}…"`);
+        }
+        return out;
+      }, GAP_LINES);
+      for (const d of drift) problems.push(`${rel} at ${w}px: ${d}`);
+    }
+    await gp.close();
+  }
+}
+
 // The printed sheets fit because the words in data/site.json are short. "2 to 4 days" is
 // eleven characters; an owner who writes "3 to 5 working days, longer around holidays" has
 // changed nothing unreasonable, and before this check the flyer's tear-off tabs went 1.7
