@@ -72,6 +72,28 @@ for (const file of files) {
 
 // The QR images are static files with a URL baked into them. If the site URL in
 // settings ever changes, they keep pointing at the old one and nothing shows it
+// Assets nobody links to. A 200px PNG of the logo rode along for weeks after the
+// experiment that made it was abandoned — in the repo, in the build and in the offline
+// copy people download. The font licences are the exception: they are shipped because the
+// licence says to ship them, not because a page points at them.
+(() => {
+  const keep = new Set(['OFL-hanken-grotesk.txt', 'OFL-spectral.txt']);
+  const assetsDir = path.join(dir, 'assets');
+  if (!fs.existsSync(assetsDir)) return;
+  const linkable = new Set(['.html', '.css', '.js', '.webmanifest', '.xml', '.txt', '.svg']);
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  // Read everything that can carry a link, not just the pages: the fonts are named only in
+  // the stylesheet and the app icons only in the manifest.
+  let text = '';
+  for (const f of walk(dir)) if (linkable.has(path.extname(f))) text += fs.readFileSync(f, 'utf8');
+  for (const f of walk(assetsDir)) {
+    const name = path.basename(f);
+    if (keep.has(name) || text.includes(name)) continue;
+    errors.push(`${rel(f)} is in the build but nothing links to it (${Math.round(fs.statSync(f).size / 1024)}KB). Delete it, or add it to the keep list in check.mjs if it is there on purpose.`);
+  }
+})();
+
 // --steel is the quiet grey. On paper it reaches 3.6:1, which is fine for text of 24px or
 // more and not enough below that. axe cannot test generated content — counters, list
 // markers — so the two places this went wrong were invisible to it. This reads the

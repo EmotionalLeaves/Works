@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Delete an asset nothing used
+
+A leftover PNG of the logo was shipping in every build and in your offline copy with nothing linking to it. A check now catches that happening again.
+
 ## 2026-12-09: Take the speck out of the logo
 
 The logo carried a stray fragment left over from how it was traced, detached from the knife and sitting near the S. It was in all three logo files.
