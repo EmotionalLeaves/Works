@@ -19,6 +19,10 @@ function fail(msg) {
   console.error(`\nProblem in data/site.json: ${msg}\nFix it on github.com (pencil icon), commit, and the site rebuilds.\n`);
   process.exit(1);
 }
+function failWork(msg) {
+  console.error(`\nProblem in data/work.json: ${msg}\nFix it on github.com (pencil icon), commit, and the site rebuilds.\n`);
+  process.exit(1);
+}
 let site;
 try {
   site = JSON.parse(fs.readFileSync(process.env.SITE_JSON ? path.resolve(process.env.SITE_JSON) : path.join(ROOT, 'data/site.json'), 'utf8'));
@@ -76,7 +80,28 @@ site.shipTo = site.shipTo || '';
 site.profiles = Array.isArray(site.profiles) ? site.profiles.filter((u) => String(u).trim()) : [];
 for (const u of site.profiles) if (!/^https?:\/\//.test(u)) fail(`every entry in "profiles" should be a full web address starting with https://. "${u}" isn't.`);
 // Before/after photos for the Work page. The page only appears once this list has entries.
-const work = JSON.parse(fs.readFileSync(process.env.WORK_JSON ? path.resolve(process.env.WORK_JSON) : path.join(ROOT, 'data/work.json'), 'utf8'));
+const workFile = process.env.WORK_JSON ? path.resolve(process.env.WORK_JSON) : path.join(ROOT, 'data/work.json');
+let work;
+try { work = JSON.parse(fs.readFileSync(workFile, 'utf8')); }
+catch (e) { failWork(`the file isn't valid. Usually a missing or extra comma, quote or bracket. Details: ${e.message}`); }
+if (!Array.isArray(work)) failWork('it should be a list in square brackets, even with one photo in it.');
+// Uploading the photos and listing them are two separate steps on a phone, and the usual
+// slip is a name that doesn't match. Caught here, it is a red build with the filename in
+// it; caught by a visitor, it is a broken photo on a page about the quality of the work.
+{
+  const dir = path.join(ROOT, 'src/assets/work');
+  const have = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+  work.forEach((w, i) => {
+    if (!w || typeof w !== 'object') failWork(`entry ${i + 1} should be a group in curly brackets with "image" and "caption".`);
+    if (!String(w.image || '').trim()) failWork(`entry ${i + 1} has no "image" — the file name of the photo, like "chef-knife-1.jpg".`);
+    if (!String(w.caption || '').trim()) failWork(`"${w.image}" has no "caption" — the line that goes under the photo.`);
+    // The settings check builds with stand-in photos it writes straight into the output.
+    if (process.env.WORK_JSON) return;
+    if (!have.includes(w.image)) {
+      failWork(`there is no file called "${w.image}" in src/assets/work/.${have.length ? ` What is there: ${have.join(', ')}.` : ' That folder is empty — upload the photos first.'}`);
+    }
+  });
+}
 
 // ---------- helpers ----------
 export const esc = (s = '') =>

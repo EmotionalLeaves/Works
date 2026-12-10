@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The photos arent here yet and the build should still have an opinion
+
+Uploading photos and listing them are two steps done minutes apart on a phone, and the usual slip is a name that doesn't match. data/work.json is now checked like the settings are: the build stops and names the file it couldn't find, and lists what is in the folder.
+
 ## 2026-12-10: A guard with nothing holding it
 
 The sitemap only moves a page's date when that page changes, which rests on one condition stopping the checks' throwaway builds from writing to the record. Nothing held that condition in place; check-settings now fails if a variant build touches the file.

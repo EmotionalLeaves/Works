@@ -2180,3 +2180,24 @@ it differs after, putting the original back so a failure doesn't leave the damag
 
 Proved by loosening the condition to what it would be if someone simplified it: "a build
 with invented settings wrote to data/page-dates.json".
+
+## 195 — The photos aren't here yet and the build should still have an opinion
+
+Adding before-and-after photos is two steps on a phone: upload the files, then list their
+names in `data/work.json`. They are done minutes apart in different parts of github.com, and
+the usual slip is a name that doesn't match — a capital letter, `.jpeg` for `.jpg`, a `2`
+that should be a `3`.
+
+`data/site.json` has been checked line by line for a while: a missing field, a price with a
+dollar sign in it, an address that isn't one, each caught with a sentence saying what to
+change. `data/work.json` was read and used.
+
+It gets the same treatment now, and the message names the file it couldn't find and lists
+what is actually in the folder, because when the answer is a typo the fix is obvious the
+moment you can see both. An entry with no caption is caught too: the caption is what gets
+read aloud to someone who can't see the photo if no `alt` is written.
+
+The page this protects is the one about how the work comes out. A broken photo there is
+worse than no page at all, and it would have gone out live, on a page nobody would think to
+check, because the only person who would notice is the person who already knows what the
+photo was meant to be.

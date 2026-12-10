@@ -215,6 +215,10 @@ can't see it, and what shows if the photo fails to load — describe what is in 
 not what the job was. Leave `alt` out and the caption is used for both, which is better than
 nothing and worse than a sentence written for the job.
 
+If a name in `data/work.json` doesn't match a file you uploaded, the build stops and tells
+you which name it couldn't find and what is actually in the folder — it won't put a broken
+photo on a page about how the work comes out. Same for an entry with no caption.
+
 The **Recent work** page and its footer link appear automatically once there is one entry.
 
 ## If you ever change the web address
