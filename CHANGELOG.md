@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Two replies that were missing
+
+Reply templates for the two situations the site had taught people to create but never written an answer for: a single-bevel knife that wasn't booked as one, and something arriving in a mail-in box that isn't sharpened here. The second is a decision for the owner, and it is now on the checklist with all three answers written out.
+
 ## 2026-12-10: Pages that print as documents
 
 Printing the For kitchens page gave you an empty web form, including a dropdown reading Choose one. Printed pages now swap the interactive pieces for the plain sentences already written behind them, so you get the published rates and an address to write to. Those sentences no longer explain JavaScript to you either.

@@ -30,6 +30,27 @@ The questions page tells people to ask, so some will. Decide once what a rush is
 
 > Hi [name], before I start: your [knife] has [a chip near the tip / a bent tip / ...]. Fixing it is $8 on top of the sharpening. Want me to go ahead, or just sharpen it as it is?
 
+## It's single-bevel (or needs something you didn't book)
+
+> Hi [name], before I start: your [knife] is a single-bevel — ground on one side, flat on
+> the back. Those take longer, so they're $10 on top of the sharpening. Want me to go
+> ahead, or leave that one out of this batch?
+
+People get this wrong about their own knives, which is why the prices page draws the
+difference. Never sharpen it at the higher price and bill after; ask first, every time.
+
+## Something arrived that I don't sharpen
+
+> Hi [name], your knives got here safely — but the [item] isn't one I can take: [ceramic
+> blades need diamond equipment I don't have / that's a regrind rather than a sharpening /
+> it's on the list of things I don't take at soteraworksllc.com/sharpening]. I'll sharpen
+> the other [number] and [send it back in the same box at no extra cost / send it back and
+> add $[amount] for the extra weight / hold it for you to collect].
+
+Decide once what you do here and answer the same way every time — it's the one situation
+where somebody has already paid to post you something you can't work on. Whatever you
+choose, say it in the same message as the good news about the rest.
+
 ## Your knives are ready
 
 > Hi [name], your knives are ready. [Drop-off: Same spot, outside 7110 Van Dorn St; when suits you to pick them up?] [Pickup: I'll bring them back on [day].] [Mail-in: They ship today by insured USPS Priority; tracking: [number].] The total is $[amount] plus tax.

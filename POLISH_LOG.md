@@ -952,3 +952,26 @@ need a lecture on their own browser.
 
 The printed contact page is now a decent one-page contact sheet — email, drop-off address,
 map link, and the three ways to send knives.
+
+## 132 — the situation nobody had written down
+
+Read the reply templates against the site as it now stands and found two gaps, one of them
+expensive.
+
+**Single-bevel.** The prices page now teaches the difference because people get it wrong
+about their own knives — which means more of them will get it wrong in a way that only
+surfaces when the knife is already on the bench. There's a template for that now, and it
+says the thing that matters: ask first, every time, never sharpen at the higher price and
+bill afterwards.
+
+**Something arrives that isn't sharpened here.** A ceramic blade, a regrind, something off
+the not-taken list, in a mail-in box from Omaha. The terms say Sotera Works may decline an
+item and stop there. They don't say who posts it back, which is the only part anyone
+actually needs to know, and it's the one case where somebody has already paid to send you
+something you can't work on.
+
+That's a business decision, not something to invent on the owner's behalf, so it goes on
+the checklist beside the mail-in redo postage — the other promise the site deliberately
+leaves open. The template carries all three answers in brackets, and a line saying to pick
+one and give the same answer every time, in the same message as the good news about the
+rest of the batch.
