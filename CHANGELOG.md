@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make every email address tappable
+
+Two addresses on the site were plain text: the one in the questions page answer about restaurants, and the one in the message the Book page shows when JavaScript is off — the page where email is the only way through. Both are links now.
+
 ## 2026-12-09: Say what happens if a mailed knife is worth a lot
 
 The packing sheet now tells people to declare a knife worth more than 50 before posting it, which is what the terms ask for. A check also stops a printable's content sliding under the footer pinned to the bottom of the sheet.

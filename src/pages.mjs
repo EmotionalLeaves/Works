@@ -436,6 +436,10 @@ ${h.work.length ? `
     })}</script>`,
     body: (s, h) => {
       const groups = faqGroups(s);
+      // Answers are plain text so they can go straight into the FAQPage schema. One of
+      // them ends with the email address, and a bare address on a page where every
+      // other one is tappable is just a missing link, so linkify it on the way out.
+      const withMail = (text) => (s.email ? text.split(h.esc(s.email)).join(h.contact.email) : text);
       return `
 <section class="page-head">
   <div class="wrap"><h1>Questions</h1><p class="lead">Prices, timing, what I take and how to pay. If yours isn't here, just ask.</p></div>
@@ -445,7 +449,7 @@ ${h.work.length ? `
     ${groups.map(([group, qa]) => `
     <h2 class="faq-group">${h.esc(group)}</h2>
     <div class="faq">
-      ${qa.map(([q, a]) => `<details class="qa"><summary><h3>${h.esc(q)}</h3></summary><p>${h.esc(a)}</p></details>`).join('')}
+      ${qa.map(([q, a]) => `<details class="qa"><summary><h3>${h.esc(q)}</h3></summary><p>${withMail(h.esc(a))}</p></details>`).join('')}
     </div>`).join('')}
     <p class="gap">Something else? ${h.contact.email ? `Email ${h.contact.email}` : `<a href="${h.link('contact')}">Get in touch</a>`}.</p>
   </div>
@@ -551,7 +555,7 @@ ${h.work.length ? `
       </aside>
     </div>
     <div class="order-bar" hidden><span class="ob-text" aria-live="polite"></span><a class="btn" href="#order-summary">Review order</a></div>
-    <noscript><p>The order builder needs JavaScript. Prices are on the <a href="${h.link('sharpening')}">prices page</a>; email ${h.esc(s.email)} to book.</p></noscript>
+    <noscript><p>The order builder needs JavaScript. Prices are on the <a href="${h.link('sharpening')}">prices page</a>; email ${h.contact.email || `<a href="${h.link('contact')}">me</a>`} to book.</p></noscript>
   </div>
 </section>
 <section class="band band-grey">

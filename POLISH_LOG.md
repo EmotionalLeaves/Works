@@ -347,3 +347,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     had no column for it, so the two sheets couldn't be matched. Added a 0.4in No.
     column and trimmed five others by 0.05in each; the widths still total the 10in of
     usable paper and the sheet is still one landscape page.
+
+86. **Declared value on the packing sheet.** The terms cap liability at $150 an item
+    unless a higher value is agreed in writing beforehand — the one printable where
+    that matters most said nothing about it. Added inside the "Ship to" box, driven by
+    `liabilityCapPerItem`. It pushed the box under the absolutely positioned footer, so
+    the notes field lost 0.38in, and check-graphics now requires 8px of clearance
+    between a sheet's last block and its pinned footer. Proved at -29px.

@@ -134,6 +134,20 @@ for (const file of files) {
   }
 })();
 
+// An email address that isn't a link is one someone has to copy out by hand. Paper is
+// the exception, so the printables and the print-only footer are left alone.
+(() => {
+  for (const f of files.filter((x) => x.endsWith('.html') && !rel(x).startsWith('print/'))) {
+    let text = fs.readFileSync(f, 'utf8')
+      .replace(/<p class="print-footer">[\s\S]*?<\/p>/g, ' ')
+      .replace(/<a [^>]*>[\s\S]*?<\/a>/g, ' ')
+      .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ')
+      .replace(/<[^>]+>/g, ' ');
+    const m = text.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+    if (m) errors.push(`${rel(f)} prints the email address "${m[0]}" without making it a link`);
+  }
+})();
+
 // One person does this work, so the pages say "I". "We" crept into the terms and the
 // privacy page as boilerplate and sat there reading like a company with staff. The only
 // legitimate plural is the one that means you-and-me, so those phrases are allowed by
