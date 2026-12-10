@@ -314,3 +314,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     `-webkit-tap-highlight-color` in place of the default grey-blue flash; and
     `scroll-padding-top: 2rem` so a linked heading isn't flush against the window edge
     (the phone header already set 4.5rem for its sticky bar).
+
+80. **Kitchen sheet says how the work is done,** the same line the flyer gained, since
+    a chef choosing a sharpener cares most about belt grinder versus hand. Found while
+    doing it that `printKnife()` hardcoded `class="fl-knife"`, so the kitchen sheet's
+    own `.ks-knife` rule had never matched anything — it takes a class now. Tightened
+    four margins to pay for the extra line, and check-graphics measures both sheets'
+    knives against the usable width of the page, failing under 85%. Proved at 60%.

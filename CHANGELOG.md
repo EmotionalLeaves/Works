@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Put the free redo on the care card
+
+The card that goes home with every order now says that a redo within 30 days is free. That is the one thing worth knowing at the moment the knives go back, and it was only on the website.
+
 ## 2026-12-09: Tell chefs how the edge is set
 
 The kitchen sheet now says the edge is set by hand on a guided system rather than a belt grinder, which is the thing a chef with good knives most wants to know. Its knife drawing was also never picking up its own styling; it is now full width again.

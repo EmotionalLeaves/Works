@@ -1161,6 +1161,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .cc h2 { font: 300 21pt/1.05 'Spectral', Georgia, serif; margin: 0.22in 0 0.12in; }
 .cc ul { margin: 0; padding-left: 0.18in; font-size: 11pt; line-height: 1.45; }
 .cc li { margin-bottom: 0.08in; }
+.cc-redo { margin: 0.16in 0 0; font-size: 10pt; line-height: 1.4; border-top: 0.75pt solid #000; padding-top: 0.12in; }
 .cc .next { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 0.2in; font-size: 9pt; }
 .cc .next .line { width: 1.6in; height: 0.3in; }
 .cc img.qr { width: 0.85in; height: 0.85in; }`,
@@ -1174,6 +1175,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     <li>Store it in a block, on a magnet or in a guard, not loose in a drawer.</li>
     <li>A few light strokes on a honing rod before cooking keeps it sharp for longer.</li>
   </ul>
+  <p class="cc-redo">Not cutting the way you expected? Bring it back within ${s.retouchDays} days and I'll redo it free.</p>
   <div class="next"><div><div class="line"></div><span class="label">Next sharpening, around</span></div><div style="text-align:right"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"><br>${h.esc(h.host)}</div></div>
 </div>`;
       return `<div class="sheet">${card.repeat(4)}</div>`;
