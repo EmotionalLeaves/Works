@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Take the speck out of the logo
+
+The logo carried a stray fragment left over from how it was traced, detached from the knife and sitting near the S. It was in all three logo files.
+
 ## 2026-12-09: Catch the contrast the checker can't
 
 Added a check that reads the stylesheet for text painted in the lighter grey at reading size — the kind of thing the automated accessibility pass is blind to.
