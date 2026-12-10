@@ -605,12 +605,23 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 /* Two drawings side by side in one 700-unit frame left each edge about nine pixels
    across on a phone, where the whole point is the shape of the last millimetre.
    Each is its own 300-unit drawing now, and they stack below 560px. */
+/* The explanation and the two cross-sections, side by side. Held in a narrow reading
+   column the pair left the right half of the band empty and the drawings small; beside the
+   words they are the size they need to be and the band is one thing instead of a column of
+   text with an illustration under it. */
+.sb-split { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); align-items: start; }
+.sb-copy > :first-child { margin-top: 0; }
+@media (min-width: 900px) { .sb-split { grid-template-columns: minmax(0, 31rem) minmax(0, 1fr); } }
 .ef-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(1rem, 4vw, 2.5rem); max-width: 40rem;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.1rem 0 1.25rem; }
 .edge-fig svg { width: 100%; display: block; }
 .ef-cap { margin: 0.5rem 0 0; font-size: 0.9375rem; color: #4a4f54; text-align: center; }
 .ef-cap strong { display: block; font: 400 1.3125rem/1.2 var(--serif); color: var(--ink); margin-bottom: 0.15rem; }
 @media (max-width: 560px) { .ef-pair { grid-template-columns: minmax(0, 1fr); max-width: 17rem; margin: 0 auto; } }
+@media (min-width: 900px) { .ef-pair { max-width: none; margin: 0; } }
+/* The section is a piece of steel, so it is filled. Two outlines on a page read as two
+   shapes; two filled sections read as two blades cut across. */
+.ef-steel { fill: #dfdcd5; stroke: none; }
 .ef-blade path { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 .ef-roll { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; }
 .ef-angle { stroke: var(--steel); stroke-width: 1; stroke-dasharray: 3 4; }

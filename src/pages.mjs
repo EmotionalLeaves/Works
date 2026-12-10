@@ -329,17 +329,22 @@ ${h.work.length ? `
   </div>
 </section>
 ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="band band-grey">
-  <div class="wrap narrow">
+  <div class="wrap sb-split">
+    <div class="sb-copy">
     <h2>Single-bevel, or not?</h2>
     <p>One of the prices above only applies to single-bevel knives, and it's the one people
     get wrong about their own. Look at the blade end-on, from the spine down. A knife
     ground on both sides meets in the middle. A single-bevel knife is ground on one side
     only, so the back is flat all the way to the edge &mdash; usually a yanagiba, deba or
     usuba, and usually sold as such.</p>
+    <p class="small">Still not sure? Leave it off and say so in the notes. I check every knife before
+    I start, and I'll tell you before doing anything that costs more than you asked for.</p>
+    </div>
     <div class="ef-pair">
       <div class="ef-panel">
         <svg viewBox="0 70 300 218" role="img" aria-labelledby="sb-a-t">
           <title id="sb-a-t">A knife edge seen end-on, tapering evenly from both sides to a point in the middle</title>
+          <path class="ef-steel" d="M105,100 H195 V156 L150,263 L105,156 Z"/>
           <g class="ef-blade">
             <path d="M105,100 L105,156 L150,263" />
             <path d="M195,100 L195,156 L150,263" />
@@ -352,6 +357,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       <div class="ef-panel">
         <svg viewBox="0 70 300 218" role="img" aria-labelledby="sb-b-t">
           <title id="sb-b-t">A knife edge seen end-on, flat down one side and tapering from the other to meet it</title>
+          <path class="ef-steel" d="M105,100 H195 V156 L105,263 Z"/>
           <g class="ef-blade">
             <path d="M105,100 L105,263" />
             <path d="M195,100 L195,156 L105,263" />
@@ -362,8 +368,6 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
         <p class="ef-cap"><strong>Ground one side</strong> Flat back to the edge &mdash; this is the one that costs more</p>
       </div>
     </div>
-    <p class="small">Still not sure? Leave it off and say so in the notes. I check every knife before
-    I start, and I'll tell you before doing anything that costs more than you asked for.</p>
   </div>
 </section>` : ''}
 <section class="band band-grey">

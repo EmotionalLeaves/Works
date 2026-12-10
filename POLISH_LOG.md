@@ -1608,3 +1608,24 @@ the bottom, which lines the rules up whenever the notes run to the same number o
 the arrangement this replaces, kept as the floor rather than lost.
 
 On a phone the three stack, and the rule reads as the line between one method and the next.
+
+## 165 — The cross-sections had the band to themselves
+
+The prices page explains which knives the single-bevel price applies to, with two drawings of
+a blade seen end-on. The explanation sat in a narrow reading column with the drawings under
+it, which left the right half of the band empty and the drawings smaller than the thing they
+had to make obvious.
+
+Words left, drawings right. The band is one thing now instead of a column of text with an
+illustration beneath it, and the sections are large enough to compare at a glance — which is
+the entire job, since this is the price people get wrong about their own knives.
+
+The sections are also filled now rather than drawn as outlines. Two outlines on a page read
+as two shapes; two filled sections read as two blades cut across, which is what they are.
+
+Also in this release: the GitHub build has been failing since this morning for a reason that
+has nothing to do with the site. `ubuntu-latest` moved to Ubuntu 26.04, where the font
+packages `playwright install --with-deps` asks for no longer exist, so every run stops before
+it builds anything. The fix is one line in the workflow, which I can't edit; it is written out
+in the README under "The build broke without a change to the site", and the owner has been
+told. The full suite still runs here, and it is green.

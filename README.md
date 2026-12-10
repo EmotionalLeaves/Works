@@ -148,6 +148,25 @@ Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built
           AXE=/tmp/axe.min.js node scripts/check-a11y.mjs dist
 ```
 
+### The build broke without a change to the site (10 Dec 2026)
+
+GitHub moved `ubuntu-latest` to Ubuntu 26.04, where the font packages
+`npx playwright install --with-deps` asks for no longer exist. Every run now stops at that
+step with `Unable to locate package fonts-unifont`, whatever is in the site. Nothing in the
+repo is wrong and nothing here can fix it, because this file can't change the workflow.
+
+To fix it, open `.github/workflows/check.yml` on github.com (pencil icon) and change one
+line:
+
+```yaml
+    runs-on: ubuntu-latest      # change this line
+    runs-on: ubuntu-24.04       # to this
+```
+
+That pins the runner to the image the project was green on. The alternative is to drop
+`--with-deps` from the Playwright line, which usually works on GitHub's images because the
+libraries are already there, but pinning is the smaller change and the certain one.
+
 The logo is a trace of handwriting, so each of its three SVGs started as 24 KB of one- and two-unit segments — 24 KB on every page, for a mark 110px wide in the header. `node scripts/simplify-svg.mjs src/assets/logo.svg 1.6` flattens the curves and drops points that sit within 1.6 units of the line between their neighbours, which took each file to about 5 KB. At the sizes the mark is actually used, the before and after are indistinguishable; run it again only after replacing a logo file, and compare the two renderings before keeping the result.
 
 Printable PDFs: `npm ci && npx playwright install chromium` once, then `node scripts/pdfs.mjs dist` after building. GitHub does this on every run. The same script also saves a `preview.png` of each sheet next to its PDF, which is what the printables index shows; they are drawn from the page zoomed to about a third, so nine of them come to around 180KB rather than most of a megabyte.

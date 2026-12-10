@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The cross-sections had the band to themselves
+
+On the prices page the single-bevel explanation sat in a narrow column with its two drawings underneath and the right half of the band empty. Words left, drawings right, and the sections are filled so they read as blades cut across rather than outlines. Also documents the one-line workflow fix for today's GitHub runner change.
+
 ## 2026-12-10: Three columns, three ragged bottoms
 
 On How it works the three costs — no extra cost, $15 per order, $25 return shipping — sat at three different heights because the three sets of steps are different lengths. The columns now share the section's grid rows, so headings, steps and cost notes each line up.
