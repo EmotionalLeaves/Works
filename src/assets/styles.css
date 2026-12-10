@@ -507,6 +507,15 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400; src: url(fonts/hanken-grotesk-400.woff2) format('woff2'); }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 500; src: url(fonts/hanken-grotesk-500.woff2) format('woff2'); }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600; src: url(fonts/hanken-grotesk-600.woff2) format('woff2'); }
+  /* Paper is the oldest browser with scripting switched off. Anything that only works
+     with scripting gives way to the sentence written for somebody who hasn't got it —
+     the quote form becomes "email me and I'll send a quote", the estimator becomes the
+     published rates — instead of printing a dropdown reading "Choose one". */
+  form[data-mailto] .f, form[data-mailto] .js-only, form[data-mailto] button { display: none !important; }
+  form[data-mailto] .no-js { display: block !important; }
+  .est { display: none !important; }
+  .est-noscript { display: block !important; margin: 0 0 1.5rem; padding: 0; border: 0; }
+
   /* .ruler-offer is an invitation to print a sheet, which is noise on a printed sheet. */
   .site-header, .site-footer, .actions, .ruler, .ruler-offer, .skip, .hero-knife { display: none !important; }
   /* A heading at the foot of a sheet with its section on the next one reads as a mistake,

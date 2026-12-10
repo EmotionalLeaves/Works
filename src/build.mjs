@@ -184,9 +184,9 @@ function estimator() {
       <p class="est-out" role="status">Add a few knives to see a figure.</p>
       <p class="small est-note">Published rates before sales tax, with the ${d.bundle.percent}% off from ${d.bundle.knives} knives and free pickup from ${d.pickupFreeFrom} already counted. Send the form below and I'll confirm a price for your volume and schedule.</p>
     </div>
-    <p class="est-noscript small">Working a round out needs scripting, which is switched off. The rates it uses are the
-    published ones: ${site.lengthBands.map((b) => `$${b.price} ${esc(b.label.toLowerCase())}`).join(', ')}, ${site.bundle.discount} off from ${site.bundle.knives} knives,
-    pickup free from ${site.pickup.freeFromKnives}. Send the form below with your counts and I'll do the arithmetic.</p>`;
+    <p class="est-noscript small">The published rates, per knife: ${site.lengthBands.map((b) => `$${b.price} ${esc(b.label.toLowerCase())}`).join(', ')},
+    ${site.bundle.discount} off from ${site.bundle.knives} knives, pickup free from ${site.pickup.freeFromKnives}, before sales tax. Send me your counts and how
+    often, and I'll work out a round and confirm a price for your volume.</p>`;
 }
 
 // Typographer's apostrophes and quotation marks. The site sets its headlines in a serif

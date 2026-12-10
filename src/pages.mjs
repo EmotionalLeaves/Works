@@ -525,7 +525,7 @@ ${h.work.length ? `
         <textarea id="c-question" name="question" rows="4" required></textarea></div>
         <button class="btn js-only" type="submit" hidden>Write the email</button>
         <p class="small js-only" hidden>This opens your email app with your question filled in. Nothing is sent until you press send.</p>
-        <p class="small no-js">This form writes the email for you, which needs JavaScript. With it switched off, email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> and tell me what you'd like to know.</p>
+        <p class="small no-js">Email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> and tell me what you'd like to know.</p>
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
       </form>` : ''}
@@ -691,7 +691,7 @@ ${h.work.length ? `
         <textarea id="q-notes" name="notes" rows="4"></textarea></div>
         <button class="btn js-only" type="submit" hidden>Write the email</button>
         <p class="small js-only" hidden>This opens your email app with the details filled in. Nothing is sent until you press send.</p>
-        <p class="small no-js">This form writes the email for you, which needs JavaScript. With it switched off, email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> with your kitchen's details and I'll send a quote.</p>
+        <p class="small no-js">Email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> with how many knives you have and how often, and I'll send a quote.</p>
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
       </form>` : `<p><a href="${h.link('contact')}">Get in touch</a> for a quote.</p>`}

@@ -213,9 +213,24 @@ const hasPoppler = (() => {
 if (!hasPoppler) console.log('  (skipped the printed-page check: pdfinfo and pdftotext are not installed here)');
 if (hasPoppler) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 1000 } });
-  for (const f of ['sharpening/index.html', 'faq/index.html', 'how-it-works/index.html', 'care/index.html', 'book/index.html']) {
+  for (const f of ['sharpening/index.html', 'faq/index.html', 'how-it-works/index.html', 'care/index.html', 'book/index.html', 'business/index.html']) {
     await page.goto(pathToFileURL(path.join(DIR, f)).href);
     await page.evaluate(() => document.fonts.ready);
+    if (f === 'business/index.html') {
+      // Paper is a browser with scripting off: the interactive pieces give way to the
+      // sentences written for somebody who hasn't got it, rather than printing a
+      // dropdown that says "Choose one".
+      await page.emulateMedia({ media: 'print' });
+      const r = await page.evaluate(() => {
+        const vis = (sel) => { const e = document.querySelector(sel); return !!e && getComputedStyle(e).display !== 'none'; };
+        return { est: vis('.est'), standIn: vis('.est-noscript'), field: vis('form[data-mailto] .f'), sentence: vis('form[data-mailto] .no-js') };
+      });
+      if (r.est) problems.push('business printed: the estimator is on the page, where nobody can type in it');
+      if (!r.standIn) problems.push('business printed: nothing stands in for the estimator');
+      if (r.field) problems.push('business printed: the quote form fields are on the page');
+      if (!r.sentence) problems.push('business printed: nothing says how to ask for a quote');
+      await page.emulateMedia({ media: null });
+    }
     if (f === 'book/index.html') {
       // An empty builder prints nothing worth looking at: put an order in it first.
       const rows = await page.$$('.order-row');

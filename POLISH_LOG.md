@@ -931,3 +931,24 @@ contrast fix had missed because it set the colour on the paragraph and the date 
 The mail-in line on the Book page now mentions it: printing the page gives you the order
 itself to go in the box. `check-graphics` asserts the slip under print media — no
 steppers, no empty rows, summary present — and I proved it by turning the rule off.
+
+## 131 — paper is a browser with scripting switched off
+
+Printed every page to see what came out. The For kitchens page printed a dropdown reading
+**Choose one** and a row of empty boxes: a web form, on paper, where nobody can type.
+
+The fix was already written. Every interactive piece on this site has a sentence behind it
+for somebody without scripting — the estimator has the published rates, the quote form has
+"email me with how many knives you have" — and paper is exactly that case. So in print,
+the controls give way to the sentences. The pages come out as what they are on paper: a
+pitch with the rates on it and an address to write to.
+
+Which meant rewriting those sentences, because they explained themselves: *"This form
+writes the email for you, which needs JavaScript. With it switched off…"*. True in a
+browser, nonsense on a sheet of paper, and the explanation was never the useful part. They
+now say what to do and nothing about why: *Email me at … with how many knives you have and
+how often, and I'll send a quote.* Better for the no-scripting reader too, who did not
+need a lecture on their own browser.
+
+The printed contact page is now a decent one-page contact sheet — email, drop-off address,
+map link, and the three ways to send knives.

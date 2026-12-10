@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Pages that print as documents
+
+Printing the For kitchens page gave you an empty web form, including a dropdown reading Choose one. Printed pages now swap the interactive pieces for the plain sentences already written behind them, so you get the published rates and an address to write to. Those sentences no longer explain JavaScript to you either.
+
 ## 2026-12-10: Print your order
 
 Printing the Book page used to give you three sheets of plus and minus buttons and no total. It now prints as an order slip: the knives you chose with their counts, the way you're handing them over, your details, and the full total — the thing to put in the box with a mail-in.
