@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Wash them before they go in the box
+
+Washing is now the first step of the mail-in packing instructions, on the site and on the printed sheet. A knife posted dirty sits in a box for days.
+
 ## 2026-12-09: Ask for knives to arrive clean
 
 The site never mentioned it, and every other sharpener in town asks. No surcharge, just the request, with the reason: an edge is hard to judge under dried food.

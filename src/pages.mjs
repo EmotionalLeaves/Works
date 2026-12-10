@@ -45,7 +45,7 @@ const pickupSteps = (s, h) => `
 const mailInSteps = (s, h) => `
 <ol class="steps">
   <li><strong>Send your order.</strong> <a href="${h.mailInHref}">Build it here</a>${s.mailInUrl ? ', pay online,' : ''} and I'll reply with my shipping address${s.mailInUrl ? '' : ' and a payment link'}. Minimum ${s.mailIn.minimumKnives} knives.</li>
-  <li><strong>Pack them safely.</strong> Cover every edge, tape it, and pad the box so nothing moves.</li>
+  <li><strong>Pack them safely.</strong> Wash and dry them first — they'll be in a box for days. Then cover every edge, tape it, and pad the box so nothing moves.</li>
   <li><strong>Ship them.</strong> Keep your tracking number.</li>
   <li><strong>Get them back.</strong> Insured USPS Priority Mail, ${money(s.mailIn.returnShipping)}, with tracking sent to you.</li>
 </ol>`;
@@ -352,6 +352,7 @@ ${h.work.length ? `
     <div>
     <h2 id="packing">Packing knives to mail</h2>
     <ul class="plain">
+      <li>Wash and dry each knife first. They'll be shut in a box for several days.</li>
       <li>Fold a piece of cardboard over each edge and tape it shut, or use the knife's own sheath.</li>
       <li>Tape the knives together or to a piece of cardboard so they can't slide.</li>
       <li>Fill the gaps in the box with paper or bubble wrap. Shake it: nothing should move.</li>
@@ -857,6 +858,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <span class="label">Chips, a sentimental knife, a finish you prefer</span>
   <h2>Before you seal the box</h2>
   <ol>
+    <li>Wash and dry each knife. They will be in the box for several days.</li>
     <li>Fold cardboard over every edge and tape it shut, or use the knife's sheath.</li>
     <li>Tape the knives together or to a piece of cardboard so they can't slide.</li>
     <li>Fill the gaps with paper or bubble wrap. Shake the box: nothing should move.</li>
