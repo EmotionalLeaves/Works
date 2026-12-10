@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Every drawing's handle is measured against the logo's proportion
+
+check-graphics fails if a drawn handle's proportions leave the range the logo's sits in. The stub from before 210 fails it.
+
 ## 2026-12-10: The four stage drawings had a stub for a handle
 
 How it works: the stage drawings' handle is back to the same proportions as every other knife on the site.

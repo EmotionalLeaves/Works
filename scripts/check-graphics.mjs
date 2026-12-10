@@ -880,6 +880,27 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// One handle. Every drawn knife is the logo's, and the logo's handle is long and slim. The
+// length of the handle is whatever space each drawing leaves it, so a drawing with too little
+// room draws a stub (the four stage drawings did, after the heel moved). Measured as drawn:
+// the handle's box, hook included, has to be between 2.4 and 3.8 times as wide as it is tall.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+  for (const [p, sels] of [['index.html', ['.hk-handle']], ['sharpening/index.html', ['.r-wide .r-handle']], ['how-it-works/index.html', ['.sk-handle']], ['print/flyer/index.html', ['.fl-knife path:first-of-type']]]) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    const got = await page.evaluate((list) => list.flatMap((sel) => [...document.querySelectorAll(sel)].map((el) => { const b = el.getBBox(); return { sel, ratio: b.width / b.height }; })), sels);
+    if (!got.length) problems.push(`${p}: no drawn handle found to measure (${sels.join(', ')})`);
+    for (const g of got) if (g.ratio < 2.4 || g.ratio > 3.8) problems.push(`${p}: the handle (${g.sel}) is ${g.ratio.toFixed(1)} times as wide as it is tall — the logo's is about 3.5, and outside 2.4 to 3.8 it stops looking like the same knife`);
+  }
+  // and the phone's ruler, which is a separate drawing
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto(pathToFileURL(path.join(DIR, 'sharpening/index.html')).href);
+  const n = await page.evaluate(() => { const el = document.querySelector('.r-narrow .r-handle'); if (!el) return null; const b = el.getBBox(); return b.width / b.height; });
+  if (n === null) problems.push('sharpening/index.html: no handle on the phone ruler to measure');
+  else if (n < 2.4 || n > 3.8) problems.push(`sharpening/index.html: the phone ruler's handle is ${n.toFixed(1)} times as wide as it is tall (2.4 to 3.8 allowed)`);
+  await page.close();
+}
+
 // One left edge. Every band of every page hangs its content off the same line the logo
 // sits on; a section that overrides the page width (the About and Knife care pages both
 // did, with `max-width: none`) starts at the window's edge instead, and on a wide screen

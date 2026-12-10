@@ -2360,3 +2360,10 @@ every drawing. The ruler, the home page and the printed knife had room to spare;
 small stage drawings on How it works did not, and their handle came out 3.1 times as long
 as deep with the rivets crowded together, where the logo's is 5.4 and the rest of the
 site's is about 4.3. They now have the same proportion as the others.
+
+## 211 — Every drawing's handle is measured against the logo's proportion
+
+210 was found by looking. `check-graphics.mjs` now measures the handle on the home page,
+both rulers, the stage drawings and the flyer, and fails if any is outside 2.4 to 3.8
+times as wide as tall (the logo's is about 3.5). Put back at 210's old size, the stage
+drawings fail at 2.1.
