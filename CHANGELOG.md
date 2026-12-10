@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: One knife across the whole site
+
+The knife at the top of the page and the one on the price ruler had become different shapes. They are the same drawing now, and so is the one on the printed sheets.
+
 ## 2026-12-09: Add a sheet to leave with a kitchen
 
 A one-page leave-behind aimed at restaurants rather than home cooks: why a kitchen keeps a sharpener on a schedule, how the rotation works, and a code that opens the quote form.

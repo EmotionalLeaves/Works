@@ -137,31 +137,7 @@ export const pages = [
       </dl>
       <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
     </div>
-    <svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="hk-steel" x1="0" y1="0.1" x2="0" y2="1">
-          <stop offset="0" stop-color="#454b54"/>
-          <stop offset="0.45" stop-color="#2b2f36"/>
-          <stop offset="1" stop-color="#191b1f"/>
-        </linearGradient>
-        <linearGradient id="hk-wood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2a2622"/>
-          <stop offset="1" stop-color="#17140f"/>
-        </linearGradient>
-        <filter id="hk-soft" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
-        <filter id="hk-soft2" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
-      </defs>
-      <path class="hk-handle" d="M16,52 Q2,70 16,88 L222,91 Q234,90 236,84 L236,54 Q234,48 222,47 Z"/>
-      <circle class="hk-rivet" cx="74" cy="69" r="4.5"/><circle class="hk-rivet" cx="131" cy="69" r="4.5"/><circle class="hk-rivet" cx="188" cy="69" r="4.5"/>
-      <path class="hk-blade" d="M250,44 L514,48 C575,52 618,64 640,84 C609,112 543,142 442,146 L257,146 Q250,146 250,138 Z"/>
-      <path class="hk-bolster" d="M236,44 H250 V112 Q244,104 236,100 Z"/>
-      <path class="hk-sheen" filter="url(#hk-soft2)" d="M268,58 L512,62 C566,68 600,76 622,88"/>
-      <path class="hk-bevel" d="M257,128 L442,129 C534,126 599,108 635,87"/>
-      <path class="hk-edgeglow" filter="url(#hk-soft)" d="M257,146 L442,146 C543,142 609,112 640,84"/>
-      <path class="hk-edge" d="M257,146 L442,146 C543,142 609,112 640,84"/>
-      <path class="hk-glint-glow" filter="url(#hk-soft)" pathLength="100" d="M257,146 L442,146 C543,142 609,112 640,84"/>
-      <path class="hk-glint" pathLength="100" d="M257,146 L442,146 C543,142 609,112 640,84"/>
-    </svg>
+    ${h.heroKnife()}
   </div>
 </section>
 

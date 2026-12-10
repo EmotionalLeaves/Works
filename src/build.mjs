@@ -72,7 +72,7 @@ function helpers(root) {
   const minPrice = Math.min(...site.lengthBands.map((b) => b.price));
   const maxPrice = Math.max(...site.lengthBands.map((b) => b.price));
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
-  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, orderData };
+  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, ruler: (id) => ruler(id, root), printKnife, heroKnife, orderData };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -175,6 +175,44 @@ function rulerSvg(g, cls, start, firstI) {
 // The same knife as the ruler's, drawn once for paper: line art only, so it costs nothing
 // to print and holds up in black and white on a copier. Reuses the ruler's geometry so the
 // flyer and the site show the same knife rather than two different ones.
+// The hero knife, drawn from the same geometry as the one on the price ruler. It used to be
+// a separate hand-drawn path, which had drifted into a different knife: deeper, with a
+// rounded nose, closer to a santoku than the chef's knife the ruler shows. Same shape now,
+// in steel and wood instead of line art. The translate drops it into the box the layout
+// already reserves; the geometry's own edge line sits at y 215.
+function heroKnife() {
+  const PX = 50, X0 = 240, len = 8, hx = 10, SHIFT = -80;
+  const hs = handleShapes(hx, X0, len, PX);
+  const edge = edgePath(len, X0, PX);
+  return `<svg class="hero-knife" viewBox="0 0 650 170" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hk-steel" x1="0" y1="0.1" x2="0" y2="1">
+          <stop offset="0" stop-color="#454b54"/>
+          <stop offset="0.45" stop-color="#2b2f36"/>
+          <stop offset="1" stop-color="#191b1f"/>
+        </linearGradient>
+        <linearGradient id="hk-wood" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a2622"/>
+          <stop offset="1" stop-color="#17140f"/>
+        </linearGradient>
+        <filter id="hk-soft" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="hk-soft2" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <g transform="translate(0,${SHIFT})">
+        <path class="hk-handle" d="${hs.handle}"/>
+        ${hs.rivets.map((c) => `<circle class="hk-rivet" cx="${c.cx}" cy="${c.cy}" r="${hs.r}"/>`).join('')}
+        <path class="hk-bolster" d="${hs.bolster}"/>
+        <path class="hk-blade" d="${bladePath(len, X0, PX)}"/>
+        <path class="hk-sheen" filter="url(#hk-soft2)" d="${sheenPath(len, X0, PX)}"/>
+        <path class="hk-bevel" d="${bevelPath(len, X0, PX)}"/>
+        <path class="hk-edgeglow" filter="url(#hk-soft)" d="${edge}"/>
+        <path class="hk-edge" d="${edge}"/>
+        <path class="hk-glint-glow" filter="url(#hk-soft)" pathLength="100" d="${edge}"/>
+        <path class="hk-glint" pathLength="100" d="${edge}"/>
+      </g>
+    </svg>`;
+}
+
 function printKnife() {
   const PX = 52, X0 = 255, len = 8, hx = 22;
   const hs = handleShapes(hx, X0, len, PX);
