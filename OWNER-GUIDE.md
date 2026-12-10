@@ -52,6 +52,7 @@ Common fields:
 - `email`, `phone` (leave `""` to hide)
 - `lengthBands`: the three blade-length prices
 - `otherServices`: serrated, shears, extras (an extra's price starts with `+`)
+- `dropOff`: where drop-off happens. It is a plain setting, so it can be anywhere that suits you — a parking lot, a coffee shop, outside work — not only home. Change it here and the site, the flyer, the price list and the map link all follow.
 - `pickup`: `fee`, `freeFromKnives`, `days`, `from`
 - `mailIn`: `returnShipping`, `minimumKnives`, `redoShipping` (`"owner"`, `"customer"` or leave it out)
 - `bundle`: `knives` and `discount`

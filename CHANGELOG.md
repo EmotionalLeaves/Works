@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Check the calendar reminder is a real calendar file
+
+The three-month reminder had no check and had been broken once before. Its structure, link and date are all asserted now.
+
 ## 2026-12-09: Say where to meet, not just when
 
 The drop-off address is a large apartment building. The site now promises to tell people exactly where to meet, and the reply template has a slot for it.

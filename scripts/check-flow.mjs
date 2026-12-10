@@ -174,6 +174,35 @@ check('review page offers the care page', (await pg.$$('.rev-do a[href*="care"]'
 check('review page offers the reminder', await pg.isVisible('.remind button[data-remind]'));
 check('reminder sentence hides once the button works', !(await pg.isVisible('.remind-fallback')));
 
+// --- the calendar reminder is a real calendar file ---
+// This once wrote "Book at file:///book/" into the description, because it read the site
+// address off the page's own location, which is file:// when the copy is opened from a
+// folder. A broken link inside a calendar entry is the kind of thing nobody notices for
+// months, so check the file itself: absolute https address, and the date three months out.
+await pg.goto(url('care/index.html'));
+{
+  const [download] = await Promise.all([
+    pg.waitForEvent('download'),
+    pg.click('.remind button[data-remind]'),
+  ]);
+  const ics = fs.readFileSync(await download.path(), 'utf8');
+  check('the reminder downloads as a calendar file', /\.ics$/.test(download.suggestedFilename()), download.suggestedFilename());
+  check('the reminder links to the real site, not a local file', /DESCRIPTION:[^\r\n]*https:\/\//.test(ics) && !/file:\/\//.test(ics), (ics.match(/DESCRIPTION:[^\r\n]*/) || [''])[0]);
+  check('the calendar file uses the line endings the format requires', ics.includes('\r\n') && /END:VCALENDAR/.test(ics));
+  const day = (ics.match(/DTSTART;VALUE=DATE:(\d{8})/) || [])[1];
+  // Work the date out the way the page does: local time, not UTC, and a weekend finish
+  // rolls to the Monday because the shop works around weekday kitchen shifts.
+  const want = (() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 90);
+    if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+    else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  })();
+  check('the reminder is set three months out', day === want, `${day} wanted ${want}`);
+}
+
 // --- every printable actually has its PDF ---
 await pg.goto(url('print/index.html'));
 const links = await pg.$$eval('.print-index a[download]', (els) => els.map((e) => e.getAttribute('href')));
