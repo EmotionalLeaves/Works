@@ -189,6 +189,35 @@ function estimator() {
     pickup free from ${site.pickup.freeFromKnives}. Send the form below with your counts and I'll do the arithmetic.</p>`;
 }
 
+// Typographer's apostrophes and quotation marks. The site sets its headlines in a serif
+// at 50pt; a straight ' in "don't" at that size is the one mark that says word processor
+// rather than typeset, and the copy is full of them. Only the text between tags is
+// touched, so attributes, URLs, the JSON-LD and the order data keep their plain quotes,
+// and <script> and <style> are skipped whole.
+const curl = (t) => t
+  .replace(/([\p{L}\p{N}])'([\p{L}])/gu, '$1\u2019$2')
+  .replace(/"([^"\n]{1,160})"/g, '\u201c$1\u201d')
+  // Hints and captions go through esc() on the way in, so their quotation marks arrive
+  // here as entities rather than as characters.
+  .replace(/&quot;([^\n]{1,160}?)&quot;/g, '\u201c$1\u201d')
+  .replace(/(&#39;|&apos;)/g, '\u2019');
+function smarten(html) {
+  let out = '', i = 0, skipping = false;
+  for (;;) {
+    const lt = html.indexOf('<', i);
+    const text = html.slice(i, lt < 0 ? undefined : lt);
+    out += skipping ? text : curl(text);
+    if (lt < 0) return out;
+    const gt = html.indexOf('>', lt);
+    if (gt < 0) return out + html.slice(lt);
+    const tag = html.slice(lt, gt + 1);
+    out += tag;
+    const m = tag.match(/^<(\/?)(script|style)\b/i);
+    if (m) skipping = !m[1];
+    i = gt + 1;
+  }
+}
+
 // ---------- the blade-length ruler (the price guide) ----------
 // Two drawings of the same ruler: a wide one for computers and a tighter one for phones, where the
 // wide one would shrink its lettering to about a third. CSS shows one; the script updates both.
@@ -618,7 +647,7 @@ for (const page of pages) {
   const file = page.slug === '404' ? path.join(OUT, '404.html')
     : page.slug ? path.join(OUT, page.slug, 'index.html') : path.join(OUT, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, smarten(html));
   if (page.slug !== '404' && !page.noindex && !page.print && !page.redirect) {
     // A page's lastmod should move when that page changes, not when anything in the repo
     // does. Hash the page's own markup and keep the date from the last time the hash was

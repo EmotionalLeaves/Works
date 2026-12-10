@@ -753,3 +753,26 @@ Also dropped a line that was saying the same thing twice: when an order has one 
 knife on it and a discount applies, the summary printed the line item and then a subtotal
 identical to it. The subtotal is there to show what a discount is applied to; with one
 line that's already on screen.
+
+## 122 — every apostrophe on the site was a typewriter apostrophe
+
+Counted them: 118 apostrophes across the pages and the printables, every one a straight
+ASCII `'`, and the handful of quotation marks all straight too. The site already uses real
+em dashes, sets its headlines in Spectral at 50pt on the flyer, and had a round spent on
+which typefaces to use — and then rendered "don't" and "isn't" with the mark that says
+word processor. At that size it is the most visible unforced error on the page.
+
+The build now curls them on the way out. It walks the finished HTML and only touches the
+text between tags, so attributes, URLs, the JSON-LD business record and the order data
+keep their plain quotes, and `<script>` and `<style>` are skipped whole. It handles the
+escaped forms too, since hints and captions arrive as `&quot;` and `&#39;` rather than as
+characters — which is why the print index kept its straight quotes on the first attempt.
+
+`check.mjs` now fails any page with a typed quote mark left in its rendered text, so a new
+string read back out of an attribute can't quietly reintroduce one. Proved by putting one
+back (caught).
+
+The voice check needed a line too: its allowed phrases are written with plain apostrophes
+("we'll agree", "a time we agree"), so once the pages were typeset they stopped matching
+and it flagged its own exemptions. It now normalises before testing — that check is about
+the voice, not the punctuation.

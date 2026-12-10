@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Typeset, not typed
+
+Every apostrophe and quotation mark on the site and in the printables is now the typographic one. There were 118 straight apostrophes, which in a 50pt serif headline is the one mark that reads as word processor rather than typeset. The checks fail any that creep back.
+
 ## 2026-12-10: Something in its place without scripting
 
 With JavaScript off, the For kitchens page now shows the published rates and thresholds in a sentence where the estimator would be, instead of nothing — which is what the accessibility page has always promised. The order summary also stops repeating itself when there is only one kind of knife on the list.

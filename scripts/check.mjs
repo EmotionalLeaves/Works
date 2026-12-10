@@ -149,6 +149,23 @@ for (const file of files) {
 })();
 
 // One person does this work, so the pages say "I". "We" crept into the terms and the
+// The copy is typeset, not typed: an apostrophe inside a word is ’ and a quotation mark
+// is a pair of “ ”. One straight ' in a 50pt serif headline is the mark that says word
+// processor. The build curls them on the way out, so a straight one left in the rendered
+// text means a page escaped that pass — a new attribute read back as text, say.
+(() => {
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    const text = fs.readFileSync(f, 'utf8')
+      .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ')
+      .replace(/<[^>]+>/g, ' ');
+    const m = text.match(/[\p{L}\p{N}]'[\p{L}]|&quot;|&#39;/u);
+    if (m) {
+      const at = text.indexOf(m[0]);
+      errors.push(`${rel(f)} has a typed quote mark where the rest of the site is typeset: ...${text.slice(Math.max(0, at - 40), at + 40).replace(/\s+/g, ' ').trim()}...`);
+    }
+  }
+})();
+
 // privacy page as boilerplate and sat there reading like a company with staff. The only
 // legitimate plural is the one that means you-and-me, so those phrases are allowed by
 // name and anything else is flagged.
@@ -158,7 +175,10 @@ for (const file of files) {
     let text = fs.readFileSync(f, 'utf8')
       .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, ' ')
       .replace(/<[^>]+>/g, ' ')
-      .replace(/&[a-z]+;|&#\d+;/g, ' ');
+      .replace(/&[a-z]+;|&#\d+;/g, ' ')
+      // The pages are typeset with proper apostrophes; the phrases below are written with
+      // plain ones, and this check is about the voice, not the punctuation.
+      .replace(/\u2019/g, "'");
     for (const ok of allowed) text = text.replace(ok, ' ');
     const m = text.match(/\b(we|We|our|Our|ours|us|Us)\b/);
     if (m) {
