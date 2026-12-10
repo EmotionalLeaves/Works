@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Small things you feel rather than notice
+
+Selected text is now the site's copper instead of the browser's blue, tapping something on a phone flashes the same copper instead of grey, and jumping to a linked heading leaves a little air above it.
+
 ## 2026-12-09: Check the settings you haven't filled in yet
 
 The About page's photo layout, the availability line and the mail-in address had never been built by any check, because they are empty in the live settings. They are now part of the run that builds the site with every optional setting filled in.

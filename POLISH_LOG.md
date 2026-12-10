@@ -301,3 +301,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     "we/our/ours/us", with three phrases allowed by name because they mean you-and-me:
     "we'll agree", "if we meet", "a time we agree". Proved it by putting one "We" back
     into the privacy page, which it reports with the sentence around it.
+
+78. **The unfilled settings now get checked.** check-settings already built a variant
+    with phone, Instagram, the review link and a notice set; `availability`, `shipTo`
+    and `portrait`/`portraitAlt` were missing, so the About page's two-column photo
+    layout — a grid with a sticky 20rem column — had never been rendered by anything.
+    Added all three, with a stub image file written next to the work-gallery stubs.
+    Rendered it by hand too, at 390 and 1280: the layout holds.

@@ -33,6 +33,16 @@ img, svg { display: block; max-width: 100%; height: auto; }
 a { color: var(--edge-ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; transition: text-decoration-thickness 0.12s ease, color 0.12s ease; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--edge); outline-offset: 3px; }
+/* Selected text in the browser's default blue is the one colour on the page nobody
+   chose. The copper highlight with ink on top reads the same on paper and on the dark
+   bands, and clears 7:1 either way. */
+::selection { background: var(--edge-bright); color: var(--ink); }
+/* Tapping anything on a phone flashes a grey-blue box by default; a faint copper is
+   the same feedback in the site's own colour. */
+html { -webkit-tap-highlight-color: rgba(166, 97, 42, 0.16); }
+/* Jumping to a heading from a link lands it flush against the top of the window.
+   A couple of lines of air above it reads as a place in a page, not a cut-off. */
+html { scroll-padding-top: 2rem; }
 
 .skip { position: absolute; left: -999px; top: 0; background: var(--paper); color: var(--ink); padding: 0.75rem 1rem; z-index: 10; }
 .skip:focus { left: 1rem; }
