@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Say what accessibility testing actually happens
+
+The accessibility page claimed a standard. It now lists the five things checked on every change, and admits what automated testing cannot cover.
+
 ## 2026-12-09: Make the privacy page true
 
 It listed what it collects and said "nothing else", while the order form also asks for times and notes. Those are listed now.

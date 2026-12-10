@@ -763,8 +763,18 @@ ${s.googleReviewUrl ? '' : `
 <section class="page-head"><div class="wrap"><h1>Accessibility</h1><p class="lead">How this site is built to be usable, and how to tell me if something gets in your way.</p></div></section>
 <section class="band">
   <div class="wrap narrow prose">
-    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It works with screen readers and keyboards, keeps text readable at large sizes, and doesn't rely on color alone.</p>
-    <p>If something on the site is hard to use, or you'd rather book another way, contact ${h.contact.email || 'me through the contact page'} and it will be sorted out.</p>
+    <p>This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. Rather than leave that as a claim, here is what is actually tested, every time anything on the site changes.</p>
+    <h2>What gets checked</h2>
+    <ul>
+      <li>Every page is run through axe, an accessibility testing tool, at phone width and at laptop width.</li>
+      <li>Text enlarges to 200% with nothing cut off, overlapped or pushed off the side.</li>
+      <li>Everything can be reached and used with a keyboard alone, and the thing you are on is always visibly outlined.</li>
+      <li>Every page still works with JavaScript switched off. Anything that needs it is hidden until it works, with a plain alternative in its place.</li>
+      <li>Nothing relies on color alone to make its point, and text meets the contrast levels the guidelines set.</li>
+    </ul>
+    <h2>What that doesn't cover</h2>
+    <p>Automated testing catches a fraction of what matters. It can tell you a button has a name; it can't tell you the name makes sense. The site hasn't been tested by someone who uses a screen reader daily, and that is the gap I'd most like to close.</p>
+    <p>If something here is hard to use, or you'd rather book another way, write to ${h.contact.email || 'me through the contact page'} and tell me what got in your way. Booking by email always works.</p>
   </div>
 </section>`,
   },
