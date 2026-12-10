@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Renaming the business left its own terms naming the old one
+
+The business name was typed into a heading, eight descriptions and four paragraphs of the terms — so renaming the company in settings would have left its terms of service and privacy policy naming a company that no longer existed. Both names now come from settings, and the check renames the business to prove it.
+
 ## 2026-12-10: A setting could close the script tag and spill into the page
 
 The schema.org blocks that tell a search engine what this business is were never checked, and a setting containing a closing script tag escaped into the page as markup. Everything in them is now escaped, and check-jsonld compares the business, the offers and all 21 FAQ answers against the settings and the visible page.

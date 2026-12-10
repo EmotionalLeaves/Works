@@ -113,7 +113,7 @@ const problems = [];
   }
 }
 
-// Fourth build: move the shop. The city is a setting and the state was typed into sixteen
+// Fourth build: move the shop and rename it. The city is a setting and the state was typed into sixteen
 // places by hand — a page title, a meta description, every printable's header, the footer,
 // the manifest and the machine-readable business card a search engine reads. Changing one
 // setting left the site telling search engines the wrong city, which is the worst kind of
@@ -121,12 +121,15 @@ const problems = [];
 // code in the address, so this build changes the location and fails if either old name
 // survives anywhere a person or a crawler can read it.
 {
-  const moved = { ...real, city: 'Dubuque', region: 'IA', dropOffPlace: '412 Bluff St, Dubuque', dropOffStreet: '412 Bluff St', serviceArea: 'Dubuque, Iowa', pickup: { ...real.pickup, area: 'Dubuque' } };
+  const moved = { ...real, name: 'Keen Edge', legalName: 'Keen Edge LLC', city: 'Dubuque', region: 'IA', dropOffPlace: '412 Bluff St, Dubuque', dropOffStreet: '412 Bluff St', serviceArea: 'Dubuque, Iowa', pickup: { ...real.pickup, area: 'Dubuque' } };
   const movedJson = path.join(tmp, 'moved.json');
   const movedOut = path.join(tmp, 'moved');
   fs.writeFileSync(movedJson, JSON.stringify(moved, null, 2));
   execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, SITE_JSON: movedJson, OUT_DIR: movedOut, NO_PDFS: '1' }, stdio: 'ignore' });
-  const oldNames = [real.city, 'Nebraska'];
+  // The business name was typed into a page heading, eight meta descriptions and four
+  // paragraphs of the terms, so renaming the company left its own terms of service naming
+  // a company that no longer exists.
+  const oldNames = [real.city, 'Nebraska', real.name, real.legalName];
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const f = path.join(d, e.name);
@@ -141,7 +144,7 @@ const problems = [];
   })(movedOut);
   // and the new name has to have actually arrived, in case a line was deleted rather than wired up
   const home = fs.readFileSync(path.join(movedOut, 'index.html'), 'utf8');
-  for (const want of ['Dubuque, Iowa', 'Dubuque, IA']) {
+  for (const want of ['Dubuque, Iowa', 'Dubuque, IA', 'Keen Edge']) {
     if (!home.includes(want)) problems.push(`with the shop moved, the home page never says "${want}"`);
   }
 }

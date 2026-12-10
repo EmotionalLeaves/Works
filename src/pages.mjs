@@ -113,7 +113,7 @@ const redoMailIn = (s, formal) => {
   const v = s.mailIn && s.mailIn.redoShipping;
   if (v === 'owner') {
     return formal
-      ? 'For a mail-in order, post the item back and Sotera Works pays the return shipping.'
+      ? `For a mail-in order, post the item back and ${s.name} pays the return shipping.`
       : `Mailed in? Post it back and I'll cover the return shipping.`;
   }
   if (v === 'customer') {
@@ -446,7 +446,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
-    <h1>About Sotera Works</h1>
+    <h1>About ${h.esc(s.name)}</h1>
   </div>
 </section>
 <section class="band">
@@ -468,7 +468,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'faq',
     title: 'Knife sharpening questions',
-    description: 'Answers about knife sharpening at Sotera Works: how often to sharpen, serrated and Japanese knives, turnaround, payment and more.',
+    description: (s) => `Answers about knife sharpening at ${s.name}: how often to sharpen, serrated and Japanese knives, turnaround, payment and more.`,
     head: (s, h) => `<script type="application/ld+json">${h.ld({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -801,7 +801,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   {
     slug: 'review',
     title: 'Leave a review',
-    description: 'Leave a review for Sotera Works.',
+    description: (s) => `Leave a review for ${s.name}.`,
     noindex: true,
     redirect: (s) => s.googleReviewUrl || null,
     when: () => true,
@@ -843,7 +843,7 @@ ${s.googleReviewUrl ? '' : `
   {
     slug: 'accessibility',
     title: 'Accessibility',
-    description: 'Accessibility statement for the Sotera Works website.',
+    description: (s) => `Accessibility statement for the ${s.name} website.`,
     body: (s, h) => `
 <section class="page-head"><div class="wrap"><h1>Accessibility</h1><p class="lead">How this site is built to be usable, and how to tell me if something gets in your way.</p></div></section>
 <section class="band">
@@ -870,18 +870,18 @@ ${s.googleReviewUrl ? '' : `
   {
     slug: 'terms',
     title: 'Terms of service',
-    description: 'Terms of service for knife sharpening by Sotera Works LLC.',
+    description: (s) => `Terms of service for knife sharpening by ${s.legalName}.`,
     body: (s, h) => `
 <section class="page-head"><div class="wrap"><h1>Terms of service</h1><p class="lead">The plain terms for leaving a knife with me to sharpen.</p></div></section>
 <section class="band">
   <div class="wrap narrow prose">
-    <p>These terms apply to every knife or tool left with ${h.esc(s.legalName)} ("Sotera Works") for sharpening, whether it's dropped off, collected on a weekend pickup, or mailed in.</p>
+    <p>These terms apply to every knife or tool left with ${h.esc(s.legalName)} (“${h.esc(s.name)}”) for sharpening, whether it's dropped off, collected on a weekend pickup, or mailed in.</p>
     <h2>Inspection</h2>
     <p>Every item is inspected before work starts. Existing damage, such as chips, cracks, bends, rust or loose handles, is noted. If an item needs more work than was booked, you are contacted first and nothing extra is done or charged without your approval.</p>
     <h2>The work</h2>
-    <p>Sharpening removes a small amount of steel. Very old, thin or previously damaged blades can chip or crack during normal sharpening. Sotera Works may decline any item it judges unsafe or unsuitable to sharpen. Nothing is decided about a declined item without contacting you first.</p>
+    <p>Sharpening removes a small amount of steel. Very old, thin or previously damaged blades can chip or crack during normal sharpening. ${h.esc(s.name)} may decline any item it judges unsafe or unsuitable to sharpen. Nothing is decided about a declined item without contacting you first.</p>
     <h2>Liability</h2>
-    <p>Sotera Works takes care with every item. If an item is damaged through the fault of Sotera Works, that liability is limited to the cost of repair or a replacement of similar make and condition, up to $${s.liabilityCapPerItem} per item, unless a higher value was declared and accepted in writing before work started. Sotera Works is not responsible for damage existing before drop-off, or for sentimental value.</p>
+    <p>${h.esc(s.name)} takes care with every item. If an item is damaged through the fault of ${h.esc(s.name)}, that liability is limited to the cost of repair or a replacement of similar make and condition, up to $${s.liabilityCapPerItem} per item, unless a higher value was declared and accepted in writing before work started. ${h.esc(s.name)} is not responsible for damage existing before drop-off, or for sentimental value.</p>
     <h2>Mail-in orders</h2>
     <p>You are responsible for packing and insuring knives sent in. Return shipping is by insured USPS Priority Mail. Mail-in is available from anywhere in the US.</p>
     <h2>Weekend pickup</h2>
@@ -891,7 +891,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Redo guarantee</h2>
     <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s, true)} Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
-    <p>If finished work isn't picked up within 60 days, Sotera Works will contact you at least twice using the details you gave. Items unclaimed 90 days after completion may be disposed of or sold to cover the cost of the work.</p>
+    <p>If finished work isn't picked up within 60 days, ${h.esc(s.name)} will contact you at least twice using the details you gave. Items unclaimed 90 days after completion may be disposed of or sold to cover the cost of the work.</p>
     <h2>Contact</h2>
     <p>Questions about these terms: ${h.contact.email || 'see the contact page'}.</p>
   </div>
@@ -902,7 +902,7 @@ ${s.googleReviewUrl ? '' : `
   {
     slug: 'privacy',
     title: 'Privacy',
-    description: 'How Sotera Works LLC handles your personal information.',
+    description: (s) => `How ${s.legalName} handles your personal information.`,
     body: (s, h) => `
 <section class="page-head"><div class="wrap"><h1>Privacy</h1><p class="lead">What I collect to do the work, and nothing more.</p></div></section>
 <section class="band">
@@ -1496,7 +1496,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
   {
     slug: 'print',
     title: 'Printables',
-    description: 'Every printable for Sotera Works in one place: business cards, flyers, price list, tags, cards and sheets, each as a PDF.',
+    description: (s) => `Every printable for ${s.name} in one place: business cards, flyers, price list, tags, cards and sheets, each as a PDF.`,
     noindex: true,
     body: (s, h) => `
 <section class="page-head">

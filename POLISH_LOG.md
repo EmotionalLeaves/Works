@@ -1548,3 +1548,20 @@ resolve to something the site defines.
 Sabotage proved each rule: a build checked against altered settings named six specific
 disagreements, and reverting the escaping helper produced an unparseable block, a missing
 business and a dangling reference.
+
+## 162 — The company's own terms named a company
+
+Same fault as the city, one field over. The business name was typed into the About page's
+heading, eight meta descriptions and four paragraphs of the terms of service — including the
+sentence that defines what the name means in the rest of the document. Renaming the company
+in settings would have left its terms of service naming a company that no longer existed,
+its privacy policy describing a different entity's handling of your data, and the About page
+introducing a business by its old name.
+
+Nine of those are now the `name` setting and three the `legalName`, which is the one the
+terms and the privacy policy should use anyway: a legal document naming the trading name
+where it means the LLC is a document saying something slightly different from what it means.
+
+The fourth build in `check-settings` renames the business to Keen Edge LLC as well as moving
+it to Iowa, and fails if either old name survives anywhere — or if the new one never shows
+up. Proved by putting the About heading back: it named the file and quoted the heading.
