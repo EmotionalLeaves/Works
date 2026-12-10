@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Accessibility check lives in the project now
+
+The accessibility pass was a script on my machine only. It is part of the project, covers every page including the 404 one, and the README says how to run it on every push.
+
 ## 2026-12-09: Stop the email templates quoting old prices
 
 The templates you paste into customer emails are now checked against the settings file, so a price change cannot leave an old figure sitting in them. Mail-in orders get their own review ask.

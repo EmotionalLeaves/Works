@@ -81,6 +81,15 @@ To look at the built site: `node scripts/serve.mjs` then open http://localhost:8
 
 Checks: `node scripts/check.mjs dist` (links, titles, alt text, structured data), `node scripts/check-settings.mjs`, which rebuilds with every price changed and fails if any old value is still typed into a page, and `node scripts/check-graphics.mjs`, which opens the built pages at eighteen widths and fails if a drawing runs off the side. That one exists because the hero sets `overflow: hidden`, so a knife with its tip cut off still reports a clean scrollWidth — which hid a real bug between 1241 and 1330px. Finally `node scripts/check-flow.mjs`, which drives the blade ruler and the order builder in a real browser and fails if the arithmetic, the rules (mail-in minimum, add-ons alone), the order email or the quote form stop behaving — including with browser storage blocked, as in private browsing. All of these run on every push.
 
+Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built page at 360px and 1366px and fails on any violation, a page that scrolls sideways, or a script error. axe-core isn't a dependency — point `AXE` at an `axe.min.js`. To run it on every push too, add this step to `.github/workflows/check.yml` after the check-flow step:
+
+```yaml
+      - name: Accessibility, at phone and laptop widths
+        run: |
+          curl -fsSL https://cdn.jsdelivr.net/npm/axe-core@4/axe.min.js -o /tmp/axe.min.js
+          AXE=/tmp/axe.min.js node scripts/check-a11y.mjs dist
+```
+
 Printable PDFs: `npm ci && npx playwright install chromium` once, then `node scripts/pdfs.mjs dist` after building. GitHub does this on every run.
 
 Fonts: Spectral and Hanken Grotesk, both under the SIL Open Font License (see `src/assets/fonts`).
