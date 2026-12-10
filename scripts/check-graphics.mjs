@@ -89,12 +89,13 @@ for (const w of WIDTHS) {
 // which takes it out of the flow: add a line of copy above and the content slides under
 // the footer instead of pushing it down. Nothing about the page looks wrong until you
 // read the PDF. Require a visible gap.
-for (const p of ['print/mail-in-sheet/index.html', 'print/price-list/index.html', 'print/intake-log/index.html']) {
+for (const dir of fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+  const p = `print/${dir.name}/index.html`;
   const page = await browser.newPage({ viewport: { width: 1000, height: 1500 } });
   await page.goto(pathToFileURL(path.join(DIR, p)).href);
   await page.waitForTimeout(250);
   const worst = await page.evaluate(() => {
-    const foot = document.querySelector('.foot, .pl-foot, .ks-foot');
+    const foot = document.querySelector('.foot, .pl-foot, .ks-foot, .br-foot');
     if (!foot) return null;
     const f = foot.getBoundingClientRect();
     let out = null;

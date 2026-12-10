@@ -394,3 +394,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 93. **Paper ruler offered where it's needed.** The printables page is for the owner,
     so the new blade ruler was invisible to customers. Linked under the on-screen ruler
     on the prices page, where someone has just been asked to measure a blade.
+
+94. **Printable previews stay inside a phone.** The blade ruler is a landscape sheet,
+    1056px wide on screen, and its preview page scrolled 85px sideways on a 390px
+    phone. Added the screen-only zoom the intake log already had, and check-graphics
+    now walks every folder under print/ and fails on any sideways scroll at 390px —
+    so the next sheet can't repeat it. Proved by removing the rule.

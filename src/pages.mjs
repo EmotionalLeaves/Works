@@ -937,7 +937,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .br-head span { font-size: 9.5pt; text-align: right; line-height: 1.5; }
 .br-title { font: 300 28pt/1 'Spectral', Georgia, serif; margin: 0.2in 0 0.06in; }
 .br-lead { font-size: 11pt; line-height: 1.45; margin: 0; max-width: 6.6in; }
-.br-scale { position: relative; width: 10in; height: 1.95in; margin: 0.26in 0 0; }
+.br-scale { position: relative; width: 10in; height: 1.85in; margin: 0.2in 0 0; }
 .br-band { position: absolute; top: 0; height: 0.8in; border-left: 1.5pt solid #000; padding: 0 0 0 0.1in; box-sizing: border-box; }
 .br-band b { display: block; font: 400 19pt/1 'Spectral', Georgia, serif; }
 .br-band span { font-size: 9.5pt; line-height: 1.3; display: block; margin-top: 0.03in; }
@@ -948,13 +948,20 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .br-legend { display: flex; gap: 0.3in; font-size: 9.5pt; line-height: 1.35; margin-top: 0.12in; border-top: 0.75pt solid #bbb; padding-top: 0.1in; }
 .br-legend span { flex: 1 1 0; }
 .br-legend b { font-weight: 600; }
-.br-bottom { display: flex; gap: 0.4in; align-items: flex-start; margin-top: 0.22in; }
+.br-bottom { display: flex; gap: 0.4in; align-items: flex-start; margin-top: 0.16in; }
 .br-bottom p { margin: 0 0 0.1in; font-size: 10pt; line-height: 1.45; max-width: 3.6in; }
 .br-check { width: 1in; height: 1in; border: 1pt solid #000; box-sizing: border-box; flex: 0 0 auto; }
 .br-checkcap { font-size: 9pt; line-height: 1.35; width: 1.5in; flex: 0 0 auto; }
 .br-foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; border-top: 1pt solid #000; padding-top: 0.1in; display: flex; justify-content: space-between; font-size: 9pt; }
 /* An 11in sheet is 1056px on screen, so on a phone the preview would scroll sideways.
    Printing is unaffected: this only applies to screens. */
+.br-cut { margin-top: 0.16in; border-top: 1pt dashed #777; padding-top: 0.1in; }
+.br-cutlabel { font-size: 8.5pt; color: #444; display: block; margin-bottom: 0.08in; }
+.br-strip { position: relative; width: 9.6in; height: 1.05in; }
+.br-mark { position: absolute; top: 0; transform: translateX(-50%); font: 400 13pt 'Spectral', Georgia, serif; }
+.br-mark.is-end { transform: translateX(-100%); }
+.br-rule2 { top: 0.26in !important; height: 0.78in !important; border-style: solid !important; border-color: #000 !important; }
+.br-strip-id { position: absolute; left: 0; top: 0.06in; font-size: 8pt; color: #333; white-space: nowrap; }
 @media screen and (max-width: 860px) { .sheet.br { zoom: 0.34; } }`,
     body: (s, h) => {
       // The scale runs to the last boundary, 9in, and the top band hangs off the end
@@ -978,6 +985,17 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
         </div>`;
       }).join('');
       const legend = s.lengthBands.map((b) => `<span><b>$${b.price}</b> ${h.esc(b.examples)}</span>`).join('');
+      // The same prices again on the cut-out strip, each sitting over the middle of its
+      // own run of inches so the strip reads on its own once it leaves the sheet.
+      let m0 = 0;
+      const marks = s.lengthBands.map((b, i) => {
+        const last = i === s.lengthBands.length - 1;
+        const left = m0, right = last ? MAX : Math.min(b.to, MAX);
+        m0 = b.to;
+        // The open band has no width to sit in the middle of, so it tucks inside the
+        // right-hand end of the rule instead of straddling it.
+        return `<span class="br-mark${last ? ' is-end' : ''}" style="left:${last ? MAX : (left + right) / 2}in">$${b.price}${last ? '+' : ''}</span>`;
+      }).join('');
       return `<div class="sheet br">
   <div class="br-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska<br>${h.esc(h.host)}</span></div>
   <p class="br-title">Blade ruler</p>
@@ -994,6 +1012,14 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
     </div>
     <div class="br-check"></div>
     <div class="br-checkcap">This square is one inch on each side. If yours isn't, the page printed at the wrong size.</div>
+  </div>
+  <div class="br-cut">
+    <span class="br-cutlabel">Cut along this line and keep the strip in a drawer</span>
+    <div class="br-strip">
+      ${marks}
+      <div class="br-rule br-rule2">${ticks}</div>
+      <span class="br-strip-id">${h.esc(h.host)}</span>
+    </div>
   </div>
   <div class="br-foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}</span><span>${h.esc(h.host)}/sharpening</span></div>
 </div>`;

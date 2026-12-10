@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Add a strip to cut out of the ruler sheet
+
+The bottom third of the blade ruler was empty. It now carries a second nine-inch rule with the prices marked, to cut off and keep in a drawer.
+
 ## 2026-12-10: Stop the ruler sheet scrolling sideways on a phone
 
 The new landscape sheet is 11 inches wide, which is wider than a phone screen, so its preview page slid sideways. It scales to fit now, and a check covers every printable.
