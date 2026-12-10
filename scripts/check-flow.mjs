@@ -98,6 +98,17 @@ check('pickup fee added', (await summary()).includes('$15') && (await summary())
 for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
 check('pickup free at the threshold', (await summary()).includes('Free'), await summary());
 
+// The times field's label reads "weekends" for a pickup, so its example must not
+// name a weekday. Read both placeholders rather than hard-coding either one.
+const timesPh = () => pg.$eval('#od-times', (el) => el.placeholder);
+const pickupHint = await timesPh();
+await pg.click('input[value=drop-off]');
+const plainHint = await timesPh();
+check('pickup times example avoids weekdays',
+  !/\b(Monday|Tuesday|Wednesday|Thursday|Friday)\b/.test(pickupHint), pickupHint);
+check('times example changes with the method', pickupHint !== plainHint, `${pickupHint} / ${plainHint}`);
+await pg.click('input[value=pickup]');
+
 // --- rules: what can't be sent ---
 await pg.click('[data-act="clear"]');
 await pg.click('input[value=mail-in]');

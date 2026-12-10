@@ -201,3 +201,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     drawings in a `.ef-pair` grid that stacks below 560px, cropped the viewBox to the
     edge (`0 70 300 218`), and moved the labels and notes out of the SVG into HTML so
     they scale with the page instead of rendering at 9px.
+
+63. **Questions grouped.** Twenty questions ran as one flat accordion. `faqItems` is
+    now derived from a new `faqGroups`, so the schema.org FAQPage and the home-page
+    teaser are unchanged while the page renders four labelled groups. Questions moved
+    from h2 to h3 under the group h2, which keeps the heading order check happy.

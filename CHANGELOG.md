@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Match the times example to the hand-over
+
+On the Book page, the box asking when suits you used to suggest 'Thursday after 5' even when you had chosen weekend pickup. It now suggests weekend times for a pickup and keeps the weekday example for drop-off.
+
 ## 2026-12-09: Sort the questions into four groups
 
 The questions page was twenty items in one list. They now sit under Sharpening, What I take, Getting them to me and back, and Paying — so you can find yours without reading all of them.

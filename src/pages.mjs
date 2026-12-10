@@ -87,6 +87,10 @@ const faqGroups = (s) => [
 
 const faqItems = (s) => faqGroups(s).flatMap(([, items]) => items);
 
+// The example beside "Times that suit you". The owner's own availability line wins if
+// there is one; otherwise a weekday and a weekend example, since drop-off is either.
+const timesHint = (s) => (s.availability ? 'e.g. ' + s.availability : 'e.g. Thursday after 5, Saturday morning');
+
 // In the hero's facts, the number carries the weight and the unit word sits small beside it.
 // turnaround comes from settings as one string ("2 to 4 days"), so split the trailing unit off.
 const unitSplit = (value, h) => {
@@ -524,7 +528,7 @@ ${h.work.length ? `
             <div><label for="od-name">Name</label><input type="text" id="od-name" name="name" autocomplete="name"></div>
             <div><label for="od-reach">Phone or email</label><input type="text" id="od-reach" name="reach" autocomplete="off"></div>
             <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to collect from</span><span class="od-why" data-for="mail-in">for the return</span></label><input type="text" id="od-address" name="address" autocomplete="address-line1"></div>
-            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input type="text" id="od-times" name="times" placeholder="${s.availability ? h.esc('e.g. ' + s.availability) : 'e.g. Thursday after 5, Saturday morning'}"></div>
+            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input type="text" id="od-times" name="times" placeholder="${h.esc(timesHint(s))}" data-ph="${h.esc(timesHint(s))}" data-ph-pickup="${h.esc(s.availability ? timesHint(s) : 'e.g. Saturday morning, Sunday afternoon')}"></div>
             <div class="od-wide"><label for="od-notes">Anything I should know?</label><textarea id="od-notes" name="notes" rows="3" placeholder="A chip, a favorite knife, a finish you prefer"></textarea></div>
           </div>
         </fieldset>

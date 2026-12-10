@@ -181,6 +181,11 @@
       el.hidden = el.getAttribute('data-for').split(' ').indexOf(method) < 0;
     });
     root.querySelectorAll('.od-why').forEach(function (el) { el.hidden = el.getAttribute('data-for') !== method; });
+    // The label says "weekends" for a pickup, so the example beside it should not
+    // suggest a Thursday. Only swaps when the site has no availability line of its own.
+    root.querySelectorAll('[data-ph-pickup]').forEach(function (el) {
+      el.placeholder = method === 'pickup' ? el.getAttribute('data-ph-pickup') : el.getAttribute('data-ph');
+    });
     // An order needs at least one blade (add-ons alone aren't a job), and mail-in needs the minimum.
     var ready = t.knives > 0 && (method !== 'mail-in' || t.knives >= d.mailIn.minimum);
     var why = t.knives === 0
