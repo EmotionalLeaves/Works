@@ -1236,7 +1236,7 @@ ${(() => {
         .sort((a, b) => PRINT_ORDER.indexOf(a.slug.split('/').pop()) - PRINT_ORDER.indexOf(b.slug.split('/').pop()))
         .map((p) => {
         const name = p.slug.split('/').pop();
-        return `<li><h2>${h.esc(p.title)}</h2><p>${h.esc(p.hint || '')}</p><p class="print-index-links"><a class="btn" href="${h.root}${p.slug}/sotera-works-${name}.pdf" download>Download PDF</a> <a href="${h.link(p.slug)}">See it first</a></p></li>`;
+        return `<li><a class="print-shot" href="${h.link(p.slug)}" tabindex="-1" aria-hidden="true"><img src="${h.root}${p.slug}/preview.png" alt="" loading="lazy" decoding="async"></a><h2>${h.esc(p.title)}</h2><p>${h.esc(p.hint || '')}</p><p class="print-index-links"><a class="btn" href="${h.root}${p.slug}/sotera-works-${name}.pdf" download>Download PDF</a> <a href="${h.link(p.slug)}">See it first</a></p></li>`;
       }).join('')}
     </ul>
   </div>

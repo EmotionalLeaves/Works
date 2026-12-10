@@ -71,8 +71,10 @@ for (const file of files) {
     if (!clean) continue;
     let target = path.resolve(path.dirname(file), clean);
     if (clean.endsWith('/')) target = path.join(target, 'index.html');
-    // NO_PDFS=1: the printable PDFs aren't made in this build (scripts/check-settings.mjs), so don't count them.
-    if (!fs.existsSync(target) && !(process.env.NO_PDFS && url.endsWith('.pdf'))) errors.push(`${where}: broken link ${url}`);
+    // NO_PDFS=1: this build skipped scripts/pdfs.mjs (scripts/check-settings.mjs), so
+    // neither the printable PDFs nor the preview images it draws alongside them exist.
+    const madeByPdfs = url.endsWith('.pdf') || url.endsWith('/preview.png');
+    if (!fs.existsSync(target) && !(process.env.NO_PDFS && madeByPdfs)) errors.push(`${where}: broken link ${url}`);
     const hash = url.split('#')[1];
     if (hash && target.endsWith('.html') && fs.existsSync(target)) {
       const t = fs.readFileSync(target, 'utf8');
@@ -244,8 +246,8 @@ if (errors.length) {
   console.error(`${errors.length} problem(s) in ${rel(dir) || dir}:\n` + errors.map((e) => '  - ' + e).join('\n'));
   // Easy mistake to make: the printables link to PDFs that a separate step builds,
   // so a fresh build with no PDFs yet looks like a page full of broken links.
-  if (errors.every((e) => e.includes('broken link') && e.endsWith('.pdf'))) {
-    console.error(`\nAll of those are PDFs. Run \`node scripts/pdfs.mjs ${path.basename(dir)}\` after building, then check again.`);
+  if (errors.every((e) => e.includes('broken link') && (e.endsWith('.pdf') || e.endsWith('/preview.png')))) {
+    console.error(`\nThose all come from scripts/pdfs.mjs. Run \`node scripts/pdfs.mjs ${path.basename(dir)}\` after building, then check again.`);
   }
   process.exit(1);
 }

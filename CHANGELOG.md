@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Show each printable instead of describing it
+
+The printables page now shows a picture of every sheet — the flyer, the tags, the price list, both faces of the business card — so you can see which one you want before opening it.
+
 ## 2026-12-09: Draw what happens to your knife
 
 How it works now shows the four stages — tagged, sharpened, tested, wrapped — as four drawings of the same knife, one for each step, instead of a bare numbered list. The page had no pictures on it at all before.

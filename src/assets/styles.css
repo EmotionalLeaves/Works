@@ -607,6 +607,12 @@ body.has-order-bar { padding-bottom: 4.5rem; }
 /* ---------- printables index (owner's page) ---------- */
 .print-index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.25rem 2.5rem; }
 .print-index li { border-top: 1px solid var(--ink); padding-top: 1rem; display: flex; flex-direction: column; }
+/* A picture of the sheet beats a sentence describing it when you are choosing which of
+   nine to print. The link is hidden from assistive tech and the tab order because the
+   title under it goes to the same place. */
+.print-shot { display: block; margin-bottom: 0.9rem; background: var(--steel-soft); border: 1px solid var(--line);
+  height: 11rem; overflow: hidden; }
+.print-shot img { width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block; }
 .print-index h2 { font-size: 1.375rem; margin: 0 0 0.4rem; }
 .print-index p { margin: 0 0 1rem; color: #4a4f54; font-size: 0.9375rem; }
 .print-index .print-index-links { margin: auto 0 0; display: flex; align-items: center; gap: 1.25rem; }

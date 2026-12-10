@@ -260,3 +260,14 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
 71. **Guard for the band labels.** check-graphics now measures every visible band's
     range against its own rect at all 18 widths. Proved it bites: forcing the narrow
     label to 44px produces 24 failures naming the text, its width and the band's.
+
+72. **Four stage plates on How it works.** The page was four numbered lists and no
+    image. "What I do with each knife" was also buried in the right half of a two-column
+    band, which left it 110px a column. Moved it to a full-width band of its own above
+    the packing steps, and added `stageKnife()` in build.mjs: the same hero/flyer blade
+    geometry with a different overlay each time — a paper tag and a dashed ring over the
+    edge; a flat guided abrasive at the grinding angle; a sheet parted by the blade, with
+    the knife drawn in front of the paper for that one; and a wrap folded over the blade
+    with the tip showing. One column, two from 620px, four from 1040. check-graphics now
+    compares each plate's bounds with its viewBox at all 18 widths — proved by shifting
+    the tag 90 units left, which produces 18 failures.
