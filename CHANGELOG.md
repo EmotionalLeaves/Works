@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Stop the ruler sheet scrolling sideways on a phone
+
+The new landscape sheet is 11 inches wide, which is wider than a phone screen, so its preview page slid sideways. It scales to fit now, and a check covers every printable.
+
 ## 2026-12-10: Offer the paper ruler on the prices page
 
 Anyone without a tape measure can now print the blade ruler straight from the prices page, instead of it only existing on the owner's printables page.

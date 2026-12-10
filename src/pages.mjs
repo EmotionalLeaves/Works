@@ -952,7 +952,10 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .br-bottom p { margin: 0 0 0.1in; font-size: 10pt; line-height: 1.45; max-width: 3.6in; }
 .br-check { width: 1in; height: 1in; border: 1pt solid #000; box-sizing: border-box; flex: 0 0 auto; }
 .br-checkcap { font-size: 9pt; line-height: 1.35; width: 1.5in; flex: 0 0 auto; }
-.br-foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; border-top: 1pt solid #000; padding-top: 0.1in; display: flex; justify-content: space-between; font-size: 9pt; }`,
+.br-foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; border-top: 1pt solid #000; padding-top: 0.1in; display: flex; justify-content: space-between; font-size: 9pt; }
+/* An 11in sheet is 1056px on screen, so on a phone the preview would scroll sideways.
+   Printing is unaffected: this only applies to screens. */
+@media screen and (max-width: 860px) { .sheet.br { zoom: 0.34; } }`,
     body: (s, h) => {
       // The scale runs to the last boundary, 9in, and the top band hangs off the end
       // with an arrow: "over 9 in" has no right-hand edge to draw. Examples go in a

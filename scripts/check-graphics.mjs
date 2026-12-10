@@ -4,6 +4,7 @@
 // knife with its tip cut off still reports a clean scrollWidth. Found exactly that
 // bug between 1241 and 1330px, where a media query stopped about 90px too early.
 // Run: `node scripts/check-graphics.mjs [dir]`  (defaults to dist-offline)
+import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -69,6 +70,21 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// A printable's preview page is a paper sheet shown on a screen, and a Letter sheet is
+// 816px across before anything else — 1056 for a landscape one. On a phone that scrolls
+// sideways unless the page scales itself down, which is easy to forget on a new sheet.
+{
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  for (const dir of fs.readdirSync(path.join(DIR, 'print'), { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    await page.goto(pathToFileURL(path.join(DIR, 'print', dir.name, 'index.html')).href);
+    await page.waitForTimeout(150);
+    const over = await page.evaluate(() => Math.round(document.documentElement.scrollWidth - document.documentElement.clientWidth));
+    if (over > 1) problems.push(`print/${dir.name}/index.html scrolls ${over}px sideways on a 390px screen`);
+  }
+  await page.close();
+}
+
 // Several printables pin a footer to the bottom of the sheet with position:absolute,
 // which takes it out of the flow: add a line of copy above and the content slides under
 // the footer instead of pushing it down. Nothing about the page looks wrong until you

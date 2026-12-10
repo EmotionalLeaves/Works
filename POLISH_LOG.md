@@ -390,3 +390,7 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     so it is exact at 100%; the top band hangs past the end of the rule with an arrow,
     since "over 9 in" has no right edge; examples sit in a legend because the last band
     is half an inch wide. A one-inch check square catches a page printed to fit.
+
+93. **Paper ruler offered where it's needed.** The printables page is for the owner,
+    so the new blade ruler was invisible to customers. Linked under the on-screen ruler
+    on the prices page, where someone has just been asked to measure a blade.
