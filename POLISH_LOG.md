@@ -2263,3 +2263,18 @@ rivets, no bolster, lit edge and spine highlight on the outline. Proved against 
 197's geometry, which fails on all of blade (25%), handle (0.98) and bolster. The heel
 notch was refitted while writing it: the check found it 7% out. Runs first in
 `check-all.sh`; the README's paste-in CI block carries it too.
+
+## 200 — Two pages hung off the edge of the window, not the edge of the page
+
+Looking at the About page for the new knife: its words started 64px left of the logo above
+them at 1280px, and 384px left at 1920px. Knife care did the same. Both sections widen the
+prose measure for a two-column layout and did it with `max-width: none`, which also threw
+away the page width. Nothing overflowed and nothing was clipped, so no check saw it.
+
+Both now use the page width. `check-graphics.mjs` measures every section of every page at
+1280 and 1920px against the logo's left edge and fails if one starts anywhere else; it
+failed on both pages before the fix.
+
+Also: the owner guide now says what a broken edit to `src/pages.mjs` looks like in the
+Actions tab (the message itself shipped in 197), and that the drawn knife is traced from
+the logo.

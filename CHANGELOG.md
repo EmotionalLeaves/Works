@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Two pages hung off the edge of the window
+
+About and Knife care started their words left of the logo on wide screens (384px at 1920). Fixed, with a check that measures every section against the logo's edge. Owner guide: what a broken pages.mjs edit looks like.
+
 ## 2026-12-10: A check that the knife is still the logo's knife
 
 The traced outline of the logo's knife is now a fixture, and a new check measures the drawn blade and handle against it. Release 197's knife fails it on three counts. Heel notch refitted to the trace.

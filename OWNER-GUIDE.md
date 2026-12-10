@@ -51,6 +51,15 @@ Nine settings can't be left empty: `name`, `legalName`, `url`, `city`, `region`,
 `serviceArea`, `email`, `turnaround` and `dropOffPlace`. Everything else can be, and the
 pages that use it quietly disappear until you fill it in.
 
+A broken edit to the wording file, `src/pages.mjs`, reads differently: the red line starts
+"Problem in src/pages.mjs", gives the line number and quotes the line. It is almost always
+a quote mark, backtick or bracket that was deleted along with the words around it. Put the
+line back the way the one above or below it is punctuated and save again.
+
+The knife drawn across the site is traced from the one in your logo. If you ever change the
+logo's knife, say so: the drawings have to be traced again to match, and a check
+(`scripts/check-knife.mjs`) will hold them to the old one until they are.
+
 ## Worth filling in
 
 These are all empty. Nothing breaks while they are — the site simply leaves out whatever they would have said — but each one does real work. Roughly in order of what it's worth.

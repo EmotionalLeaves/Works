@@ -503,7 +503,7 @@ p, li { text-wrap: pretty; }
    the words and the picture share the width that was empty beside them. */
 /* .prose caps the measure at 40rem, which is right for a single column and wrong here:
    the grid has to span the full wrap so the words keep their measure beside the photo. */
-.about-split.prose { max-width: none; }
+.about-split.prose { max-width: var(--wrap); }
 .about-split { display: grid; gap: 2.5rem 3rem; align-items: start; }
 .about-split .portrait { margin: 0; }
 .about-split .portrait img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; background: var(--steel-soft); }
@@ -654,7 +654,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .faq-cols { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); align-items: start; }
 @media (min-width: 900px) { .faq-cols { grid-template-columns: 1fr 1fr; } }
 .faq-col > .faq-group:first-child { margin-top: 0; }
-.care-split.prose { max-width: none; }
+.care-split.prose { max-width: var(--wrap); }
 .care-pair { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); }
 @media (min-width: 900px) { .care-pair { grid-template-columns: 1fr 1fr; } }
 .care-item > :first-child { margin-top: 1.9rem; }

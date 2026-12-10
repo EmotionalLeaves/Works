@@ -862,6 +862,32 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// One left edge. Every band of every page hangs its content off the same line the logo
+// sits on; a section that overrides the page width (the About and Knife care pages both
+// did, with `max-width: none`) starts at the window's edge instead, and on a wide screen
+// the words sit a couple of hundred pixels left of the header above them. Nothing
+// overflows and nothing is clipped, so only a ruler finds it.
+{
+  const all = fs.readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(DIR, d.name, 'index.html'))).map((d) => `${d.name}/index.html`).concat('index.html');
+  for (const w of [1280, 1920]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 860 } });
+    for (const p of all) {
+      await page.goto(pathToFileURL(path.join(DIR, p)).href);
+      const off = await page.evaluate(() => {
+        const brand = document.querySelector('.brand');
+        if (!brand) return [];
+        const line = brand.getBoundingClientRect().left;
+        return [...document.querySelectorAll('main .wrap, footer .wrap')].map((el) => {
+          const left = el.getBoundingClientRect().left + parseFloat(getComputedStyle(el).paddingLeft);
+          return Math.abs(left - line) > 1.5 ? `".${el.className.trim().split(/\s+/).join('.')}" starts ${Math.round(Math.abs(left - line))}px ${left < line ? 'left' : 'right'} of the logo's edge` : '';
+        }).filter(Boolean);
+      });
+      for (const o of off) problems.push(`${p} at ${w}px: ${o}`);
+    }
+    await page.close();
+  }
+}
+
 await browser.close();
 
 if (problems.length) {
