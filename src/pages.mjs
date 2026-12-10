@@ -586,10 +586,17 @@ ${h.work.length ? `
     title: 'Knife sharpening for Lincoln restaurants',
     description: 'Regular knife sharpening for Lincoln restaurants, caterers, butchers and kitchens. Scheduled pickup, volume pricing and monthly invoices.',
     body: (s, h) => `
-<section class="page-head">
-  <div class="wrap">
-    <h1>For kitchens</h1>
-    <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I keep your rotation sharp on a schedule you set &mdash; collect and return the same day, bill once a month &mdash; so nobody on the crew ever reaches for a bad blade.</p>
+<section class="page-head hero">
+  <!-- The kitchen sheet's QR code lands here, so for a chef this page is the front
+       door and deserves the same opening as the home page rather than a column of
+       type beside an empty half. -->
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>For kitchens</h1>
+      <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I keep your rotation sharp on a schedule you set &mdash; collect and return the same day, bill once a month &mdash; so nobody on the crew ever reaches for a bad blade.</p>
+      <p class="actions"><a class="btn" href="#quote">Ask for a quote</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">Single-knife prices</a></p>
+    </div>
+    ${h.heroKnife()}
   </div>
 </section>
 <section class="band band-grey">
@@ -614,7 +621,7 @@ ${h.work.length ? `
     <p class="small">Prices for single knives are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
   </div>
 </section>
-<section class="band band-grey">
+<section class="band band-grey" id="quote">
   <div class="wrap narrow">
       <h2>Ask for a quote</h2>
       ${s.email ? `

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Give the restaurants page a front door
+
+The QR code on the kitchen sheet lands a chef on the restaurants page, and that page opened with a column of type beside an empty half. It now has the same knife and the same two buttons the home page does — ask for a quote, or see single-knife prices.
+
 ## 2026-12-10: Check nothing is too small to read or tap
 
 Every page is now checked for text under 12 pixels and for anything tappable smaller than 24 by 24, which is the size the accessibility guidelines ask for. Nothing on the site failed, and now nothing can start to.

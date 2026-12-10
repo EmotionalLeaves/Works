@@ -434,3 +434,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     on type with the knife below the buttons. Moved the rule to the same 900px. A
     check-flow pass at eight widths now fails if the hero is stacked and the headline
     comes first. Proved by removing the order.
+
+100. **A floor under type and tap targets.** Scanned every page at 390px: no visible
+     text under 12px and no pointer target under 24x24 anywhere. Both now run inside
+     check-a11y at 360 and 1366 — axe tests neither by default, and the phone ruler's
+     band labels had already gone wrong once at 8px. Links inside running text are
+     skipped, as WCAG 2.5.8 exempts them, and printables are skipped because they are
+     paper shown at a screen scale. Proved by shrinking the Copy button: 18 failures.
