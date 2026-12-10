@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Sort the questions into four groups
+
+The questions page was twenty items in one list. They now sit under Sharpening, What I take, Getting them to me and back, and Paying — so you can find yours without reading all of them.
+
 ## 2026-12-09: Redraw the honing diagram
 
 The two edge drawings on the knife care page are now one drawing each, stacked on a phone instead of squeezed side by side. The rolled-over tip is about three times the size it was, and the labels are page text rather than tiny type inside the picture.

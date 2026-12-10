@@ -194,3 +194,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     two from 620px — four across was tried and gave each step 27 characters a line),
     then the form on a grey band with its fields in two columns from 760px, each field
     wrapped in `.f`. All 24 pages still pass axe and html-validate.
+
+62. **Honing diagram redrawn at a readable size.** Both edges shared one 700-unit
+    viewBox, so on a 390px phone each blade was about 30px across and the rolled tip
+    about 9px — the one thing the drawing exists to show. Split into two 300-unit
+    drawings in a `.ef-pair` grid that stacks below 560px, cropped the viewBox to the
+    edge (`0 70 300 218`), and moved the labels and notes out of the SVG into HTML so
+    they scale with the page instead of rendering at 9px.

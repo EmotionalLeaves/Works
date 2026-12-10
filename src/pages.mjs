@@ -54,28 +54,38 @@ const mailInSteps = (s, h) => `
   <li><strong>Get them back.</strong> Insured USPS Priority Mail, with tracking sent to you.</li>
 </ol>`;
 
-const faqItems = (s) => [
-  ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used for hours every day, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
-  ['What\'s the difference between honing and sharpening?', 'Honing straightens an edge that has rolled over, and you can do it at home with a honing rod between sharpenings. Sharpening removes a little steel to make a new edge once honing stops helping.'],
-  ['What do you sharpen with?', 'By hand, on a guided sharpening system \u2014 not a belt grinder and not a pull-through. Working by hand means the angle stays the same from heel to tip, and I take off only as much steel as the edge needs.'],
-  ['Does sharpening wear the knife out?', 'Every sharpening removes a small amount of steel. Careful work removes very little, so a good knife lasts decades of regular sharpening.'],
-  ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'on the prices page'}.`],
-  ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
-  ['What don\'t you take?', s.notTaken.join('. ') + '.'],
-  ['Will you sharpen an expensive knife?', `Yes. German and Japanese knives, carbon and stainless steel, cheap and costly alike. I check each one first and tell you before doing anything beyond a normal sharpening. If a knife is worth more than $${s.liabilityCapPerItem}, tell me what it's worth before you hand it over and I'll put that in writing — without it, the terms cap what I cover at $${s.liabilityCapPerItem} an item.`],
-  ['Is my knife even worth sharpening?', 'Almost always, yes. Even an inexpensive stainless knife cuts beautifully once it is properly sharp, so don\'t write one off. The exceptions are ceramic blades and the rare knife too far gone to save. If yours is one of those, I\'ll tell you before you pay, not after.'],
-  ['Can you fix a chipped edge or a broken tip?', `Small chips and bent or broken tips, yes, for ${s.otherServices.find((o) => /chip/i.test(o.name))?.price || 'a small extra charge'} per knife on top of the sharpening. Bigger repairs will come later.`],
-  ['Do I need an appointment?', `Yes, so I'm there when you arrive. Send your order from the Book page and I'll reply with a time.`],
-  ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],
-  ['How should I bring them?', 'Wrap each blade in a towel, a sheet of cardboard or its own guard, and carry them in a bag or box. Please don\'t hand over loose knives. A quick wash first if they have been sitting dirty, so I can see the edge I am working on. They come back wrapped the same way.'],
-  ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
-  ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
-  ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
-  ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you post them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
-  ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
-  ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and I'll redo it free. ${redoMailIn(s)}`],
-  ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
+const faqGroups = (s) => [
+  ['Sharpening', [
+    ['How often should knives be sharpened?', 'For most home cooks, two to four times a year. A knife used for hours every day, like in a restaurant, needs it far more often. If it slides off a tomato skin instead of biting in, it\'s time.'],
+    ['What\'s the difference between honing and sharpening?', 'Honing straightens an edge that has rolled over, and you can do it at home with a honing rod between sharpenings. Sharpening removes a little steel to make a new edge once honing stops helping.'],
+    ['What do you sharpen with?', 'By hand, on a guided sharpening system \u2014 not a belt grinder and not a pull-through. Working by hand means the angle stays the same from heel to tip, and I take off only as much steel as the edge needs.'],
+    ['Does sharpening wear the knife out?', 'Every sharpening removes a small amount of steel. Careful work removes very little, so a good knife lasts decades of regular sharpening.'],
+  ]],
+  ['What I take', [
+    ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'on the prices page'}.`],
+    ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
+    ['What don\'t you take?', s.notTaken.join('. ') + '.'],
+    ['Will you sharpen an expensive knife?', `Yes. German and Japanese knives, carbon and stainless steel, cheap and costly alike. I check each one first and tell you before doing anything beyond a normal sharpening. If a knife is worth more than $${s.liabilityCapPerItem}, tell me what it's worth before you hand it over and I'll put that in writing — without it, the terms cap what I cover at $${s.liabilityCapPerItem} an item.`],
+    ['Is my knife even worth sharpening?', 'Almost always, yes. Even an inexpensive stainless knife cuts beautifully once it is properly sharp, so don\'t write one off. The exceptions are ceramic blades and the rare knife too far gone to save. If yours is one of those, I\'ll tell you before you pay, not after.'],
+    ['Can you fix a chipped edge or a broken tip?', `Small chips and bent or broken tips, yes, for ${s.otherServices.find((o) => /chip/i.test(o.name))?.price || 'a small extra charge'} per knife on top of the sharpening. Bigger repairs will come later.`],
+    ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
+  ]],
+  ['Getting them to me and back', [
+    ['Do I need an appointment?', `Yes, so I'm there when you arrive. Send your order from the Book page and I'll reply with a time.`],
+    ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],
+    ['How should I bring them?', 'Wrap each blade in a towel, a sheet of cardboard or its own guard, and carry them in a bag or box. Please don\'t hand over loose knives. A quick wash first if they have been sitting dirty, so I can see the edge I am working on. They come back wrapped the same way.'],
+    ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
+    ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
+    ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways.`],
+  ]],
+  ['Paying, and if it isn\'t right', [
+    ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you post them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
+    ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
+    ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and I'll redo it free. ${redoMailIn(s)}`],
+  ]],
 ];
+
+const faqItems = (s) => faqGroups(s).flatMap(([, items]) => items);
 
 // In the hero's facts, the number carries the weight and the unit word sits small beside it.
 // turnaround comes from settings as one string ("2 to 4 days"), so split the trailing unit off.
@@ -420,16 +430,18 @@ ${h.work.length ? `
       mainEntity: faqItems(s).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     })}</script>`,
     body: (s, h) => {
-      const qa = faqItems(s);
+      const groups = faqGroups(s);
       return `
 <section class="page-head">
   <div class="wrap"><h1>Questions</h1><p class="lead">Prices, timing, what I take and how to pay. If yours isn't here, just ask.</p></div>
 </section>
 <section class="band">
   <div class="wrap narrow">
+    ${groups.map(([group, qa]) => `
+    <h2 class="faq-group">${h.esc(group)}</h2>
     <div class="faq">
-      ${qa.map(([q, a]) => `<details class="qa"><summary><h2>${h.esc(q)}</h2></summary><p>${h.esc(a)}</p></details>`).join('')}
-    </div>
+      ${qa.map(([q, a]) => `<details class="qa"><summary><h3>${h.esc(q)}</h3></summary><p>${h.esc(a)}</p></details>`).join('')}
+    </div>`).join('')}
     <p class="gap">Something else? ${h.contact.email ? `Email ${h.contact.email}` : `<a href="${h.link('contact')}">Get in touch</a>`}.</p>
   </div>
 </section>`;
