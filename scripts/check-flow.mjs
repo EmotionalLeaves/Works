@@ -6,19 +6,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { chromium } from 'playwright';
+import * as playwright from 'playwright';
+
+// Which browser engine to drive. Chromium by default, because that is the one CI installs;
+// ENGINE=webkit or ENGINE=firefox runs the same checks against the others, which is how a
+// rendering or scripting difference between them gets caught.
+const ENGINE = process.env.ENGINE || 'chromium';
+const engine = playwright[ENGINE];
+if (!engine) { console.error(`Unknown ENGINE "${ENGINE}" — use chromium, webkit or firefox.`); process.exit(1); }
 
 const DIR = path.resolve(process.argv[2] || 'dist-offline');
 const url = (p) => pathToFileURL(path.join(DIR, p)).href;
 const fails = [];
 const check = (name, ok, got = '') => { if (!ok) fails.push(`${name}${got ? `: ${String(got).replace(/\s+/g, ' ').slice(0, 160)}` : ''}`); };
 
-const browser = await chromium.launch();
+const browser = await engine.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
 const pg = await ctx.newPage();
 const errs = [];
 pg.on('pageerror', (e) => errs.push(String(e)));
-pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
+const fileUrlNoise = /Access-Control-Allow-Origin|Origin null is not allowed|Failed to load resource/i;
+pg.on('console', (m) => {
+  if (m.type() !== 'error') return;
+  // WebKit treats every file:// read as cross-origin and logs it. Not a fault of the page.
+  if (ENGINE === 'webkit' && fileUrlNoise.test(m.text())) return;
+  errs.push('console: ' + m.text());
+});
 
 // Every price the builder knows about, read off the page, so the storage check below can
 // look for any of them rather than a number typed in here.
@@ -53,7 +66,25 @@ for (const [w, which] of [[390, 'narrow'], [1280, 'wide']]) {
 }
 await pg.setViewportSize({ width: 390, height: 844 });
 
+// --- tapping the ruler itself sets the length ---
+// Read the ruler's own geometry rather than hardcoding where 4 inches falls, so moving the
+// zero or changing the scale cannot make this quietly measure the wrong thing.
+await pg.goto(url('sharpening/index.html'));
+{
+  const svg = await pg.$('#ruler-prices .r-narrow');
+  await svg.scrollIntoViewIfNeeded();
+  const box = await svg.boundingBox();
+  const g = await svg.evaluate((e) => ({ x0: +e.dataset.x0, px: +e.dataset.px, w: e.viewBox.baseVal.width }));
+  await pg.mouse.click(box.x + box.width * ((g.x0 + 4 * g.px) / g.w), box.y + box.height * 0.6);
+  await pg.waitForTimeout(200);
+  const out = await pg.innerText('#ruler-prices output');
+  check('tapping the ruler at 4 in sets 4 in', out.includes('4 in') && out.includes('$10'), out);
+}
+
 // --- the ruler hands a knife to the order builder ---
+// Set the length here rather than inheriting whatever the previous section left behind.
+await setLen(12);
+await pg.waitForTimeout(150);
 await pg.click('.r-add');
 await pg.waitForTimeout(400);
 check('ruler adds to the order', (await summary()).includes('× Knife') && (await summary()).includes('$18'), await summary());
@@ -222,4 +253,4 @@ if (fails.length) {
   console.error(`${fails.length} problem(s):\n  - ${fails.join('\n  - ')}`);
   process.exit(1);
 }
-console.log('OK: ruler, order builder, order email, printable PDFs and the quote form all behave');
+console.log(`OK (${ENGINE}): ruler, order builder, order email, printable PDFs and the quote form all behave`);

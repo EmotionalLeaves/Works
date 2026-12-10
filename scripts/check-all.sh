@@ -28,6 +28,18 @@ node scripts/check.mjs dist-offline
 node scripts/check-settings.mjs
 node scripts/check-graphics.mjs
 node scripts/check-flow.mjs
+# The same behavioural checks in the other two engines, when their browsers are installed.
+# CI only installs Chromium, so this is a bonus locally rather than a requirement; a
+# difference between engines is otherwise invisible until somebody reports it.
+for eng in webkit firefox; do
+  if ENGINE="$eng" node scripts/check-flow.mjs 2>/tmp/flow-$eng.err; then :; else
+    if grep -qi "executable doesn't exist\|please run the following command" /tmp/flow-$eng.err; then
+      echo "SKIPPED: $eng is not installed (npx playwright install $eng)"
+    else
+      cat /tmp/flow-$eng.err >&2; exit 1
+    fi
+  fi
+done
 
 # axe-core is not a dependency of this project; AXE points at an axe.min.js. Without one
 # the accessibility pass is skipped loudly rather than silently, so nobody reads a clean

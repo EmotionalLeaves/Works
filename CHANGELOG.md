@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Check all three browsers from the repo
+
+The Safari and Firefox testing only lived on my machine. It is part of the project now, and the one-command run covers all three engines.
+
 ## 2026-12-09: One command runs every check
 
 There were eight commands to remember and a release once went out with one of them failing. There is one command now, and the release runs it.
