@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Check the restaurant quote email too
+
+The order email from the Book page was already checked line by line; the quote email from the restaurants page wasn't. It is now — the opening sentence, the business name, no empty fields, and a subject line an inbox can be searched by.
+
 ## 2026-12-10: Check the ruler is actually nine inches
 
 A printed ruler that is off by a few per cent is worse than none. Both rules on the sheet are now measured on every build, and the PDF was checked against a 300dpi render: the ticks land exactly 9.0000 inches apart.

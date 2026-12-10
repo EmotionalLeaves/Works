@@ -407,3 +407,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     band tucks inside the right end rather than straddling it, since it has no width
     to be centred in. The footer-clearance check now walks every folder under print/,
     which is how the first two versions of this strip were caught sitting on the footer.
+
+96. **The ruler's scale is checked.** Rendered the PDF at 300dpi and measured the tick
+    columns: 19 half-inch ticks spanning 2700px, which is 9.0000in, every gap exactly
+    150px. A CSS inch is 96px and Chrome carries that into the PDF, so check-graphics
+    now measures the first and last tick of both rules in the browser and fails outside
+    9in ± 0.01, and on a tick count other than 37. Proved by letting the phone zoom rule
+    escape its media query: 8.100in, caught twice.

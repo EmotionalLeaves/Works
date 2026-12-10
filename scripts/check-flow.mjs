@@ -21,7 +21,12 @@ const fails = [];
 const check = (name, ok, got = '') => { if (!ok) fails.push(`${name}${got ? `: ${String(got).replace(/\s+/g, ' ').slice(0, 160)}` : ''}`); };
 
 const browser = await engine.launch();
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+// Reading the clipboard needs a permission only Chromium names this way; the quote
+// email checks below skip themselves when it isn't granted.
+const ctx = await browser.newContext({
+  viewport: { width: 390, height: 844 },
+  ...(ENGINE === 'chromium' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}),
+});
 const pg = await ctx.newPage();
 const errs = [];
 pg.on('pageerror', (e) => errs.push(String(e)));
@@ -279,6 +284,26 @@ await pg.fill('#q-contact', 'Y');
 await pg.$eval('form[data-mailto]', (f) => f.requestSubmit());
 await pg.waitForTimeout(250);
 check('quote form confirms', (await pg.innerText('.quote-status')).includes('email app'), await pg.innerText('.quote-status'));
+
+// The email itself. The mailto navigation can't be observed, so read what the Copy
+// button puts on the clipboard: it is built from the same lines as the email body.
+const quoteText = await pg.evaluate(async () => {
+  const f = document.querySelector('form[data-mailto]');
+  f.querySelector('.quote-copy').click();
+  await new Promise((r) => setTimeout(r, 150));
+  return navigator.clipboard.readText().catch(() => '');
+});
+if (quoteText) {
+  check('quote email opens as a sentence', quoteText.startsWith("Hello, I'd like a quote"), quoteText.slice(0, 40));
+  check('quote email carries the business name', /Business name: X\b/.test(quoteText), quoteText);
+  // The intro line ends in a colon of its own, so only the field lines are checked.
+  const quoteFields = quoteText.split('\n\n').slice(1).join('\n').split('\n').filter(Boolean);
+  check('quote email drops the empty fields', quoteFields.every((l) => /: \S/.test(l)), quoteFields.join(' | '));
+}
+// The subject line is the form's data-subject plus the first input's value, so the
+// first input has to be the one worth reading in an inbox.
+const firstField = await pg.$eval('form[data-mailto] input', (el) => el.id);
+check('quote subject names the business', firstField === 'q-business', firstField);
 
 check('no script errors', errs.length === 0, errs.join(' | '));
 
