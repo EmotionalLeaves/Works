@@ -62,6 +62,7 @@ Not linked from the menu and hidden from search engines. Open them and print, or
 - `/print/flyer/`: a Letter-size flyer with tear-off tabs, each carrying the booking QR code
 - `/print/kitchen-sheet/`: a one-page leave-behind for restaurants, with a QR code to the quote form
 - `/print/price-list/`: a one-page price list with a QR code to the Book page
+- `/print/blade-ruler/`: a landscape sheet with a real 9 in scale and the price bands drawn against it, for someone measuring a blade on a counter. It only works printed at 100%, so the sheet carries a one-inch check square
 - `/print/care-card/`: four knife-care cards per sheet, to put in with finished orders
 - `/print/intake-log/`: a landscape log sheet for you, one row per order (who, how, what, price, paid, back on)
 - `/print/mail-in-sheet/`: packing sheet customers put in the box (linked from the mail-in steps)

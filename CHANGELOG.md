@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A paper ruler for measuring a blade
+
+A new printable: a real 9-inch scale with the three price bands drawn against it, so someone without a tape measure can lay a knife on the page and read the price. It only works printed at full size, so the sheet has a one-inch check square on it.
+
 ## 2026-12-10: Keep the three hand-over choices on one line
 
 Between about 900 and 1000 pixels wide, the order summary squeezed the knife list enough that drop-off, pickup and mail-in broke into two rows. The page now stays in one column until there is room for all three.

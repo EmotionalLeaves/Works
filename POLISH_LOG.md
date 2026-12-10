@@ -376,3 +376,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     buttons floating in between and nothing to read. Now the head states the problem
     and a paper band lists the five pages people actually want with a line each,
     prices pulled from settings, ending in the usual pair of buttons.
+
+91. **Hand-over cards stay on one row.** `.order` split into list and sidebar at 900px,
+    but the left column only fits the three 10.5rem cards from about 1010px, so every
+    width in between showed them two-and-one. Moved the split to 1000px, matching
+    `.two-col`. Swept 640 to 1500 in 20px steps: one row everywhere above 640. check-flow
+    asserts it at eight widths.

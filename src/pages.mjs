@@ -137,7 +137,7 @@ const offerList = (s) => [
   })),
 ];
 
-const PRINT_ORDER = ['business-card', 'flyer', 'kitchen-sheet', 'price-list', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
+const PRINT_ORDER = ['business-card', 'flyer', 'kitchen-sheet', 'price-list', 'blade-ruler', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
 
 export const pages = [
   // ---------------------------------------------------------------- home
@@ -918,6 +918,82 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   </div>
   <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>${h.esc(h.host)}</span></div>
 </div>`,
+  },
+
+  {
+    // A paper ruler, because the one on the website only helps someone holding a phone
+    // next to the knife. Landscape, because the $14/$18 line falls at 9 inches and a
+    // portrait sheet cannot hold a 9 inch scale once the heading and the bands are on
+    // it. Everything is in inches, so the sheet is exact when it prints at 100%.
+    slug: 'print/blade-ruler',
+    title: 'Blade ruler',
+    print: true,
+    hint: 'A paper ruler for measuring a blade, with the prices marked against it. Print at actual size (100%), not "fit to page" — there is a check square on the sheet.',
+    pageCss: `@page { size: letter landscape; margin: 0; }
+.sheet { width: 11in; height: 8.5in; padding: 0.5in; box-sizing: border-box; }
+.br-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5pt solid #000; padding-bottom: 0.12in; }
+.br-head img { height: 0.5in; width: auto; }
+.br-head span { font-size: 9.5pt; text-align: right; line-height: 1.5; }
+.br-title { font: 300 28pt/1 'Spectral', Georgia, serif; margin: 0.2in 0 0.06in; }
+.br-lead { font-size: 11pt; line-height: 1.45; margin: 0; max-width: 6.6in; }
+.br-scale { position: relative; width: 10in; height: 1.95in; margin: 0.26in 0 0; }
+.br-band { position: absolute; top: 0; height: 0.8in; border-left: 1.5pt solid #000; padding: 0 0 0 0.1in; box-sizing: border-box; }
+.br-band b { display: block; font: 400 19pt/1 'Spectral', Georgia, serif; }
+.br-band span { font-size: 9.5pt; line-height: 1.3; display: block; margin-top: 0.03in; }
+.br-band.is-open b::after { content: ' \\2192'; }
+.br-rule { position: absolute; left: 0; top: 0.9in; width: 9in; height: 0.95in; border: 1pt dashed #777; box-sizing: border-box; }
+.br-tick { position: absolute; top: 0; width: 0; border-left: 0.75pt solid #000; }
+.br-num { position: absolute; top: 0.62in; font-size: 10pt; transform: translateX(-50%); }
+.br-legend { display: flex; gap: 0.3in; font-size: 9.5pt; line-height: 1.35; margin-top: 0.12in; border-top: 0.75pt solid #bbb; padding-top: 0.1in; }
+.br-legend span { flex: 1 1 0; }
+.br-legend b { font-weight: 600; }
+.br-bottom { display: flex; gap: 0.4in; align-items: flex-start; margin-top: 0.22in; }
+.br-bottom p { margin: 0 0 0.1in; font-size: 10pt; line-height: 1.45; max-width: 3.6in; }
+.br-check { width: 1in; height: 1in; border: 1pt solid #000; box-sizing: border-box; flex: 0 0 auto; }
+.br-checkcap { font-size: 9pt; line-height: 1.35; width: 1.5in; flex: 0 0 auto; }
+.br-foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; border-top: 1pt solid #000; padding-top: 0.1in; display: flex; justify-content: space-between; font-size: 9pt; }`,
+    body: (s, h) => {
+      // The scale runs to the last boundary, 9in, and the top band hangs off the end
+      // with an arrow: "over 9 in" has no right-hand edge to draw. Examples go in a
+      // legend under the rule, because the last band is far too narrow to hold them.
+      const MAX = 9;
+      let ticks = '';
+      for (let q = 0; q <= MAX * 4; q++) {
+        const inch = q / 4;
+        const hgt = q % 4 === 0 ? 0.4 : q % 2 === 0 ? 0.26 : 0.15;
+        ticks += `<i class="br-tick" style="left:${inch}in;height:${hgt}in"></i>`;
+        if (q % 4 === 0) ticks += `<i class="br-num" style="left:${inch}in">${inch}</i>`;
+      }
+      let from = 0;
+      const bands = s.lengthBands.map((b, i) => {
+        const left = from, last = i === s.lengthBands.length - 1;
+        const right = last ? MAX + 1 : Math.min(b.to, MAX);
+        from = b.to;
+        return `<div class="br-band${last ? ' is-open' : ''}" style="left:${left}in;width:${right - left}in">
+          <b>$${b.price}</b><span>${h.esc(b.label)}</span>
+        </div>`;
+      }).join('');
+      const legend = s.lengthBands.map((b) => `<span><b>$${b.price}</b> ${h.esc(b.examples)}</span>`).join('');
+      return `<div class="sheet br">
+  <div class="br-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska<br>${h.esc(h.host)}</span></div>
+  <p class="br-title">Blade ruler</p>
+  <p class="br-lead">Lay the blade along the strip with the heel at 0 and read the price above the tip. Measure the blade only, not the handle.</p>
+  <div class="br-scale">
+    ${bands}
+    <div class="br-rule">${ticks}</div>
+  </div>
+  <div class="br-legend">${legend}</div>
+  <div class="br-bottom">
+    <div>
+      <p><b>Print at actual size.</b> Choose 100% or "actual size", not "fit to page", or every measurement on this sheet will be wrong.</p>
+      <p>Close to a line? Send the order anyway and I'll confirm the price when I see the knife.</p>
+    </div>
+    <div class="br-check"></div>
+    <div class="br-checkcap">This square is one inch on each side. If yours isn't, the page printed at the wrong size.</div>
+  </div>
+  <div class="br-foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}</span><span>${h.esc(h.host)}/sharpening</span></div>
+</div>`;
+    },
   },
 
   {
