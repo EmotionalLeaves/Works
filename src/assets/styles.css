@@ -420,7 +420,7 @@ html:not(.js) .order-side, html:not(.js) .order-method, html:not(.js) .order-mea
 .hero { overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
 .hero-knife { width: 118%; max-width: none; transform: rotate(-11deg) translateX(6%); overflow: visible; }
-.hk-handle { fill: url(#hk-grip); stroke: #e1e5e9; stroke-width: 0.9; stroke-linejoin: round; }
+.hk-handle { fill: url(#hk-grip); stroke: #b9c0c7; stroke-width: 1; stroke-linejoin: round; }
 /* Rivets are metal discs set into the scales, not holes through them: a flat dark fill
    with a light ring reads as a hole. */
 .hk-rivet { fill: url(#hk-rivet-g); stroke: #1b1d20; stroke-width: 2; }

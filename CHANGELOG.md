@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The handle was the brightest thing on the home page
+
+Hero knife: handle greys darkened and its outline matched to the blade's, so the gleam on the steel leads.
+
 ## 2026-12-10: The heel staying on zero is now checked
 
 check-knife fails if the drawn heel leaves the ruler's zero or the tip is not one blade length along.

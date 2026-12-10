@@ -2322,3 +2322,9 @@ the logo check passes at the same figures, with its own maths moved to the heel.
 cutting edge starts anywhere else or the tip lands anywhere but one blade length along
 (proved by starting the edge half an inch late). Writing it found the path sampler in the
 same script stopping one step short of the end of every curve; it now reaches the end.
+
+## 206 — The handle was the brightest thing on the home page
+
+The logo's handle is a pale grey, and drawn that pale beside dark steel it out-shone the
+blade whose gleam is the point of the picture. The handle's greys are two steps darker
+and its outline matches the blade's, so the eye lands on the edge first. Shape untouched.

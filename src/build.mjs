@@ -472,10 +472,10 @@ function heroKnife() {
           <stop offset="0.78" stop-color="#ffffff" stop-opacity="0"/>
         </linearGradient>
         <linearGradient id="hk-grip" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#d3d7dc"/>
-          <stop offset="0.12" stop-color="#b9bec4"/>
-          <stop offset="0.55" stop-color="#9299a1"/>
-          <stop offset="1" stop-color="#6c737b"/>
+          <stop offset="0" stop-color="#c6cbd1"/>
+          <stop offset="0.1" stop-color="#a2a8af"/>
+          <stop offset="0.55" stop-color="#7b828a"/>
+          <stop offset="1" stop-color="#565d65"/>
         </linearGradient>
         <radialGradient id="hk-rivet-g" cx="0.35" cy="0.3" r="0.8">
           <stop offset="0" stop-color="#cfd4d9"/>
