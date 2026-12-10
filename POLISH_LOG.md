@@ -175,3 +175,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     is taken off, while `.three-col` right below it was still stacked. Raised the floor
     to 26rem: one 496px column up to 960px, two 382px columns from 1000px. Measured at
     700/768/834/880/900/960/1000/1100/1280.
+
+59. **The knife leads on a phone.** The hero is a two-column grid that stacks under
+    900px, which put the knife after the text — below both buttons, where nothing but
+    type filled the first screen. Under 760px it is now `order: -1` at 88% width:
+    knife, headline, lead, facts, buttons, with the first three inside one 844px
+    screen. Checked 320/480/600/759/761/900 for overflow and order.

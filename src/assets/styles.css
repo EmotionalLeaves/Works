@@ -166,7 +166,10 @@ p { margin: 0 0 1rem; }
   .prices tr { display: grid; grid-template-columns: 1fr auto; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
   .prices th, .prices td { border: 0; padding: 0; }
   .prices td:not(.num) { grid-column: 1; grid-row: 2; font-size: 0.9375rem; color: #4a4f54; }
-  .prices .num { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  /* Top, not centre: with a two-line description the centred price landed beside the
+     middle of the description, reading as though the text wrapped around it. The small
+     padding sits its baseline on the same line as the service name. */
+  .prices .num { grid-column: 2; grid-row: 1 / span 2; align-self: start; padding-top: 0.19rem; }
 }
 
 /* ---------- FAQ ---------- */

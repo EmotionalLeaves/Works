@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Line prices up with what they are for
+
+On a phone, a price sat in the middle of its row, so a two-line description looked like it wrapped around the number. Each price now sits on the same line as the service it belongs to.
+
 ## 2026-12-09: Open the phone layout on the knife
 
 On a phone the hero's knife used to sit below the buttons, so the first screen was nothing but type. It now comes first, with the headline, the lead and both buttons under it — the page opens on the work itself.
