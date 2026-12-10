@@ -659,3 +659,19 @@ address, and meeting people outside a house has none — so it registers as a se
 business with the address hidden and Lincoln as the area. Google also takes service areas
 as places, up to 20 of them, and says not to list a state or a country, so nationwide
 mail-in belongs in the description and not in the area.
+
+## 117 — the two places a restaurant reads a price didn't mention tax
+
+The prices page, the price list, the questions page and the terms all say prices are
+before sales tax, and every order email ends "plus sales tax". The two newest surfaces —
+the kitchen estimator and the price band I put on the kitchen sheet last round — said
+nothing, and those are exactly the two a chef quotes from when comparing sharpeners. Both
+now say it.
+
+Adding three words to the kitchen sheet wrapped its volume line onto a third line and
+pushed the footer 19px off the paper. Caught before it was printed, by the rule written
+two rounds ago for precisely this. Shortened the line and widened the column it sits in.
+
+Also tidied an overlap I made myself: "Start here" step 3 was explaining Google Business
+Profile, and so was the new "Getting found" section, with more accurate advice. Step 3 now
+points at it instead of competing with it.

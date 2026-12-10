@@ -1190,7 +1190,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .ks-head .who { text-align: right; font-size: 9.5pt; line-height: 1.5; }
 .ks .ks-title { font: 300 38pt/1.02 'Spectral', Georgia, serif; margin: 0.16in 0 0.12in; letter-spacing: -0.01em; }
 .ks .lead { font-size: 13pt; line-height: 1.45; margin: 0 0 0.14in; max-width: 6.1in; }
-.ks-prices { display: grid; grid-template-columns: repeat(3, 1fr) 1.9in; align-items: baseline; gap: 0.2in; border-top: 1.5pt solid #000; padding: 0.11in 0 0.13in; }
+.ks-prices { display: grid; grid-template-columns: repeat(3, 1fr) 2.15in; align-items: baseline; gap: 0.2in; border-top: 1.5pt solid #000; padding: 0.11in 0 0.13in; }
 .ks-prices b { font: 400 21pt/1 'Spectral', Georgia, serif; }
 .ks-prices span { display: block; font-size: 9.5pt; }
 .ks-prices .ks-vol { font-size: 10pt; line-height: 1.4; text-align: right; }
@@ -1218,7 +1218,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <p class="ks-method">Every edge is set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip and only as much steel comes off as the edge needs.</p>
   <div class="ks-prices">
     ${s.lengthBands.map((band) => `<div><b>$${band.price}</b><span>${h.esc(band.label)}</span></div>`).join('')}
-    <p class="ks-vol">Published rates, per knife.<br>${h.esc(s.bundle.discount)} off from ${s.bundle.knives}, pickup free from ${s.pickup.freeFromKnives}.</p>
+    <p class="ks-vol">Per knife, before tax.<br>${h.esc(s.bundle.discount)} off from ${s.bundle.knives}, pickup free from ${s.pickup.freeFromKnives}.</p>
   </div>
   <div class="ks-why">
     <div><strong>Never a dull line</strong><p>Same-day swap. Your sharp knives go back the same round I pick the dull ones up, so service never waits on a blade.</p></div>

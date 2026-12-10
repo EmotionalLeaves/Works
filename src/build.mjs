@@ -182,7 +182,7 @@ function estimator() {
         ${d.rows.map(row).join('\n        ')}
       </div>
       <p class="est-out" role="status">Add a few knives to see a figure.</p>
-      <p class="small est-note">Published rates, with the ${d.bundle.percent}% off from ${d.bundle.knives} knives and free pickup from ${d.pickupFreeFrom} already counted. Send the form below and I'll confirm a price for your volume and schedule.</p>
+      <p class="small est-note">Published rates before sales tax, with the ${d.bundle.percent}% off from ${d.bundle.knives} knives and free pickup from ${d.pickupFreeFrom} already counted. Send the form below and I'll confirm a price for your volume and schedule.</p>
     </div>`;
 }
 

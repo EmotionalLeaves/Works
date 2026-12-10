@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Before tax, where a kitchen reads it
+
+The kitchen estimator and the price band on the restaurant sheet now say the rates are before sales tax, like every other price on the site. The extra words pushed the sheet's footer off the paper; the check caught it and the line was tightened.
+
 ## 2026-12-10: Link the site to your listings
 
 A new optional setting, profiles, holds links to the business elsewhere — Google Business Profile, BBB, Facebook — and puts them in the business record search engines read, so the site and the listings count as one business. The owner guide now has a Getting found section with the Google Business Profile rules that apply to meeting customers outside a house.

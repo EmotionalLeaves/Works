@@ -10,7 +10,7 @@ In order. Everything below this is reference for when you need it.
 
 1. **Work through the checklist in the next section** and fix anything that isn't right. The site states all of it as fact.
 2. **Decide who pays postage on a mail-in redo** (`mailIn.redoShipping` — it's in the checklist). It's the one promise the site is deliberately vague about, because it's yours to make.
-3. **Claim a free Google Business Profile.** Search "Google Business Profile", add Sotera Works as a service business in Lincoln. It's free, it's how most people find a sharpener nearby, and every other sharpener in town has one. Once it's live, put your review link in `googleReviewUrl` and the review cards start sending people straight there instead of to a page asking them to email you.
+3. **Claim a free Google Business Profile.** It's how most people find a sharpener nearby, and every other sharpener in town has one. There are two settings worth getting right when you sign up — see "Getting found once you're live" below. Once it's live, put your review link in `googleReviewUrl` and the review cards start sending people straight there instead of to a page asking them to email you.
 4. **Go live** — see "Going live on soteraworksllc.com" below.
 5. **Print things.** Business cards to a print shop; a flyer for noticeboards; a kitchen sheet to leave with a chef. All at soteraworksllc.com/print/ once the site is up, and in the offline copy before that.
 
