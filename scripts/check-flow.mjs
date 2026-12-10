@@ -432,6 +432,26 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
   }
 }
 
+// The pages are typeset, and check.mjs proves that of the markup. Text that arrives
+// through a data attribute escapes that pass entirely — the ruler read its examples from
+// one and put a typewriter apostrophe on screen next to a typeset one in the table below.
+{
+  await pg.goto(pathToFileURL(path.join(DIR, 'sharpening/index.html')).href);
+  await pg.waitForTimeout(150);
+  await pg.fill('#ruler-prices-len', '6');
+  await pg.waitForTimeout(150);
+  const said = (await pg.textContent('#ruler-prices output')).trim();
+  check('the ruler writes typeset apostrophes', !/[\p{L}\p{N}]'[\p{L}]/u.test(said), said);
+
+  await pg.goto(pathToFileURL(path.join(DIR, 'book/index.html')).href);
+  await pg.waitForTimeout(150);
+  const rows = await pg.$$('.order-row');
+  await rows[1].$eval('.stepper button:last-of-type', (e) => e.click());
+  await pg.waitForTimeout(150);
+  const sum = (await pg.textContent('.order-summary')).trim();
+  check('the order summary writes typeset apostrophes', !/[\p{L}\p{N}]'[\p{L}]/u.test(sum), sum.slice(0, 80));
+}
+
 // The sentence around the ready-by date is English, so the date has to be too, whatever
 // language the visitor's browser is set to. Lincoln is a resettlement city; this is not a
 // hypothetical reader.

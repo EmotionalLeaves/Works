@@ -1265,3 +1265,24 @@ the site is ever written in another the dates follow it without anything else ch
 
 `check-flow` loads the Book page in a Japanese locale and fails on a date that isn't the
 page's language. Proved by asking for the browser's again.
+
+## 148 — Chef's in one place, Chef’s in the other
+
+Looked at the prices page in a dark-mode browser, which is how I noticed something that
+had nothing to do with dark mode: the blade ruler's caption read **Chef's**, with a
+typewriter apostrophe, while the table a few inches below it read **Chef’s**.
+
+The typesetting pass walks the finished markup and leaves attributes alone on purpose —
+they hold URLs, JSON, the order data. But the ruler reads its examples out of a data
+attribute and writes them onto the page, and so does the order builder, and so does the
+kitchen estimator. Everything those three put on screen had escaped the pass. The check
+that guards it reads static HTML, so it could never have seen this.
+
+The human-readable strings inside those attributes are now typeset at build time: band
+labels and examples, service names and details, the drop-off line, the pickup area. Not
+the addresses, the links or the email — those are machine strings and are left exactly as
+the owner typed them.
+
+`check-flow` now works the ruler and the order builder and fails on a typewriter
+apostrophe in what they wrote. Proved by leaving the examples untouched: *the ruler writes
+typeset apostrophes: 6 in blade: $14 Chef's…*

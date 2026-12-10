@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Typeset where the scripts write too
+
+The blade ruler's caption said Chef's while the table below it said Chef’s: text that reaches the page through a data attribute had escaped the typesetting pass. The ruler, the order builder and the kitchen estimator now write the same apostrophes as everything else.
+
 ## 2026-12-10: Dates in the language the page is written in
 
 A visitor whose browser is set to another language was reading "sharp again by 12月14日月曜日" in the middle of an English sentence. The dates on the page now follow the page's own language.

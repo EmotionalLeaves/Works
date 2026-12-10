@@ -110,10 +110,10 @@ function helpers(root) {
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const num = (t) => Number(String(t).replace(/[^0-9.]/g, ''));
 function orderData() {
-  const items = site.lengthBands.map((b, i) => ({ id: `blade-${i}`, name: `Knife, ${b.label.toLowerCase()}`, note: b.examples, price: b.price }));
+  const items = site.lengthBands.map((b, i) => ({ id: `blade-${i}`, name: curlText(`Knife, ${b.label.toLowerCase()}`), note: curlText(b.examples), price: b.price }));
   const addons = [];
   for (const o of site.otherServices) {
-    const entry = { id: slug(o.name), name: o.name, note: o.detail, price: num(o.price) };
+    const entry = { id: slug(o.name), name: curlText(o.name), note: curlText(o.detail), price: num(o.price) };
     if (o.price.trim().startsWith('+')) addons.push({ ...entry, addon: true });
     else items.push(entry);
   }
@@ -124,9 +124,9 @@ function orderData() {
     bookingUrl: site.bookingUrl,
     mailInUrl: site.mailInUrl,
     bundle: { knives: site.bundle.knives, percent: num(site.bundle.discount) },
-    pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: site.pickup.area },
+    pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: curlText(site.pickup.area) },
     mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },
-    dropOffLabel: `Drop-off at ${site.dropOffPlace}`,
+    dropOffLabel: curlText(`Drop-off at ${site.dropOffPlace}`),
   });
 }
 
@@ -158,11 +158,11 @@ function orderRows() {
 // imply — band prices, the 5+ discount, free pickup from 10 — so the number on screen is
 // the real rate, not a guess, and the quote I send can only confirm or beat it.
 function estimatorData() {
-  const bands = site.lengthBands.map((b, i) => ({ id: `b${i}`, label: `Knives, ${b.label.toLowerCase()}`, price: b.price }));
+  const bands = site.lengthBands.map((b, i) => ({ id: `b${i}`, label: curlText(`Knives, ${b.label.toLowerCase()}`), price: b.price }));
   const extras = [];
   for (const o of site.otherServices) {
     if (o.price.trim().startsWith('+')) continue;
-    extras.push({ id: slug(o.name), label: o.name, price: num(o.price) });
+    extras.push({ id: slug(o.name), label: curlText(o.name), price: num(o.price) });
   }
   return JSON.stringify({
     rows: bands.concat(extras),
@@ -201,6 +201,12 @@ const curl = (t) => t
   // here as entities rather than as characters.
   .replace(/&quot;([^\n]{1,160}?)&quot;/g, '\u201c$1\u201d')
   .replace(/(&#39;|&apos;)/g, '\u2019');
+// The same apostrophes, for text that reaches the page through a data attribute rather
+// than through the markup. smarten() deliberately leaves attributes alone — they hold
+// URLs and JSON — so the strings a script later writes into the page have to be typeset
+// here instead, or the ruler ends up saying Chef's while the table beside it says Chef’s.
+const curlText = (v) => (typeof v === 'string' ? curl(v) : v);
+
 function smarten(html) {
   let out = '', i = 0, skipping = false;
   for (;;) {
@@ -429,7 +435,7 @@ function stageKnife(stage) {
 function ruler(id, root) {
   const start = 8;
   const firstI = site.lengthBands.findIndex((b) => start <= b.to);
-  const bandsJson = esc(JSON.stringify(site.lengthBands.map((b) => ({ to: b.to, price: b.price, label: b.label, examples: b.examples }))));
+  const bandsJson = esc(JSON.stringify(site.lengthBands.map((b) => ({ to: b.to, price: b.price, label: curlText(b.label), examples: curlText(b.examples) }))));
   const first = site.lengthBands[firstI];
   // Where the blade tip sits at the shortest and longest setting, as a fraction of each
   // drawing's width. The stylesheet turns these into the slider's offsets, so moving the
