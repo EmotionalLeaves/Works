@@ -1695,3 +1695,17 @@ answer, and it happens to be the question that decides whether anyone prints it.
 It also fills the half of the band that the five steps had to themselves. The image carries
 its own width and height so nothing moves as it loads, and it is lazy — it is most of a
 screen down.
+
+## 170 — The shared link said where, not what it costs
+
+The link-preview card — what shows up when the owner sends the site to someone, or posts it
+— said "Knife sharpening in Lincoln, Nebraska" and "Drop it off, have it picked up, or mail
+it in". Both true, neither the thing that decides whether a stranger taps.
+
+It now carries the two facts that do: from $10 a knife, back in 2 to 4 days. Both read from
+the settings, so a price change reaches the card the next time it is built, and so does a
+change of city — the card had "Lincoln, Nebraska" typed into it, the last place on the whole
+site that did.
+
+The knife on the card is lifted from the built home page, so it picked up the new steel on
+its own.

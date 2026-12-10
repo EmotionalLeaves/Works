@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The shared link said where, not what it costs
+
+The link-preview card named the city and the three ways to hand knives over, but not the price or the turnaround — the two facts that decide whether a stranger taps. Both are on it now, read from settings, as is the city, which was the last place on the site with a hardcoded Lincoln, Nebraska.
+
 ## 2026-12-10: Print the packing sheet, without showing the sheet
 
 The mail-in steps ended with a link to a printable and no sight of it. The sheet now sits beside the steps with a line on what it is for — it repeats the steps and leaves room for your name, so a box that arrives can be matched to the order that was emailed.
