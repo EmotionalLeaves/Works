@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A guard with nothing holding it
+
+The sitemap only moves a page's date when that page changes, which rests on one condition stopping the checks' throwaway builds from writing to the record. Nothing held that condition in place; check-settings now fails if a variant build touches the file.
+
 ## 2026-12-10: The card a link turns into
 
 The link-preview card positions the knife by hand and gets its shape from the shared geometry, so reshaping the blade pushed it off the card. The script measures it now and refuses to write the file if the knife runs past an edge — it caught 22 pixels of handle hanging off the bottom.

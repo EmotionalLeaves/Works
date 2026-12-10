@@ -2160,3 +2160,23 @@ for measuring instead of squinting.
 
 A knife cropped flat at the point is the one crop that reads as a mistake, and this is the
 most-seen image on the site.
+
+## 194 — A guard with nothing holding it
+
+The sitemap tells a search engine when each page last changed, and it is honest about it:
+the build keeps a hash of every page in `data/page-dates.json` and only moves a page's date
+when that page's own markup changes. It is a nice piece of work and it rests on one
+condition in one `if`.
+
+The checks make four throwaway builds with invented settings — a shop in Dubuque, prices
+with a hundred added to them, every optional field filled, the lists emptied. Each produces
+different markup for every page. If any of them wrote to that record, the next real build
+would see every hash changed and date the whole site to today, and would go on doing that
+for ever. The sitemap would say "all of it, just now", which is the same as saying nothing.
+
+The condition was already there, with a comment explaining this exact risk. What was missing
+was anything holding it: `check-settings` now reads the file before its builds and fails if
+it differs after, putting the original back so a failure doesn't leave the damage behind.
+
+Proved by loosening the condition to what it would be if someone simplified it: "a build
+with invented settings wrote to data/page-dates.json".

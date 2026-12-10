@@ -45,6 +45,13 @@ const stale = [
   new RegExp(String(real.url).replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/\./g, '\\.')),
 ];
 
+// The sitemap says when each page last changed, which it works out by keeping a hash of
+// every page in data/page-dates.json. This file makes four throwaway builds with invented
+// settings; if any of them wrote to that record, every page's date would jump to today on
+// the next real build and the sitemap would be saying "all of it, just now" for ever.
+const DATES = path.join(ROOT, 'data/page-dates.json');
+const datesBefore = fs.existsSync(DATES) ? fs.readFileSync(DATES, 'utf8') : null;
+
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sotera-settings-'));
 const json = path.join(tmp, 'site.json');
 const out = path.join(tmp, 'out');
@@ -174,6 +181,10 @@ for (const offline of ['', '1']) {
   } catch (e) {
     problems.push(`with every optional setting and the work gallery filled in${offline ? ' (offline copy)' : ''}:\n${e.stdout || ''}${e.stderr || ''}`);
   }
+}
+if (datesBefore !== null && fs.readFileSync(DATES, 'utf8') !== datesBefore) {
+  problems.push('a build with invented settings wrote to data/page-dates.json — the sitemap would date every page to today from here on');
+  fs.writeFileSync(DATES, datesBefore);
 }
 fs.rmSync(tmp, { recursive: true, force: true });
 
