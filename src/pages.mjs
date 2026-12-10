@@ -172,7 +172,7 @@ export const pages = [
         ...(s.email ? { email: s.email } : {}),
         ...(s.phone ? { telephone: s.phone } : {}),
       };
-      return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+      return `<script type="application/ld+json">${h.ld(ld)}</script>`;
     },
     body: (s, h) => `
 <section class="hero">
@@ -288,7 +288,7 @@ ${h.work.length ? `
   {
     slug: 'sharpening',
     title: (s) => `Knife sharpening prices in ${s.city}, ${s.region}`,
-    head: (s) => `<script type="application/ld+json">${JSON.stringify({
+    head: (s, h) => `<script type="application/ld+json">${h.ld({
       '@context': 'https://schema.org',
       '@type': 'OfferCatalog',
       name: 'Knife sharpening prices',
@@ -469,7 +469,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     slug: 'faq',
     title: 'Knife sharpening questions',
     description: 'Answers about knife sharpening at Sotera Works: how often to sharpen, serrated and Japanese knives, turnaround, payment and more.',
-    head: (s) => `<script type="application/ld+json">${JSON.stringify({
+    head: (s, h) => `<script type="application/ld+json">${h.ld({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: faqItems(s).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),

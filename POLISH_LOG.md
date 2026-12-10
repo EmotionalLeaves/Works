@@ -1514,3 +1514,37 @@ up. Proved by putting one "Nebraska" back: it named the file and the sentence.
 
 Titles may now be functions of the settings, as descriptions already could, and both are
 resolved once per page instead of three times.
+
+## 161 — The part of the site nobody can see
+
+Three pages carry a schema.org block in the head: the home page describes the business, the
+prices page lists the offers, the FAQ page lists the questions. That is what a search engine
+reads to decide what this business is, where it is and what it charges. Nothing checked any
+of it, and nothing on screen would show it wrong.
+
+Two real faults came out of writing the check.
+
+A setting containing `</script>` closed the block early and spilled the rest into the page as
+markup — proved by putting `</script><b>oops</b>` in the business name and watching a bold
+"oops" land in the document. `JSON.stringify` leaves `<` alone, which is fine in a file and
+not fine inside a script tag. The owner edits these settings by hand on github.com, so the
+realistic version of this is a typo that quietly wrecks the head of all 26 pages. Everything
+in those blocks now goes through one helper that escapes `<`, `>`, `&` and the two line
+separators that are legal in JSON and illegal in JavaScript. Same JSON to a parser, inert to
+a browser.
+
+The home page also said "Knife sharpening service in Lincoln, Nebraska" in the block while
+listing the whole United States as the area served — the city was typed in. Fixed by the
+place-name work above; now checked so it stays fixed.
+
+`check-jsonld.mjs` compares every block with `data/site.json`: name, legal name, URL, email,
+phone, the street address, the price range, the area served, the profile links, and every
+offer against the price the settings give. An offer not in the settings fails; a settings
+price missing from the catalog fails. Each FAQ answer is compared with what the page actually
+says — Google drops a FAQ whose answers are not on the page — in both directions, so a
+question added to the page but not the data is caught too. Every `@id` reference has to
+resolve to something the site defines.
+
+Sabotage proved each rule: a build checked against altered settings named six specific
+disagreements, and reverting the escaping helper produced an unparseable block, a missing
+business and a dangling reference.

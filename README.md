@@ -117,6 +117,15 @@ one has to find something.
 
 `node scripts/check-qr.mjs` reads each QR image back and decodes it — it is a small QR decoder, because none is installed here — and fails if one scans as anything other than the address `data/site.json` gives. The codes are on the flyer and its tear-off tabs, the business cards, the kitchen sheet, the price list, the care cards and the review cards: a wrong one is wrong on paper, in somebody's hand, and nothing on a screen would ever show it. Finally `node scripts/check-flow.mjs`, which drives the blade ruler and the order builder in a real browser and fails if the arithmetic, the rules (mail-in minimum, add-ons alone), the order email or the quote form stop behaving — including with browser storage blocked, as in private browsing. All of these run on every push. `ENGINE=webkit` or `ENGINE=firefox` runs the same behavioural checks in those engines; `check-all.sh` does all three when their browsers are installed, and says so when they aren't.
 
+`node scripts/check-jsonld.mjs dist` reads the schema.org blocks — the machine-readable
+business card on the home page, the offer catalog on the prices page, the questions on the
+FAQ page — and fails if any of them disagrees with `data/site.json` or with the page it sits
+on. Prices, the address, the email, the price range, the service area and every FAQ answer
+are compared, each `@id` reference has to resolve, and any raw `<` in a block is a failure,
+since a setting containing `</script>` would otherwise close the block and spill into the
+page. These blocks are the one part of the site nobody can see, so nothing else would catch
+a mistake in them.
+
 `node scripts/check-zip.mjs <file>` unzips the offline copy somewhere temporary and opens
 it in a browser the way the owner does — double-click `index.html`, click through to the
 Book and prices pages — and fails if the stylesheet didn't apply, the fonts didn't load, a

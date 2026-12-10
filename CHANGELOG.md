@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A setting could close the script tag and spill into the page
+
+The schema.org blocks that tell a search engine what this business is were never checked, and a setting containing a closing script tag escaped into the page as markup. Everything in them is now escaped, and check-jsonld compares the business, the offers and all 21 FAQ answers against the settings and the visible page.
+
 ## 2026-12-10: The state was typed in by hand in sixteen places
 
 Changing the city setting used to move the shop halfway: pages said the new city while titles, descriptions, printable headers, the manifest and the structured data still said Lincoln, Nebraska. The state now comes from the postal code in the address, the city from the setting, and check-settings moves the shop to Iowa to prove nothing is left behind.

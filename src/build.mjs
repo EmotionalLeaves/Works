@@ -99,6 +99,16 @@ const STATES = {
   SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont',
   VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
 };
+// Settings go into the machine-readable blocks as JSON, and JSON.stringify leaves "<"
+// alone. A setting holding "</script>" would therefore close the block early and spill the
+// rest into the page as markup — the owner edits these settings by hand on github.com, so
+// the realistic version of that is a typo that silently wrecks the head of every page.
+// Escaping the three characters that can start a tag or an entity keeps the JSON identical
+// to a parser and inert to an HTML one. U+2028 and U+2029 are legal in JSON strings and
+// illegal in JavaScript ones, which trips some consumers, so they go too.
+const ldJson = (obj) => JSON.stringify(obj)
+  .replace(/[<>&\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+
 const stateName = (region) => STATES[String(region || '').toUpperCase()] || String(region || '');
 
 function helpers(root) {
@@ -124,7 +134,7 @@ function helpers(root) {
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
   const state = stateName(site.region);
   const place = `${site.city}, ${state}`;
-  return { esc, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, state, place, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
+  return { esc, ld: ldJson, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, state, place, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
 }
 
 // ---------- data for the order builder on the Book page ----------
