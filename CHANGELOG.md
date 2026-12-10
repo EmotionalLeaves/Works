@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Say I, not we, in the fine print
+
+The terms and privacy pages said 'we' and 'our' throughout, which reads oddly for a one-person shop and doesn't match the rest of the site. Same terms, same promises, written the way the person doing the work would say them.
+
 ## 2026-12-09: Fix the contact form and the honing diagram's place
 
 The contact form had its labels in one column and its boxes in another on a wide screen — a change to the quote form on the restaurants page had reached it. Fixed, and a check now fails if a label ever ends up level with its box. The honing diagram also now comes after the sentence that explains it, not before.

@@ -279,3 +279,14 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     clips to the union of the two card boxes. check.mjs treats a missing preview the
     same way it treats a missing PDF under NO_PDFS, since check-settings rebuilds
     without running pdfs.mjs.
+
+74. **Contact form regression, caught and fenced.** Giving the restaurants quote form
+    two columns (release 61) also hit the contact form, which shares `.quote` but had no
+    `.f` wrappers: at 1280px its three labels sat in the left column and its three boxes
+    in the right. Wrapped its fields, scoped the two-column rule to `.quote:has(> .f)`,
+    and added a check over the three form pages at 390 and 1280 that every `label[for]`
+    sits above its control and shares its left edge. Proved it: with the wrappers
+    removed and the guard off it reports four failures naming the labels.
+
+75. **Honing diagram follows its explanation.** It sat directly under the heading,
+    before the sentence that says what it shows.

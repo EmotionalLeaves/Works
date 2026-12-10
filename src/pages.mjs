@@ -821,17 +821,17 @@ ${s.googleReviewUrl ? '' : `
     <h2>The work</h2>
     <p>Sharpening removes a small amount of steel. Very old, thin or previously damaged blades can chip or crack during normal sharpening. Sotera Works may decline any item it judges unsafe or unsuitable to sharpen.</p>
     <h2>Liability</h2>
-    <p>Sotera Works takes care with every item. If an item is damaged through our fault, our liability is limited to the cost of repair or a replacement of similar make and condition, up to $${s.liabilityCapPerItem} per item, unless a higher value was declared and accepted in writing before work started. We are not responsible for damage existing before drop-off, or for sentimental value.</p>
+    <p>Sotera Works takes care with every item. If an item is damaged through the fault of Sotera Works, that liability is limited to the cost of repair or a replacement of similar make and condition, up to $${s.liabilityCapPerItem} per item, unless a higher value was declared and accepted in writing before work started. Sotera Works is not responsible for damage existing before drop-off, or for sentimental value.</p>
     <h2>Mail-in orders</h2>
-    <p>You are responsible for packing and insuring knives sent to us. Return shipping is by insured USPS Priority Mail. Mail-in is available from anywhere in the US.</p>
+    <p>You are responsible for packing and insuring knives sent in. Return shipping is by insured USPS Priority Mail. Mail-in is available from anywhere in the US.</p>
     <h2>Weekend pickup</h2>
     <p>Pickup is available for ${h.esc(s.pickup.area)} only. Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
-    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped to us. Prices are shown before sales tax, which is added at payment.</p>
+    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before the knives are shipped. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
     <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s, true)} Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
-    <p>If finished work isn't picked up within 60 days, we will contact you at least twice using the details you gave us. Items unclaimed 90 days after completion may be disposed of or sold to cover the cost of the work.</p>
+    <p>If finished work isn't picked up within 60 days, Sotera Works will contact you at least twice using the details you gave. Items unclaimed 90 days after completion may be disposed of or sold to cover the cost of the work.</p>
     <h2>Contact</h2>
     <p>Questions about these terms: ${h.contact.email || 'see the contact page'}.</p>
   </div>
@@ -844,19 +844,19 @@ ${s.googleReviewUrl ? '' : `
     title: 'Privacy',
     description: 'How Sotera Works LLC handles your personal information.',
     body: (s, h) => `
-<section class="page-head"><div class="wrap"><h1>Privacy</h1><p class="lead">What we collect to do the work, and nothing more.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Privacy</h1><p class="lead">What I collect to do the work, and nothing more.</p></div></section>
 <section class="band">
   <div class="wrap narrow prose">
-    <h2>What we collect</h2>
-    <p>Your name, and a phone number or email so we can tell you when your knives are ready. For a weekend pickup or a mail-in order, the address to collect from or return to. Whatever you choose to put in the times and notes boxes when you send an order, which goes to us in your own email. Nothing else.</p>
+    <h2>What I collect</h2>
+    <p>Your name, and a phone number or email so I can tell you when your knives are ready. For a weekend pickup or a mail-in order, the address to collect from or return to. Whatever you choose to put in the times and notes boxes when you send an order, which comes to me in your own email. Nothing else.</p>
     <h2>How it's used</h2>
-    <p>Only to do the work you asked for and to contact you about it. We don't sell or share your information, and we don't send marketing messages unless you ask for them.</p>
+    <p>Only to do the work you asked for and to contact you about it. I don't sell or share your information, and I don't send marketing messages unless you ask for them.</p>
     <h2>Payments</h2>
-    <p>Card payments are handled by our payment processor. We never see or store your full card number.</p>
+    <p>Card payments are handled by a payment processor. I never see or store your full card number.</p>
     <h2>This website</h2>
-    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page remembers your knife counts on your own phone or computer, so you don't lose them if you leave the page. Nothing you type there reaches us until you send the email yourself.</p>
+    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page remembers your knife counts on your own phone or computer, so you don't lose them if you leave the page. Nothing you type there reaches me until you send the email yourself.</p>
     <h2>Your information</h2>
-    <p>To see, correct or delete what we hold about you, contact ${h.contact.email || 'us through the contact page'}.</p>
+    <p>To see, correct or delete what I hold about you, contact ${h.contact.email || 'me through the contact page'}.</p>
   </div>
 </section>`,
   },
