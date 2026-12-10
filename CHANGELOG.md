@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Four photos off a phone is twenty megabytes
+
+Nothing in the chain resizes a photo between a phone's camera and the Recent work page. Over 4MB the build now stops and says how to shrink it on a phone; over a megabyte it leaves a note. The guide says it before the upload step rather than after.
+
 ## 2026-12-10: The photos arent here yet and the build should still have an opinion
 
 Uploading photos and listing them are two steps done minutes apart on a phone, and the usual slip is a name that doesn't match. data/work.json is now checked like the settings are: the build stops and names the file it couldn't find, and lists what is in the folder.

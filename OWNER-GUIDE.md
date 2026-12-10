@@ -196,9 +196,14 @@ doing properly.
 
 **Putting them on the site.**
 
-1. In the repo, open `src/assets/work/` (create it with **Add file > Upload files** if it
+1. **Shrink them first.** A photo straight off a phone is three to six megabytes; four of
+   those is a page that costs someone on mobile data more than a sharpening does. Share the
+   photo to Files or Mail and pick a smaller size, or crop it — about 1600px across is
+   plenty. Over 4MB the build stops and says so; over about a megabyte it still builds and
+   leaves a note in the log.
+2. In the repo, open `src/assets/work/` (create it with **Add file > Upload files** if it
    isn't there) and upload the photos. Use simple names like `chef-knife-1.jpg`.
-2. Edit `data/work.json` and list them:
+3. Edit `data/work.json` and list them:
 
 ```json
 [

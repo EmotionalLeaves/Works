@@ -100,6 +100,13 @@ if (!Array.isArray(work)) failWork('it should be a list in square brackets, even
     if (!have.includes(w.image)) {
       failWork(`there is no file called "${w.image}" in src/assets/work/.${have.length ? ` What is there: ${have.join(', ')}.` : ' That folder is empty — upload the photos first.'}`);
     }
+    // A photo straight off a phone is three to six megabytes. Four of them is a page that
+    // costs someone on mobile data more than the sharpening does, on the one page that
+    // exists to show the work off.
+    const bytes = fs.statSync(path.join(dir, w.image)).size;
+    const mb = (bytes / 1e6).toFixed(1);
+    if (bytes > 4e6) failWork(`"${w.image}" is ${mb}MB. That is a photo straight off a phone, and four of them would make the Recent work page cost more to open than a sharpening. Shrink it before uploading: on a phone, share the photo to Files or Mail and pick a smaller size, or crop it — about 1600px across is plenty for the page.`);
+    if (bytes > 1.2e6) console.error(`Note: src/assets/work/${w.image} is ${mb}MB. It will work, but about 1600px across and under a megabyte loads better on a phone.`);
   });
 }
 

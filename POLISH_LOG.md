@@ -2201,3 +2201,19 @@ The page this protects is the one about how the work comes out. A broken photo t
 worse than no page at all, and it would have gone out live, on a page nobody would think to
 check, because the only person who would notice is the person who already knows what the
 photo was meant to be.
+
+## 196 — Four photos off a phone is twenty megabytes
+
+The owner works from a phone. A photo straight off one is three to six megabytes, and
+nothing in the chain resizes it: upload, list the name, it goes out at full size. Four
+before-and-after pairs on the Recent work page would come to twenty megabytes, on the page
+whose entire job is to be looked at, by someone who is probably on mobile data and probably
+deciding whether this is worth $14.
+
+Over 4MB the build now stops and says how to shrink it on a phone — share to Files or Mail
+and pick a smaller size, or crop; about 1600px across is plenty. Between one and four
+megabytes it builds and leaves a note.
+
+I can't resize them in the build: it has no image library and can't be given one. So the
+next best thing is to say so at the moment it matters, in the place the mistake is made,
+with the fix in the sentence.
