@@ -465,3 +465,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      and the kind of knife — stayed in the caption below it. It now sets the valuetext
      on every change, from the same band data the caption uses. check-flow sets 11 in
      and requires the announcement to carry both the length and $18.
+
+105. **Print the prices page and the ruler offer goes with the ruler.** Printing
+     /sharpening/ gave a clean two-page sheet — nav, footer and the interactive ruler
+     all correctly hidden — except for the new line inviting you to print a paper
+     ruler, which is odd on a page you have just printed. Added to the print-hidden
+     list beside `.ruler`.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Make the pages readable when printed
+
+Printing the home page produced three near-invisible facts — the price, the turnaround and the free redo — because the dark band turns white but its pale text didn't. Same on the Book page's ready-by line. Both are black on paper now, and a check reads every page as a printer would.
+
 ## 2026-12-10: Drop the print-a-ruler line when printing
 
 A printed copy of the prices page carried a line telling you to print a paper ruler. It is left off paper now, along with the on-screen ruler it belongs to.

@@ -508,6 +508,15 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .print-footer { display: block; margin: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 0; padding-top: 0.6rem; border-top: 1px solid #bbb; font-size: 9pt; color: #333; }
   .hero, .page-head { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; }
   .hero .lead, .page-head .lead { color: #000 !important; }
+  /* The dark bands carry pale text, which turns to a ghost once the background goes
+     white: the three facts under the hero — the price, the turnaround and the redo —
+     printed at #b8b2a6 on paper and were all but invisible. */
+  .hero-facts dt, .hero-facts dd, .hero-facts dd span,
+  .readyby,
+  .closer, .closer .closer-sub, .closer h2 { color: #000 !important; }
+  .readyby { border-left-color: #8a4a18 !important; }
+  .closer { background: #fff !important; }
+  .hero-facts, .hero-facts > div { border-color: #bbb !important; }
   .band { padding: 1rem 0 !important; }
   details.qa > p { display: block; }
   a { color: #000; }

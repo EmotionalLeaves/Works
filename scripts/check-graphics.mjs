@@ -70,6 +70,39 @@ for (const w of WIDTHS) {
   }
   await page.close();
 }
+// Printing turns the dark bands white but leaves their text whatever colour it was, so
+// pale type becomes a ghost on paper. That is how the hero's three facts — the price,
+// the turnaround and the free redo — printed at #b8b2a6 on white. Every background in
+// print resolves light, so any text colour short of 4.5:1 against white is a problem.
+{
+  const page = await browser.newPage({ viewport: { width: 1100, height: 1000 } });
+  await page.emulateMedia({ media: 'print' });
+  for (const p of ['index.html', 'sharpening/index.html', 'care/index.html', 'business/index.html', 'book/index.html', 'how-it-works/index.html']) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    await page.waitForTimeout(200);
+    const faint = await page.evaluate(() => {
+      const lum = (c) => {
+        const [r, g, b] = c.map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const out = [];
+      for (const el of document.querySelectorAll('h1,h2,h3,p,li,dt,dd,span,strong,a,figcaption,small')) {
+        if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') continue;
+        const txt = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join('');
+        if (txt.length < 3) continue;
+        const m = getComputedStyle(el).color.match(/[\d.]+/g);
+        if (!m) continue;
+        if (m[3] !== undefined && Number(m[3]) < 0.5) continue;
+        const ratio = 1.05 / (lum(m.slice(0, 3).map(Number)) + 0.05);
+        if (ratio < 4.5) out.push(`${getComputedStyle(el).color} on paper is ${ratio.toFixed(1)}:1 — "${txt.slice(0, 30)}"`);
+      }
+      return [...new Set(out)].slice(0, 5);
+    });
+    for (const f of faint) problems.push(`${p} printed: ${f}`);
+  }
+  await page.close();
+}
+
 // The blade ruler is only worth printing if it is exactly to scale. A CSS inch is 96px
 // by definition and Chrome carries that into the PDF, so measuring the rule here is the
 // same as measuring the paper: rendering the PDF at 300dpi puts the 0 and 9 ticks
