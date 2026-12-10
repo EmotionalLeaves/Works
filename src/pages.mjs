@@ -1005,16 +1005,17 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
 .fl-top { display: flex; justify-content: space-between; align-items: flex-start; }
 .fl-top img.logo { height: 0.9in; width: auto; }
 .fl-top img.qr { width: 1.3in; height: 1.3in; }
-.fl .fl-title { font: 300 50pt/0.98 'Spectral', Georgia, serif; margin: 0.45in 0 0.2in; letter-spacing: -0.01em; }
-.fl .lead { font-size: 15pt; line-height: 1.4; margin: 0 0 0.3in; max-width: 6.2in; }
+.fl .fl-title { font: 300 50pt/0.98 'Spectral', Georgia, serif; margin: 0.3in 0 0.18in; letter-spacing: -0.01em; }
+.fl .lead { font-size: 15pt; line-height: 1.4; margin: 0 0 0.22in; max-width: 6.2in; }
 .fl-prices { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5pt solid #000; border-bottom: 1pt solid #000; }
 .fl-prices div { padding: 0.14in 0.1in 0.16in 0; }
 .fl-prices b { display: block; font: 400 30pt/1 'Spectral', Georgia, serif; }
 .fl-prices span { font-size: 10pt; }
-.fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.3in; font-size: 10.5pt; line-height: 1.4; }
+.fl-claim { font-size: 11.5pt; line-height: 1.45; margin: 0.16in 0 0; max-width: 6.4in; }
+.fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.22in; font-size: 10.5pt; line-height: 1.4; }
 .fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
-.fl-book { margin-top: 0.3in; font-size: 12pt; }
-.fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.18in; }
+.fl-book { margin-top: 0.24in; font-size: 12pt; }
+.fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.12in; }
 .tabs { display: grid; grid-template-columns: repeat(8, 1fr); height: 2.3in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
 .tab { border-right: 0.75pt dashed #666; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.08in; padding-bottom: 0.1in; }
 .tab-qr { width: 0.63in; height: 0.63in; padding: 0.045in; background: #fff; }
@@ -1032,6 +1033,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   <p class="fl-title">Sharp knives,<br>back in ${h.esc(s.turnaround)}.</p>
   <p class="lead">I sharpen kitchen knives for home cooks and kitchens around Lincoln. Scan the code to see your total and book.</p>
   <div class="fl-prices">${s.lengthBands.map((b) => `<div><b>$${b.price}</b><span>${h.esc(b.label)}</span></div>`).join('')}</div>
+  <p class="fl-claim">Set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip. Free redo within ${h.esc(s.retouchDays)} days if the edge isn't right.</p>
   <div class="fl-ways">
     <div><strong>Drop off</strong>Outside ${h.esc(s.dropOffPlace)}, at a time we agree.</div>
     <div><strong>Weekend pickup</strong>From your mailbox, mail room or door. Lincoln only.</div>

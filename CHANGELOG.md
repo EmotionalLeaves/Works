@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Say what you get on the flyer
+
+The flyer now says the edge is set by hand on a guided system rather than a belt grinder, and that a redo within 30 days is free. Those two lines were on the site but not on the sheet people see pinned up.
+
 ## 2026-12-09: Match the times example to the hand-over
 
 On the Book page, the box asking when suits you used to suggest 'Thursday after 5' even when you had chosen weekend pickup. It now suggests weekend times for a pickup and keeps the weekday example for drop-off.

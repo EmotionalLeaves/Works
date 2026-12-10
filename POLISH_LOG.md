@@ -206,3 +206,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     now derived from a new `faqGroups`, so the schema.org FAQPage and the home-page
     teaser are unchanged while the page renders four labelled groups. Questions moved
     from h2 to h3 under the group h2, which keeps the heading order check happy.
+
+64. **Times example follows the method.** The order's label and email line read
+    "Weekend times" for a pickup while the placeholder still offered "Thursday after
+    5". The input now carries `data-ph` and `data-ph-pickup` and the render swaps them;
+    the owner's own `availability` line, if set, still wins for both. check-flow reads
+    both placeholders and fails if the pickup one names a weekday.
