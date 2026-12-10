@@ -349,6 +349,8 @@ a[href^="mailto:"], .prose a, .qa a { overflow-wrap: anywhere; }
    rather than a control, so it shouldn't draw a focus ring around the whole page. */
 main[tabindex="-1"]:focus { outline: none; }
 
+.print-footer { display: none; }
+
 /* ---------- typographic finish ---------- */
 h1, h2, h3 { text-wrap: balance; }
 /* Headings only. Balancing a paragraph evens its line lengths, which pulls it in narrower
@@ -411,6 +413,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 500; src: url(fonts/hanken-grotesk-500.woff2) format('woff2'); }
   @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 600; src: url(fonts/hanken-grotesk-600.woff2) format('woff2'); }
   .site-header, .site-footer, .actions, .ruler, .order-side, .skip, .hero-knife { display: none !important; }
+  .print-footer { display: block; margin: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 0; padding-top: 0.6rem; border-top: 1px solid #bbb; font-size: 9pt; color: #333; }
   .hero, .page-head { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; }
   .hero .lead, .page-head .lead { color: #000 !important; }
   .band { padding: 1rem 0 !important; }

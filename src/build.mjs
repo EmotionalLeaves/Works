@@ -344,6 +344,9 @@ ${site.notice ? `<div class="notice" role="status"><div class="wrap"><p>${esc(si
 <main id="main" tabindex="-1">
 ${page.body(site, h)}
 </main>
+<!-- Printing hides the header and footer, so a sheet someone prints and sticks on the
+     fridge would otherwise carry no way of reaching anybody. Only ever shown on paper. -->
+<p class="print-footer">${esc(site.name)} — knife sharpening in ${esc(site.serviceArea)}. ${esc(site.email)} &nbsp; ${esc(h.host)}</p>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
