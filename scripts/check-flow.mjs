@@ -375,6 +375,19 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
 // --- nothing on any page is a dead control when scripting is off ---
 // A button that is visible but cannot do anything is worse than no button: it looks like
 // the site is broken. Anything that needs scripting ships hidden with a sentence in its
+// Copy buttons relabel themselves, which only helps somebody looking at them. The same
+// words have to reach a status line as well.
+{
+  await pg.goto(pathToFileURL(path.join(DIR, 'contact/index.html')).href);
+  await pg.waitForTimeout(100);
+  if (ENGINE === 'chromium') {
+    await pg.click('[data-copy]');
+    await pg.waitForTimeout(250);
+    const said = await pg.evaluate(() => { const n = [...document.querySelectorAll('.spoken[role=status]')].pop(); return n ? n.textContent.trim() : ''; });
+    check('copying says so where it can be heard', said.length > 0, said);
+  }
+}
+
 // The kitchen estimator quotes real money, so its arithmetic is checked against
 // data/site.json rather than against itself: band prices, the discount from five knives,
 // the free pickup from ten, and the months-not-four-weeks conversion.

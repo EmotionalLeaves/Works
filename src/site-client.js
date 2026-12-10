@@ -1,11 +1,29 @@
 /*SITE_URL*/
 // Small helpers used on every page: copy buttons (an email address, an order) that say what happened.
+// A button that relabels itself is clear enough to look at and unreliable to listen to: a
+// screen reader isn't obliged to re-read the control you are already standing on. Whatever
+// those buttons say also goes here, to a status line that is announced and never seen.
+var announce = (function () {
+  var heard = null;
+  return function (msg) {
+    if (!heard) {
+      heard = document.createElement('p');
+      heard.className = 'spoken';
+      heard.setAttribute('role', 'status');
+      heard.setAttribute('aria-live', 'polite');
+      document.body.appendChild(heard);
+    }
+    heard.textContent = '';
+    setTimeout(function () { heard.textContent = msg; }, 50);
+  };
+})();
+
 (function () {
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
       var label = btn.textContent;
-      var say = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 2200); };
+      var say = function (msg) { btn.textContent = msg; announce(msg); setTimeout(function () { btn.textContent = label; }, 2200); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { say('Copied'); }, function () { say('Press and hold to copy'); });
       } else { say('Press and hold to copy'); }
@@ -112,7 +130,7 @@
       if (copy) {
         copy.hidden = false;
         copy.onclick = function () {
-          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; }, function () { copy.textContent = 'Copy didn\'t work here'; });
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { copy.textContent = 'Copied'; announce('Copied'); }, function () { copy.textContent = 'Copy didn\'t work here'; announce('Copy didn\'t work here'); });
         };
       }
     });

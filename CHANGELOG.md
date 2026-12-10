@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Copied, where it can be heard
+
+The copy buttons said "Copied" by relabelling themselves, which a screen reader is not obliged to read back. The same words now go to a status line as well, so pressing the button tells you what happened however you are reading the page.
+
 ## 2026-12-10: The total, said out loud
 
 The order builder announced each knife count to a screen reader and never the total — the one figure the page exists to produce. It now says "5 knives, $78 estimated total, weekend pickup" as you change it, in a line that is heard and never seen.

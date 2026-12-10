@@ -836,3 +836,24 @@ thing that moves the figure and the cards that show it sit further down the page
 
 `check-flow` asserts both halves of the sentence, and the accessibility page gained a line
 saying it, since that page is a list of what is actually tested rather than a claim.
+
+## 126 — "Copied" that only a sighted person could tell
+
+The copy buttons — the email address on the contact page, the order on the Book page —
+work by relabelling themselves: the word on the button becomes "Copied" for two seconds.
+Clear to look at. A screen reader is under no obligation to re-read the control you are
+already standing on, so pressing it could be silence, and the one thing you need to know
+is whether it worked.
+
+The same words now also go to a shared status line that is announced and never shown. It
+is created once, on demand, and emptied before each message so two identical ones in a row
+are both heard. The order copy was already doing this through its own status line; this is
+the rest of them.
+
+Writing it caught a real bug on the way: the helper started life inside the copy-button
+block, and the contact form's own copy handler lives in a different one — it would have
+thrown on the first click. Hoisted it. The check I added then found a second mistake,
+mine: it navigated the shared page away from the review page in the middle of the run, so
+two later checks failed on a page that was no longer there. Moved it to where it does no
+harm. Both are the same lesson as last time: a sequential test script is a flow, not a
+pile of independent assertions.
