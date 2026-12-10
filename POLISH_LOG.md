@@ -2286,3 +2286,13 @@ On the price ruler the handle scaled with the blade, so at 2 in it was 20 units 
 the blade itself. The neck now stops shrinking at 28 units, and the heel's curve is kept
 from dipping below the edge line when the neck is nearly the whole blade. Knives of 5 in
 and over are unchanged; the logo check still passes at the same figures.
+
+## 202 — The phone's ruler drew a block with a hook on it
+
+The phone's ruler is drawn at 32 units to the inch with a 146-unit handle; the desktop's
+at 52 with 233. The handle's depth followed the blade's depth in units, capped at 48 for
+both, so on the phone a long knife got a handle 3 times as long as it was deep where the
+logo's is 5.4. The neck's limits are now in inches at the drawing's own scale (0.54 to
+0.92), so both rulers, the stages and the printed sheets draw the same handle. The logo
+check now measures a 7 in knife at the desktop ruler's scale, the longest one where no
+limit applies.

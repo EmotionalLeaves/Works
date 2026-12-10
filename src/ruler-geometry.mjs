@@ -11,9 +11,11 @@
 //     in a hook that drops towards the edge side; three rivets sit a little above its middle;
 //   - there is no bolster.
 //
-// The neck, and with it the handle, stops shrinking at 28 units: a paring knife's handle is
-// about as deep as its blade, not 0.42 of it, and a handle scaled down with a 2 in blade
-// came out as a stick.
+// The neck, and with it the handle, is kept between 0.54 and 0.92 of an inch at the
+// drawing's own scale. A paring knife's handle is about as deep as its blade, not 0.42 of
+// it, and a handle scaled down with a 2 in blade came out as a stick; a handle scaled up
+// with a 13 in blade on the phone's ruler, where an inch is 32 units and the handle 146
+// long, came out as a block with a hook on it.
 //
 // The blade gets deeper as it gets longer up to a cap that keeps it clear of the price
 // bands above the ruler. The edge stays on the same line just above the ruler, so the
@@ -26,7 +28,7 @@ export const EDGE_Y = 215;
 export function bladePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.31)), spineY = r(edgeY - H);
-  const N = Math.min(48, Math.max(28, H * 0.42));
+  const N = Math.min(PX * 0.92, Math.max(PX * 0.54, H * 0.42));
   const L = len * PX, x = (f) => r(X0 + L * f), y = (g) => r(spineY + H * g);
   return `M${X0},${spineY} H${x(0.55)}`
     + ` C${x(0.78)},${spineY} ${x(0.93)},${y(0.12)} ${x(1)},${y(0.305)}`
@@ -55,7 +57,7 @@ export function bevelPath(len, X0, PX) {
 export function handleShapes(hx, X0, len, PX) {
   const r = (n) => Math.round(n * 10) / 10;
   const edgeY = 215, H = Math.min(114, Math.max(30, len * PX * 0.31)), spineY = r(edgeY - H);
-  const N = Math.min(48, Math.max(28, H * 0.42));
+  const N = Math.min(PX * 0.92, Math.max(PX * 0.54, H * 0.42));
   const hw = X0 - hx;
   const P = (p, q) => `${r(hx + hw * p)},${r(spineY + N * q)}`;
   return {

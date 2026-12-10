@@ -38,28 +38,29 @@ function sample(d) {
 }
 const nearest = (pts, px, py) => Math.sqrt(pts.reduce((m, [x, y]) => Math.min(m, (x - px) ** 2 + (y - py) ** 2), Infinity));
 
-// A reference knife long enough that the depth isn't capped: 360 units of blade, 111.6 deep.
-const L = 360, X0 = 300, HW = 230, hx = X0 - HW, H = L * 0.31, spineY = 215 - H, N = H * 0.42;
+// A reference knife at the wide ruler's scale, 7 in long: the longest blade whose depth and
+// neck are both still the logo's proportions rather than one of the caps.
+const LEN = 7, PX = 52, L = LEN * PX, X0 = 300, HW = 233, hx = X0 - HW, H = L * 0.31, spineY = 215 - H, N = H * 0.42;
 const fails = [];
 
-const blade = sample(bladePath(1, X0, L));
+const blade = sample(bladePath(LEN, X0, PX));
 let worst = 0;
 for (const [f, g] of trace.blade) worst = Math.max(worst, nearest(blade, X0 + f * L, spineY + g * H) / H);
 if (worst > 0.08) fails.push(`the blade strays ${(worst * 100).toFixed(0)}% of its depth from the logo's blade (8% allowed)`);
 
 // The handle's trace is its grey fill, inside an outline about 0.12 neck-heights thick, and
 // the drawn handle is the outside of that outline: so the allowance is wider here.
-const handle = sample(handleShapes(hx, X0, 1, L).handle);
+const handle = sample(handleShapes(hx, X0, LEN, PX).handle);
 let worstH = 0;
 for (const [p, q] of trace.handle) worstH = Math.max(worstH, nearest(handle, hx + p * HW, spineY + q * N) / N);
 if (worstH > 0.3) fails.push(`the handle strays ${worstH.toFixed(2)} neck-heights from the logo's handle (0.30 allowed)`);
 
 // The parts drawn on top of the blade have to follow the same outline.
 const offBlade = (d) => Math.max(...sample(d).map(([x, y]) => nearest(blade, x, y)));
-if (offBlade(edgePath(1, X0, L)) > 0.6) fails.push('the lit edge is no longer on the blade\'s edge');
-if (offBlade(spinePath(1, X0, L)) > 0.6) fails.push('the spine highlight is no longer on the blade\'s spine');
+if (offBlade(edgePath(LEN, X0, PX)) > 0.6) fails.push('the lit edge is no longer on the blade\'s edge');
+if (offBlade(spinePath(LEN, X0, PX)) > 0.6) fails.push('the spine highlight is no longer on the blade\'s spine');
 
-const hs = handleShapes(hx, X0, 1, L);
+const hs = handleShapes(hx, X0, LEN, PX);
 if (hs.rivets.length !== 3) fails.push(`the logo's handle has three rivets; this one has ${hs.rivets.length}`);
 if (hs.bolster) fails.push("the logo's knife has no bolster");
 

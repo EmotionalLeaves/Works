@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The phone's ruler drew a block with a hook on it
+
+Handle depth is now limited in inches at each drawing's own scale, so the phone ruler's handle keeps the logo's proportions on long knives.
+
 ## 2026-12-10: A paring knife's handle is not a stick
 
 On the price ruler, short knives drew a handle 20 units deep and 233 long. The handle now keeps a real depth below 5 in.
