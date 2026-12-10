@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Nothing published into a corner
+
+Every page that isn't marked private now has to be reachable by following links from the home page. All eleven public pages are one click away; the printables and the review page are deliberately unlinked and marked as such.
+
 ## 2026-12-10: Typeset in the email too
 
 The order email opened with a typewriter apostrophe in its first line and typeset ones in the knife names below it. The prose inside the scripts — the email's opening line and the messages after you press send — now matches the rest of the site.

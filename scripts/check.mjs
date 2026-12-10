@@ -338,6 +338,46 @@ for (const file of files) {
   }
 })();
 
+// A page nobody links to is a page nobody finds. Every public page has to be reachable by
+// following links from the home page; the owner's printables and the review page are
+// deliberately unlinked and are marked noindex, which is how the two are told apart.
+(() => {
+  const all = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f);
+      else if (e.name === 'index.html') all.push(f);
+    }
+  })(dir);
+  const key = (f) => path.relative(dir, f).replace(/index\.html$/, '').replace(/\/$/, '') || '/';
+  const edges = new Map();
+  for (const f of all) {
+    const html = fs.readFileSync(f, 'utf8');
+    const out = new Set();
+    for (const m of html.matchAll(/href="([^"#?]*)/g)) {
+      const h = m[1];
+      // Links are written two ways: as folders on the web copy and as .html files in the
+      // offline one, so both have to resolve or this check only works on half the builds.
+      if (!h || /^(https?:|mailto:|tel:)/.test(h)) continue;
+      if (/\.[a-z0-9]+$/i.test(h) && !/\.html$/i.test(h)) continue;
+      const abs = path.resolve(path.dirname(f), h);
+      const target = /\.html$/i.test(abs) ? abs : path.join(abs, 'index.html');
+      if (fs.existsSync(target) && path.basename(target) === 'index.html') out.add(key(target));
+    }
+    edges.set(key(f), out);
+  }
+  const seen = new Set(['/']);
+  const queue = ['/'];
+  while (queue.length) for (const n of edges.get(queue.shift()) || []) if (!seen.has(n)) { seen.add(n); queue.push(n); }
+  for (const f of all) {
+    const k = key(f);
+    if (seen.has(k)) continue;
+    if (/name="robots"[^>]*noindex|content="noindex/.test(fs.readFileSync(f, 'utf8'))) continue;
+    errors.push(`${k}: no link anywhere leads to it, and it isn't marked noindex — it is published and unfindable`);
+  }
+})();
+
 // A browser tab is 16 pixels. An .ico holding only a big frame gets scaled down to it by
 // the browser, and two letters in a serif turn to mud; frames drawn at the size they are
 // used do not. Require the small ones to be in the file.

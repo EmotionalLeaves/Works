@@ -1409,3 +1409,27 @@ the site.
 
 `check-flow` reads the email the Book page builds and fails on a typewriter apostrophe in
 it, alongside the ruler and the summary it already checked.
+
+## 156 — a page nobody links to
+
+Built the link graph and walked it from the home page to see how far away each page is.
+Every public page is one click: prices, how it works, restaurants, care, questions, book,
+about, contact, accessibility, terms, privacy. Nothing buried, nothing two deep.
+
+The unreachable ones are all deliberate — the printables index and the sheets under it,
+and the review page, which is reached by scanning a card rather than by clicking. Each one
+is marked noindex, which is exactly what tells the two apart: a page is either linked and
+public, or unlinked and told not to be indexed.
+
+That invariant is now checked. The sitemap check added a while back makes sure a page is
+either listed or marked private; this one makes sure a listed page can actually be
+reached. Between them, a new page can't be published into a corner where nothing points
+at it. Proved by pointing the one link to the accessibility page somewhere else:
+*accessibility: no link anywhere leads to it, and it isn't marked noindex — it is
+published and unfindable.*
+
+It failed on the first run, and rightly: it only understood links written as folders
+(`./sharpening/`), which is how the web copy writes them. The offline copy writes
+`./sharpening/index.html`, so against that build it declared most of the site unreachable.
+A check that only works on one of the two copies is worse than none, because the two are
+supposed to be the same site.
