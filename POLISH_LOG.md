@@ -459,3 +459,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
      added once however many knives were in the order, so a kitchen pricing thirty of
      them would read an estimate that one box could never cover. The line now says
      "one box" — the figure is unchanged and the owner still confirms on sight.
+
+104. **The ruler announces its price.** The slider had a label but no `aria-valuetext`,
+     so a screen reader read "9.5" and the thing the slider exists to show — the price
+     and the kind of knife — stayed in the caption below it. It now sets the valuetext
+     on every change, from the same band data the caption uses. check-flow sets 11 in
+     and requires the announcement to carry both the length and $18.
