@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The printed ruler's numbers were slanted and two sat on its border
+
+Blade-ruler sheet: numerals upright, the frame drawn wider than the scale so the 0 and 9 sit inside it under their own ticks, the strip's row clear of its bottom line. Checked from now on.
+
 ## 2026-12-10: Heel is said five times and was shown nowhere
 
 The blade ruler now names its zero: the word heel sits where a 0 would, under the drawn knife's heel.

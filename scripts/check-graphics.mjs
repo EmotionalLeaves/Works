@@ -238,6 +238,24 @@ const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'f
     if (Math.abs(inches - 9) > 0.01) problems.push(`print/blade-ruler: a rule measures ${inches.toFixed(3)}in end to end, not 9in — the sheet would print to the wrong scale`);
     if (ticks !== 37) problems.push(`print/blade-ruler: a rule has ${ticks} ticks, not the 37 a quarter-inch scale from 0 to 9 needs`);
   }
+  // The numerals have to sit inside the rule and stand upright. Centred on their ticks, the
+  // 0 and the 9 straddled the rule's own ends, the strip's row sat on its bottom border, and
+  // all of them were slanted because the element they are written in is italic by default.
+  const nums = await page.evaluate(() => {
+    const out = [];
+    for (const rule of document.querySelectorAll('.br-rule')) {
+      // the frame is the rule's ::before, which may be drawn wider than the rule itself
+      const rr = rule.getBoundingClientRect(), fs = getComputedStyle(rule, '::before');
+      const box = { left: rr.left + (parseFloat(fs.left) || 0), right: rr.right - (parseFloat(fs.right) || 0), top: rr.top, bottom: rr.bottom };
+      for (const n of rule.querySelectorAll('.br-num')) {
+        const r = n.getBoundingClientRect();
+        if (r.left < box.left + 1 || r.right > box.right - 1 || r.bottom > box.bottom - 1 || r.top < box.top + 1) out.push(`the "${n.textContent}" crosses the rule's border`);
+        if (getComputedStyle(n).fontStyle !== 'normal') out.push(`the "${n.textContent}" is set in italics`);
+      }
+    }
+    return [...new Set(out)];
+  });
+  for (const n of nums) problems.push(`print/blade-ruler: ${n}`);
   await page.close();
 }
 

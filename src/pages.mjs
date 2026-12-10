@@ -1076,14 +1076,18 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .br-head span { font-size: 9.5pt; text-align: right; line-height: 1.5; }
 .br-title { font: 300 28pt/1 'Spectral', Georgia, serif; margin: 0.2in 0 0.06in; }
 .br-lead { font-size: 11pt; line-height: 1.45; margin: 0; max-width: 6.6in; }
-.br-scale { position: relative; width: 10in; height: 1.85in; margin: 0.2in 0 0; }
+.br-scale { position: relative; width: 10in; height: 1.85in; margin: 0.2in 0 0; transform: translateX(0.14in); }
 .br-band { position: absolute; top: 0; height: 0.8in; border-left: 1.5pt solid #000; padding: 0 0 0 0.1in; box-sizing: border-box; }
 .br-band b { display: block; font: 400 19pt/1 'Spectral', Georgia, serif; }
 .br-band span { font-size: 9.5pt; line-height: 1.3; display: block; margin-top: 0.03in; }
 .br-band.is-open b::after { content: ' \\2192'; }
-.br-rule { position: absolute; left: 0; top: 0.9in; width: 9in; height: 0.95in; border: 1pt dashed #777; box-sizing: border-box; }
+/* The rule is exactly 0 to 9 in, and its frame is drawn 0.14in wider at each end: a numeral
+   centred under the first or last tick then sits inside the frame instead of across it. */
+.br-rule { position: absolute; left: 0; top: 0.9in; width: 9in; height: 0.95in; }
+.br-rule::before { content: ''; position: absolute; top: 0; bottom: 0; left: -0.14in; right: -0.14in; border: 1pt dashed #777; box-sizing: border-box; }
 .br-tick { position: absolute; top: 0; width: 0; border-left: 0.75pt solid #000; }
-.br-num { position: absolute; top: 0.62in; font-size: 10pt; transform: translateX(-50%); }
+.br-num { position: absolute; top: 0.62in; font-size: 10pt; font-style: normal; line-height: 1; transform: translateX(-50%); }
+.br-rule2 .br-num { top: 0.54in; }
 .br-legend { display: flex; gap: 0.25in; font-size: 9.5pt; line-height: 1.35; margin-top: 0.1in; border-top: 0.75pt solid #bbb; padding-top: 0.08in; }
 /* The legend runs one entry per price band, so a fourth band makes it taller and the cut-out
    strip below walks into the footer. Close the sheet up a little when the list grows. */
@@ -1101,11 +1105,12 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
    Printing is unaffected: this only applies to screens. */
 .br-cut { margin-top: 0.16in; border-top: 1pt dashed #777; padding-top: 0.1in; }
 .br-cutlabel { font-size: 8.5pt; color: #444; display: block; margin-bottom: 0.08in; }
-.br-strip { position: relative; width: 9.6in; height: 1.05in; }
+.br-strip { position: relative; width: 9.6in; height: 1.05in; transform: translateX(0.14in); }
 .br-mark { position: absolute; top: 0; transform: translateX(-50%); font: 400 13pt 'Spectral', Georgia, serif; }
 .br-mark.is-end { transform: translateX(-100%); }
-.br-rule2 { top: 0.26in !important; height: 0.78in !important; border-style: solid !important; border-color: #000 !important; }
-.br-strip-id { position: absolute; left: 0; top: 0.06in; font-size: 8pt; color: #333; white-space: nowrap; }
+.br-rule2 { top: 0.26in; height: 0.78in; }
+.br-rule2::before { border-style: solid; border-color: #000; }
+.br-strip-id { position: absolute; left: -0.14in; top: 0.06in; font-size: 8pt; color: #333; white-space: nowrap; }
 @media screen and (max-width: 860px) { .sheet.br { zoom: 0.34; } }`,
     body: (s, h) => {
       // The scale runs to the last boundary, 9in, and the top band hangs off the end

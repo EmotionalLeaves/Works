@@ -2335,3 +2335,13 @@ The price depends on measuring "heel to tip", and heel is a cook's word: a custo
 doesn't know it has to guess where to start. The ruler drawing now has the word at its
 zero, on the number row where a 0 would be, directly under the drawn knife's heel. One
 word, both ruler sizes, no change to anything that moves.
+
+## 208 — The printed ruler's numbers were slanted and two of them sat on its border
+
+Looking at the blade-ruler sheet after naming the heel: every numeral was italic (they are
+written in an element browsers slant by default), the 0 and the 9 were centred on the
+rule's two ends and so cut by its border, and on the cut-out strip the whole row touched
+the bottom line. Numerals are upright, the rule's frame is drawn a little wider than 0 to 9 so the end
+two sit inside it while staying centred under their ticks (nudging them inward failed the
+existing check that every numeral is under its own inch), and the strip's row is lifted clear. `check-graphics.mjs` now fails if any numeral crosses the rule's border or is
+slanted.
