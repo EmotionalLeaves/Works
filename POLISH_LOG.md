@@ -414,3 +414,12 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     now measures the first and last tick of both rules in the browser and fails outside
     9in ± 0.01, and on a tick count other than 37. Proved by letting the phone zoom rule
     escape its media query: 8.100in, caught twice.
+
+97. **The quote email is checked.** The order builder's email had line-by-line checks;
+    the restaurants quote had only "the status message appeared". A mailto navigation
+    can't be observed, so check-flow now reads the Copy button's clipboard, which is
+    built from the same lines: it asserts the opening sentence, the business name, and
+    that no label is left with an empty value. It also asserts the form's first input
+    is the business name, since the subject line is built from it. Firefox doesn't know
+    the clipboard permission by that name, so the permission and the three assertions
+    are Chromium-only.

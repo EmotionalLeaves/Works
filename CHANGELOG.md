@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Describe the checks as they now are
+
+The README still described the layout check as one that only looks for drawings running off the side. It does a good deal more than that now.
+
 ## 2026-12-10: Check the restaurant quote email too
 
 The order email from the Book page was already checked line by line; the quote email from the restaurants page wasn't. It is now — the opening sentence, the business name, no empty fields, and a subject line an inbox can be searched by.
