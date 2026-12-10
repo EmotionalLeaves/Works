@@ -127,6 +127,9 @@ p { margin: 0 0 1rem; }
 .band-grey { background: var(--steel-soft); }
 .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem clamp(2rem, 6vw, 5rem); }
 .after-ruler { margin-top: 1.5rem; }
+/* The reason for the price, sitting under the price. A separate line from the link
+   beneath it, because one is a claim about the work and the other is navigation. */
+.after-ruler.how { margin-bottom: -0.65rem; max-width: 46rem; }
 
 /* ---------- lists ---------- */
 .steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }

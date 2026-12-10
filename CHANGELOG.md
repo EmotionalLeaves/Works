@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Let the price line breathe
+
+The line about hand sharpening was sharing a paragraph with a link to the prices page and breaking awkwardly. It stands on its own now.
+
 ## 2026-12-09: Put the reason for the price beside the price
 
 Lincoln sharpeners charge .50 to 0 a knife. Yours is 0 to 8, and the page showed that with no reason next to it. The hand-sharpening line now sits under the price, where people are deciding.
