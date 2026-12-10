@@ -38,14 +38,19 @@ function sample(d) {
 }
 const nearest = (pts, px, py) => Math.sqrt(pts.reduce((m, [x, y]) => Math.min(m, (x - px) ** 2 + (y - py) ** 2), Infinity));
 
-// A reference knife at the wide ruler's scale, 7 in long: the longest blade whose depth and
-// neck are both still the logo's proportions rather than one of the caps.
-const LEN = 7, PX = 52, L = LEN * PX, X0 = 300, HW = 233, hx = X0 - HW, H = L * 0.31, spineY = 215 - H, N = H * 0.42;
+// A reference knife at the wide ruler's scale, 6 in long: long enough to be drawn at the
+// logo's proportions, short enough that neither the depth cap nor the neck's limits apply.
+// The trace measures along the whole length of steel, neck included; the geometry measures
+// from the heel, which is 0.085 of the way along it. STEEL converts one to the other.
+const LEN = 6, PX = 52, L = LEN * PX, STEEL = L / 0.915, X0 = 320;
+const H = L * 0.34, spineY = 215 - H, N = H * 0.42;
+const NECK = X0 - N * 0.65, HW = STEEL * (250 / 391.3), hx = NECK - HW;
+const bx = (f) => X0 + (f - 0.085) * STEEL;
 const fails = [];
 
 const blade = sample(bladePath(LEN, X0, PX));
 let worst = 0;
-for (const [f, g] of trace.blade) worst = Math.max(worst, nearest(blade, X0 + f * L, spineY + g * H) / H);
+for (const [f, g] of trace.blade) worst = Math.max(worst, nearest(blade, bx(f), spineY + g * H) / H);
 if (worst > 0.08) fails.push(`the blade strays ${(worst * 100).toFixed(0)}% of its depth from the logo's blade (8% allowed)`);
 
 // The handle's trace is its grey fill, inside an outline about 0.12 neck-heights thick, and

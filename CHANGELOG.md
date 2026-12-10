@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The ruler's zero is the heel, as the words beside it say
+
+The drawn knife's heel now sits on the ruler's zero, so the picture measures a blade the same way the page tells customers to.
+
 ## 2026-12-10: The guided-system drawing showed an angle against nothing
 
 About page: the sharpening system is now drawn from the knife's tip, so the fixed angle is the angle between the stone and the blade.

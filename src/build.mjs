@@ -512,7 +512,7 @@ function heroKnife() {
 function printKnife(cls = 'fl-knife') {
   const PX = 52, X0 = 255, len = 8, hx = 22;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.31));
+  const H = Math.min(114, Math.max(30, len * PX * 0.34));
   const top = Math.round(EDGE_Y - H - 7), bot = EDGE_Y + 7;
   const x1 = hx - 7, x2 = Math.round(X0 + len * PX + 7);
   return `<svg class="${cls}" viewBox="${x1} ${top} ${x2 - x1} ${bot - top}" aria-hidden="true" focusable="false">
@@ -532,7 +532,7 @@ function printKnife(cls = 'fl-knife') {
 function stageKnife(stage) {
   const PX = 30, X0 = 118, len = 8, hx = 14;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.31));
+  const H = Math.min(114, Math.max(30, len * PX * 0.34));
   const spine = EDGE_Y - H, right = X0 + len * PX;
   const knife = `<g class="sk-knife">
       <path class="sk-handle" d="${hs.handle}"/>

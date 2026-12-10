@@ -2305,3 +2305,13 @@ angle" ran through the post. It is now drawn from the tip, like the edge drawing
 care page: the blade is a wedge held by its spine, the stone comes down a rod from the
 pivot and meets the edge, and the angle marked is the one between the stone and the
 blade's own centre line. Labels sit clear of every line.
+
+## 204 — The ruler's zero is the heel, as the words beside it say
+
+The page says "measure the blade heel to tip". The logo's knife has a neck between the
+handle and the heel, and since 198 the drawing put the ruler's zero where the steel leaves
+the handle: on an 8 in knife the heel sat at about 0.7 in. Anyone measuring the way the
+picture showed would read their knife as longer than the way the words asked, which near
+5 in or 9 in is the next price up. The heel is now on zero, the neck runs back from it into
+the space the handle had, and the handle is that much shorter. The outline is unchanged:
+the logo check passes at the same figures, with its own maths moved to the heel.
