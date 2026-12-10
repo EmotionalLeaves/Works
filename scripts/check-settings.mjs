@@ -93,6 +93,26 @@ const problems = [];
   })(live);
 }
 
+// Third build: the lists an owner can empty. Taking the extras away left the prices page
+// with an "Other work" heading over a table with nothing in it, a "Not taken right now"
+// heading over nothing at all, and a band explaining the single-bevel surcharge that no
+// longer existed — a page explaining a price it doesn't charge.
+{
+  const bare = { ...real, otherServices: [], notTaken: [] };
+  const bareJson = path.join(tmp, 'bare.json');
+  const bareOut = path.join(tmp, 'bare');
+  fs.writeFileSync(bareJson, JSON.stringify(bare, null, 2));
+  execFileSync(process.execPath, [path.join(ROOT, 'src/build.mjs')], { env: { ...process.env, SITE_JSON: bareJson, OUT_DIR: bareOut, NO_PDFS: '1' }, stdio: 'ignore' });
+  const prices = fs.readFileSync(path.join(bareOut, 'sharpening/index.html'), 'utf8');
+  for (const [heading, why] of [
+    ['Other work', 'with nothing listed under it'],
+    ['Not taken right now', 'with nothing listed under it'],
+    ['Single-bevel, or not?', 'explaining a surcharge the settings no longer charge'],
+  ]) {
+    if (prices.includes(heading)) problems.push(`with the extras and the not-taken list emptied, the prices page still shows "${heading}" ${why}`);
+  }
+}
+
 // Second build: every optional setting filled in (phone, Square links, Instagram, review link, notice),
 // so the parts of pages that only appear once you add them get the same checks as the rest.
 const full = { ...real, phone: '(402) 555-0142', bookingUrl: 'https://example.com/book', mailInUrl: 'https://example.com/pay', instagram: 'example', profiles: ['https://example.com/listing'], googleReviewUrl: 'https://example.com/review', notice: 'Away Dec 24 to 28.',

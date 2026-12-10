@@ -1215,3 +1215,21 @@ content walks into it without anything leaving the paper, so nothing saw it. Foo
 clearance is now measured in that build too — which is what turned up the blade ruler,
 a sheet I wasn't even looking at. Proved by switching the price list's tight mode off:
 *.UL comes within -138px of the pinned footer*.
+
+## 145 — a page that explains a price it doesn't charge
+
+The other direction: a list an owner empties rather than extends. Took the extras and the
+not-taken list out of the settings — a plausible way to start, sharpening only — and the
+prices page kept its furniture. An **Other work** heading over a table with a header row
+and nothing beneath it. A **Not taken right now** heading over nothing at all. And, worst
+of the three, the whole **Single-bevel, or not?** band still there, opening with "one of
+the prices above only applies to single-bevel knives" when none of them did any more.
+
+That last one is the real lesson. The first two look careless; the third is the page
+telling a customer something untrue about what they will be charged. A section that
+explains a price has to disappear with the price.
+
+All three are conditional now, and the single-bevel band appears only when a single-bevel
+service is actually in the settings. `check-settings` builds a third copy with both lists
+emptied and fails on any of the three headings surviving. Proved by pinning one of them
+open.

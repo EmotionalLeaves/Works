@@ -318,17 +318,17 @@ ${h.work.length ? `
       <tbody>${bandRows(s, h)}</tbody>
     </table>
     </div>
-    <div>
+    ${s.otherServices.length ? `<div>
     <h2>Other work</h2>
     <table class="prices">
       <thead><tr><th scope="col">Service</th><th scope="col">Details</th><th scope="col" class="num">Price</th></tr></thead>
       <tbody>${otherRows(s, h)}</tbody>
     </table>
-    </div>
+    </div>` : ''}
     </div>
   </div>
 </section>
-<section class="band band-grey">
+${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="band band-grey">
   <div class="wrap narrow">
     <h2>Single-bevel, or not?</h2>
     <p>One of the prices above only applies to single-bevel knives, and it's the one people
@@ -365,7 +365,7 @@ ${h.work.length ? `
     <p class="small">Still not sure? Leave it off and say so in the notes. I check every knife before
     I start, and I'll tell you before doing anything that costs more than you asked for.</p>
   </div>
-</section>
+</section>` : ''}
 <section class="band band-grey">
   <div class="wrap two-col">
     <div>
@@ -378,10 +378,10 @@ ${h.work.length ? `
         <li>Not happy with an edge? Bring it back within ${s.retouchDays} days for a free redo. ${redoMailIn(s)}</li>
       </ul>
     </div>
-    <div>
+    ${s.notTaken.length ? `<div>
       <h2>Not taken right now</h2>
       <ul class="plain">${s.notTaken.map((n) => `<li>${h.esc(n)}</li>`).join('')}</ul>
-    </div>
+    </div>` : ''}
   </div>
   <div class="wrap">${ctaRow(h, ['how-it-works', 'How it works'])}</div>
 </section>`,

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Sections that leave with their contents
+
+Emptying the extras left the prices page with an Other work heading over an empty table, a Not taken heading over nothing, and a band explaining a single-bevel surcharge that no longer existed. All three now go when their contents do, and the checks build a copy with the lists emptied.
+
 ## 2026-12-10: Sheets that survive a longer list
 
 Adding a few services or a few more things you don't sharpen used to run the price list into its own footer, and a fourth price band did the same to the blade ruler. Both now close up as their lists grow, and the checks measure pinned footers against the longer settings as well as the edges of the paper.
