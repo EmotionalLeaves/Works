@@ -675,3 +675,21 @@ two rounds ago for precisely this. Shortened the line and widened the column it 
 Also tidied an overlap I made myself: "Start here" step 3 was explaining Google Business
 Profile, and so was the new "Getting found" section, with more accurate advice. Step 3 now
 points at it instead of competing with it.
+
+## 118 — the price people get wrong about their own knife
+
+"Japanese single-bevel knives +$10" sits in the price table with a one-line detail, and
+the questions page says single-bevel takes longer. Neither helps anyone work out which
+they own — so the add-on gets left off, the knife arrives, and the first thing that
+happens is a conversation about money. That is the worst possible first conversation for
+a business whose whole promise is nothing costs more without asking.
+
+New band on the prices page, **Single-bevel, or not?**: two edge cross-sections drawn end
+on, the same way the care page draws a rolled edge against a straight one. One tapers from
+both sides to a point in the middle; the other is flat down one side all the way to the
+edge. Captions name what each is, and the second says plainly that it's the one that costs
+more. Underneath: leave it off if you're unsure, say so in the notes, and I'll tell you
+before doing anything that costs more than you asked for — which is what the site already
+promises everywhere else, said at the moment it matters.
+
+The questions page now points at it.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Single-bevel, or not?
+
+The prices page now draws the difference between a knife ground on both sides and one ground on one side, because the single-bevel surcharge is the price people get wrong about their own knife. Two cross-sections, plain captions, and a line saying to leave it off if you're unsure.
+
 ## 2026-12-10: Before tax, where a kitchen reads it
 
 The kitchen estimator and the price band on the restaurant sheet now say the rates are before sales tax, like every other price on the site. The extra words pushed the sheet's footer off the paper; the check caught it and the line was tightened.

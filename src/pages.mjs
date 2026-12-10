@@ -63,7 +63,7 @@ const faqGroups = (s) => [
   ]],
   ['What I take', [
     ['Do you sharpen serrated knives?', `Yes. Bread and steak knives are ${s.otherServices.find((o) => /serrated/i.test(o.name))?.price || 'on the prices page'}.`],
-    ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more.'],
+    ['Do you sharpen Japanese knives?', 'Yes, double-bevel and single-bevel. Single-bevel knives take more time, so they cost a little more. The prices page draws the difference if you are not sure which you have.'],
     ['Do you sharpen scissors?', `Kitchen shears and scissors, yes \u2014 ${s.otherServices.find((o) => /shears|scissor/i.test(o.name))?.price || 'see the prices page'} a pair. Garden and pruning shears are on the not-taken list for now.`],
     ['What don\'t you take?', s.notTaken.join('. ') + '.'],
     ['Will you sharpen an expensive knife?', `Yes. German and Japanese knives, carbon and stainless steel, cheap and costly alike. I check each one first and tell you before doing anything beyond a normal sharpening. If a knife is worth more than $${s.liabilityCapPerItem}, tell me what it's worth before you hand it over and I'll put that in writing — without it, the terms cap what I cover at $${s.liabilityCapPerItem} an item.`],
@@ -326,6 +326,44 @@ ${h.work.length ? `
     </table>
     </div>
     </div>
+  </div>
+</section>
+<section class="band band-grey">
+  <div class="wrap narrow">
+    <h2>Single-bevel, or not?</h2>
+    <p>One of the prices above only applies to single-bevel knives, and it's the one people
+    get wrong about their own. Look at the blade end-on, from the spine down. A knife
+    ground on both sides meets in the middle. A single-bevel knife is ground on one side
+    only, so the back is flat all the way to the edge &mdash; usually a yanagiba, deba or
+    usuba, and usually sold as such.</p>
+    <div class="ef-pair">
+      <div class="ef-panel">
+        <svg viewBox="0 70 300 218" role="img" aria-labelledby="sb-a-t">
+          <title id="sb-a-t">A knife edge seen end-on, tapering evenly from both sides to a point in the middle</title>
+          <g class="ef-blade">
+            <path d="M105,100 L105,156 L150,263" />
+            <path d="M195,100 L195,156 L150,263" />
+            <path d="M105,100 L195,100" />
+          </g>
+          <text class="ef-t" x="150" y="90" text-anchor="middle">Spine</text>
+        </svg>
+        <p class="ef-cap"><strong>Ground both sides</strong> Nearly every kitchen knife, Western or Japanese</p>
+      </div>
+      <div class="ef-panel">
+        <svg viewBox="0 70 300 218" role="img" aria-labelledby="sb-b-t">
+          <title id="sb-b-t">A knife edge seen end-on, flat down one side and tapering from the other to meet it</title>
+          <g class="ef-blade">
+            <path d="M105,100 L105,263" />
+            <path d="M195,100 L195,156 L105,263" />
+            <path d="M105,100 L195,100" />
+          </g>
+          <text class="ef-t" x="150" y="90" text-anchor="middle">Spine</text>
+        </svg>
+        <p class="ef-cap"><strong>Ground one side</strong> Flat back to the edge &mdash; this is the one that costs more</p>
+      </div>
+    </div>
+    <p class="small">Still not sure? Leave it off and say so in the notes. I check every knife before
+    I start, and I'll tell you before doing anything that costs more than you asked for.</p>
   </div>
 </section>
 <section class="band band-grey">
