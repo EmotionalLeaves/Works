@@ -795,6 +795,28 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     </figure>
     <p class="care-after">When honing stops bringing the edge back, the knife needs sharpening. That removes a little steel to make a new edge.</p>
 
+    <h2 id="methods" class="care-head">What sharpening actually is</h2>
+    <div class="care-pair">
+    <div class="care-item">
+    <p>Every way of sharpening a knife does the same thing: takes steel off until two surfaces
+    meet in a clean line. They differ in how much steel comes off, how hot the edge gets, and
+    who decides the angle.</p>
+    <p>A pull-through sharpener scrapes the edge between two hard wheels set at a fixed angle.
+    It takes seconds and it cuts again afterwards. It also takes a lot of steel for the work it
+    does, leaves a rough edge, and puts the slot's angle on your knife whatever angle the knife
+    was ground at.</p>
+    </div>
+    <div class="care-item">
+    <p>A belt grinder is fast and makes a very sharp edge in practised hands. It removes more
+    steel than a stone does, and a belt moving quickly makes heat, which a thin tip has nowhere
+    to lose.</p>
+    <p>A stone, or a stone held at a set angle on a guided system, is the slow one. It takes the
+    least steel off, it stays cool, and the angle is the one you choose rather than the one the
+    tool was built around. That is what I use, and it is most of why a knife costs more than a
+    few dollars to sharpen here.</p>
+    </div>
+    </div>
+
     <div class="care-pair">
     <div class="care-item">
     <h2 id="boards">Cut on wood or plastic</h2>

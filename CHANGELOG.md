@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Three pages used the words and none of them explained them
+
+The site says 'guided system, not a belt grinder' on three pages and never said what either does to a knife. The care page now explains how much steel each method takes, how hot the edge gets and who picks the angle — ranking nothing, because a belt grinder in good hands is a fine tool.
+
 ## 2026-12-10: The biggest hole is the one I can't fill
 
 Everything on the site is drawn because there are no photographs yet, and that is the largest thing missing from it. The guide's three-line photo note is now the advice the job needs: a blade is a mirror, and a before-and-after pair only says anything if the knife is the only thing that changed between the two shots.

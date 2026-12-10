@@ -1848,3 +1848,31 @@ Landscape, because the gallery crops to 4:3 across and a portrait photo loses it
 
 It also documents the `alt` field, which the page has always supported and the example never
 showed: what is in the picture, for someone who can't see it, as opposed to what the job was.
+
+## 179 — Three pages used the words and none of them explained them
+
+"Set by hand on a guided system, not a belt grinder" appears on the home page, the prices
+page and the flyer. The FAQ answers "what do you sharpen with?" with "not a belt grinder and
+not a pull-through". Those are the words that justify charging $14 to sharpen a knife, and
+nothing on the site said what any of them do to a knife.
+
+The knife care page now explains it, because that is the page people read when they are
+deciding whether this is worth paying for. Every way of sharpening does the same thing —
+takes steel off until two surfaces meet in a line — and they differ in how much comes off,
+how hot the edge gets, and who picks the angle. A pull-through: seconds, a lot of steel, a
+rough edge, and the slot's angle rather than the knife's. A belt grinder: fast, very sharp in
+practised hands, more steel than a stone, and a moving belt makes heat a thin tip can't shed.
+A stone on a guided system: slowest, least steel, stays cool, your angle.
+
+It ranks nothing and calls nothing bad, because a belt grinder in good hands is a fine tool
+and saying otherwise would be false. It states what each one does and leaves the reader to
+draw the obvious conclusion, which is stronger than being told.
+
+Set across both columns under its own heading: it is an explainer, not one of the six
+one-minute habits around it, and running it down a single column left a four-hundred-pixel
+hole beside it.
+
+Also removed two print rules for elements that have never existed — `.readyby b` and
+`.readyby strong`, left over from before that line used a `<time>`. An audit of all 252
+selectors in the stylesheet found nothing else dead, which is a better result than finding a
+pile of it.
