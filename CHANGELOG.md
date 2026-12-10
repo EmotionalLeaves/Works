@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Business cards you can print tonight
+
+A new printable puts ten cards on one Letter sheet with cut lines — card stock, print at 100%, cut them up. The press-ready file for a print shop is still there; this is the one for before you have a print shop.
+
 ## 2026-12-10: Typeset, not typed
 
 Every apostrophe and quotation mark on the site and in the printables is now the typographic one. There were 118 straight apostrophes, which in a 50pt serif headline is the one mark that reads as word processor rather than typeset. The checks fail any that creep back.

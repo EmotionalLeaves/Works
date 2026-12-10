@@ -74,6 +74,7 @@ Not linked from the menu and hidden from search engines. Open them and print, or
 - `/print/knife-tags/`: 8 intake tags per Letter sheet
 - `/print/review-cards/`: 10 business-card-size review cards with a QR code to `/review/`
 - `/print/business-card/`: front and back, 3.5 x 2 in with 1/8 in bleed, for a print shop
+- `/print/card-sheet/`: the same card ten to a Letter sheet, one side only, for printing on card stock at home and cutting up
 
 Page wording is in `src/pages.mjs`; the look is in `src/assets/styles.css`.
 

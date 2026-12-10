@@ -138,7 +138,7 @@ const offerList = (s) => [
   })),
 ];
 
-const PRINT_ORDER = ['business-card', 'flyer', 'kitchen-sheet', 'price-list', 'blade-ruler', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
+const PRINT_ORDER = ['business-card', 'card-sheet', 'flyer', 'kitchen-sheet', 'price-list', 'blade-ruler', 'knife-tags', 'care-card', 'review-cards', 'mail-in-sheet', 'intake-log'];
 
 export const pages = [
   // ---------------------------------------------------------------- home
@@ -1156,6 +1156,45 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.06in; }
   </div>
   <img src="${h.root}assets/qr/site.svg" alt="QR code for ${h.esc(h.host)}">
 </div>`,
+  },
+
+  {
+    // The press-ready card is right for a print shop and useless on a Tuesday night. This
+    // is ten cards on a sheet of Letter card stock, one side only, because a home printer
+    // cannot line up the back of a sheet closely enough to trust a cut through both.
+    slug: 'print/card-sheet',
+    title: 'Business cards, ten to a sheet',
+    print: true,
+    hint: 'Ten cards on one Letter sheet, printed on one side. Print on card stock at actual size (100%), then cut along the lines — a guillotine if you have one, a steel rule and a knife if not. For properly printed cards, send a shop the press-ready file above instead.',
+    pageCss: `@page { size: letter; margin: 0; }
+.sheet { padding: 0.5in 0.75in; }
+.cards { display: grid; grid-template-columns: repeat(2, 3.5in); grid-template-rows: repeat(5, 2in); }
+.cs { border: 0.5pt dashed #999; padding: 0.2in 0.24in; display: grid; grid-template-columns: 1fr 0.72in; gap: 0.12in; align-items: center; overflow: hidden; }
+.cs img.mark { width: auto; height: 0.3in; display: block; margin-bottom: 0.08in; }
+.cs .serif { font: 400 14pt/1 'Spectral', Georgia, serif; margin: 0 0 0.05in; }
+.cs p { margin: 0; font-size: 7.5pt; line-height: 1.42; }
+.cs .what { margin-bottom: 0.04in; }
+.cs .terms { margin-bottom: 0.12in; }
+.cs img { width: 0.72in; height: 0.72in; }
+.cs-note { margin: 0.18in 0 0; font-size: 8pt; color: #555; text-align: center; }`,
+    body: (s, h) => {
+      const card = `<div class="cs">
+      <div>
+        <img class="mark" src="${h.root}assets/logo-on-white.svg" alt="">
+        <p class="serif">${h.esc(s.name)}</p>
+        <p class="what">Knife sharpening in ${h.esc(s.city)}, Nebraska</p>
+        <p class="terms">From $${h.minPrice} a knife, back in ${h.esc(s.turnaround)}</p>
+        ${s.phone ? `<p>Text ${h.esc(s.phone)}</p>` : ''}
+        <p>${h.esc(s.email)}</p>
+        <p>${h.esc(h.host)}</p>
+      </div>
+      <img src="${h.root}assets/qr/site.svg" alt="QR code for ${h.esc(h.host)}">
+    </div>`;
+      return `<div class="sheet">
+  <div class="cards">${card.repeat(10)}</div>
+  <p class="cs-note">Each card is 3.5 &times; 2 in, the standard size. Print at 100%, not "fit to page".</p>
+</div>`;
+    },
   },
 
   {

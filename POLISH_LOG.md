@@ -776,3 +776,23 @@ The voice check needed a line too: its allowed phrases are written with plain ap
 ("we'll agree", "a time we agree"), so once the pages were typeset they stopped matching
 and it flagged its own exemptions. It now normalises before testing — that check is about
 the voice, not the punctuation.
+
+## 123 — cards you can have tonight
+
+The business card printable is press-ready: 3.75 × 2.25 in with an eighth of an inch of
+bleed on every side, front and back, and a hint that says upload it to a print shop. It is
+the right file and it is no use at all on a Tuesday evening to somebody who wants a card
+to hand someone on Thursday.
+
+New printable: **Business cards, ten to a sheet**. Ten 3.5 × 2 in cards on one Letter
+sheet with cut lines, the mark, the name, what the business does, from-price and
+turnaround, email, domain and the site QR code. One side only, deliberately — a home
+printer cannot register the back of a sheet closely enough to trust a cut through both,
+and a card with a blank back is better than ten cards cut crooked.
+
+Both stay. The press-ready file is listed first and the sheet second, and the owner guide
+says plainly which is which: this is the one to use tonight; the other is for when you're
+ready to have cards properly printed.
+
+A check I'd forgotten about caught the documentation before I did — the build fails if a
+printable exists that the README and the owner guide don't mention.

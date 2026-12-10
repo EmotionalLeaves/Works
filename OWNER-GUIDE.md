@@ -208,6 +208,7 @@ All of them are listed at **soteraworksllc.com/print/** (bookmark it once the si
 Open these on the site. Each one has a **Download the PDF** button at the top: tap it on your phone, then print from the share sheet or send the file to a print shop (the business card PDF is already sized with bleed for one). The PDFs are remade on every change, so new prices show up in them automatically.
 
 - `/print/business-card/`: front and back, with print-shop bleed
+- `/print/card-sheet/`: ten cards on one Letter sheet, one side only. This is the one to use tonight — card stock, print at 100%, cut along the lines. The file above is for when you're ready to have cards properly printed
 - `/print/knife-tags/`: 8 intake tags per sheet
 - `/print/review-cards/`: 10 review cards per sheet
 - `/print/flyer/`: a Letter-size flyer with tear-off tabs, for bulletin boards. Each tab has the booking QR code on it, so nobody has to type the address
