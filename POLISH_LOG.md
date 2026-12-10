@@ -366,3 +366,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     take" with a range and nothing else, so a cook with a job tomorrow had no next
     step. The answer now tells them to say so with their order. No rush service or
     price is promised — that is the owner's to decide — only that asking is the way.
+
+89. **Reply template for a rush.** The questions page now invites the question, so
+    the owner has an answer ready, written so that "no, the soonest is Thursday" is
+    as easy to send as a yes, with a note to settle the policy once rather than per
+    customer.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the not-found page useful
+
+It was three buttons on a black screen. It now names the five pages people are usually after and says what each one is for, on the site's own paper band.
+
 ## 2026-12-09: A reply for the ones in a hurry
 
 Now that the site tells people to ask when they need knives back sooner, there is a template for answering them — including for saying no.

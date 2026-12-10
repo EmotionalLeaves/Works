@@ -1265,8 +1265,20 @@ ${(() => {
 <section class="page-head">
   <div class="wrap">
     <h1>That page doesn't exist.</h1>
-    <p class="lead">The link may be old or mistyped. Here's where most people are headed:</p>
-    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">Prices</a> <a class="btn btn-ghost-light" href="${h.link('')}">Home</a></p>
+    <p class="lead">The link may be old or mistyped.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap narrow">
+    <h2>Where most people are headed</h2>
+    <ul class="plain nf-list">
+      <li><a href="${h.link('sharpening')}">Prices</a> — $${h.minPrice} to $${h.maxPrice} a knife by blade length, with a ruler to measure yours against.</li>
+      <li><a href="${h.bookHref}">Book sharpening</a> — add your knives, see the total, send the order.</li>
+      <li><a href="${h.link('how-it-works')}">How it works</a> — drop off in Lincoln, weekend pickup, or mail them in.</li>
+      <li><a href="${h.link('care')}">Knife care</a> — how to keep an edge between sharpenings.</li>
+      <li><a href="${h.link('contact')}">Contact</a> — email me and I'll point you at the right page.</li>
+    </ul>
+    ${ctaRow(h, ['sharpening', 'See prices'])}
   </div>
 </section>`,
   },
