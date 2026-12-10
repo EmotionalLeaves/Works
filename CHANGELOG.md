@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the privacy page true
+
+It listed what it collects and said "nothing else", while the order form also asks for times and notes. Those are listed now.
+
 ## 2026-12-09: Check all three browsers from the repo
 
 The Safari and Firefox testing only lived on my machine. It is part of the project now, and the one-command run covers all three engines.

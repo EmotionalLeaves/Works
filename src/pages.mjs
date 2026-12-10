@@ -807,11 +807,11 @@ ${s.googleReviewUrl ? '' : `
     title: 'Privacy',
     description: 'How Sotera Works LLC handles your personal information.',
     body: (s, h) => `
-<section class="page-head"><div class="wrap"><h1>Privacy</h1><p class="lead">What I collect to do the work, and nothing more.</p></div></section>
+<section class="page-head"><div class="wrap"><h1>Privacy</h1><p class="lead">What we collect to do the work, and nothing more.</p></div></section>
 <section class="band">
   <div class="wrap narrow prose">
     <h2>What we collect</h2>
-    <p>Your name, phone number and email so we can tell you when your knives are ready, and your address for weekend pickups and mail-in orders. Nothing else.</p>
+    <p>Your name, and a phone number or email so we can tell you when your knives are ready. For a weekend pickup or a mail-in order, the address to collect from or return to. Whatever you choose to put in the times and notes boxes when you send an order, which goes to us in your own email. Nothing else.</p>
     <h2>How it's used</h2>
     <p>Only to do the work you asked for and to contact you about it. We don't sell or share your information, and we don't send marketing messages unless you ask for them.</p>
     <h2>Payments</h2>
