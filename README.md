@@ -114,6 +114,8 @@ Accessibility: `node scripts/check-a11y.mjs dist` runs axe-core over every built
           AXE=/tmp/axe.min.js node scripts/check-a11y.mjs dist
 ```
 
+The logo is a trace of handwriting, so each of its three SVGs started as 24 KB of one- and two-unit segments — 24 KB on every page, for a mark 110px wide in the header. `node scripts/simplify-svg.mjs src/assets/logo.svg 1.6` flattens the curves and drops points that sit within 1.6 units of the line between their neighbours, which took each file to about 5 KB. At the sizes the mark is actually used, the before and after are indistinguishable; run it again only after replacing a logo file, and compare the two renderings before keeping the result.
+
 Printable PDFs: `npm ci && npx playwright install chromium` once, then `node scripts/pdfs.mjs dist` after building. GitHub does this on every run.
 
 Fonts: Spectral and Hanken Grotesk, both under the SIL Open Font License (see `src/assets/fonts`).

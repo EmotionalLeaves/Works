@@ -212,3 +212,9 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     5". The input now carries `data-ph` and `data-ph-pickup` and the render swaps them;
     the owner's own `availability` line, if set, still wins for both. check-flow reads
     both placeholders and fails if the pickup one names a weekday.
+
+65. **Flyer makes the case.** It listed prices and the three ways to hand knives over
+    but never said what distinguishes the work. Added a line under the price band for
+    the hand-set edge and the free redo (`retouchDays`, so it tracks the settings).
+    Tightened five vertical margins to pay for it: the knife is a flex item and had
+    been squeezed to about half width by the extra two lines. Still one Letter page.
