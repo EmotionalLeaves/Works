@@ -24,6 +24,7 @@ a restaurant's round costs from those same figures. You never type a price twice
 | `dropOffStreet`, `dropOffPostalCode` | The same address split up, for the business record and the map link. Keep all three in step |
 | `email` | Contact email shown across the site. Required — the forms and every order link are built from it, so the build stops if it's empty or malformed |
 | `phone` | Text number. Leave empty to hide it |
+| `profiles` | A list of links to the business elsewhere — Google Business Profile, BBB, Facebook. They go into the business record as `sameAs`, so search engines treat the site and the listings as one business. Leave it `[]` until the links are real |
 | `bookingUrl` | Square booking page. While empty, "Book a drop-off" goes to the Book page, which asks people to email |
 | `mailInUrl` | Square checkout link for mail-in orders. While empty, mail-in goes to the Book page |
 | `shipTo` | Address customers mail knives to, printed on the packing sheet. Leave empty to say "the address on your receipt" |

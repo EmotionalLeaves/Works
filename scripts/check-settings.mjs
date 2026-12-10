@@ -95,7 +95,7 @@ const problems = [];
 
 // Second build: every optional setting filled in (phone, Square links, Instagram, review link, notice),
 // so the parts of pages that only appear once you add them get the same checks as the rest.
-const full = { ...real, phone: '(402) 555-0142', bookingUrl: 'https://example.com/book', mailInUrl: 'https://example.com/pay', instagram: 'example', googleReviewUrl: 'https://example.com/review', notice: 'Away Dec 24 to 28.',
+const full = { ...real, phone: '(402) 555-0142', bookingUrl: 'https://example.com/book', mailInUrl: 'https://example.com/pay', instagram: 'example', profiles: ['https://example.com/listing'], googleReviewUrl: 'https://example.com/review', notice: 'Away Dec 24 to 28.',
   availability: 'weekday evenings after 5, and most of Saturday', shipTo: 'Sotera Works LLC, 1 Example St, Lincoln, NE 68506',
   portrait: 'sample-portrait.jpg', portraitAlt: 'A sample portrait standing in for a photo of the owner' };
 fs.writeFileSync(json, JSON.stringify(full, null, 2));

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Link the site to your listings
+
+A new optional setting, profiles, holds links to the business elsewhere — Google Business Profile, BBB, Facebook — and puts them in the business record search engines read, so the site and the listings count as one business. The owner guide now has a Getting found section with the Google Business Profile rules that apply to meeting customers outside a house.
+
 ## 2026-12-10: A setting you cleared by accident now stops the build
 
 Clearing the email address used to build a site with no way to contact the business, and a green tick. Nine settings the site can't work without are now required, each with a message saying what it's for, and the email and web address are checked for being an address and a URL at all.

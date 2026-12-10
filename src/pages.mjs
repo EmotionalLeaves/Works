@@ -162,7 +162,7 @@ export const pages = [
         logo: `${s.url}/assets/icon-512.png`,
         description: 'Knife sharpening service in Lincoln, Nebraska.',
         areaServed: [{ '@type': 'City', name: 'Lincoln, Nebraska' }, { '@type': 'Country', name: 'United States' }],
-        ...(s.instagram ? { sameAs: [`https://instagram.com/${s.instagram}`] } : {}),
+        ...((() => { const also = [...(s.instagram ? [`https://instagram.com/${s.instagram}`] : []), ...s.profiles]; return also.length ? { sameAs: also } : {}; })()),
         hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Knife sharpening prices', url: `${s.url}/sharpening/`, itemListElement: offerList(s) },
         address: { '@type': 'PostalAddress', ...(s.dropOffStreet ? { streetAddress: s.dropOffStreet } : {}), ...(s.dropOffPostalCode ? { postalCode: s.dropOffPostalCode } : {}), addressLocality: s.city, addressRegion: s.region, addressCountry: 'US' },
         priceRange: `$${h.minPrice}–$${h.maxPrice}`,

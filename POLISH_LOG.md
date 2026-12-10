@@ -637,3 +637,25 @@ Everything genuinely optional — the phone, the Square links, the notice, the r
 the portrait — stays optional on purpose, and the pages that use it still disappear
 quietly until it's filled in. The owner guide now has a short section on reading a failed
 run.
+
+## 116 — a way to say "this site and that listing are the same business"
+
+Looked up who else sharpens knives in Lincoln. Nearly all of them exist online as a BBB
+entry with a phone number — Prairie Sharpening, Just Wright, Platinum, Drake. The one
+local competitor with a real web presence charges a flat $10 a blade and sharpens by
+machine. Nobody offers weekend pickup or lets you build an order. So the site's position
+is already the right one and needed no new copy; what it needed was a way to be found.
+
+New optional setting, `profiles`: a list of links to the business elsewhere — a Google
+Business Profile, a BBB listing, a Facebook page. They go into the business record as
+`sameAs`, which is how a search engine knows soteraworksllc.com and the listing are one
+business rather than two. Empty by default, validated as full https:// addresses, and
+`check-settings` now builds a variant with one so the branch is covered.
+
+The owner guide gained a **Getting found** section, written against Google's own
+documentation rather than from memory. The part that matters for this business: a profile
+showing its address is supposed to have permanent signage with the business name at that
+address, and meeting people outside a house has none — so it registers as a service-area
+business with the address hidden and Lincoln as the area. Google also takes service areas
+as places, up to 20 of them, and says not to list a state or a country, so nationwide
+mail-in belongs in the description and not in the area.

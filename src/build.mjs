@@ -70,6 +70,11 @@ site.notice = site.notice || '';
 site.instagram = site.instagram || '';
 site.googleReviewUrl = site.googleReviewUrl || '';
 site.shipTo = site.shipTo || '';
+// Links to the business elsewhere — a Google Business Profile, a BBB listing, a Facebook
+// page. They go into the business record as sameAs, which is how a search engine knows
+// the site and the listing are the same business rather than two of them.
+site.profiles = Array.isArray(site.profiles) ? site.profiles.filter((u) => String(u).trim()) : [];
+for (const u of site.profiles) if (!/^https?:\/\//.test(u)) fail(`every entry in "profiles" should be a full web address starting with https://. "${u}" isn't.`);
 // Before/after photos for the Work page. The page only appears once this list has entries.
 const work = JSON.parse(fs.readFileSync(process.env.WORK_JSON ? path.resolve(process.env.WORK_JSON) : path.join(ROOT, 'data/work.json'), 'utf8'));
 

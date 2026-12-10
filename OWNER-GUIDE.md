@@ -155,6 +155,44 @@ Do these in order, once you're happy with the site.
 4. When GitHub says the domain is ready, tick **Enforce HTTPS**.
 5. **Publish on every change from now on:** edit `.github/workflows/deploy.yml` and add `push: branches: [main]` under `on:`.
 
+## Getting found once you're live
+
+A site nobody links to is a site nobody finds. These are free and matter more than
+anything on the page itself for a local trade.
+
+**Google Business Profile** is the big one — it's what fills the map pack when somebody in
+Lincoln searches "knife sharpening near me". Two things to get right when you sign up:
+
+- **Register as a service-area business, not a storefront.** Google's rule is that a
+  business showing its address should have permanent fixed signage with its name at that
+  address. You meet people outside 7110 Van Dorn St; there's no sign. So hide the address
+  and list your service area instead — Google then shows the area rather than where you
+  live, which is the safer arrangement anyway.
+- **Set the service area by place, not by radius.** Google takes up to 20 cities or ZIP
+  codes, and says not to list a whole state or country. So: Lincoln, and any nearby towns
+  you'd actually drive to. Mail-in is nationwide, but that belongs in your description,
+  not in the service area.
+
+Google's own page on this: https://support.google.com/business/answer/9157481
+
+Then, in rough order of effort to reward: **Bing Places**, **Apple Business Connect** (how
+you appear in Apple Maps), **Nextdoor** (neighbours asking for recommendations is exactly
+how this trade spreads), and a **BBB** listing — most of the Lincoln sharpeners already
+there are BBB listings with a phone number and nothing else, which is a low bar to clear.
+
+**Tell the site about each one.** Add the public link to `profiles` in `data/site.json`:
+
+```json
+"profiles": [
+  "https://g.page/your-listing",
+  "https://www.bbb.org/your-listing"
+]
+```
+
+That puts them in the business record search engines read, as `sameAs` — which is how
+Google knows soteraworksllc.com and the listing are one business and not two. Leave the
+list empty until you have real links; a wrong one is worse than none.
+
 ## Email
 
 The site shows soteraworks@soteraworksllc.com. In Squarespace > Domains > soteraworksllc.com > Email, set up forwarding to your Gmail. If it says you can't add forwarding because of MX records, delete the default MX record first.
