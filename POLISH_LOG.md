@@ -2296,3 +2296,12 @@ logo's is 5.4. The neck's limits are now in inches at the drawing's own scale (0
 0.92), so both rulers, the stages and the printed sheets draw the same handle. The logo
 check now measures a 7 in knife at the desktop ruler's scale, the longest one where no
 limit applies.
+
+## 203 — The guided-system drawing showed an angle against nothing
+
+The About page's one picture drew the blade side-on as a flat bar with the stone lying
+along it. The angle it labelled was the angle between a stone and a bar, and "one fixed
+angle" ran through the post. It is now drawn from the tip, like the edge drawings on the
+care page: the blade is a wedge held by its spine, the stone comes down a rod from the
+pivot and meets the edge, and the angle marked is the one between the stone and the
+blade's own centre line. Labels sit clear of every line.

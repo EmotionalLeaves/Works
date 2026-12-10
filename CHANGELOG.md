@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The guided-system drawing showed an angle against nothing
+
+About page: the sharpening system is now drawn from the knife's tip, so the fixed angle is the angle between the stone and the blade.
+
 ## 2026-12-10: The phone's ruler drew a block with a hook on it
 
 Handle depth is now limited in inches at each drawing's own scale, so the phone ruler's handle keeps the logo's proportions on long knives.

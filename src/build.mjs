@@ -412,23 +412,27 @@ function rulerSvg(g, cls, start, firstI) {
 // clamped blade, a rod on a pivot, a stone running on the rod at one fixed angle. That is
 // what every guided system is.
 function guidedSystem() {
+  // Seen from the tip, the way the edge drawings on the care page are: the blade is a wedge
+  // held by its spine, and the stone comes down to the edge along a rod from a pivot. Drawn
+  // side-on, as it was, the blade is a bar and the angle — the whole point — is the angle of
+  // nothing in particular.
   return `<svg class="gs" viewBox="0 0 420 240" role="img" aria-labelledby="gs-t">
-    <title id="gs-t">A knife clamped flat with its edge upwards, and a sharpening stone on a rod pivoting from a post, resting against the edge at a shallow fixed angle</title>
+    <title id="gs-t">A knife seen from its tip, clamped by the spine with the edge pointing out, and a sharpening stone on a rod that pivots from a post and comes down onto the edge at a shallow fixed angle</title>
     <g class="gs-line">
       <path class="gs-base" d="M24,200 H396"/>
-      <path class="gs-post" d="M350,200 V110"/>
-      <path class="gs-rod" d="M350,110 L210,158"/>
-      <circle class="gs-pivot" cx="350" cy="110" r="5"/>
-      <path class="gs-clamp" d="M74,146 H106 V190 H74 Z"/>
-      <path class="gs-blade" d="M100,176 H300 L314,172 C300,163 280,158 250,158 H100 Z"/>
-      <path class="gs-stone" d="M210,158 L314,122 L309.5,108.8 L205.5,144.8 Z"/>
-      <path class="gs-edge" d="M100,158 H250 C280,158 300,163 314,172"/>
-      <path class="gs-angle" d="M210,158 H282"/>
-      <path class="gs-arc" d="M262,158 A52,52 0 0 0 259.2,141.1"/>
-      <text class="gs-t" x="288" y="151">one fixed angle</text>
-      <text class="gs-t gs-mid" x="90" y="138">clamped</text>
-      <text class="gs-t gs-end" x="306" y="100">stone</text>
-      <text class="gs-t" x="360" y="106">pivot</text>
+      <path class="gs-post" d="M96,200 V96"/>
+      <path class="gs-rod" d="M96,96 L213.1,132.9"/>
+      <circle class="gs-pivot" cx="96" cy="96" r="5"/>
+      <path class="gs-clamp" d="M128,147 H182 V159 H128 Z M128,173 H182 V185 H170 V200 H140 V185 H128 Z"/>
+      <path class="gs-blade" d="M150,159 H262 L318,166 L262,173 H150 Z"/>
+      <path class="gs-angle" d="M318,166 H240"/>
+      <path class="gs-arc" d="M248,166 A70,70 0 0 1 251.2,145"/>
+      <path class="gs-stone" d="M213.1,132.9 L329.4,169.6 L333.6,156.3 L217.3,119.5 Z"/>
+      <path class="gs-edge" d="M262,159 L318,166 L262,173"/>
+      <text class="gs-t gs-mid" x="247" y="192">one fixed angle</text>
+      <text class="gs-t gs-mid" x="155" y="139">clamp</text>
+      <text class="gs-t gs-mid" x="285" y="124">stone</text>
+      <text class="gs-t" x="106" y="92">pivot</text>
     </g>
   </svg>`;
 }
