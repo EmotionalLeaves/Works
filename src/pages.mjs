@@ -51,7 +51,7 @@ const mailInSteps = (s, h) => `
   <li><strong>Send your order.</strong> <a href="${h.mailInHref}">Build it here</a>${s.mailInUrl ? ', pay online,' : ''} and I'll reply with my shipping address${s.mailInUrl ? '' : ' and a payment link'}. Minimum ${s.mailIn.minimumKnives} knives.</li>
   <li><strong>Pack them safely.</strong> Wash and dry them first — they'll be in a box for days. Then cover every edge, tape it, and pad the box so nothing moves.</li>
   <li><strong>Ship them.</strong> Keep your tracking number.</li>
-  <li><strong>Get them back.</strong> Insured USPS Priority Mail, ${money(s.mailIn.returnShipping)}, with tracking sent to you.</li>
+  <li><strong>Get them back.</strong> Insured USPS Priority Mail, with tracking sent to you.</li>
 </ol>`;
 
 const faqItems = (s) => [
@@ -346,9 +346,9 @@ ${h.work.length ? `
 </section>
 <section class="band">
   <div class="wrap three-col">
-    <div id="drop-off"><h2>Drop off in Lincoln</h2>${dropOffSteps(s, h)}</div>
+    <div id="drop-off"><h2>Drop off in Lincoln</h2>${dropOffSteps(s, h)}<p class="small">No extra cost.</p></div>
     <div id="pickup"><h2>Weekend pickup</h2>${pickupSteps(s, h)}</div>
-    <div id="mail-in"><h2>Mail them in</h2>${mailInSteps(s, h)}<p class="small">From anywhere in the US.</p></div>
+    <div id="mail-in"><h2>Mail them in</h2>${mailInSteps(s, h)}<p class="small">${money(s.mailIn.returnShipping)} return shipping, from anywhere in the US.</p></div>
   </div>
 </section>
 <section class="band band-grey">

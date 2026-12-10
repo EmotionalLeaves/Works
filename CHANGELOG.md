@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make the three ways comparable at a glance
+
+On the how-it-works page the three columns ended with different kinds of note, and the free option was the only one that never said it was free. All three now state the cost.
+
 ## 2026-12-09: Put contact details on anything printed
 
 Printing a page hid the header and footer, and with them the email address. Every printed page now ends with a line saying who it's from and how to get in touch.
