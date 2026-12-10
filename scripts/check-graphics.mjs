@@ -293,6 +293,18 @@ if (hasPoppler) {
     { label: 'Over 9 inches', to: 14, price: 18, examples: "Slicers, long chef's knives and cleavers" },
   ];
   long.otherServices[0].name = 'Serrated bread and steak knives';
+  // More services and a longer not-taken list: both are lists an owner adds to, and the
+  // price list is one sheet with a footer pinned to the bottom of it.
+  long.otherServices = long.otherServices.concat([
+    { name: 'Mandoline and slicer blades', detail: 'Flat blades only', price: '$14' },
+    { name: 'Cleavers and heavy choppers', detail: '', price: '$20' },
+    { name: 'Mirror polish finish', detail: 'On any double-bevel knife', price: '+$15' },
+  ]);
+  long.notTaken = long.notTaken.concat([
+    'Serrated bread knives with scalloped edges',
+    'Hunting and skinning knives, for now',
+    'Anything with a blade over 14 inches',
+  ]);
   long.email = 'sharpening.enquiries@soteraworksllc.com';
   long.name = 'Sotera Works Sharpening';
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sotera-long-'));
@@ -350,6 +362,23 @@ if (hasPoppler) {
       }
       return { over, who };
     });
+    // The pinned footers need checking here too: a longer list walks into them without
+    // anything leaving the sheet, so the overflow measurement above never sees it.
+    const foot = await page.evaluate(() => {
+      const f = document.querySelector('.foot, .pl-foot, .ks-foot, .br-foot');
+      if (!f) return null;
+      const fb = f.getBoundingClientRect();
+      let worst = null;
+      for (const el of f.parentElement.children) {
+        if (el === f) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.height) continue;
+        const gap = fb.top - r.bottom;
+        if (!worst || gap < worst.gap) worst = { cls: (el.className || el.tagName).toString().slice(0, 20), gap: Math.round(gap) };
+      }
+      return worst;
+    });
+    if (foot && foot.gap < 8) problems.push(`${rel} with longer settings: .${foot.cls} comes within ${foot.gap}px of the pinned footer`);
     if (dirent.name === 'flyer') {
       // The tab text is allowed to wrap but never to be cut: the sheet fitting is no good
       // if a business name lost half its letters to do it.

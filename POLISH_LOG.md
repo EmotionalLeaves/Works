@@ -1197,3 +1197,21 @@ row either way, the cells sharing the width.
 The alternative build the checks already make now carries four bands with longer labels,
 so this is measured on every run rather than being something I happened to try. Proved by
 typing the three back in: the tabs hang 29px off the sheet.
+
+## 144 — more services, a longer "not taken" list, and a fourth band
+
+Kept pushing the alternative build: three more services, three more things not taken, on
+top of the fourth price band. The price list ran its last list 69px into the footer pinned
+to the bottom of the sheet, and the blade ruler's cut-out strip overlapped its footer by
+six — the ruler draws one legend entry per band, so a fourth band made that row taller.
+
+Both sheets now close up when their lists grow, the way the flyer already did: smaller
+heading, tighter rows, less air, same content. Below the threshold nothing changes, and
+the sheets as they stand today are byte-for-byte what they were.
+
+The more useful outcome is in the checks. The alternative build was only measured for
+things hanging off the edge of a sheet, and a pinned footer is a different failure: the
+content walks into it without anything leaving the paper, so nothing saw it. Footer
+clearance is now measured in that build too — which is what turned up the blade ruler,
+a sheet I wasn't even looking at. Proved by switching the price list's tight mode off:
+*.UL comes within -138px of the pinned footer*.

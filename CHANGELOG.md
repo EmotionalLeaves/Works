@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Sheets that survive a longer list
+
+Adding a few services or a few more things you don't sharpen used to run the price list into its own footer, and a fourth price band did the same to the blade ruler. Both now close up as their lists grow, and the checks measure pinned footers against the longer settings as well as the edges of the paper.
+
 ## 2026-12-10: Four prices fit as well as three
 
 Adding a price band used to push the flyer's tabs and the kitchen sheet's footer off the paper, because both laid the prices out in exactly three columns. They now follow the list, and the checks build a copy with four bands on every run.

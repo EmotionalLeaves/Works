@@ -999,7 +999,12 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .br-rule { position: absolute; left: 0; top: 0.9in; width: 9in; height: 0.95in; border: 1pt dashed #777; box-sizing: border-box; }
 .br-tick { position: absolute; top: 0; width: 0; border-left: 0.75pt solid #000; }
 .br-num { position: absolute; top: 0.62in; font-size: 10pt; transform: translateX(-50%); }
-.br-legend { display: flex; gap: 0.3in; font-size: 9.5pt; line-height: 1.35; margin-top: 0.12in; border-top: 0.75pt solid #bbb; padding-top: 0.1in; }
+.br-legend { display: flex; gap: 0.25in; font-size: 9.5pt; line-height: 1.35; margin-top: 0.1in; border-top: 0.75pt solid #bbb; padding-top: 0.08in; }
+/* The legend runs one entry per price band, so a fourth band makes it taller and the cut-out
+   strip below walks into the footer. Close the sheet up a little when the list grows. */
+.br.is-tight .br-title { font-size: 25pt; margin: 0.14in 0 0.05in; }
+.br.is-tight .br-scale { margin-top: 0.14in; }
+.br.is-tight .br-legend { font-size: 9pt; margin-top: 0.07in; padding-top: 0.06in; }
 .br-legend span { flex: 1 1 0; }
 .br-legend b { font-weight: 600; }
 .br-bottom { display: flex; gap: 0.4in; align-items: flex-start; margin-top: 0.16in; }
@@ -1050,7 +1055,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
         // right-hand end of the rule instead of straddling it.
         return `<span class="br-mark${last ? ' is-end' : ''}" style="left:${last ? MAX : (left + right) / 2}in">$${b.price}${last ? '+' : ''}</span>`;
       }).join('');
-      return `<div class="sheet br">
+      return `<div class="sheet br${s.lengthBands.length > 3 ? ' is-tight' : ''}">
   <div class="br-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska<br>${h.esc(h.host)}</span></div>
   <p class="br-title">Blade ruler</p>
   <p class="br-lead">Lay the blade along the strip with the heel at 0 and read the price above the tip. Measure the blade only, not the handle.</p>
@@ -1385,8 +1390,22 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .pl td.p { text-align: right; font: 400 15pt 'Spectral', Georgia, serif; white-space: nowrap; }
 .pl ul { margin: 0.05in 0 0; padding-left: 0.2in; font-size: 10.5pt; line-height: 1.5; }
 .pl-foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.55in; display: flex; justify-content: space-between; align-items: flex-end; font-size: 9.5pt; }
+/* One page, and the lists on it grow with the settings: a few more services or a longer
+   not-taken list and the rows walk into the footer. Below a certain number nothing
+   changes; above it the sheet closes up rather than spilling. */
+.pl.is-tight .pl-title { font-size: 26pt; margin-top: 0.18in; }
+.pl.is-tight .sub { margin-bottom: 0.16in; }
+.pl.is-tight h2 { margin-top: 0.16in; }
+.pl.is-tight table { font-size: 10pt; }
+.pl.is-tight td { padding: 0.05in 0; }
+.pl.is-tight td.note { font-size: 9pt; }
+.pl.is-tight td.p { font-size: 13pt; }
+.pl.is-tight ul { font-size: 9.5pt; line-height: 1.35; }
 .pl-foot img { width: 0.9in; height: 0.9in; }`,
-    body: (s, h) => `<div class="sheet pl">
+    body: (s, h) => {
+      // Rows on the sheet: the bands, the other work, and the not-taken list.
+      const rows = s.lengthBands.length + s.otherServices.length + s.notTaken.length;
+      return `<div class="sheet pl${rows > 10 ? ' is-tight' : ''}">
   <div class="pl-head"><img src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><span>Knife sharpening, ${h.esc(s.city)}, Nebraska</span></div>
   <p class="pl-title">Prices</p>
   <p class="sub">Per knife, before sales tax. Usually back in ${h.esc(s.turnaround)}.</p>
@@ -1403,7 +1422,8 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
     <li>Free redo within ${s.retouchDays} days if an edge isn't right.</li>
   </ul>
   <div class="pl-foot"><span>${h.esc(h.host)}<br>${h.esc(s.email)}${s.phone ? `<br>Text ${h.esc(s.phone)}` : ''}</span><img src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>
-</div>`,
+</div>`;
+    },
   },
 
   {
