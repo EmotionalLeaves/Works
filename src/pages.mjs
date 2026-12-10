@@ -644,26 +644,33 @@ ${h.work.length ? `
 
     <h2 id="honing">Honing is not sharpening</h2>
     <figure class="edge-fig">
-      <svg viewBox="0 0 700 290" role="img" aria-labelledby="edge-fig-cap">
-        <g class="ef-blade">
-          <path d="M160,20 L220,20 L220,120 L196,196 Q194,202 202,206 L208,212" />
-          <path d="M160,20 L160,120 L184,196 Q186,201 190,202" />
-        </g>
-        <path class="ef-roll" d="M190,202 Q196,212 208,212" />
-        <g class="ef-blade">
-          <path d="M470,20 L530,20 L530,120 L500,214" />
-          <path d="M470,20 L470,120 L500,214" />
-        </g>
-        <path class="ef-angle" d="M500,214 L500,150" />
-        <path class="ef-arc" d="M500,168 A46,46 0 0 1 514,170" />
-        <text class="ef-t" x="190" y="42" text-anchor="middle">Spine</text>
-        <text class="ef-note" x="545" y="160">about 15 to 20°</text>
-        <text class="ef-note" x="545" y="180">each side</text>
-        <text class="ef-label" x="190" y="254" text-anchor="middle">Edge rolled over</text>
-        <text class="ef-note" x="190" y="277" text-anchor="middle">Feels dull, still has metal to work with</text>
-        <text class="ef-label" x="500" y="254" text-anchor="middle">Straight again</text>
-        <text class="ef-note" x="500" y="277" text-anchor="middle">After honing, or a new edge if worn</text>
-      </svg>
+      <div class="ef-pair">
+        <div class="ef-panel">
+          <svg viewBox="0 70 300 218" role="img" aria-labelledby="ef-a-t">
+            <title id="ef-a-t">A knife edge seen end-on, with the very tip bent over to one side</title>
+            <g class="ef-blade">
+              <path d="M105,100 L105,156 L141,255 Q144,261 150,263" />
+              <path d="M105,100 L195,100 L195,156 L159,255 Q156,263 168,268 L177,276" />
+            </g>
+            <path class="ef-roll" d="M150,263 Q159,276 177,276" />
+            <text class="ef-t" x="150" y="90" text-anchor="middle">Spine</text>
+          </svg>
+          <p class="ef-cap"><strong>Edge rolled over</strong> Feels dull, still has metal to work with</p>
+        </div>
+        <div class="ef-panel">
+          <svg viewBox="0 70 300 218" role="img" aria-labelledby="ef-b-t">
+            <title id="ef-b-t">The same edge after honing, running straight to a point</title>
+            <g class="ef-blade">
+              <path d="M105,100 L105,156 L150,278" />
+              <path d="M105,100 L195,100 L195,156 L150,278" />
+            </g>
+            <path class="ef-angle" d="M150,278 L150,195" />
+            <path class="ef-arc" d="M150,218 A60,60 0 0 1 171,221" />
+            <text class="ef-t" x="186" y="228">15 to 20&#176;</text>
+          </svg>
+          <p class="ef-cap"><strong>Straight again</strong> After honing, or a new edge if worn</p>
+        </div>
+      </div>
       <figcaption id="edge-fig-cap">A knife edge seen end-on. Use bends the thin edge over; honing pushes it back into line. Most Western kitchen knives are sharpened at about 15 to 20 degrees each side.</figcaption>
     </figure>
     <p>With use, the very edge of a knife bends over slightly. A honing rod pushes it back into line. Hone often, before each cooking session if you like: a few light strokes per side, at the same angle as the edge, from heel to tip.</p>

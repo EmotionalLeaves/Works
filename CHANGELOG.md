@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Redraw the honing diagram
+
+The two edge drawings on the knife care page are now one drawing each, stacked on a phone instead of squeezed side by side. The rolled-over tip is about three times the size it was, and the labels are page text rather than tiny type inside the picture.
+
 ## 2026-12-09: Rebuild the restaurants page around the quote
 
 The four steps now run two across under their own heading, and the quote form has a band of its own with the fields in two columns. Before, the steps sat in a narrow column beside the form and left a tall empty gap down the left of the page.

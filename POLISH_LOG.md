@@ -187,3 +187,10 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     the middle of the text. Changed to `align-self: start` with `padding-top: 0.19rem`,
     chosen by measuring with a zero-width strut: the price's baseline now matches the
     service name's to within 0px, instead of sitting a line and a half below it.
+
+61. **Restaurants page re-laid out.** "How it works" and "Ask for a quote" shared a
+    `.two-col`, so the four steps ran out 600px above the form and left a column of
+    dead space. Split into two bands: the steps in a new `.steps-row` (one column, then
+    two from 620px — four across was tried and gave each step 27 characters a line),
+    then the form on a grey band with its fields in two columns from 760px, each field
+    wrapped in `.f`. All 24 pages still pass axe and html-validate.
