@@ -20,6 +20,9 @@ const errs = [];
 pg.on('pageerror', (e) => errs.push(String(e)));
 pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
 
+// Every price the builder knows about, read off the page, so the storage check below can
+// look for any of them rather than a number typed in here.
+let orderPrices = [];
 const setLen = (v) => pg.$eval('#ruler-prices-len', (e, val) => { e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
 const summary = () => pg.innerText('.order-summary');
 
@@ -108,6 +111,27 @@ await pg.click('[aria-label="One fewer: Knife, 5½ to 9 in"]');
 await pg.waitForTimeout(200);
 const emptyScript = (await pg.textContent('.order-empty')) || '';
 check('empty order box reads the same before and after scripting', emptyMarkup.trim() === emptyScript.trim(), `${emptyMarkup.trim()} / ${emptyScript.trim()}`);
+
+// --- a saved order can never quote an old price ---
+// The builder remembers an order between visits. If it remembered the prices too, somebody
+// who built an order in March and came back in June would be shown March's total. It keeps
+// counts only and re-prices from the page every time, which is the property worth guarding:
+// no money in storage, so no stale money.
+await pg.goto(url('book/index.html'));
+orderPrices = await pg.evaluate(() => {
+  const d = JSON.parse(document.getElementById('order').dataset.order);
+  return [...(d.items || []), ...(d.addons || [])].map((i) => i.price);
+});
+await pg.evaluate(() => { try { localStorage.clear(); } catch (e) { /* blocked */ } });
+await pg.reload();
+await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
+await pg.fill('#od-name', 'Pat');
+await pg.waitForTimeout(300);
+const stored = await pg.evaluate(() => { try { return JSON.stringify(localStorage); } catch (e) { return '{}'; } });
+const prices = [...new Set(orderPrices)];
+const leaked = prices.filter((p) => new RegExp(`[^\\d]${p}[^\\d]`).test(stored));
+check('no prices are kept in the saved order', leaked.length === 0, `${leaked.join(', ')} found in ${stored.slice(0, 160)}`);
+check('the saved order keeps a contact field out of storage too', !/Pat/.test(stored), stored.slice(0, 160));
 
 // --- the page the review cards point at gives people something to do ---
 // Every review card and its QR land here. With no public review page to send them to, the

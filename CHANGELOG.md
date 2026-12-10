@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: Make sure a saved order can't quote an old price
+
+Tested what happens when someone builds an order, leaves, and comes back after prices change. It re-prices correctly, and a check now guarantees no prices are ever kept in the browser.
+
 ## 2026-12-09: Delete an asset nothing used
 
 A leftover PNG of the logo was shipping in every build and in your offline copy with nothing linking to it. A check now catches that happening again.
