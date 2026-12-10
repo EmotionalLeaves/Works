@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Keep the three hand-over choices on one line
+
+Between about 900 and 1000 pixels wide, the order summary squeezed the knife list enough that drop-off, pickup and mail-in broke into two rows. The page now stays in one column until there is room for all three.
+
 ## 2026-12-09: Make the not-found page useful
 
 It was three buttons on a black screen. It now names the five pages people are usually after and says what each one is for, on the site's own paper band.

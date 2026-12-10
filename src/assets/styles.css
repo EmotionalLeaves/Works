@@ -322,7 +322,10 @@ p { margin: 0 0 1rem; }
 
 /* ---------- order builder (Book page) ---------- */
 .order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-@media (max-width: 900px) { .order { grid-template-columns: minmax(0, 1fr); } }
+/* One column until 1000px, which is where the sidebar leaves the knife list enough
+   room for the three hand-over cards to sit on one line. Splitting at 900 gave a
+   hundred pixels of window where they broke two-and-one. Same threshold as .two-col. */
+@media (max-width: 1000px) { .order { grid-template-columns: minmax(0, 1fr); } }
 .order:not(.is-live) .order-side, .order:not(.is-live) .order-method, .order:not(.is-live) .order-measure { display: none; }
 .order-method { border: 0; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 0.6rem; }
 .order-method legend { font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.75rem; padding: 0; }

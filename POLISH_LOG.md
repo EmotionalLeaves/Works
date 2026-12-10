@@ -371,3 +371,8 @@ Baseline before this loop: already ~79 releases; valid HTML, axe 0 at 360/1366, 
     the owner has an answer ready, written so that "no, the soonest is Thursday" is
     as easy to send as a yes, with a note to settle the policy once rather than per
     customer.
+
+90. **404 page earns its place.** Dark head straight into dark footer, with three
+    buttons floating in between and nothing to read. Now the head states the problem
+    and a paper band lists the five pages people actually want with a line each,
+    prices pulled from settings, ending in the usual pair of buttons.

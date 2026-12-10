@@ -99,6 +99,16 @@ await pg.waitForTimeout(400);
 check('ruler adds to the order', (await summary()).includes('× Knife') && (await summary()).includes('$18'), await summary());
 await pg.click('[data-act="clear"]');
 
+// The three hand-over cards share one row or they look broken; between 900 and 1000px
+// the sidebar used to squeeze them two-and-one.
+for (const w of [390, 700, 900, 960, 1000, 1060, 1280, 1440]) {
+  await pg.setViewportSize({ width: w, height: 900 });
+  const rows = await pg.evaluate(() => new Set([...document.querySelectorAll('.order-method label')]
+    .map((e) => Math.round(e.getBoundingClientRect().top))).size);
+  check(`hand-over cards sit on one row at ${w}px`, rows === 1 || w < 640, `${rows} rows`);
+}
+await pg.setViewportSize({ width: 390, height: 844 });
+
 // --- arithmetic: bundle discount, pickup fee, free pickup ---
 for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
 check('bundle discount applies', (await summary()).includes('−$7') && (await summary()).includes('$63'), await summary());
