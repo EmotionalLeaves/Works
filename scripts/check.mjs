@@ -297,6 +297,47 @@ for (const file of files) {
   }
 })();
 
+// Every page is either public or private, and the two lists have to agree. A page that is
+// in neither — built, indexable, and not in the sitemap — is invisible to search for no
+// reason; a page in both is a private tool advertised to the world. Neither shows up by
+// looking at the site.
+(() => {
+  const sitemapFile = path.join(dir, 'sitemap.xml');
+  if (!fs.existsSync(sitemapFile)) { errors.push('there is no sitemap.xml'); return; }
+  const xml = fs.readFileSync(sitemapFile, 'utf8');
+  const listed = new Set((xml.match(/<loc>[^<]+<\/loc>/g) || []).map((l) => l.slice(5, -6)));
+  const site = JSON.parse(fs.readFileSync(process.env.SITE_JSON ? path.resolve(process.env.SITE_JSON) : path.join(ROOT, 'data/site.json'), 'utf8'));
+  const base = String(site.url).replace(/\/$/, '');
+
+  const pages = [];
+  (function walk(d) {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f);
+      else if (e.name === 'index.html') pages.push(f);
+    }
+  })(dir);
+
+  for (const f of pages) {
+    const rel = path.relative(dir, f).replace(/index\.html$/, '');
+    const url = `${base}/${rel}`.replace(/([^:])\/\/+/g, '$1/');
+    const noindex = /name="robots"[^>]*noindex|content="noindex/.test(fs.readFileSync(f, 'utf8'));
+    const inMap = listed.has(url) || (rel === '' && listed.has(base + '/'));
+    if (!noindex && !inMap) errors.push(`${rel || '/'}: nothing tells search engines to skip it and it isn't in sitemap.xml, so it would never be found`);
+    if (noindex && inMap) errors.push(`${rel}: marked noindex and listed in sitemap.xml — the two disagree about whether it is public`);
+  }
+  for (const url of listed) {
+    const rel = url.replace(base, '').replace(/^\//, '');
+    const f = path.join(dir, rel, 'index.html');
+    if (!fs.existsSync(f)) errors.push(`sitemap.xml lists ${url}, which the build doesn't make`);
+  }
+  const robots = path.join(dir, 'robots.txt');
+  if (!fs.existsSync(robots)) errors.push('there is no robots.txt');
+  else if (!fs.readFileSync(robots, 'utf8').includes(`${base}/sitemap.xml`)) {
+    errors.push(`robots.txt doesn't point at ${base}/sitemap.xml, so the sitemap may never be read`);
+  }
+})();
+
 // A picture that says it is one size and is another breaks quietly: an install prompt
 // that never appears because the manifest promised a 512 and the file is a 256, or a link
 // preview cropped by the card because the meta tag lied about the shape. Both are only

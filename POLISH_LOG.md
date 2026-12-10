@@ -1101,3 +1101,21 @@ page opening unstyled and nothing loading called styles.css.
 First run failed for a reason worth keeping: the click-through found the Prices link
 inside the collapsed phone menu, which exists in the markup and isn't visible. Told it to
 click what a person can see.
+
+## 139 — the sitemap and the pages had never been introduced
+
+Nothing checked the sitemap. Not that it was complete, not that what it listed existed,
+not that it agreed with the pages about which of them are public.
+
+Every page on this site is one of two things: public, and in `sitemap.xml`, or private,
+and marked noindex — the printables and the review page. A page that is neither is built,
+crawlable and invisible to search for no reason at all. A page that is both is a private
+tool advertised to the world. Neither can be seen by looking at the site, and both are one
+careless flag away.
+
+That invariant is now checked in both directions, along with the sitemap listing nothing
+the build doesn't make, and `robots.txt` pointing at the sitemap's real address. All
+twenty-six pages agree today: twelve public and listed, fourteen private and marked.
+Proved by un-marking the flyer (*nothing tells search engines to skip it and it isn't in
+sitemap.xml*) and by inventing a URL (*sitemap.xml lists …/ghost/, which the build doesn't
+make*).

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The sitemap now has to agree with the site
+
+Nothing had ever checked the sitemap. Every page is now required to be either public and listed in it or private and marked noindex — never neither, never both — and robots.txt has to point at the sitemap's real address.
+
 ## 2026-12-10: Open the offline copy before calling it good
 
 The zip is the site until the domain is connected, and nothing had ever opened it. Releasing now unzips it, opens it in a browser, checks it is styled with the real type and clicks through to two pages — and fails the release if any of that doesn't work.
