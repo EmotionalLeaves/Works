@@ -5,20 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 title="$1"; body="$2"
-node src/build.mjs
-# The link-preview card is drawn from the built home page, so it has to be made after the
-# build and then built in. It used to be a "run it after a design change" script, which is
-# exactly how it ended up showing a knife the site had stopped using.
-node scripts/og.mjs
-node src/build.mjs
-OFFLINE=1 node src/build.mjs
-node scripts/pdfs.mjs dist
-node scripts/pdfs.mjs dist-offline
-node scripts/check.mjs dist
-node scripts/check.mjs dist-offline
-node scripts/check-settings.mjs
-node scripts/check-graphics.mjs
-node scripts/check-flow.mjs
+# Build and check in one place, so the release and a check by hand can never run a
+# different set. Any failure stops the release: nothing below this line runs.
+scripts/check-all.sh
 today=$(date +%Y-%m-%d)
 entry="## ${today}: ${title}"$'\n\n'"${body}"$'\n'
 if [ -f CHANGELOG.md ]; then

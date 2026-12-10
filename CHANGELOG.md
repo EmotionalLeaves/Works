@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-09: One command runs every check
+
+There were eight commands to remember and a release once went out with one of them failing. There is one command now, and the release runs it.
+
 ## 2026-12-09: Stop the ruler reading like a tape measure
 
 The page offered the on-screen ruler as an alternative to measuring. It is not to scale, so it now says to measure the blade and set the ruler to match.
