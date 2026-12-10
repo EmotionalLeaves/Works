@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The guide catches up with the site
+
+The owner guide now covers the profiles setting, the order slip the Book page prints, and what the single-bevel explainer on the prices page means for the orders that arrive.
+
 ## 2026-12-10: Nothing published into a corner
 
 Every page that isn't marked private now has to be reachable by following links from the home page. All eleven public pages are one click away; the printables and the review page are deliberately unlinked and marked as such.

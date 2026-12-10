@@ -1433,3 +1433,20 @@ It failed on the first run, and rightly: it only understood links written as fol
 `./sharpening/index.html`, so against that build it declared most of the site unreachable.
 A check that only works on one of the two copies is worse than none, because the two are
 supposed to be the same site.
+
+## 157 — the guide had fallen behind the site
+
+Read the owner guide end to end against the site as it now is, which is a different site
+from the one the guide was written for. Three gaps, all of them things the owner would
+otherwise meet for the first time in a customer's email.
+
+- The **`profiles`** setting wasn't in the list of things worth filling in, even though
+  the section on getting found explains what it does.
+- **Printing the Book page now produces an order slip**, and the mail-in steps point at
+  it, so boxes will start arriving with one inside. Worth knowing before one does.
+- **The prices page teaches the single-bevel difference**, which means more customers get
+  it right and the ones who don't need the same answer every time. The guide now says so
+  and points at the reply waiting for it.
+
+Documentation drift is the quiet kind of rot: nothing fails, the owner just reads
+something that was true in November.

@@ -60,6 +60,7 @@ These are all empty. Nothing breaks while they are — the site simply leaves ou
 - **`notice`** — one line across the top of every page. Holiday closures, a backlog, "away this week". Set it back to `""` to take it down.
 - **`phone`** — every other sharpener in Lincoln lists a number, and some people will always ring rather than email. Set it and it appears across the site and on the printed sheets. Left empty, the contact page explains that email is the surest way to reach you, so the absence doesn't read as an oversight.
 - **`instagram`** — your handle, without the @.
+- **`profiles`** — links to the business elsewhere: your Google Business Profile, a BBB listing, a Facebook page. They go into the business record search engines read, which is how Google knows the site and the listing are one business. See "Getting found once you're live".
 - **`shipTo`** — the address mail-in customers post to, printed on the packing sheet. Until it's set, the sheet says "the address I sent you when I confirmed your order".
 - **`bookingUrl`, `mailInUrl`** — Square links, if you ever set Square up. Until then, both buttons go to the Book page, which works.
 
@@ -106,6 +107,18 @@ Two things worth knowing:
   price for your volume and schedule." Nothing on the page is a binding quote.
 
 If you'd rather kitchens didn't see a number at all, say so and it comes out.
+
+## Two things customers can do that you should know about
+
+**They can print their own order.** Printing the Book page with an order built on it gives
+a clean slip: the knives they chose with counts, how they're handing them over, their
+details and the full total. The mail-in steps point at it, so expect some boxes to arrive
+with one inside. Nothing to set up; it is just what that page prints.
+
+**They can work out which knife is which.** The prices page draws the difference between a
+knife ground on both sides and a single-bevel one, because that surcharge is the one people
+get wrong about their own knives. If one still arrives unbooked, there's a reply waiting in
+[REPLY-TEMPLATES.md](REPLY-TEMPLATES.md) — ask first, every time.
 
 ## Add a photo of yourself
 
