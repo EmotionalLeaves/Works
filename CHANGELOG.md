@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A longer name still fits the tabs
+
+A business name a word longer used to push the flyer's tear-off tabs off the paper, because sideways text turns a line's length into its height. The tab lines now wrap instead — all but the web address, which stays in one piece — and the checks fail if anything is cut off to make it fit.
+
 ## 2026-12-10: Labels that fit their box whatever they say
 
 Writing "5½ to 9 inches" instead of "5½ to 9 in" used to push the price band's label over the divider on a phone. Long labels now tighten to fit their band, and the screen pages are measured against deliberately longer settings alongside the printed sheets.

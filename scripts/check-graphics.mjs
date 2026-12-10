@@ -287,6 +287,8 @@ if (hasPoppler) {
   long.lengthBands[1].examples = "Chef's knives, santoku, nakiri, boning knives, filleting knives and carving knives";
   long.lengthBands[1].label = '5\u00bd to 9 inches';
   long.otherServices[0].name = 'Serrated bread and steak knives';
+  long.email = 'sharpening.enquiries@soteraworksllc.com';
+  long.name = 'Sotera Works Sharpening';
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sotera-long-'));
   const json = path.join(tmp, 'site.json');
   const out = path.join(tmp, 'out');
@@ -342,6 +344,13 @@ if (hasPoppler) {
       }
       return { over, who };
     });
+    if (dirent.name === 'flyer') {
+      // The tab text is allowed to wrap but never to be cut: the sheet fitting is no good
+      // if a business name lost half its letters to do it.
+      const cut = await page.evaluate(() => [...document.querySelectorAll('.tab p')]
+        .some((p) => p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1));
+      if (cut) problems.push('print/flyer with longer settings: a tear-off tab has text cut off to make it fit');
+    }
     if (worst.over > 2) problems.push(`${rel} with longer settings: .${worst.who} hangs ${worst.over}px off the sheet — an owner changing the turnaround or the drop-off address would break this sheet`);
   }
   await page.close();

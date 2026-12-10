@@ -1223,13 +1223,27 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
 .fl-claim { font-size: 11.5pt; line-height: 1.45; margin: 0.13in 0 0; max-width: 6.4in; }
 .fl-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25in; margin-top: 0.22in; font-size: var(--fl-ways, 10.5pt); line-height: 1.4; }
 .fl-ways strong { display: block; font-size: 11.5pt; margin-bottom: 0.04in; }
-.fl-book { margin-top: 0.18in; font-size: 12pt; }
+.fl-book { margin-top: 0.18in; font-size: var(--fl-book, 12pt); }
 .fl-knife { width: 100%; height: auto; display: block; margin: auto 0 0.12in; flex: 0 0 auto; }
+/* One sheet, fixed height, and several things on it grow with the words in the settings.
+   Rather than shave each one separately, the flyer has a tighter setting it switches to
+   when the copy is long: a smaller mark and code, and less air between the blocks. */
+.fl.is-tight .fl-top img.logo { height: 0.72in; }
+.fl.is-tight .fl-top img.qr { width: 1.1in; height: 1.1in; }
+.fl.is-tight .lead { margin-bottom: 0.14in; }
+.fl.is-tight .fl-prices div { padding: 0.1in 0.1in 0.12in 0; }
+.fl.is-tight .fl-claim { margin-top: 0.1in; }
+.fl.is-tight .fl-ways { margin-top: 0.15in; }
+.fl.is-tight .fl-book { margin-top: 0.13in; }
 .tabs { display: grid; grid-template-columns: repeat(8, 1fr); height: 2.24in; border-top: 0.75pt dashed #666; margin-left: -0.3in; margin-right: -0.3in; }
 .tab { border-right: 0.75pt dashed #666; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.07in; padding-bottom: 0.07in; }
 .tab-qr { width: 0.58in; height: 0.58in; padding: 0.04in; background: #fff; }
 .tab:last-child { border-right: 0; }
-.tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: 9pt; line-height: 1.25; text-align: center; white-space: nowrap; }
+/* Set sideways, a line's length is its height on the sheet, so the longest line decides
+   whether the tabs fit the paper. Everything may wrap onto a second sideways line except
+   the web address, which has to stay in one piece to be typed. */
+.tab p { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0; font-size: var(--tab-pt, 9pt); line-height: 1.25; text-align: center; white-space: normal; max-height: 1.45in; }
+.tab p .url { white-space: nowrap; }
 .tab p b { font: 400 11pt 'Spectral', Georgia, serif; }`,
     body: (s, h) => {
       const host = h.host;
@@ -1240,8 +1254,17 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
       // what, how much, where. Four lines, nothing to look up later. Each line is set
       // sideways, so a long one runs off the bottom of the tab — the price gets its own
       // short line rather than lengthening "Knife sharpening".
-      const tab = `<div class="tab"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>From $${h.minPrice}<br>${h.esc(host)}/book</p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
-      return `<div class="sheet fl">
+      // Each line is set sideways, so a line's *length* is its height on the sheet, and the
+      // longest of them decides whether the tab fits. A business name or a domain a few
+      // characters longer than today's runs the QR code off the bottom of the page.
+      // Measured on this typeface at 9pt: about 6.0 units of height per character for the
+      // plain lines and 7.2 for the name, which is set bold. The tab leaves roughly 146 of
+      // those units once the code and the padding have taken theirs.
+      const tabRun = Math.max(s.name.length * 7.2, ...['Knife sharpening', `From $${h.minPrice}`, `${host}/book`].map((t) => t.length * 6.0));
+      const tabPt = Math.max(6.5, Math.min(9, Math.floor((9 * 146 / tabRun) * 2) / 2));
+      const tab = `<div class="tab" style="--tab-pt:${tabPt}pt"><p><b>${h.esc(s.name)}</b><br>Knife sharpening<br>From $${h.minPrice}<br><span class="url">${h.esc(host)}/book</span></p><img class="tab-qr" src="${h.root}assets/qr/book.svg" alt=""></div>`;
+      const tight = `back in ${s.turnaround}.`.length > 32 || `Outside ${s.dropOffPlace}, at a time we agree.`.length > 62;
+      return `<div class="sheet fl${tight ? ' is-tight' : ''}">
   <div class="fl-top"><img class="logo" src="${h.root}assets/logo-on-white.svg" alt="${h.esc(s.name)}"><img class="qr" src="${h.root}assets/qr/book.svg" alt="QR code for ${h.esc(h.host)}/book"></div>
   ${(() => {
     // The sheet fits because this line is short. "2 to 4 days" is eleven characters;
@@ -1261,7 +1284,13 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
     <div><strong>Weekend pickup</strong>From your mailbox, mail room or door. Lincoln only.</div>
     <div><strong>Mail in</strong>From anywhere in the US, insured on the way back.</div>
   </div>
-  <p class="fl-book">${h.esc(host)} &nbsp; ${h.esc(s.email)}${s.phone ? ` &nbsp; Text ${h.esc(s.phone)}` : ''}</p>
+  ${(() => {
+    // Domain, address and perhaps a phone number on one line: long enough and it wraps,
+    // and a wrapped line here costs the tear-off tabs their place on the paper.
+    const line = `${host}   ${s.email}${s.phone ? `   Text ${s.phone}` : ''}`;
+    const pt = line.length <= 52 ? 12 : line.length <= 64 ? 10.5 : 9.5;
+    return `<p class="fl-book" style="--fl-book:${pt}pt">${h.esc(host)} &nbsp; ${h.esc(s.email)}${s.phone ? ` &nbsp; Text ${h.esc(s.phone)}` : ''}</p>`;
+  })()}
   ${h.printKnife()}
   <div class="tabs">${tab.repeat(8)}</div>
 </div>`;

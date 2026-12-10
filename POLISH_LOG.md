@@ -1159,3 +1159,26 @@ touching its own box edge — correct arithmetic, wrong answer. Widened the marg
 
 Both halves are now checked: the printables and the screen pages, built a second time with
 longer settings, at 320, 390, 768 and 1280.
+
+## 142 — a longer business name, and the tabs fall off the page
+
+Pushed the longer-settings build further: a business name with a word more in it, a longer
+email address. The flyer's tear-off tabs went off the bottom of the paper again, and this
+one took four attempts to understand, which is the interesting part.
+
+The tab's lines are set sideways. A line's **length is its height** on the sheet, so the
+longest line decides whether the tabs fit, and the longest line was the business name,
+which is set bold and therefore wider per character than the web address beside it. My
+first fix sized the type by character count and got the arithmetic wrong because it
+counted bold and plain the same. The second measured the real character widths and still
+did nothing, because the paragraph's height was not following the font size at all.
+
+The answer was not a smaller size. Those lines had `white-space: nowrap`, so a long name
+had nowhere to go but down the page; the tab had plenty of room across. They may now wrap
+onto a second sideways line — except the web address, which stays in one piece because a
+broken URL is one somebody has to guess at. The flyer as it stands is untouched: four
+lines, full address, whole QR code on every tab.
+
+And since "it fits" can be bought by cutting letters off, the check now also fails if any
+tab's text is clipped rather than wrapped. Proved by squeezing the box: *a tear-off tab
+has text cut off to make it fit*.
