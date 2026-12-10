@@ -332,7 +332,7 @@ const nextDates = {};
 
 const THEME_COLOR = '#16171b', BG_COLOR = '#faf8f4';   // used by the <meta> tag and the web manifest alike
 
-// X0 is where the ruler's zero sits, and the handle fills everything to its left.
+// X0 is where the ruler's zero sits, under the heel; the neck and the handle fill everything to its left.
 // It is placed so the handle is about as long as a real one next to an 8 in blade
 // (roughly 1 to 1.8); with the zero hard against the left edge the handle came out
 // a fifth of its proper size and the knife read as a surfboard.
