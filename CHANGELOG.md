@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Dates in the language the page is written in
+
+A visitor whose browser is set to another language was reading "sharp again by 12月14日月曜日" in the middle of an English sentence. The dates on the page now follow the page's own language.
+
 ## 2026-12-10: The number in the box is the number used
 
 The kitchen estimator quietly clamped silly numbers — a box reading -5 or 9999 sat next to a figure worked out from 0 or 999. It now shows the number it actually used.

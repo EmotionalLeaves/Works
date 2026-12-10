@@ -43,7 +43,10 @@ var announce = (function () {
     // The shop works around weekday kitchen shifts, so a weekend finish rolls to the Monday.
     if (d.getDay() === 6) d.setDate(d.getDate() + 2);
     else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
-    el.textContent = 'by ' + d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    // Format the date in the page's language, not the browser's: the sentence around it is
+    // English, and "sharp again by 12月14日月曜日" is nobody's idea of a readable promise.
+    var lang = document.documentElement.lang || 'en-US';
+    el.textContent = 'by ' + d.toLocaleDateString(lang, { weekday: 'long', month: 'long', day: 'numeric' });
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     el.setAttribute('datetime', d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()));
   } catch (e) {}

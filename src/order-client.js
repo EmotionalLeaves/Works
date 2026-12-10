@@ -300,7 +300,8 @@
     if (sentOn) {
       var when = resumedNote.querySelector('[data-sent-day]');
       var d2 = new Date(sentOn + 'T12:00:00');
-      if (when && !isNaN(d2)) when.textContent = d2.toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+      // The page's language, not the browser's — the sentence it sits in is English.
+      if (when && !isNaN(d2)) when.textContent = d2.toLocaleDateString(document.documentElement.lang || 'en-US', { month: 'long', day: 'numeric' });
       resumedNote.querySelector('[data-started]').hidden = true;
       resumedNote.querySelector('[data-sent]').hidden = false;
     }

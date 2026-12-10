@@ -432,6 +432,19 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
   }
 }
 
+// The sentence around the ready-by date is English, so the date has to be too, whatever
+// language the visitor's browser is set to. Lincoln is a resettlement city; this is not a
+// hypothetical reader.
+if (ENGINE === 'chromium') {
+  const other = await browser.newContext({ viewport: { width: 1000, height: 900 }, locale: 'ja-JP' });
+  const op = await other.newPage();
+  await op.goto(pathToFileURL(path.join(DIR, 'book/index.html')).href);
+  await op.waitForTimeout(250);
+  const said = (await op.textContent('.readyby')).replace(/\s+/g, ' ');
+  check('the ready-by date is written in the page\'s language', !/[\u3000-\u9fff]/.test(said) && /by [A-Z][a-z]+day/.test(said), said.slice(0, 90));
+  await other.close();
+}
+
 // The kitchen estimator quotes real money, so its arithmetic is checked against
 // data/site.json rather than against itself: band prices, the discount from five knives,
 // the free pickup from ten, and the months-not-four-weeks conversion.

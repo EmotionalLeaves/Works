@@ -1247,3 +1247,21 @@ it says 999; type 3.7 and it says 3. Only when the two differ, so nothing fights
 you are still typing.
 
 `check-flow` types all three and checks what is left in the box.
+
+## 147 — sharp again by 12月14日月曜日
+
+The Book page turns the turnaround into a real date: *they're usually sharp again by
+Monday, December 14*. It asked the browser to format that date and the browser answers in
+whatever language it is set to — so a visitor whose phone is in German reads "by Montag,
+14. Dezember", and one whose phone is in Japanese reads "by 12月14日月曜日", in the middle
+of an otherwise English sentence, on a page that declares itself English.
+
+Lincoln is a refugee resettlement city. A browser set to another language is not a
+hypothetical here; it is a neighbour.
+
+Both dates — the ready-by line and the day an order was sent — now take their language
+from the page rather than the browser, so the whole sentence is in one language, and if
+the site is ever written in another the dates follow it without anything else changing.
+
+`check-flow` loads the Book page in a Japanese locale and fails on a date that isn't the
+page's language. Proved by asking for the browser's again.
