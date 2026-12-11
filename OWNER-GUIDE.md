@@ -35,8 +35,10 @@ The site states these as facts. Each one was a reasonable guess; change any that
 - [ ] **Restaurants page and kitchen sheet: "collect and return the same day".** This is the biggest promise on the site and the one most at odds with everything else, which says 2 to 4 days. It means a kitchen's knives leave and come back sharp within one day, every round. If you'd run it another way (a spare set that swaps, or back the next morning), say so and the wording changes on the page and the printed sheet together. Also there: one monthly invoice, paid by card or bank transfer
 - [ ] What every knife gets: "honing and a cut test" and "a wrapped edge for the trip home" (home page), and the questions page answer on wrapping knives to bring them
 - [ ] Mail-in return by "insured USPS Priority Mail" with tracking
+- [ ] **Booking times** (`hours`). The Book page offers drop-off on weekday evenings 4:30 to 6 and Saturday mornings 10 to 11:30, and weekend pickup windows of 9 to noon and 1 to 4. **These are placeholders**: change them to the times you can really meet, then set `confirmed` to `true`. Your work hours were the guide (you finish at 3:30 on weekdays)
+- [ ] Sales tax: 7.25% Lincoln sales tax (5.5% state plus 1.75% city), added to every booking total (`salesTax`). Nebraska charges tax where the customer receives the knives, so a mail-in customer outside Lincoln may owe a different rate; the Book page says so. Worth one question to an accountant
 
-Order emails from the Book page arrive with a subject like "Sharpening order: 3 knives, weekend pickup (Sam Lee)", so you can search your inbox for "Sharpening order".
+Booking emails from the Book page arrive with a subject like "Booking: 3 knives, weekend pickup (Sam Lee)", so you can search your inbox for "Booking".
 
 ## If a change stops the site building
 
@@ -73,6 +75,10 @@ These are all empty. Nothing breaks while they are — the site simply leaves ou
 - **`profiles`** — links to the business elsewhere: your Google Business Profile, a BBB listing, a Facebook page. They go into the business record search engines read, which is how Google knows the site and the listing are one business. See "Getting found once you're live".
 - **`shipTo`** — the address mail-in customers ship to, printed on the packing sheet. Until it's set, the sheet says "the address I sent you when I confirmed your order".
 - **`bookingUrl`, `mailInUrl`** — Square links, if you ever set Square up. Until then, both buttons go to the Book page, which works.
+- **`bookingEndpoint`** — turns the Book page into real booking. See "Turning on booking" below.
+- **`payUrl`** — a payment link for invoices, when you have one. Until then the Pay an invoice page says online payment is coming and lists the ways to pay in person.
+- **`dropOffPhoto`** (and `dropOffPhotoAlt`, `dropOffNote`) — a photo of exactly where to stand at the drop-off spot, and one line on finding it ("by the mailbox, not the front door"). Shown on the Book and Contact pages. Put the photo in `src/assets/photos/` and give its filename.
+- **`photos`**: `beforeAfter` (and `beforeAfterAlt`). The home page has a big frame for a before-and-after close-up of an edge. It's the single best proof the work is good. Same folder.
 
 ## Change a price, the turnaround, or contact details
 
@@ -102,7 +108,7 @@ Common fields:
 
 ## What a restaurant sees before they write to you
 
-The For kitchens page now does the arithmetic for them. A chef types how many knives of
+The Restaurants page now does the arithmetic for them. A chef types how many knives of
 each kind they'd hand over in one round, and the page shows what that round costs at your
 published rates, with the discount from five knives and the free pickup from ten already
 taken off, plus a rough monthly figure once they pick how often. Their knife count then
@@ -160,6 +166,20 @@ in one place because the first time is the only time it is hard.
 
 Steps 3, 4 and 8 are the three that are easy to skip on a busy day and expensive to skip
 twice.
+
+## Turning on booking
+
+Right now "Book sharpening" opens the customer's email app with the booking filled in, and it's booked once you reply. To make the Book page book for real (pick a time, press Book, get a reference number, and you get an email), you need a free Google Sheet with a small script attached. About fifteen minutes, all from a phone browser in desktop mode:
+
+1. Make a new Google Sheet. Name it "Sotera Works bookings".
+2. In the sheet: Extensions, Apps Script. Delete what's there and paste in everything from `backend/Code.gs` in this repo. Save.
+3. Leave `OWNER_EMAIL` at the top empty to get emails at the Google account you use here, or put soteraworks@soteraworksllc.com in it.
+4. Deploy, New deployment, type "Web app". Execute as: Me. Who has access: Anyone. Deploy, and allow it to send email as you.
+5. Copy the web app address it gives you (it ends in `/exec`) into `bookingEndpoint` in `data/site.json`, and commit.
+
+From then on every booking lands as a row in the "Bookings" tab, questions and kitchen quotes in "Messages", and both you and the customer get an email. A time slot can't be booked twice (pickup windows take up to 4 bookings each, `hours.pickupPerWindow`). To cancel a booking, type "Cancelled" in its Status cell and the time opens up again. If the script is ever unreachable, the Book page falls back to the email way on its own, so no booking is lost.
+
+Nothing here costs money. Google's free limit is about 100 emails a day.
 
 ## Two things customers can do that you should know about
 

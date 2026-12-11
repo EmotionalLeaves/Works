@@ -31,27 +31,6 @@ var announce = (function () {
   });
 })();
 
-// "Ready by" estimate: turns the turnaround into a real date from today, so people know when to expect their knives.
-(function () {
-  var el = document.querySelector('time[data-readyby]');
-  if (!el) return;
-  var days = parseInt(el.getAttribute('data-readyby'), 10);
-  if (!days) return;
-  try {
-    var d = new Date();
-    d.setDate(d.getDate() + days);
-    // The shop works around weekday kitchen shifts, so a weekend finish rolls to the Monday.
-    if (d.getDay() === 6) d.setDate(d.getDate() + 2);
-    else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
-    // Format the date in the page's language, not the browser's: the sentence around it is
-    // English, and "sharp again by 12月14日月曜日" is nobody's idea of a readable promise.
-    var lang = document.documentElement.lang || 'en-US';
-    el.textContent = 'by ' + d.toLocaleDateString(lang, { weekday: 'long', month: 'long', day: 'numeric' });
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    el.setAttribute('datetime', d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()));
-  } catch (e) {}
-})();
-
 // "Remind me in 3 months": builds a one-event calendar file on the phone; nothing is sent anywhere.
 (function () {
   if (!window.Blob || !window.URL) return;
@@ -95,6 +74,17 @@ var announce = (function () {
       btn.parentNode.insertBefore(p, btn.nextSibling);
       return p;
     })();
+    // On Android a calendar file usually just lands in Downloads. Google Calendar's own
+    // "add event" page does the job there in one tap, and nothing is sent to anyone.
+    if (/Android/i.test(navigator.userAgent)) {
+      var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Knives due for sharpening (' + SITE_NAME + ')')
+        + '&dates=' + day + '/' + dayEnd + '&details=' + encodeURIComponent('Book at ' + site + '/book/');
+      window.open(g, '_blank', 'noopener');
+      btn.textContent = 'Opened in Google Calendar';
+      note.textContent = 'Save it there to be reminded on ' + when + '.';
+      announce('Google Calendar opened for ' + when);
+      return;
+    }
     try {
       var a = document.createElement('a');
       var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
@@ -137,7 +127,7 @@ var announce = (function () {
       e.preventDefault();
       var lines = [];
       f.querySelectorAll('input, select, textarea').forEach(function (el) {
-        if (!el.value || el.disabled) return;
+        if (!el.value || el.disabled || el.name === 'website') return;
         if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
         if (!el.labels || !el.labels[0]) return;
         // A label that already ends in a question mark would read "How often?: Weekly".
@@ -156,8 +146,32 @@ var announce = (function () {
       // they built beside the quote form, goes under their answers.
       var extra = f.getAttribute('data-extra');
       var text = (intro ? intro + '\n\n' : '') + lines.join('\n') + (extra ? '\n\n' + extra : '');
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       var st = f.querySelector('.quote-status');
+      // With the booking backend set up, the message goes straight to it and is answered by
+      // email; the mail app is only the fallback when it can't be reached.
+      if (ENDPOINT && window.fetch && !f.hasAttribute('data-sending')) {
+        f.setAttribute('data-sending', '');
+        if (st) st.textContent = 'Sending…';
+        var reach = f.querySelector('[name="reach"], [name="contact"]');
+        fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: f.getAttribute('data-kind') || 'question', subject: subject, text: text, reach: reach ? reach.value : '', website: (f.querySelector('[name="website"]') || {}).value || '' }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            f.removeAttribute('data-sending');
+            if (!j || !j.ok) throw new Error('refused');
+            var done = f.getAttribute('data-done') || 'Sent. I reply within a day.';
+            if (st) st.textContent = done;
+            announce(done);
+            f.querySelectorAll('input:not([type=hidden]), textarea').forEach(function (el) { if (el.type !== 'number') el.value = ''; });
+          })
+          .catch(function () {
+            f.removeAttribute('data-sending');
+            if (st) st.textContent = 'That didn’t go through, so your email app is opening with the message instead. Press send there.';
+            window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+          });
+        return;
+      }
+      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       if (st) st.textContent = 'Your email app should open with this filled in. If it doesn’t, copy the details and send them to ' + to + '.';
       var copy = f.querySelector('.quote-copy');
       if (copy) {

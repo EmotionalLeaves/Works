@@ -85,7 +85,7 @@ const problems = [];
   // being honest about a missing setting, not promising one, and a script file carries
   // strings it only ever shows once the setting exists.
   const banned = [];
-  if (!real.mailInUrl && !real.bookingUrl) banned.push(/pay online|payment link|book online|checkout/i);
+  if (!real.mailInUrl && !real.bookingUrl && !real.payUrl) banned.push(/pay online|payment link|book online|checkout/i);
   (function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const f = path.join(d, e.name);

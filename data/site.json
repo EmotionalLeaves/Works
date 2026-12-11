@@ -8,16 +8,24 @@
   "email": "soteraworks@soteraworksllc.com",
   "phone": "",
   "bookingUrl": "",
+  "bookingEndpoint": "",
+  "payUrl": "",
   "mailInUrl": "",
   "shipTo": "",
   "instagram": "",
   "googleReviewUrl": "",
   "notice": "",
   "turnaround": "2 to 4 days",
+  "salesTax": {
+    "rate": 7.25
+  },
   "dropOff": "Meet me outside 7110 Van Dorn St, Lincoln, at the time we agree.",
   "dropOffPlace": "7110 Van Dorn St, Lincoln",
   "dropOffStreet": "7110 Van Dorn St",
   "dropOffPostalCode": "68506",
+  "dropOffNote": "",
+  "dropOffPhoto": "",
+  "dropOffPhotoAlt": "",
   "retouchDays": 30,
   "lengthBands": [
     {
@@ -52,13 +60,19 @@
     },
     {
       "name": "Japanese single-bevel knives",
-      "detail": "Or a finer, polished finish on any knife",
+      "detail": "Yanagiba, deba and usuba: ground on one side",
+      "price": "+$10"
+    },
+    {
+      "name": "Polished finish",
+      "detail": "A finer, mirror-bright edge on any knife",
       "price": "+$10"
     },
     {
       "name": "Small chip, bent or broken tip",
       "detail": "Found when I check the knife. I check with you before doing it.",
-      "price": "+$8"
+      "price": "+$8",
+      "onBookingForm": false
     }
   ],
   "mailIn": {
@@ -86,5 +100,54 @@
   "portrait": "",
   "portraitAlt": "",
   "availability": "",
-  "profiles": []
+  "profiles": [],
+  "photos": {
+    "beforeAfter": "",
+    "beforeAfterAlt": ""
+  },
+  "hours": {
+    "drop-off": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "times": [
+          "4:30 pm",
+          "5:00 pm",
+          "5:30 pm",
+          "6:00 pm"
+        ]
+      },
+      {
+        "days": [
+          6
+        ],
+        "times": [
+          "10:00 am",
+          "10:30 am",
+          "11:00 am",
+          "11:30 am"
+        ]
+      }
+    ],
+    "pickup": [
+      {
+        "days": [
+          6,
+          0
+        ],
+        "times": [
+          "9 am to noon",
+          "1 to 4 pm"
+        ]
+      }
+    ],
+    "daysAhead": 14,
+    "pickupPerWindow": 4,
+    "confirmed": false
+  }
 }

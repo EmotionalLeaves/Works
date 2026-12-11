@@ -185,7 +185,14 @@ function helpers(root) {
   const host = String(site.url).replace(/^https?:\/\//, '').replace(/\/$/, '');
   const state = stateName(site.region);
   const place = `${site.city}, ${state}`;
-  return { esc, guidedSystem, ld: ldJson, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, state, place, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
+  // A photo, or until there is one, a frame that holds its place and says what goes there.
+  // The owner uploads the picture to src/assets/photos/ and names it in data/site.json; the
+  // frame then becomes the photo with nothing else to change. The frame is drawn, not an
+  // image, so it costs nothing to load and is skipped by a screen reader.
+  const photo = (file, alt, label, cls = '') => file
+    ? `<figure class="photo ${cls}"><img src="${root}assets/photos/${esc(file)}" alt="${esc(alt || label)}" loading="lazy"></figure>`
+    : `<figure class="photo is-empty ${cls}" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M8 26h62c16 0 30-4 42-12-14 2-30 2-46 2H8z"/><path d="M8 16v10" /></svg><figcaption>${esc(label)}</figcaption></figure>`;
+  return { taxName, photo, esc, guidedSystem, ld: ldJson, link, contact, bookHref, host, mailInHref, minPrice, maxPrice, root, work, mapsHref, state, place, ruler: (id) => ruler(id, root), printKnife, heroKnife, stageKnife, orderData, orderRows, estimator };
 }
 
 // ---------- data for the order builder on the Book page ----------
@@ -195,6 +202,9 @@ function orderData() {
   const items = site.lengthBands.map((b, i) => ({ id: `blade-${i}`, name: curlText(`Knife, ${b.label.toLowerCase()}`), note: curlText(b.examples), price: b.price }));
   const addons = [];
   for (const o of site.otherServices) {
+    // Work found on inspection ("a chip I find when I check the knife") is agreed after the
+    // look, not chosen up front: on the booking form it only asked people to guess.
+    if (o.onBookingForm === false) continue;
     const entry = { id: slug(o.name), name: curlText(o.name), note: curlText(o.detail), price: num(o.price) };
     if (o.price.trim().startsWith('+')) addons.push({ ...entry, addon: true });
     else items.push(entry);
@@ -209,6 +219,11 @@ function orderData() {
     pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: curlText(site.pickup.area), city: site.city },
     mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },
     dropOffLabel: curlText(`Drop-off at ${site.dropOffPlace}`),
+    endpoint: site.bookingEndpoint || '',
+    tax: site.salesTax ? { rate: Number(site.salesTax.rate), name: curlText(taxName) } : null,
+    hours: site.hours || {},
+    shipTo: site.shipTo || '',
+    payUrl: site.payUrl || '',
   });
 }
 
@@ -330,7 +345,7 @@ let pageDates = {};
 try { pageDates = JSON.parse(fs.readFileSync(DATES_FILE, 'utf8')); } catch { /* first run */ }
 const nextDates = {};
 
-const THEME_COLOR = '#16171b', BG_COLOR = '#faf8f4';   // used by the <meta> tag and the web manifest alike
+const THEME_COLOR = '#000000', BG_COLOR = '#ffffff';   // used by the <meta> tag and the web manifest alike
 
 // X0 is where the ruler's zero sits, under the heel; the neck and the handle fill everything to its left.
 // It is placed so the handle is about as long as a real one next to an 8 in blade
@@ -358,32 +373,25 @@ function rulerSvg(g, cls, start, firstI) {
   }
   let from = 0;
   const lastBand = site.lengthBands.length - 1;
-  // The bands sit at the very top of the drawing. They used to start 18 units down, which
-  // left a long knife's spine 5 units under them: the blade read as touching the prices.
+  // The prices are zones along the bottom of the ruler itself, under the inches they cover,
+  // not a row of boxes floating above the knife: one object to read, with the zone the
+  // knife reaches filled in. Each zone starts and ends on its inch mark.
+  const left = g.X0 - 6, right = g.X0 + MAX_IN * g.PX + 6;
   const bands = site.lengthBands.map((b, i) => {
-    const x1 = i === 0 ? 2 : x(from), x2 = i === lastBand ? g.W - 2 : x(b.to), mid = (x1 + x2) / 2;
+    const x1 = i === 0 ? left : x(from), x2 = i === lastBand ? right : x(b.to), mid = (x1 + x2) / 2;
     from = b.to;
+    const words = cls === 'narrow' ? `$${b.price}` : `$${b.price}  ${b.label}`;
+    const room = x2 - x1 - 16, size = cls === 'narrow' ? 22 : 16;
+    const fit = words.length * size * 0.52 > room ? ` textLength="${Math.round(room)}" lengthAdjust="spacingAndGlyphs"` : '';
     return `<g class="r-band${i === firstI ? ' is-on' : ''}" data-i="${i}">
-        <rect x="${x1 + 2}" y="4" width="${x2 - x1 - 4}" height="78"/>
-        <text x="${mid}" y="${g.label ? 48 : 58}" class="r-price">$${b.price}</text>
-        ${g.label ? (() => {
-          // The label sits in a box as wide as its price band. "5½ to 9 in" fits; an owner
-          // writing "5½ to 9 inches" does not, and on a phone it spilled over the divider
-          // into the next band. Where the words are too long for the box, hand the browser
-          // the width they have to occupy and let it tighten them to fit.
-          const room = x2 - x1 - 22;
-          const size = cls === 'narrow' ? 23 : 15;
-          const guess = b.label.length * size * 0.5;
-          const fit = guess > room ? ` textLength="${Math.round(room)}" lengthAdjust="spacingAndGlyphs"` : '';
-          return `<text x="${mid}" y="70" class="r-label"${fit}>${esc(b.label)}</text>`;
-        })() : ''}
+        <rect x="${x1}" y="290" width="${x2 - x1}" height="${cls === 'narrow' ? 40 : 34}"/>
+        <text x="${mid}" y="${cls === 'narrow' ? 318 : 313}" class="r-price"${fit} xml:space="preserve">${esc(words)}</text>
       </g>`;
   }).join('');
-  return `<svg class="r-svg r-${cls}" viewBox="0 0 ${g.W} 296" data-x0="${g.X0}" data-px="${g.PX}" data-hx="${g.hx}" aria-hidden="true" focusable="false">
+  return `<svg class="r-svg r-${cls}" viewBox="0 88 ${g.W} ${cls === 'narrow' ? 244 : 238}" data-x0="${g.X0}" data-px="${g.PX}" data-hx="${g.hx}" aria-hidden="true" focusable="false">
     <defs>
       <filter id="r-soft-${cls}" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="2"/></filter>
     </defs>
-    ${bands}
     <g class="r-knife">
       <path class="r-handle" d="${hs.handle}"/>
       ${hs.rivets.map((c) => `<circle class="r-rivet" cx="${c.cx}" cy="${c.cy}" r="${hs.r}"/>`).join('')}
@@ -397,6 +405,7 @@ function rulerSvg(g, cls, start, firstI) {
     <rect class="r-body" x="${g.X0 - 6}" y="222" width="${MAX_IN * g.PX + 12}" height="68"/>
     <g class="r-ticks">${ticks}</g>
     <text class="r-word" x="${g.X0 - 14}" y="284">heel</text>
+    ${bands}
   </svg>`;
 }
 
@@ -414,6 +423,10 @@ function rulerSvg(g, cls, start, firstI) {
 // that nobody outside the trade can picture. Nothing here is a particular make or model: a
 // clamped blade, a rod on a pivot, a stone running on the rod at one fixed angle. That is
 // what every guided system is.
+// The tax line's name: the owner's own words if given, otherwise the city's, so a shop that
+// moves doesn't keep calling its tax by the old city's name.
+const taxName = (site.salesTax && site.salesTax.name) || `${site.city} sales tax`;
+
 function guidedSystem() {
   // Seen from the tip, the way the edge drawings on the care page are: the blade is a wedge
   // held by its spine, and the stone comes down to the edge along a rod from a pivot. Drawn
@@ -440,7 +453,7 @@ function guidedSystem() {
   </svg>`;
 }
 
-function heroKnife() {
+function heroKnife(len = 8) {
   // The geometry draws its edge line at EDGE_Y; this box wants it at 135, with room above
   // for the spine and below for the rotation the stylesheet applies.
   //
@@ -450,7 +463,10 @@ function heroKnife() {
   // again towards the edge, and a lit edge on top of all of it. The band is clipped to the
   // blade and angled across it, because a horizontal gradient reads as a shaded shape and a
   // slanted one reads as a reflection.
-  const PX = 50, X0 = 240, len = 8, hx = 10, SHIFT = 135 - EDGE_Y;
+  // Other pages can show a different knife (the kitchens page shows a long slicer) so that
+  // page doesn't open on a copy of the home page; longer blades are drawn at a smaller scale
+  // to keep the whole knife inside the same box.
+  const PX = Math.min(50, 400 / len), X0 = 240, hx = 10, SHIFT = 135 - EDGE_Y;
   const hs = handleShapes(hx, X0, len, PX);
   const edge = edgePath(len, X0, PX);
   const blade = bladePath(len, X0, PX);
@@ -622,7 +638,8 @@ function ruler(id, root) {
     </div>
     <div class="r-result">
       <output for="${id}-len" aria-live="polite"><strong>${start} in blade: $${first.price}</strong> <span>${esc(first.examples)}</span></output>
-      <a class="r-add btn btn-ghost" href="${OFFLINE ? root + 'book/index.html' : root + 'book/'}#order">Add to my order</a>
+      <a class="r-add btn btn-ghost" href="${OFFLINE ? root + 'book/index.html' : root + 'book/'}#order">Add to booking</a>
+      <span class="r-add-note small">Opens your booking with this knife in it.</span>
     </div>
   </figcaption>
 </figure>`;
@@ -680,7 +697,7 @@ ${page.slug === '404' ? '' : `<meta property="og:url" content="${canonical}">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
-${OFFLINE ? '' : [`spectral-300.woff2`, `hanken-grotesk.woff2`].concat(page.serif400 ? [`spectral-400.woff2`] : [])
+${OFFLINE ? '' : [`spectral-400.woff2`, `hanken-grotesk.woff2`]
   .map((f) => `<link rel="preload" href="${root}assets/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${root}assets/styles.css">
 ${page.noindex || page.slug === '404' ? '<meta name="robots" content="noindex">' : ''}
@@ -698,7 +715,7 @@ ${page.head ? page.head(site, h) : ''}
       <nav aria-label="Menu"><ul>${nav}</ul></nav>
     </details>
     <nav class="nav-wide" aria-label="Main"><ul>${nav}</ul></nav>
-    <a class="btn header-book" href="${page.slug === 'book' ? '#order' : h.bookHref}">${page.slug === 'book' ? 'Build your order' : 'Book sharpening'}</a>
+    <a class="btn header-book" href="${page.slug === 'book' ? '#order' : h.bookHref}">Book sharpening</a>
   </div>
 </header>
 ${site.notice ? `<div class="notice" role="status"><div class="wrap"><p>${esc(site.notice)}</p></div></div>` : ''}
@@ -712,35 +729,23 @@ ${page.body(site, h)}
 <!-- Printing hides the header and footer, so a sheet someone prints and sticks on the
      fridge would otherwise carry no way of reaching anybody. Only ever shown on paper. -->
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="footer-name">${esc(site.name)}</p>
-      <p>Knife sharpening in ${esc(site.serviceArea)}.</p>
-      <p>Back in ${esc(site.turnaround)}.</p>
-    </div>
-    <div>
-      <p class="footer-head">Get in touch</p>
-      ${h.contact.text ? `<p>Text ${h.contact.text}</p>` : ''}
-      ${h.contact.email ? `<p>${h.contact.email}</p>` : ''}
-      ${site.instagram ? `<p><a href="https://instagram.com/${esc(site.instagram)}">Instagram</a></p>` : ''}
-      <p><a href="${link('contact')}">Contact</a></p>
-      <p><a href="${h.bookHref}">Book sharpening</a></p>
-    </div>
-    <div>
-      <p class="footer-head">More</p>
-      <p><a href="${link('about')}">About</a></p>
-      ${work.length ? `<p><a href="${link('work')}">Recent work</a></p>` : ''}
-      <p><a href="${link('business')}">Restaurants and businesses</a></p>
-      <p><a href="${link('care')}">Knife care</a></p>
-    </div>
-    <div>
-      <p class="footer-head">The fine print</p>
-      <p><a href="${link('terms')}">Terms of service</a></p>
-      <p><a href="${link('privacy')}">Privacy</a></p>
-      <p><a href="${link('accessibility')}">Accessibility</a></p>
-    </div>
+  <div class="wrap footer-row">
+    <p class="footer-name">${esc(site.name)} <span>Knife sharpening, ${esc(site.serviceArea)}</span></p>
+    <ul class="footer-links">
+      <li><a href="${h.bookHref}">Book sharpening</a></li>
+      ${h.contact.text ? `<li>Text ${h.contact.text}</li>` : ''}
+      ${site.email ? `<li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>` : ''}
+      <li><a href="${link('contact')}">Contact</a></li>
+      <li><a href="${link('about')}">About</a></li>
+      ${work.length ? `<li><a href="${link('work')}">Recent work</a></li>` : ''}
+      <li><a href="${link('pay')}">Pay an invoice</a></li>
+      ${site.instagram ? `<li><a href="https://instagram.com/${esc(site.instagram)}">Instagram</a></li>` : ''}
+      <li><a href="${link('terms')}">Terms</a></li>
+      <li><a href="${link('privacy')}">Privacy</a></li>
+      <li><a href="${link('accessibility')}">Accessibility</a></li>
+    </ul>
   </div>
-  <div class="wrap footer-legal"><p>&copy; ${year} ${esc(site.legalName)}, ${esc(h.place)}.</p></div>
+  <div class="wrap footer-legal"><p>&copy; ${year} ${esc(site.legalName)}</p></div>
 </footer>
 ${page.ruler ? `<script src="${root}assets/ruler.js" defer></script>` : ''}
 ${page.order ? `<script src="${root}assets/order.js" defer></script>` : ''}
@@ -820,7 +825,7 @@ fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
 fs.copyFileSync(path.join(ROOT, 'src/quote-client.js'), path.join(OUT, 'assets/quote.js'));
 const siteJs = fs.readFileSync(path.join(ROOT, 'src/site-client.js'), 'utf8')
-  .replace('/*SITE_URL*/', `var SITE_URL = ${JSON.stringify(String(site.url).replace(/\/$/, ''))}, SITE_NAME = ${JSON.stringify(site.name)};`);
+  .replace('/*SITE_URL*/', `var SITE_URL = ${JSON.stringify(String(site.url).replace(/\/$/, ''))}, SITE_NAME = ${JSON.stringify(site.name)}, ENDPOINT = ${JSON.stringify(site.bookingEndpoint || '')};`);
 fs.writeFileSync(path.join(OUT, 'assets/site.js'), siteJs);
 
 // A returning customer's browser keeps the stylesheet and the scripts for a while. After a

@@ -122,7 +122,7 @@ for (const file of files) {
 // copy people download. The font licences are the exception: they are shipped because the
 // licence says to ship them, not because a page points at them.
 (() => {
-  const keep = new Set(['OFL-hanken-grotesk.txt', 'OFL-spectral.txt']);
+  const keep = new Set(['OFL-hanken-grotesk.txt', 'OFL-spectral.txt', '.keep']);
   const assetsDir = path.join(dir, 'assets');
   if (!fs.existsSync(assetsDir)) return;
   const linkable = new Set(['.html', '.css', '.js', '.webmanifest', '.xml', '.txt', '.svg']);
@@ -557,6 +557,31 @@ if (path.basename(dir) === 'dist') {
       if (!m[4]) errors.push(`${rel(f)}: asks for ${m[2]} with no version stamp, so a returning visitor can get an old copy with a new page`);
       else if (m[4] !== want) errors.push(`${rel(f)}: asks for ${m[2]}?v=${m[4]} but the file built is ${want}`);
     }
+  }
+}
+
+// One action, one name. A customer learns the site's words for things from its buttons:
+// the same destination reached by "Book sharpening", "Build your order", "Send your order"
+// and "Ask for a pickup" reads as four different things to do. Every button to the same
+// place carries the same words, and nothing a customer presses still calls the booking an
+// "order".
+{
+  const byDest = new Map();
+  const norm = (href) => href.replace(/^(\.\.\/|\.\/)+/, '').replace(/^\//, '').replace(/index\.html/, '').replace(/#.*$/, '');
+  for (const f of files) {
+    const html = fs.readFileSync(f, 'utf8').replace(/<header[\s\S]*?<\/header>/, (m) => m.replace(/<nav[\s\S]*?<\/nav>/g, ''));
+    for (const m of html.matchAll(/<a class="(btn[^"]*)"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const href = m[2];
+      if (/^(mailto|https?|tel|sms):/.test(href) || href.startsWith('#')) continue;
+      const text = m[3].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      const k = norm(href);
+      if (!byDest.has(k)) byDest.set(k, new Map());
+      const t = byDest.get(k); t.set(text, (t.get(text) || []).concat(rel(f)));
+    }
+    for (const m of html.matchAll(/<(?:a|button)\b[^>]*>([^<]*\b[Oo]rders?\b[^<]*)<\/(?:a|button)>/g)) errors.push(`${rel(f)}: a button or link still calls the booking an order: "${m[1].trim()}"`);
+  }
+  for (const [dest, texts] of byDest) {
+    if (texts.size > 1) errors.push(`buttons to ${dest || 'the home page'} have ${texts.size} names: ${[...texts].map(([t, fs]) => `"${t}" (${[...new Set(fs)].slice(0, 3).join(', ')})`).join(', ')}`);
   }
 }
 

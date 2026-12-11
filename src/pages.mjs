@@ -16,7 +16,6 @@ const contactLines = (s, h) => {
   const lines = [];
   if (h.contact.text) lines.push(`<p class="contact-line"><span>Text</span> ${h.contact.text}</p>`);
   if (h.contact.email) lines.push(`<p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" hidden data-copy="${h.esc(s.email)}">Copy</button></p>`);
-  lines.push(`<p class="contact-line"><span>Drop-off</span> Outside ${h.esc(s.dropOffPlace)} <a class="map-link" href="${h.mapsHref}">Open in Maps</a></p>`);
   // Every other sharpener in town lists a phone number. There isn't one here, so say why
   // rather than leaving a gap where people look for it, and say how fast a reply comes —
   // the Book page already promises within a day and this page said nothing.
@@ -24,12 +23,26 @@ const contactLines = (s, h) => {
   return lines.join('');
 };
 
-const ctaRow = (h, second = ['sharpening', 'See prices']) =>
-  `<p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost" href="${h.link(second[0])}">${second[1]}</a></p>`;
+// Where to drop knives off: a photo of the spot (or its frame until there is one), the
+// address, and what the place is. Meeting a stranger "outside an address" is the part of
+// drop-off people hesitate over; a picture of exactly where removes most of that.
+const locationCard = (s, h) => `<div class="where">
+  ${h.photo(s.dropOffPhoto, s.dropOffPhotoAlt, 'Photo of the drop-off spot', 'where-photo')}
+  <div class="where-text">
+    <p class="where-head">Drop-off</p>
+    <p class="where-addr">Outside ${h.esc(s.dropOffPlace)}</p>
+    ${s.dropOffNote ? `<p>${h.esc(s.dropOffNote)}</p>` : ''}
+    <p><a href="${h.mapsHref}">Open in Maps</a></p>
+  </div>
+</div>`;
+
+// One closing button. Every page used to end on the same pair, "Book sharpening" and "See
+// prices", which made every page end the same way and the second button noise.
+const ctaRow = (h) => `<p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a></p>`;
 
 const dropOffSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Send your order.</strong> <a href="${h.bookHref}">Build it here</a> and I'll reply with a time and exactly where to meet.${s.availability ? ` I'm usually free ${h.esc(s.availability)}.` : ''}</li>
+  <li><strong>Book.</strong> <a href="${h.bookHref}">Book sharpening</a>: add your knives and pick a drop-off time.</li>
   <li><strong>Bring your knives.</strong> Meet me outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>). Wrap each blade in a towel or cardboard, or bring the knives in their sheaths. A quick wash first if they need it, so I can see the edge.</li>
   <li><strong>I text or email you when they're ready.</strong> Usually ${h.esc(s.turnaround)}.</li>
   <li><strong>Pick up and pay.</strong> Same place. Card or cash.</li>
@@ -39,7 +52,7 @@ const pickupFee = (s) => `$${s.pickup.fee} per order on top of the sharpening, f
 
 const pickupSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Ask for a pickup.</strong> <a href="${h.bookHref}">Send your order</a> and tell me where to collect: ${h.esc(s.pickup.from)}. ${h.esc(s.pickup.area)} only for now.</li>
+  <li><strong>Book.</strong> <a href="${h.bookHref}">Book sharpening</a>: pick a weekend window and tell me where to pick up from: ${h.esc(s.pickup.from)}. ${h.esc(s.pickup.area)} only for now.</li>
   <li><strong>Leave them ready.</strong> Every blade wrapped and reasonably clean, in a bag or box with your name and phone number on it.</li>
   <li><strong>I pick them up on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
   <li><strong>I bring them back the same way.</strong> To the same spot or to you. Pay by card, or cash if we meet.</li>
@@ -48,7 +61,7 @@ const pickupSteps = (s, h) => `
 
 const mailInSteps = (s, h) => `
 <ol class="steps">
-  <li><strong>Send your order.</strong> <a href="${h.mailInHref}">Build it here</a>${s.mailInUrl ? ', pay online,' : ''} and I'll reply with my shipping address${s.mailInUrl ? '' : ' and how to pay'}. Minimum ${s.mailIn.minimumKnives} knives.</li>
+  <li><strong>Book.</strong> <a href="${h.mailInHref}">Book sharpening</a>${s.mailInUrl ? ', pay online,' : ''} and I'll reply with my shipping address${s.mailInUrl ? '' : ' and how to pay'}. Minimum ${s.mailIn.minimumKnives} knives.</li>
   <li><strong>Pack them safely.</strong> Wash and dry them first — they'll be in a box for days. Then cover every edge, tape it, and pad the box so nothing moves.</li>
   <li><strong>Ship them.</strong> Keep your tracking number.</li>
   <li><strong>Get them back.</strong> Insured USPS Priority Mail, with tracking sent to you.</li>
@@ -92,12 +105,12 @@ const faqGroups = (s) => [
     ['Do you work with restaurants?', `Yes. Regular pickup, volume pricing and one monthly invoice. Ask for a quote on the restaurants page${s.email ? ` or at ${s.email}` : ''}.`],
   ]],
   ['Getting them to me and back', [
-    ['Do I need an appointment?', `Yes, so I'm there when you arrive. Send your order from the Book page and I'll reply with a time.`],
-    ['Where do I drop knives off?', `Outside ${s.dropOffPlace}. Send your order first and I'll reply with a time.`],
+    ['Do I need an appointment?', `Yes, so I'm there when you arrive. Book sharpening on the Book page and pick a time.`],
+    ['Where do I drop knives off?', `Outside ${s.dropOffPlace}, at the time you book.`],
     ['How should I bring them?', 'Wrap each blade in a towel, a sheet of cardboard or its own guard, and carry them in a bag or box. Please don\'t hand over loose knives. A quick wash first if they have been sitting dirty, so I can see the edge I am working on. They come back wrapped the same way.'],
     ['Can you pick up my knives?', `Yes, from ${s.pickup.area} on ${s.pickup.days}. I can collect from ${s.pickup.from}, and bring them back the same way. Pickup costs $${s.pickup.fee} per order, free for ${s.pickup.freeFromKnives} or more knives.`],
     ['Can I mail knives from out of state?', `Yes, from anywhere in the US. Return shipping is $${s.mailIn.returnShipping}, insured, with a ${s.mailIn.minimumKnives}-knife minimum.`],
-    ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways. If you need them sooner than that, say so when you send your order and I'll tell you what's possible.`],
+    ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways. If you need them sooner than that, say so in the notes when you book and I'll tell you what's possible.`],
   ]],
   ['Paying, and if it isn\'t right', [
     ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you ship them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
@@ -169,7 +182,6 @@ export const pages = [
     serif400: true,
     title: (s, h) => `${s.name} | Knife sharpening in ${s.city}, ${s.region}`,
     description: (s, h) => `Knife sharpening in ${h.place}. Drop off, weekend pickup or mail-in from anywhere in the US. From $${Math.min(...s.lengthBands.map((b) => b.price))} a knife, usually back in ${s.turnaround}.`,
-    ruler: true,
     head: (s, h) => {
       const ld = {
         '@context': 'https://schema.org',
@@ -216,92 +228,76 @@ export const pages = [
 
 <section class="band">
   <div class="wrap">
-    <h2>What it costs</h2>
-    <p class="intro">${money(h.minPrice)} to ${money(h.maxPrice)} a knife, by how long the blade is. Not sure of yours? Measure the blade heel to tip, then set the ruler to match.</p>
-    ${h.ruler('ruler-home')}
-    <p class="after-ruler how">Set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip.</p>
-    <p class="after-ruler">Bread knife, shears or a chipped tip? <a href="${h.link('sharpening')}">See every price</a>.</p>
+    <h2>The work</h2>
+    <div class="proof">
+      ${h.photo(s.photos && s.photos.beforeAfter, s.photos && s.photos.beforeAfterAlt, 'Before and after: the same edge under a loupe', 'proof-main')}
+      <div class="proof-side">
+        ${(h.work.length ? h.work.slice(0, 2) : [{}, {}]).map((w, i) => w.image
+          ? `<figure class="photo"><img src="${h.root}assets/work/${h.esc(w.image)}" alt="${h.esc(w.alt || w.caption)}" loading="lazy"><figcaption>${h.esc(w.caption)}</figcaption></figure>`
+          : h.photo('', '', i ? 'A finished knife, wrapped for the trip home' : 'A knife on the guided system')).join('')}
+      </div>
+    </div>
+    ${h.work.length > 2 ? `<p class="gap"><a href="${h.link('work')}">Recent work</a></p>` : ''}
   </div>
 </section>
 
 <section class="band band-grey">
+  <div class="wrap">
+    <h2>What it costs</h2>
+    <div class="cost-strip">
+      ${s.lengthBands.map((b) => `<div><p class="cs-price">${money(b.price)}</p><p class="cs-len">${h.esc(b.label)}</p><p class="cs-ex">${h.esc(b.examples)}</p></div>`).join('')}
+    </div>
+    <p class="after-ruler">Per knife, by blade length heel to tip, plus sales tax. Bread knives, shears and repairs: <a href="${h.link('sharpening')}">See prices</a>.</p>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap">
     <h2>Three ways to get them to me</h2>
     <div class="ways">
       <div class="way">
         <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5c4-4 7-7.2 7-11a7 7 0 0 0-14 0c0 3.8 3 7 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <h3>Drop off</h3>
-        <p>Meet me outside ${h.esc(s.dropOffPlace)}, at a time we agree. Pay when you pick them up.</p>
+        <p>Outside ${h.esc(s.dropOffPlace)}, at the time you book.</p>
         <p class="way-cost">No extra cost</p>
       </div>
       <div class="way">
         <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.5h12v11h-12z"/><path d="M13.5 8.5h4l3 3.2v4.8h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
         <h3>Weekend pickup</h3>
-        <p>Anywhere in ${h.esc(s.city)}, I collect from your mailbox, your building's mail room or your door, and bring them back the same way.</p>
+        <p>From your mailbox, mail room or door anywhere in ${h.esc(s.city)}, and back the same way.</p>
         <p class="way-cost">$${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</p>
       </div>
       <div class="way">
         <svg class="way-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 7.5v9L12 21 3 16.5v-9z"/><path d="M3 7.5 12 12l9-4.5"/><path d="M12 12v9"/></svg>
         <h3>Mail in</h3>
-        <p>Ship them from anywhere in the US. They come back insured, with tracking.</p>
+        <p>From anywhere in the US. They come back insured, with tracking.</p>
         <p class="way-cost">$${s.mailIn.returnShipping} return shipping</p>
       </div>
     </div>
-    <p class="actions"><a class="btn" href="${h.bookHref}">Build your order</a> <a class="btn btn-ghost" href="${h.link('how-it-works')}">How each one works</a></p>
+    <p class="gap-s"><a href="${h.link('how-it-works')}">How it works</a></p>
   </div>
 </section>
 
-<section class="band">
+<section class="band band-grey">
   <div class="wrap split">
     <div>
       <h2>A cook sharpens your knives</h2>
       <p class="lead-dark">I cook for a living, so I know the difference between an edge that looks sharp and one that stays sharp through a long shift.</p>
-      <p>Every knife that comes in goes through my hands. I check it before I start, and if it needs anything you didn't ask for, I check with you first. <a href="${h.link('about')}">More about me</a>.</p>
-      <p class="signature">J. Ledbetter</p>
+      <div class="byline">${s.portrait ? `<img class="byline-img" src="${h.root}assets/${h.esc(s.portrait)}" alt="" width="56" height="56">` : h.photo('', '', 'Portrait', 'byline-ph')}<p>J. Ledbetter, ${h.esc(s.city)}. <a href="${h.link('about')}">About</a></p></div>
     </div>
-    <div>
-      <h3>What every knife gets</h3>
-      <ul class="checks">
-        <li>A look before any work starts. Chips, bends and old damage are noted.</li>
-        <li>A clean, even edge along the whole blade, heel to tip.</li>
-        <li>Honing and a cut test before I call it finished.</li>
-        <li>A wipe-down, and a wrapped edge for the trip home.</li>
-        <li>A free redo within ${s.retouchDays} days if the edge isn't right.</li>
-      </ul>
-      <p class="small gap-s"><a href="${h.link('how-it-works')}#what-i-do">See each step drawn out</a>.</p>
-    </div>
-  </div>
-</section>
-
-${h.work.length ? `
-<section class="band">
-  <div class="wrap">
-    <h2>Recent work</h2>
-    <div class="gallery">
-      ${h.work.slice(0, 3).map((w) => `
-      <figure>
-        <a href="${h.root}assets/work/${h.esc(w.image)}"><img src="${h.root}assets/work/${h.esc(w.image)}" alt="${h.esc(w.alt || w.caption)}" loading="lazy"></a>
-        <figcaption>${h.esc(w.caption)}</figcaption>
-      </figure>`).join('')}
-    </div>
-    ${h.work.length > 3 ? `<p class="gap"><a href="${h.link('work')}">See all ${h.work.length}</a></p>` : ''}
-  </div>
-</section>` : ''}
-<section class="band band-grey">
-  <div class="wrap">
-    <h2>Common questions</h2>
-    <div class="faq-teaser">
-      ${faqItems(s).filter(([q]) => /How often|Japanese|How long/.test(q)).map(([q, a]) => `<div><h3>${h.esc(q)}</h3><p>${h.esc(a)}</p></div>`).join('')}
-    </div>
-    <p><a href="${h.link('faq')}">All questions</a></p>
+    <dl class="gets">
+      <div><dt>Checked first</dt><dd>Chips, bends and old damage are noted, and anything you didn't ask for is agreed with you before I touch it.</dd></div>
+      <div><dt>One even edge</dt><dd>Set by hand on a guided system, not a belt grinder, so the angle holds from heel to tip.</dd></div>
+      <div><dt>Tested</dt><dd>Honed, then cut-tested before I call it finished.</dd></div>
+      <div><dt>Redone free</dt><dd>Within ${s.retouchDays} days if the edge isn't right.</dd></div>
+    </dl>
   </div>
 </section>
 
 <section class="closer">
   <div class="wrap">
     <h2>Ready when your knives are.</h2>
-    <p class="closer-sub">From ${money(h.minPrice)} a knife, back in ${h.esc(s.turnaround)}, with a free redo for ${s.retouchDays} days if an edge isn't right.</p>
-    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">See prices</a></p>
+    <p class="actions"><a class="btn btn-light" href="${h.bookHref}">Book sharpening</a></p>
   </div>
 </section>`,
 
@@ -329,7 +325,7 @@ ${h.work.length ? `
 <section class="page-head">
   <div class="wrap">
     <h1>Prices</h1>
-    <p class="lead">Priced per knife by blade length. Every edge is set by hand on a guided system, not a belt grinder, and checked with a cut test before it goes back. Prices don't include sales tax.</p>
+    <p class="lead">Per knife, by blade length. Every edge is set by hand on a guided system and cut-tested before it goes back.${s.salesTax ? ` ${h.esc(h.taxName)} (${s.salesTax.rate}%) is added to your total.` : ` Prices don't include sales tax.`}</p>
   </div>
 </section>
 <section class="band">
@@ -355,9 +351,11 @@ ${h.work.length ? `
   </div>
 </section>
 ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="band band-grey">
-  <div class="wrap sb-split">
+  <div class="wrap">
+  <details class="sb-more">
+  <summary>Not sure if your knife is single-bevel?</summary>
+  <div class="sb-split">
     <div class="sb-copy">
-    <h2>Single-bevel, or not?</h2>
     <p>One of the prices above only applies to single-bevel knives, and it's the one people
     get wrong about their own. Look at the blade end-on, from the spine down. A knife
     ground on both sides meets in the middle. A single-bevel knife is ground on one side
@@ -395,6 +393,8 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       </div>
     </div>
   </div>
+  </details>
+  </div>
 </section>` : ''}
 <section class="band band-grey">
   <div class="wrap two-col">
@@ -403,8 +403,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       <ul class="plain">
         <li>Bring ${s.bundle.knives} or more knives and the sharpening is ${h.esc(s.bundle.discount)} off. The pickup fee and return shipping aren't discounted.</li>
         <li>Weekend pickup and return: ${pickupFee(s)}.</li>
-        <li>I check every knife first. If it needs more than you booked, I check with you before doing any extra work.</li>
-        <li>Mail-in orders add ${money(s.mailIn.returnShipping)} return shipping per box, with a ${s.mailIn.minimumKnives}-knife minimum.</li>
+        <li>Mail-in adds ${money(s.mailIn.returnShipping)} return shipping per box, with a ${s.mailIn.minimumKnives}-knife minimum.</li>
         <li>Not happy with an edge? Bring it back within ${s.retouchDays} days for a free redo. ${redoMailIn(s)}</li>
       </ul>
     </div>
@@ -413,7 +412,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       <ul class="plain">${s.notTaken.map((n) => `<li>${h.esc(n)}</li>`).join('')}</ul>
     </div>` : ''}
   </div>
-  <div class="wrap">${ctaRow(h, ['how-it-works', 'How it works'])}</div>
+  <div class="wrap"><p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a></p></div>
 </section>`,
   },
 
@@ -440,10 +439,10 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   <div class="wrap">
     <h2 id="what-i-do">What I do with each knife</h2>
     <ol class="stages">
-      <li>${h.stageKnife('checked')}<strong>Tagged and checked.</strong> Each knife gets a tag with your name, and I note any damage before I start.</li>
-      <li>${h.stageKnife('sharpened')}<strong>Sharpened.</strong> A new, even edge along the full length of the blade.</li>
-      <li>${h.stageKnife('tested')}<strong>Honed and tested.</strong> I remove the burr, then cut-test the edge.</li>
-      <li>${h.stageKnife('wrapped')}<strong>Cleaned and wrapped.</strong> Ready for pickup or the box home.</li>
+      <li><strong>Tagged and checked.</strong> Each knife gets a tag with your name, and I note any damage before I start.</li>
+      <li><strong>Sharpened.</strong> A new, even edge along the full length of the blade.</li>
+      <li><strong>Honed and tested.</strong> I remove the burr, then cut-test the edge.</li>
+      <li><strong>Cleaned and wrapped.</strong> Ready for pickup or the box home.</li>
     </ol>
   </div>
 </section>
@@ -466,12 +465,12 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     </div>
     <figure class="pack-sheet">
       <a href="${h.link('print/mail-in-sheet')}"><img src="${h.root}print/mail-in-sheet/preview.png" width="278" height="360" alt="The printable packing sheet: the same five steps, the address to ship to, and a space for your name and what is in the box." loading="lazy" decoding="async"></a>
-      <figcaption>The sheet that goes in the box. It repeats these steps and leaves room for your name, so the box can be matched to your order at this end.</figcaption>
+      <figcaption>The sheet that goes in the box. It repeats these steps and leaves room for your name, so the box can be matched to your booking at this end.</figcaption>
     </figure>
     </div>
   </div>
   <div class="wrap">
-    ${ctaRow(h)}
+    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a></p>
   </div>
 </section>`,
   },
@@ -489,20 +488,23 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
 </section>
 <section class="band">
   <div class="wrap about-split prose">
-    ${s.portrait ? `<figure class="portrait"><img src="${h.root}assets/${h.esc(s.portrait)}" alt="${h.esc(s.portraitAlt || 'J. Ledbetter')}" loading="lazy" width="900" height="1125"></figure>` : ''}
+    ${s.portrait ? `<figure class="portrait"><img src="${h.root}assets/${h.esc(s.portrait)}" alt="${h.esc(s.portraitAlt || 'J. Ledbetter')}" loading="lazy" width="900" height="1125"></figure>` : h.photo('', '', 'Portrait: you at the sharpening bench', 'portrait')}
     <div class="about-words">
     <p class="lead-dark">I'm J. Ledbetter, the cook behind ${h.esc(s.name)}, here in ${h.esc(s.city)}.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
     <p>Right now I do one thing, sharpening, and I take my time over it: by hand, on a guided system rather than a grinder. Every knife is checked before I start, and if it needs more than you asked for, I check with you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
     <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me pick them up on a weekend if you're in ${h.esc(s.city)}, or mail them in from anywhere in the US.</p>
-    <p class="signature">J. Ledbetter</p>
     <p class="fine">${h.esc(s.legalName)} is a registered ${h.esc(h.state)} limited liability company.</p>
-    ${ctaRow(h)}
+    <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a></p>
     </div>
-    ${s.portrait ? '' : `<figure class="gs-fig">
+  </div>
+</section>
+<section class="band band-grey">
+  <div class="wrap">
+    <figure class="gs-fig">
       ${h.guidedSystem()}
       <figcaption>A guided system: the knife is clamped and the stone runs on a rod set to one angle, so the same angle meets the steel from heel to tip. A belt grinder is faster and takes that decision away from you.</figcaption>
-    </figure>`}
+    </figure>
   </div>
 </section>`,
   },
@@ -558,17 +560,19 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <div>
       <h2>Get in touch</h2>
       ${contactLines(s, h)}
+      ${locationCard(s, h)}
       ${s.email ? `
       <h2 class="gap">Ask a question</h2>
-      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Question" data-intro="Hello,">
+      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Question" data-intro="Hello," data-kind="question" data-done="Sent. I reply within a day.">
         <div class="f"><label for="c-name">Name</label>
         <input type="text" id="c-name" name="name" autocomplete="name"></div>
         <div class="f"><label for="c-reach">Phone or email</label>
         <input type="text" id="c-reach" name="reach" required></div>
         <div class="f f-wide"><label for="c-question">Question</label>
         <textarea id="c-question" name="question" rows="4" required></textarea></div>
-        <button class="btn js-only" type="submit" hidden>Write the email</button>
-        <p class="small js-only" hidden>This opens your email app with your question filled in. Nothing is sent until you press send.</p>
+        <div class="od-trap" aria-hidden="true"><label for="c-website">Leave this empty</label><input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn js-only" type="submit" hidden>Send question</button>
+        ${s.bookingEndpoint ? '' : `<p class="small js-only" hidden>This opens your email app with your question filled in. Nothing is sent until you press send.</p>`}
         <p class="small no-js">Email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> and tell me what you'd like to know.</p>
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
@@ -576,10 +580,45 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     </div>
     <div>
       <h2>Ready to send knives?</h2>
-      <p>Drop off in ${h.esc(s.city)}, ask for a weekend pickup, or mail them in from anywhere in the US.</p>
-      <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost" href="${h.mailInHref}">Mail-in order</a></p>
-      <h2 class="gap">Restaurants and businesses</h2>
-      <p>Regular pickup and volume pricing. <a href="${h.link('business')}">Ask for a quote</a>.</p>
+      <p>Drop off in ${h.esc(s.city)}, a weekend pickup, or mail them in from anywhere in the US.</p>
+      <p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a></p>
+    </div>
+  </div>
+</section>`,
+  },
+
+  // ---------------------------------------------------------------- pay
+  // A place to pay an invoice online, ready for the day there is a payment link. Until
+  // "payUrl" is set it says plainly how to pay now; set, it becomes one button.
+  {
+    slug: 'pay',
+    title: 'Pay an invoice',
+    description: (s) => `Pay for knife sharpening from ${s.name}.`,
+    body: (s, h) => `
+<section class="page-head">
+  <div class="wrap">
+    <h1>Pay an invoice</h1>
+    <p class="lead">For sharpening that's done. Your total and reference are in your booking confirmation.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap two-col">
+    <div class="pay-card${s.payUrl ? '' : ' is-soon'}">
+      <h2>${s.payUrl ? 'Pay online' : 'Online payment'}</h2>
+      ${s.payUrl
+        ? `<p>Put your booking reference (it starts SW-) in the note so I can match the payment.</p>
+      <p class="actions"><a class="btn" href="${h.esc(s.payUrl)}">Pay online</a></p>`
+        : `<p>Not set up yet. Until it is, pay in person, below.</p>
+      <div class="pay-fields" aria-hidden="true"><span>Booking reference</span><span>Amount</span><span class="pay-btn">Pay</span></div>`}
+    </div>
+    <div>
+      <h2>Pay in person</h2>
+      <ul class="plain">
+        <li>Drop-off: card or cash when you pick your knives up.</li>
+        <li>Weekend pickup: card, or cash if we meet, when they come back.</li>
+        <li>Mail-in: before you ship them, once I've confirmed the total by email.</li>
+      </ul>
+      <p class="small">Questions about a bill? <a href="${h.link('contact')}">Contact</a></p>
     </div>
   </div>
 </section>`,
@@ -592,78 +631,79 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     // ruler, or against the rows — so it is preloaded rather than swapped in late.
     serif400: true,
     title: 'Book knife sharpening',
-    description: (s) => `Build your knife sharpening order, see the total, and book a drop-off in ${s.city}, a weekend pickup, or a mail-in.`,
+    description: (s) => `Book knife sharpening in ${s.city}: pick your knives, a time to drop off or a weekend pickup, or mail them in, and see the total with tax.`,
     order: true,
     body: (s, h) => `
 <section class="page-head">
   <div class="wrap">
-    <h1>Book</h1>
-    <p class="lead">Add your knives, pick how to hand them over, and see the total before you send anything.</p>
-    ${(() => { const ds = /\bdays?\b/i.test(s.turnaround) ? (s.turnaround.match(/\d+/g) || []).map(Number) : []; const a = ds.length ? ` data-readyby="${Math.max(...ds)}"` : ''; return `<p class="readyby">Drop knives off today and they're usually sharp again <time${a}>in ${h.esc(s.turnaround)}</time>. Weekend pickup and mail-in add a little travel time.</p>`; })()}
+    <h1>Book sharpening</h1>
+    <p class="lead">Add your knives, pick how and when to hand them over, and see the total before you book.</p>
   </div>
 </section>
 <section class="band">
   <div class="wrap">
     <div class="order" id="order" data-order="${h.esc(h.orderData())}">
       <div class="order-main">
-        <p class="order-resumed" role="status" hidden><span data-started>This is the order you started last time. Change anything you like, or <button type="button" class="link-btn" data-act="clear-resumed">start again</button>.</span><span data-sent hidden>You sent this order on <b data-sent-day>a previous day</b>. If it never arrived — some phones don't open a mail app — send it again. Sending more knives? <button type="button" class="link-btn" data-act="clear-resumed">Start a new one</button>.</span></p>
+        <p class="order-resumed" role="status" hidden><span data-started>This is the booking you started last time. Change anything you like, or <button type="button" class="link-btn" data-act="clear-resumed">start over</button>.</span><span data-sent hidden>You sent this booking on <b data-sent-day>a previous day</b>. No reply within a day? It may never have arrived: write to <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a>. Booking more knives? <button type="button" class="link-btn" data-act="clear-resumed">Start over</button>.</span></p>
+        <h2 class="order-step"><span>1</span> Your knives</h2>
         <div class="order-rows" role="group" aria-label="Knives and extras">
           ${h.orderRows()}
         </div>
-        <p class="small order-measure">Not sure of a length? Measure the edge heel to tip, then set the <a href="${h.link('sharpening')}">blade ruler</a> to match.</p>
+        <p class="small order-measure">Not sure of a length? Measure the edge heel to tip, or use the <a href="${h.link('sharpening')}">blade ruler on the prices page</a>.</p>
+        <h2 class="order-step"><span>2</span> How and when</h2>
         <fieldset class="order-method">
-          <legend>How you'll hand them over</legend>
+          <legend class="spoken">How you'll hand them over</legend>
           <label id="drop-off"><input type="radio" name="method" value="drop-off" checked><span><b>Drop off</b><small>${h.esc(s.dropOffPlace.split(',')[0])}</small></span></label>
           <label id="pickup"><input type="radio" name="method" value="pickup"><span><b>Weekend pickup</b><small data-fee="pickup">${h.esc(s.city)} only. $${s.pickup.fee}, free for ${s.pickup.freeFromKnives}+ knives</small></span></label>
           <label id="mail-in"><input type="radio" name="method" value="mail-in"><span><b>Mail in</b><small data-fee="mail-in">From anywhere in the US</small></span></label>
         </fieldset>
+        <fieldset class="order-when" data-show="drop-off pickup">
+          <legend><span class="od-why" data-for="drop-off">Pick a drop-off time</span><span class="od-why" data-for="pickup">Pick a pickup window</span></legend>
+          <div class="when-days" role="radiogroup" aria-label="Day"></div>
+          <div class="when-times" role="radiogroup" aria-label="Time"></div>
+          <p class="small when-note">None of these work? Pick the nearest one and say so in the notes.</p>
+        </fieldset>
+        <p class="when-mail small" data-show="mail-in">No time to pick. Once you book, ${s.shipTo ? `ship to <b>${h.esc(s.shipTo)}</b>` : `I send you the address to ship to`}, with the <a href="${h.link('print/mail-in-sheet')}">packing sheet</a> to put in the box.</p>
+        <h2 class="order-step"><span>3</span> Your details</h2>
         <fieldset class="order-details">
-          <legend>Your details</legend>
+          <legend class="spoken">Your details</legend>
           <div class="od-grid">
             <div><label for="od-name">Name</label><input type="text" id="od-name" name="name" autocomplete="name"></div>
-            <div><label for="od-reach">Phone or email</label><input type="text" id="od-reach" name="reach" autocomplete="off"></div>
-            <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to collect from</span><span class="od-why" data-for="mail-in">for the return</span></label><input type="text" id="od-address" name="address" autocomplete="address-line1"></div>
-            <div class="od-wide" data-show="drop-off pickup"><label for="od-times">Times that suit you <span class="od-why" data-for="pickup">(weekends)</span></label><input type="text" id="od-times" name="times" placeholder="${h.esc(timesHint(s))}" data-ph="${h.esc(timesHint(s))}" data-ph-pickup="${h.esc(s.availability ? timesHint(s) : 'e.g. Saturday morning, Sunday afternoon')}"></div>
+            <div><label for="od-reach">Email or phone</label><input type="text" id="od-reach" name="reach" autocomplete="email" inputmode="email"></div>
+            <div class="od-wide" data-show="pickup mail-in"><label for="od-address">Address <span class="od-why" data-for="pickup">to pick up from</span><span class="od-why" data-for="mail-in">for the return</span></label><input type="text" id="od-address" name="address" autocomplete="address-line1"></div>
             <div class="od-wide"><label for="od-notes">Anything I should know?</label><textarea id="od-notes" name="notes" rows="3" placeholder="A chip, a favorite knife, a finish you prefer"></textarea></div>
+            <div class="od-trap" aria-hidden="true"><label for="od-website">Leave this empty</label><input type="text" id="od-website" name="website" tabindex="-1" autocomplete="off"></div>
           </div>
         </fieldset>
       </div>
       <p class="spoken" role="status" aria-live="polite" data-spoken></p>
-      <aside class="order-side" id="order-summary" aria-label="Your order">
-        <h2>Your order</h2>
-        <div class="order-summary"><p class="order-empty">Pick your knives to see your total.</p></div>
+      <aside class="order-side" id="order-summary" aria-label="Your booking">
+        <h2>Your booking</h2>
+        <div class="order-summary"><p class="order-empty">Add a knife to see your total.</p></div>
         <div class="order-actions">
-          <a class="btn" data-act="email" href="#order">Email this order</a>
-          ${s.phone ? `<a class="btn btn-ghost" data-act="text" href="#order">Text this order</a>` : ''}
-          <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
+          <a class="btn" data-act="book" href="#order">Book sharpening</a>
+          <button class="btn btn-ghost" data-act="copy" type="button" data-fallback-only>Copy booking</button>
         </div>
         <p class="order-status small" role="status" aria-live="polite"></p>
-        <p class="order-next">After you send, I'll reply within a day with a time and the final total. You pay when your knives are ready &mdash; for mail-in, before you ship them. Any repair beyond sharpening is agreed with you first and billed separately. Nothing is charged here.</p>
-        ${s.bookingUrl ? `<p class="order-square" data-for="drop-off pickup"><a class="btn btn-ghost" href="${h.esc(s.bookingUrl)}">Pick a time on the booking page</a></p>` : ''}
-        ${s.mailInUrl ? `<p class="order-square" data-for="mail-in"><a class="btn btn-ghost" href="${h.esc(s.mailInUrl)}">Pay for mail-in online</a></p>` : ''}
-        <button class="link-btn" data-act="clear" type="button">Clear order</button>
-        <p class="remind order-remind" hidden data-after-send><button class="link-btn" type="button" data-remind="90">Remind me to sharpen again in 3 months</button></p>
+        <div class="order-done" hidden tabindex="-1"></div>
+        <p class="order-next">${s.bookingEndpoint ? `You get a confirmation by email. ` : `This opens your email app with the booking filled in; it's booked once I reply, within a day. `}You pay when your knives are ready${s.payUrl ? ', in person or online' : ', by card or cash'} &mdash; for mail-in, before you ship them. Repairs beyond sharpening are agreed with you first.</p>
+        <button class="link-btn" data-act="clear" type="button">Start over</button>
+        <p class="remind order-remind" hidden data-after-send><button class="link-btn" type="button" data-remind="90">Remind me in 3 months</button></p>
       </aside>
     </div>
-    <div class="order-bar" hidden><span class="ob-text" aria-live="polite"></span><a class="btn" href="#order-summary">Review order</a></div>
-    <noscript><p>The order builder needs JavaScript. Prices are on the <a href="${h.link('sharpening')}">prices page</a>; email ${h.contact.email || `<a href="${h.link('contact')}">me</a>`} to book.</p></noscript>
+    <div class="order-bar" hidden><span class="ob-text" aria-live="polite"></span><a class="btn" href="#order-summary">Review booking</a></div>
+    <noscript><p>Booking needs JavaScript. Prices are on the <a href="${h.link('sharpening')}">prices page</a>; email ${h.contact.email || `<a href="${h.link('contact')}">me</a>`} to book.</p></noscript>
   </div>
 </section>
 <section class="band band-grey">
   <div class="wrap two-col">
-    <div class="no-print">
-      <h2>Rather write it yourself?</h2>
-      <p>Email me how many knives you have, how you'd like to hand them over, and a few times that suit you.</p>
-      <p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" hidden data-copy="${h.esc(s.email)}">Copy</button></p>
-      ${h.contact.text ? `<p class="contact-line"><span>Text</span> ${h.contact.text}</p>` : ''}
-    </div>
+    ${locationCard(s, h)}
     <div>
       <h2>Good to know</h2>
       <ul class="plain">
-        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>).${s.availability ? ` Usually free ${h.esc(s.availability)}.` : ''} I'll tell you exactly where to meet when I confirm the time. Pay by card or cash when you pick them up.</li>
-        <li>Pickups and returns are for ${h.esc(s.pickup.area)}, on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
-        <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>, and printing this page gives you the order itself to go in the box.</li>
-        <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>
+        <li>Weekend pickup is for ${h.esc(s.pickup.area)}: ${pickupFee(s)}.</li>
+        <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives.</li>
+        <li>If I damage a knife, I repair or replace it, up to $${s.liabilityCapPerItem} an item unless a higher value is agreed in writing first. <a href="${h.link('terms')}">Terms of service</a></li>
       </ul>
     </div>
   </div>
@@ -683,11 +723,11 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
        type beside an empty half. -->
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>For kitchens</h1>
+      <h1>For restaurants</h1>
       <p class="lead">Dull knives slow the line, bruise your product, and slip more than sharp ones. I keep your rotation sharp on a schedule you set &mdash; collect and return the same day, bill once a month &mdash; so nobody on the crew ever reaches for a bad blade.</p>
-      <p class="actions"><a class="btn" href="#quote">Ask for a quote</a> <a class="btn btn-ghost-light" href="${h.link('sharpening')}">Single-knife prices</a></p>
+      <p class="actions"><a class="btn" href="#quote">Ask for a quote</a></p>
     </div>
-    ${h.heroKnife()}
+    ${h.heroKnife(11)}
   </div>
 </section>
 <section class="band band-grey">
@@ -709,7 +749,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
         <li><strong>Swap on schedule.</strong> I collect and return on the same day each round, so the line is never short.</li>
         <li><strong>One invoice a month.</strong> Itemized by round, paid by card or bank transfer.</li>
     </ol>
-    <p class="small">Prices for single knives are on the <a href="${h.link('sharpening')}">prices page</a>.</p>
+    <p class="small">Single knives: <a href="${h.link('sharpening')}">See prices</a>.</p>
   </div>
 </section>
 <section class="band band-grey" id="quote">
@@ -718,7 +758,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       <div class="quote-split">
       ${h.estimator()}
       ${s.email ? `
-      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I\u2019d like a quote for my kitchen:">
+      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I\u2019d like a quote for my kitchen:" data-kind="quote" data-done="Sent. I reply with a quote within a day.">
         <div class="f"><label for="q-business">Business name</label>
         <input type="text" id="q-business" name="business" autocomplete="organization" required></div>
         <div class="f"><label for="q-name">Your name</label>
@@ -737,8 +777,9 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
         </select></div>
         <div class="f f-wide"><label for="q-notes">Anything else</label>
         <textarea id="q-notes" name="notes" rows="4"></textarea></div>
-        <button class="btn js-only" type="submit" hidden>Write the email</button>
-        <p class="small js-only" hidden>This opens your email app with the details filled in. Nothing is sent until you press send.</p>
+        <div class="od-trap" aria-hidden="true"><label for="q-website">Leave this empty</label><input type="text" id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn js-only" type="submit" hidden>Ask for a quote</button>
+        ${s.bookingEndpoint ? '' : `<p class="small js-only" hidden>This opens your email app with the details filled in. Nothing is sent until you press send.</p>`}
         <p class="small no-js">Email me at <a href="mailto:${h.esc(s.email)}">${h.esc(s.email)}</a> with how many knives you have and how often, and I'll send a quote.</p>
         <p class="small quote-status" role="status" aria-live="polite"></p>
         <button class="btn btn-ghost quote-copy" type="button" hidden>Copy the details</button>
@@ -758,6 +799,17 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
   <div class="wrap">
     <h1>Knife care</h1>
     <p class="lead">A sharp edge lasts much longer with a few habits. None of them take more than a minute.</p>
+  </div>
+</section>
+<section class="band band-grey care-short">
+  <div class="wrap">
+    <h2>The short version</h2>
+    <ol class="short-list">
+      <li><span><a href="#boards">Cut on wood or plastic</a>, never glass, stone or a plate.</span></li>
+      <li><span><a href="#washing">Wash by hand and dry it right away.</a> No dishwasher, no soaking.</span></li>
+      <li><span><a href="#storage">Store it in a block, on a strip, or in a guard.</a></span></li>
+      <li><span><a href="#honing">Hone it often;</a> <a href="#how-often">sharpen it</a> two to four times a year.</span></li>
+    </ol>
   </div>
 </section>
 <section class="band">
@@ -911,7 +963,7 @@ ${s.googleReviewUrl ? '' : `
       <li>
         <strong>Keep the edge you paid for.</strong>
         <p>Most of what dulls a knife happens between sharpenings — the board, the sink, the drawer.</p>
-        <p><a href="${h.link('care')}">How to look after it</a></p>
+        <p><a href="${h.link('care')}">Knife care</a></p>
       </li>
       <li>
         <strong>Catch it before it goes dull again.</strong>
@@ -992,13 +1044,13 @@ ${s.googleReviewUrl ? '' : `
 <section class="band">
   <div class="wrap narrow prose">
     <h2>What I collect</h2>
-    <p>Your name, and a phone number or email so I can tell you when your knives are ready. For a weekend pickup or a mail-in order, the address to collect from or return to. Whatever you choose to put in the times and notes boxes when you send an order, which comes to me in your own email. Nothing else.</p>
+    <p>Your name, and a phone number or email so I can tell you when your knives are ready. For a weekend pickup or a mail-in booking, the address to pick up from or return to. Whatever you choose to put in the times and notes boxes when you send an order, which comes to me in your own email. Nothing else.</p>
     <h2>How it's used</h2>
     <p>Only to do the work you asked for and to contact you about it. I don't sell or share your information, and I don't send marketing messages unless you ask for them.</p>
     <h2>Payments</h2>
     <p>Card payments are handled by a payment processor. I never see or store your full card number.</p>
     <h2>This website</h2>
-    <p>This site doesn't use advertising trackers or set cookies. The order builder on the Book page, and the Add to my order button beside the ruler, remember what you added, how you chose to hand the knives over, and the day you sent the order, all on your own phone or computer, so you don't lose them if you leave the page. The name, contact and notes boxes are not kept. Nothing you type there reaches me until you send the email yourself.</p>
+    <p>This site doesn't use advertising trackers or set cookies. The booking form on the Book page, and the Add to booking button beside the ruler, remember what you added, how you chose to hand the knives over, and the day you sent the order, all on your own phone or computer, so you don't lose them if you leave the page. The name, contact and notes boxes are not kept. Nothing you type there reaches me until you send the email yourself.</p>
     <h2>Your information</h2>
     <p>To see, correct or delete what I hold about you, contact ${h.contact.email || 'me through the contact page'}.</p>
   </div>
@@ -1031,7 +1083,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
   <h2>About you</h2>
   <div class="grid">
     <div><div class="line"></div><span class="label">Name</span></div>
-    <div><div class="line"></div><span class="label">Date you sent your order</span></div>
+    <div><div class="line"></div><span class="label">Date you booked</span></div>
     <div><div class="line"></div><span class="label">Phone</span></div>
     <div><div class="line"></div><span class="label">Email</span></div>
     <div class="full"><div class="line"></div><span class="label">Return address</span></div>
@@ -1051,7 +1103,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
     <li>Put this sheet on top, inside the box.</li>
   </ol>
   <div class="box">
-    <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent you when I confirmed your order.'}
+    <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent you when I confirmed your booking.'}
     Keep your tracking number. Your knives come back by insured USPS Priority Mail.
     <span class="mi-value"><b>Please don't send:</b> ${h.esc(s.notTaken.map((t) => t.replace(/\s*\(ask first\)/, '').replace(/, for now$/, '')).join('; ').toLowerCase())}. If one turns up I'll sharpen the rest and write to you about it.</span>
     <span class="mi-value">Worth more than $${s.liabilityCapPerItem}? Tell me before you send it, so the value goes in writing. Without that the terms cover up to $${s.liabilityCapPerItem} an item.</span>
@@ -1157,7 +1209,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
   <div class="br-bottom">
     <div>
       <p><b>Print at actual size.</b> Choose 100% or "actual size", not "fit to page", or every measurement on this sheet will be wrong.</p>
-      <p>Close to a line? Send the order anyway and I'll confirm the price when I see the knife.</p>
+      <p>Close to a line? Book anyway and I'll confirm the price when I see the knife.</p>
     </div>
     <div class="br-check"></div>
     <div class="br-checkcap">This square is one inch on each side. If yours isn't, the page printed at the wrong size.</div>
@@ -1644,7 +1696,7 @@ ${(() => {
     <h2>Where most people are headed</h2>
     <ul class="plain nf-list">
       <li><a href="${h.link('sharpening')}">Prices</a> — $${h.minPrice} to $${h.maxPrice} a knife by blade length, with a ruler to measure yours against.</li>
-      <li><a href="${h.bookHref}">Book sharpening</a> — add your knives, see the total, send the order.</li>
+      <li><a href="${h.bookHref}">Book sharpening</a> — add your knives, pick a time, see the total.</li>
       <li><a href="${h.link('how-it-works')}">How it works</a> — drop off in ${h.esc(s.city)}, weekend pickup, or mail them in.</li>
       <li><a href="${h.link('care')}">Knife care</a> — how to keep an edge between sharpenings.</li>
       <li><a href="${h.link('contact')}">Contact</a> — email me and I'll point you at the right page.</li>

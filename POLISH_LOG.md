@@ -2692,3 +2692,40 @@ lands on a half inch with the price to match.
 
 Also in this release, held back by the interruption: the wording changes from 237
 ("right away", "pick them up").
+
+## 239 — "Tear it to shreds", then fix it
+
+The owner asked for every user-side problem, got 51, and asked for most of them fixed.
+
+- **Real booking.** The Book page is three numbered steps: knives, how and when, details.
+  Drop-off and weekend pickup now pick a day and a time from chips; mail-in needs none.
+  With `bookingEndpoint` set, "Book sharpening" books directly through `backend/Code.gs`
+  (a Google Apps Script on a Google Sheet): the booking is a row, the owner and customer
+  are both emailed, a time can't go to two people, and the page shows "Booked" with a
+  reference. Without it, it opens the email app as before. The times in `hours` are
+  placeholders built around the owner's work hours, marked `confirmed: false`.
+- **One action, one name.** "Book sharpening" everywhere, for what used to be called five
+  different things. check.mjs now fails a build where two buttons to the same place
+  carry different labels, or where any button still says "order".
+- **Sales tax.** 7.25% (5.5% Nebraska plus 1.75% Lincoln) on every total, stated on the
+  prices page.
+- **Placeholders, clearly marked**, for the before-and-after photo, the work photos, the
+  portrait and the drop-off spot, each with what goes there; a location card with an
+  Open in Maps link; a Pay an invoice page whose online box says it isn't set up yet.
+- **The look.** Black, white and steel, with a temper blue for the edge; the copper and
+  cream are gone. Headings at Spectral 400, not 300. Buttons are solid. The hero knife
+  is drawn flat. The footer is two short lines instead of 600px.
+- **Shorter pages.** Home lost the full ruler, the questions teaser and one of its two
+  "careful" sections; prices are a three-band strip there. Pages end on one button,
+  not the same pair everywhere. The Book page lost the "ready by Tuesday" line and the
+  "write it yourself" block; Contact lost its duplicated restaurants section.
+- **Prices.** The price zones sit on the ruler itself under the inches they cover. The
+  single-bevel explainer folds away. Single-bevel and polished finish are two lines.
+  "Add to booking" says it opens the booking.
+- **Elsewhere.** How it works lost its four abstract drawings; Knife care opens with the
+  short version; the restaurants page shows a long slicer and a two-column estimator on
+  phones; the About diagram has heavier lines and darker labels; the phone calendar
+  reminder opens Google Calendar on Android instead of downloading a file.
+
+Checked: a new end-to-end test books through the real backend code twice for the same
+time and the second is turned away; check-backend.mjs runs the backend alone.

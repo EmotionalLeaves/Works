@@ -146,9 +146,13 @@ for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to
   check('the announcement names the hand-over', /dropping off|weekend pickup|mail-in/.test(await said()), await said());
 }
 
-check('bundle discount applies', (await summary()).includes('−$7') && (await summary()).includes('$63'), await summary());
+// Prices are before tax; the total adds the sales tax from data/site.json on the discounted
+// sum, rounded to the cent, so the expected figures are worked out here rather than typed.
+const TAX = (JSON.parse(fs.readFileSync(path.resolve(process.env.SITE_JSON || 'data/site.json'), 'utf8')).salesTax || { rate: 0 }).rate;
+const withTax = (n) => '$' + (n + Math.round(n * TAX) / 100).toFixed(2).replace(/\.00$/, '');
+check('bundle discount applies', (await summary()).includes('−$7') && (await summary()).includes(withTax(63)), await summary());
 await pg.click('input[value=pickup]');
-check('pickup fee added', (await summary()).includes('$15') && (await summary()).includes('$78'), await summary());
+check('pickup fee added', (await summary()).includes('$15') && (await summary()).includes(withTax(78)), await summary());
 for (let i = 0; i < 5; i++) await pg.click('[aria-label="One more: Knife, 5½ to 9 in"]');
 check('pickup free at the threshold', (await summary()).includes('Free'), await summary());
 
@@ -161,43 +165,53 @@ check('pickup free at the threshold', (await summary()).includes('Free'), await 
   check('mail-in card names the return shipping', /\$\d+ return/.test(await feeText('mail-in')), await feeText('mail-in'));
 }
 
-// The times field's label reads "weekends" for a pickup, so its example must not
-// name a weekday. Read both placeholders rather than hard-coding either one.
-const timesPh = () => pg.$eval('#od-times', (el) => el.placeholder);
-const pickupHint = await timesPh();
-await pg.click('input[value=drop-off]');
-const plainHint = await timesPh();
-check('pickup times example avoids weekdays',
-  !/\b(Monday|Tuesday|Wednesday|Thursday|Friday)\b/.test(pickupHint), pickupHint);
-check('times example changes with the method', pickupHint !== plainHint, `${pickupHint} / ${plainHint}`);
-await pg.click('input[value=pickup]');
+// The days offered follow the way the knives are handed over: weekend pickup windows only
+// fall on a Saturday or Sunday, and a drop-off can't be booked without choosing a time.
+{
+  const days = () => pg.$$eval('.when-days .chip', (els) => els.map((e) => e.textContent.trim().split(/\s+/)[0]));
+  const pickupDays = await days();
+  check('pickup offers weekend days only', pickupDays.length > 0 && pickupDays.every((d) => /^(Sat|Sun)/.test(d)), pickupDays.join(' '));
+  await pg.click('input[value=drop-off]');
+  const dropDays = await days();
+  check('drop-off offers weekdays too', dropDays.some((d) => /^(Mon|Tue|Wed|Thu|Fri)/.test(d)), dropDays.join(' '));
+  await pg.fill('#od-name', 'Pat');
+  await pg.fill('#od-reach', 'pat@example.com');
+  await pg.click('[data-act="book"]');
+  await pg.waitForTimeout(150);
+  check('a drop-off cannot be booked without a time', /Pick a drop-off time first/.test(await pg.textContent('#order')), (await pg.textContent('#order')).slice(-200));
+  await pg.click('.when-days .chip');
+  await pg.click('.when-times .chip');
+  await pg.waitForTimeout(150);
+  check('the chosen time shows in the booking', /Drop-off: \w{3}, \w{3} \d+ at /.test(await summary()), await summary());
+  await pg.click('input[value=pickup]');
+}
 
 // --- rules: what can't be sent ---
 await pg.click('[data-act="clear"]');
 await pg.click('input[value=mail-in]');
 await pg.click('[aria-label="One more: Knife, up to 5 in"]');
 check('mail-in minimum is stated', (await summary()).includes('at least 3'), await summary());
-check('under the mail-in minimum cannot send', await pg.getAttribute('[data-act="email"]', 'aria-disabled') === 'true');
+check('under the mail-in minimum cannot send', await pg.getAttribute('[data-act="book"]', 'aria-disabled') === 'true');
 await pg.click('[data-act="clear"]');
-await pg.click('[aria-label^="One more: Small chip"]');
-check('an add-on alone cannot send', await pg.getAttribute('[data-act="email"]', 'aria-disabled') === 'true');
+await pg.click('[aria-label^="One more: Polished finish"]');
+check('an add-on alone cannot send', await pg.getAttribute('[data-act="book"]', 'aria-disabled') === 'true');
 await pg.click('[data-act="clear"]');
 await pg.click('input[value=mail-in]');
 for (let i = 0; i < 3; i++) await pg.click('[aria-label="One more: Knife, up to 5 in"]');
-check('at the minimum it can send', await pg.getAttribute('[data-act="email"]', 'aria-disabled') === null);
+check('at the minimum it can send', await pg.getAttribute('[data-act="book"]', 'aria-disabled') === null);
 
 // --- the email the owner receives ---
 await pg.fill('#od-name', 'Pat');
 await pg.fill('#od-reach', 'pat@example.com');
 await pg.fill('#od-address', '1 Main St');
 await pg.waitForTimeout(200);
-const href = await pg.getAttribute('[data-act="email"]', 'href');
+const href = await pg.getAttribute('[data-act="book"]', 'href');
 const q = new URL(href.replace(/^mailto:/, 'mailto://')).searchParams;
 const body = q.get('body') || '';
 check('email names the customer', body.includes('Name: Pat'), body);
 check('email carries the return address', body.includes('Return address: 1 Main St'), body);
 check('email has no empty fields', !/^(Name|Phone or email|Return address|Pickup address[^:]*|Times that suit me|Weekend times that suit me|Notes):\s*$/m.test(body), body);
-check('email subject scans in an inbox', (q.get('subject') || '').startsWith('Sharpening order: 3 knives, mail-in'), q.get('subject'));
+check('email subject scans in an inbox', (q.get('subject') || '').startsWith('Booking: 3 knives, mail-in'), q.get('subject'));
 
 // --- the empty order box says the same thing before and after the script runs ---
 // The sentence exists twice, once in the markup and once in the script that replaces it.
@@ -403,7 +417,7 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
   check('coming back says where the order came from', await fp.isVisible('.order-resumed'));
   await fp.click('[data-act="clear-resumed"]');
   await fp.waitForTimeout(150);
-  check('starting again empties it', (await fp.textContent('.order-summary')).includes('Pick your knives'), await fp.textContent('.order-summary'));
+  check('starting again empties it', (await fp.textContent('.order-summary')).includes('Add a knife'), await fp.textContent('.order-summary'));
 
   // An order that already went out is the one worth not sending twice.
   if (ENGINE === 'chromium') {
@@ -416,8 +430,8 @@ check('no errors with storage blocked', errs2.length === 0, errs2.join(' | '));
     await fp.goto(url);
     await fp.waitForTimeout(200);
     const said = await fp.evaluate(() => { const n = document.querySelector('.order-resumed'); return n && !n.hidden ? n.innerText.replace(/\s+/g, ' ').trim() : ''; });
-    check('coming back after sending says it was sent, with the day', /^You sent this order on \w+ \d+\./.test(said), said);
-    check('and says what to do if it never arrived', /never arrived/.test(said), said);
+    check('coming back after sending says it was sent, with the day', /^You sent this booking on \w+ \d+\./.test(said), said);
+    check('and says what to do if it never arrived', /never have arrived/.test(said), said);
   }
   await fresh.close();
 }
@@ -476,21 +490,27 @@ if (ENGINE === 'chromium') {
   // And the email the customer sends, and the line that tells them it opened.
   await pg.fill('#od-name', 'Pat');
   await pg.fill('#od-reach', 'pat@example.com');
+  // A drop-off, whatever the last visit left chosen: a remembered mail-in under its minimum has no email to read.
+  await pg.$eval('input[value=drop-off]', (e) => e.click());
+  // Clicked from the page, like the steppers above: Firefox's pointer path through this
+  // reused page drops the synthetic clicks, which a visitor's real taps don't.
+  await pg.$eval('.when-days .chip:not([aria-disabled])', (e) => e.click());
+  await pg.$eval('.when-times .chip:not([aria-disabled])', (e) => e.click());
   await pg.waitForTimeout(120);
-  const mailBody = new URL(await pg.getAttribute('[data-act="email"]', 'href')).searchParams.get('body') || '';
+  const mailBody = new URL(await pg.getAttribute('[data-act="book"]', 'href')).searchParams.get('body') || '';
   check('the order email is typeset too', !/[\p{L}\p{N}]'[\p{L}]/u.test(mailBody), mailBody.slice(0, 70));
 }
 
-// The sentence around the ready-by date is English, so the date has to be too, whatever
-// language the visitor's browser is set to. Lincoln is a resettlement city; this is not a
-// hypothetical reader.
+// The days on the Book page sit in English sentences, so they have to be in English too,
+// whatever language the visitor's browser is set to. Lincoln is a resettlement city; this is
+// not a hypothetical reader.
 if (ENGINE === 'chromium') {
   const other = await browser.newContext({ viewport: { width: 1000, height: 900 }, locale: 'ja-JP' });
   const op = await other.newPage();
   await op.goto(pathToFileURL(path.join(DIR, 'book/index.html')).href);
   await op.waitForTimeout(250);
-  const said = (await op.textContent('.readyby')).replace(/\s+/g, ' ');
-  check('the ready-by date is written in the page\'s language', !/[\u3000-\u9fff]/.test(said) && /by [A-Z][a-z]+day/.test(said), said.slice(0, 90));
+  const said = (await op.textContent('.when-days')).replace(/\s+/g, ' ');
+  check('the booking days are written in the page\'s language', !/[\u3000-\u9fff]/.test(said) && /(Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} \d/.test(said), said.slice(0, 90));
   await other.close();
 }
 
@@ -561,7 +581,7 @@ const visible = () => {
   // A field in a form with no way to send it is as dead as a button that does nothing:
   // the mail-writing forms showed their inputs without the button that submits them.
   const stranded = [...document.querySelectorAll('form')].filter((f) => ![...f.querySelectorAll('button, input[type=submit]')].some(vis))
-    .flatMap((f) => [...f.querySelectorAll('input, select, textarea')].filter(vis).map((e) => e.id || e.name));
+    .flatMap((f) => [...f.querySelectorAll('input, select, textarea')].filter((e) => vis(e) && !e.closest('[aria-hidden="true"]')).map((e) => e.id || e.name));
   return { dead: [...document.querySelectorAll('button')].filter(vis).map((e) => e.textContent.trim().slice(0, 30)),
            stranded,
            fallback: [...document.querySelectorAll('.no-js')].filter(vis).length };
@@ -654,6 +674,68 @@ for (const f of htmlPages) {
   check('a blocked calendar download still gives the date', /\d/.test(rNote) && !/Reminder created/.test(rNote), rNote);
   await rp2.close();
   await noClip.close();
+}
+
+// --- booking for real, through the backend ---
+// With bookingEndpoint set, the Book page posts the booking instead of opening an email.
+// The page is built with a made-up endpoint and every request to it is answered by
+// backend/Code.gs itself, run in scripts/backend-sim.mjs: the same code the owner deploys.
+// Two people try the same drop-off time; the second must be turned away, not double-booked.
+if (ENGINE === 'chromium') {
+  const { execFileSync } = await import('node:child_process');
+  const os = await import('node:os');
+  const { makeBackend } = await import('./backend-sim.mjs');
+  const tmpB = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-booking-'));
+  const real = JSON.parse(fs.readFileSync(path.resolve(process.env.SITE_JSON || 'data/site.json'), 'utf8'));
+  const ENDPOINT = 'https://script.google.com/macros/s/TEST/exec';
+  fs.writeFileSync(path.join(tmpB, 'site.json'), JSON.stringify({ ...real, bookingEndpoint: ENDPOINT }));
+  execFileSync(process.execPath, [path.resolve('src/build.mjs')], { env: { ...process.env, OFFLINE: '1', SITE_JSON: path.join(tmpB, 'site.json'), OUT_DIR: path.join(tmpB, 'out'), NO_PDFS: '1' }, stdio: 'ignore' });
+  const be = makeBackend();
+  const bctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await bctx.route(ENDPOINT + '**', async (route) => {
+    const req = route.request();
+    const q = Object.fromEntries(new URL(req.url()).searchParams);
+    const res = req.method() === 'POST' ? be.post(req.postData() || '') : be.get(q);
+    await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(res) });
+  });
+  // Two visitors open the page at the same time and pick the same drop-off time.
+  const prepare = async (name) => {
+    const bp = await bctx.newPage();
+    await bp.goto(pathToFileURL(path.join(tmpB, 'out', 'book/index.html')).href);
+    await bp.waitForTimeout(300);
+    await bp.$eval('[aria-label="One more: Knife, 5½ to 9 in"]', (e) => e.click());
+    await bp.$eval('input[value=drop-off]', (e) => e.click());
+    await bp.$eval('.when-days .chip', (e) => e.click());
+    await bp.$eval('.when-times .chip', (e) => e.click());
+    await bp.fill('#od-name', name);
+    await bp.fill('#od-reach', name.toLowerCase() + '@example.com');
+    return bp;
+  };
+  const submit = async (bp) => {
+    const before = bp.url();
+    await bp.$eval('[data-act="book"]', (e) => e.click());
+    await bp.waitForTimeout(500);
+    const done = await bp.evaluate(() => { const n = document.querySelector('.order-done'); return n && !n.hidden ? n.innerText.replace(/\s+/g, ' ') : ''; });
+    return { done, said: (await bp.textContent('#order')).replace(/\s+/g, ' '), left: bp.url() !== before };
+  };
+  const sam = await prepare('Sam'), lee = await prepare('Lee');
+  const first = await submit(sam);
+  check('a booking through the backend is confirmed on the page', /Booked/.test(first.done) && /SW-\d{4}/.test(first.done), first.done || first.said.slice(-200));
+  check('it never opens the email app', !first.left);
+  const rows = be.sheets.Bookings ? be.sheets.Bookings.rows.length - 1 : 0;
+  check('the booking is written to the sheet', rows === 1, String(rows));
+  check('the owner and the customer are both emailed', be.outbox.length === 2, be.outbox.map((m) => m.to).join(', '));
+  const second = await submit(lee);
+  check('the same time cannot be booked twice', !second.done && /booked that time a moment ago/.test(second.said), second.said.slice(-300));
+  check('and the taken time is marked on the page', await lee.$eval('.when-times .chip', (e) => e.getAttribute('aria-disabled') === 'true'));
+  // Somebody arriving later sees it taken before they pick it.
+  const later = await bctx.newPage();
+  await later.goto(pathToFileURL(path.join(tmpB, 'out', 'book/index.html')).href);
+  await later.waitForTimeout(400);
+  await later.$eval('input[value=drop-off]', (e) => e.click());
+  check('a later visitor sees the time as taken', await later.$eval('.when-times .chip', (e) => e.getAttribute('aria-disabled') === 'true'));
+  await bctx.close();
+  fs.rmSync(tmpB, { recursive: true, force: true });
 }
 
 await browser.close();

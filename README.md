@@ -11,7 +11,7 @@ Plain HTML and CSS, built by a small Node script with no dependencies, hosted fr
 Everything that changes lives in **`data/site.json`**. On a phone: open the file on github.com, tap the pencil, edit, and commit. The site updates in about a minute.
 
 Change a price and three places follow it on their own: the price list, the order builder
-on the Book page, and the kitchen estimator on the For kitchens page, which works out what
+on the Book page, and the kitchen estimator on the Restaurants page, which works out what
 a restaurant's round costs from those same figures. You never type a price twice.
 
 | Field | What it does |
@@ -25,7 +25,13 @@ a restaurant's round costs from those same figures. You never type a price twice
 | `email` | Contact email shown across the site. Required — the forms and every order link are built from it, so the build stops if it's empty or malformed |
 | `phone` | Text number. Leave empty to hide it |
 | `profiles` | A list of links to the business elsewhere — Google Business Profile, BBB, Facebook. They go into the business record as `sameAs`, so search engines treat the site and the listings as one business. Leave it `[]` until the links are real |
-| `bookingUrl` | Square booking page. While empty, "Book a drop-off" goes to the Book page, which asks people to email |
+| `bookingUrl` | Square booking page. While empty, "Book sharpening" goes to the site's own Book page |
+| `bookingEndpoint` | The web address of the booking backend (`backend/Code.gs`, a Google Apps Script bound to a Google Sheet). Set it and the Book page books directly: the booking lands in the sheet, you and the customer both get an email, and a time can't be taken twice. Empty, the Book page opens the customer's email app with the booking filled in instead. Setup is in OWNER-GUIDE.md, "Turning on booking" |
+| `payUrl` | A payment link for invoices. Empty, the Pay an invoice page shows the online box as "coming soon" and lists the ways to pay in person |
+| `salesTax` | `rate` (percent), e.g. 7.25, and optionally `name` for the line on the bill (otherwise it reads "Lincoln sales tax", from `city`). Added on the Book page's total and stated on the prices page |
+| `hours` | The times offered on the Book page: `drop-off` and `pickup` are lists of `{days, times}` with days as 0 (Sunday) to 6 (Saturday); `daysAhead` is how far ahead people can book; `pickupPerWindow` how many pickups fit in one window. `confirmed: false` marks them as placeholders still to check |
+| `dropOffNote`, `dropOffPhoto`, `dropOffPhotoAlt` | One line on finding the drop-off spot, and a photo of it (a file in `src/assets/photos/`) with a description for screen readers. Shown on the Book and Contact pages; while empty, a marked placeholder frame stands in |
+| `photos` | `beforeAfter` and `beforeAfterAlt`: a close-up of an edge before and after, for the home page (file in `src/assets/photos/`). Empty, a marked placeholder frame stands in |
 | `mailInUrl` | Square checkout link for mail-in orders. While empty, mail-in goes to the Book page |
 | `shipTo` | Address customers mail knives to, printed on the packing sheet. Leave empty to say "the address on your receipt" |
 | `googleReviewUrl` | Your Google review link. Once set, soteraworksllc.com/review (the QR code on the review cards) forwards there |
@@ -129,6 +135,11 @@ in each browser engine installed; a field's hint fits the field at 320px; every 
 handle keeps the logo's proportion; the printed ruler's numerals sit inside its frame; and
 a page printed by a customer never ends on a blank or near-blank sheet (needs the PDF
 tools, so that one runs here and not on GitHub).
+
+`node scripts/check-backend.mjs` runs the booking backend (`backend/Code.gs`) inside a fake
+Google Sheet and mail service, `scripts/backend-sim.mjs`, and checks that it records a
+booking, emails both sides, never gives the same time to two people, and refuses junk. Run
+it after any change to `Code.gs`; it needs nothing installed.
 
 `node scripts/check-knife.mjs` holds every drawn knife to the knife in the logo. The
 logo's knife was traced into `scripts/fixtures/logo-knife.json`, and the blade and handle in

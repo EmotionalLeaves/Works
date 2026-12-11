@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-11: Real booking, one name for it, sales tax, and a new look
+
+Book sharpening now picks a real day and time and, once the booking sheet is set up, books directly with a reference number. Every button for it says Book sharpening. Lincoln sales tax (7.25%) is added to totals. Black-and-steel look, shorter pages, marked spots for photos and the drop-off location, and a Pay an invoice page ready for later.
+
 ## 2026-12-10: They don't all look like knives, and it doesn't feel smooth
 
 Blade ruler: small knives come to a real point and keep the handle's character; dragging the slider or the drawing now moves the knife continuously with the pointer and settles on the nearest half inch.

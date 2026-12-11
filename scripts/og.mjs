@@ -33,7 +33,7 @@ const css = fs.readFileSync(path.join(A, 'styles.css'), 'utf8');
 const knifeCss = (css.match(/^\.hk-[^\n]*$/gm) || []).join('\n').replace(/var\(--edge-bright\)/g, '#e3a469');
 
 const html = `<!doctype html><meta charset="utf-8"><style>
-@font-face { font-family: Spectral; font-weight: 300; src: url(data:font/woff2;base64,${b64('fonts/spectral-300.woff2')}) format('woff2'); }
+@font-face { font-family: Spectral; font-weight: 400; src: url(data:font/woff2;base64,${b64('fonts/spectral-400.woff2')}) format('woff2'); }
 @font-face { font-family: Spectral; font-weight: 400; src: url(data:font/woff2;base64,${b64('fonts/spectral-400.woff2')}) format('woff2'); }
 @font-face { font-family: Hanken; src: url(data:font/woff2;base64,${b64('fonts/hanken-grotesk.woff2')}) format('woff2-variations'); }
 * { margin: 0; box-sizing: border-box; }
@@ -42,7 +42,7 @@ body { width: 1200px; height: 630px; background: #16171b; padding: 74px 92px;
 ${knifeCss}
 .logo { width: 132px; }
 .logo svg { width: 100%; height: auto; display: block; }
-h1 { font-family: Spectral; font-weight: 300; font-size: 76px; line-height: 1.02; letter-spacing: -0.012em; max-width: 720px; margin-top: 54px; }
+h1 { font-family: Spectral; font-weight: 400; font-size: 76px; line-height: 1.02; letter-spacing: -0.012em; max-width: 720px; margin-top: 54px; }
 .facts { margin-top: 30px; font-family: Spectral; font-weight: 400; font-size: 34px; letter-spacing: -0.005em; }
 .meta { margin-top: 14px; font-size: 25px; letter-spacing: 0.02em; color: #e3a469; }
 .knife { position: absolute; right: 40px; bottom: 64px; width: 560px; transform: rotate(-11deg); }

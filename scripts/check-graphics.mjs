@@ -107,7 +107,6 @@ const TEXT_PAGES = ['index.html', 'sharpening/index.html', 'book/index.html', 'f
 // rest of the suite depends on; each one has to find something.
 {
   const expect = [
-    ['.sk', 'how-it-works/index.html'],
     ['.r-svg:not([style*="display: none"]) .r-band', 'sharpening/index.html'],
     ['.order-method label', 'book/index.html'],
     ['.order-row', 'book/index.html'],
@@ -588,7 +587,6 @@ if (hasPoppler) {
   // wrap laid over them.
   for (const [rel, body, marks] of [
     ['sharpening/index.html', '.r-blade', ['.r-bevel', '.r-edge']],
-    ['how-it-works/index.html', '.sk-blade', ['.sk-bevel', '.sk-edge']],
   ]) {
     await kp.goto(pathToFileURL(path.join(DIR, rel)).href);
     await kp.waitForTimeout(250);
@@ -983,7 +981,7 @@ if (hasPoppler) {
     for (const p of all) {
       await page.goto(pathToFileURL(path.join(DIR, p)).href);
       const low = await page.evaluate(() => [...document.querySelectorAll('main > section.band')].map((sec, i) => {
-        const tops = [...sec.querySelectorAll('p, h2, h3, li, svg, img, input, label, table, summary, .btn, button')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0).map((r) => r.top);
+        const tops = [...sec.querySelectorAll('p, h2, h3, li, svg, img, input, label, table, summary, .btn, button, .photo, .pay-card')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0).map((r) => r.top);
         if (!tops.length) return '';
         const extra = Math.min(...tops) - sec.getBoundingClientRect().top - parseFloat(getComputedStyle(sec).paddingTop);
         return extra > 6 ? `section ${i + 1} starts ${Math.round(extra)}px below its own padding` : '';
@@ -1036,7 +1034,7 @@ if (hasPoppler) {
 // the handle's box, hook included, has to be between 2.4 and 3.8 times as wide as it is tall.
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
-  for (const [p, sels] of [['index.html', ['.hk-handle']], ['sharpening/index.html', ['.r-wide .r-handle']], ['how-it-works/index.html', ['.sk-handle']], ['print/flyer/index.html', ['.fl-knife path:first-of-type']]]) {
+  for (const [p, sels] of [['index.html', ['.hk-handle']], ['sharpening/index.html', ['.r-wide .r-handle']], ['print/flyer/index.html', ['.fl-knife path:first-of-type']]]) {
     await page.goto(pathToFileURL(path.join(DIR, p)).href);
     const got = await page.evaluate((list) => list.flatMap((sel) => [...document.querySelectorAll(sel)].map((el) => { const b = el.getBBox(); return { sel, ratio: b.width / b.height }; })), sels);
     if (!got.length) problems.push(`${p}: no drawn handle found to measure (${sels.join(', ')})`);
