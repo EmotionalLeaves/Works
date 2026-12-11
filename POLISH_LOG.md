@@ -2586,3 +2586,16 @@ stays cached. The page's own recorded date ignores the stamp, so the sitemap's d
 move only when a page's content does. The offline copy is unchanged. `check.mjs` fails if
 a reference has no stamp or one that doesn't match the file as built (proved by removing
 one). Sitemap and robots were compared with the page list: correct.
+
+## 232 — With scripting off, two forms could be filled in and not sent
+
+Looked at the Book, restaurants and prices pages with JavaScript switched off. The Book
+page and the estimator step aside properly for a sentence. The quote form and the contact
+form did not: their fields stayed on the page with no button under them, because the
+button is the part that needs a script. Six boxes to fill in, then nothing. Without
+scripting the fields now give way too, leaving the sentence that was already there:
+"Email me at … with how many knives you have and how often, and I'll send a quote."
+
+`check-flow.mjs` already failed on a visible button that does nothing without scripting;
+it now also fails on visible fields in a form with no visible way to send it, on every
+page. It failed on both forms before the fix.

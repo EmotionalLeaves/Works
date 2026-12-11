@@ -763,6 +763,10 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 html:not(.js) .order-details { display: none; }
 html:not(.js) .stepper { display: none; }
 html:not(.js) .est { display: none; }
+/* The contact and quote forms write an email with a script. Without one their fields were
+   still on the page with no button under them: a form to fill in and no way to send it.
+   The sentence that stands in for the button ("Email me at…") is the whole offer then. */
+html:not(.js) form[data-mailto] .f { display: none; }
 .est-noscript { display: none; }
 html:not(.js) .est-noscript { display: block; margin: 0 0 2.5rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--edge); background: var(--paper); }
 

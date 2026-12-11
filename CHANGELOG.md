@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: With scripting off, two forms could be filled in and not sent
+
+Contact and quote forms: without JavaScript their fields no longer appear without a send button; the email sentence stands in. Checked on every page.
+
 ## 2026-12-10: A returning customer could get this week's page with last week's stylesheet
 
 Web build: stylesheet and script references carry a hash of the file, so browsers fetch a new copy exactly when it changes. Checked.

@@ -556,13 +556,19 @@ const htmlPages = [];
 const visible = () => {
   const vis = (e) => { const s = getComputedStyle(e), b = e.getBoundingClientRect();
     return s.display !== 'none' && s.visibility !== 'hidden' && b.width > 0 && b.height > 0; };
+  // A field in a form with no way to send it is as dead as a button that does nothing:
+  // the mail-writing forms showed their inputs without the button that submits them.
+  const stranded = [...document.querySelectorAll('form')].filter((f) => ![...f.querySelectorAll('button, input[type=submit]')].some(vis))
+    .flatMap((f) => [...f.querySelectorAll('input, select, textarea')].filter(vis).map((e) => e.id || e.name));
   return { dead: [...document.querySelectorAll('button')].filter(vis).map((e) => e.textContent.trim().slice(0, 30)),
+           stranded,
            fallback: [...document.querySelectorAll('.no-js')].filter(vis).length };
 };
 for (const f of htmlPages) {
   await pg3.goto(pathToFileURL(f).href);
   const r = await pg3.evaluate(visible);
   check(`no dead buttons without scripting: ${path.relative(DIR, f)}`, r.dead.length === 0, r.dead.join(', '));
+  check(`no fields without a way to send them, without scripting: ${path.relative(DIR, f)}`, r.stranded.length === 0, r.stranded.join(', '));
 }
 // The accessibility page promises that anything needing scripting is hidden until it
 // works, "with a plain alternative in its place". The kitchen estimator was hidden with
