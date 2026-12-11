@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Two places a renamed, moved business would still say Sotera Works and Lincoln
+
+The calendar reminder now carries the business name from settings, the order form's pickup card takes its city from settings, and the renamed-business check reads scripts as well as pages.
+
 ## 2026-12-10: Stranded last words on the printed sheets
 
 Printed sheets: short paragraphs and list items break into even lines instead of leaving one word on the last.

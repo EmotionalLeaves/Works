@@ -207,9 +207,9 @@
 
     var fee = root.querySelector('[data-fee="pickup"]');
     if (fee) {
-      fee.textContent = !t.knives ? 'Lincoln only. $' + d.pickup.fee + ', free for ' + d.pickup.freeFrom + '+ knives'
-        : t.knives >= d.pickup.freeFrom ? 'Lincoln only. Free for this order'
-        : 'Lincoln only. $' + d.pickup.fee + ' for this order';
+      fee.textContent = !t.knives ? d.pickup.city + ' only. $' + d.pickup.fee + ', free for ' + d.pickup.freeFrom + '+ knives'
+        : t.knives >= d.pickup.freeFrom ? d.pickup.city + ' only. Free for this order'
+        : d.pickup.city + ' only. $' + d.pickup.fee + ' for this order';
     }
     var mi = root.querySelector('[data-fee="mail-in"]');
     if (mi) {

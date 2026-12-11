@@ -206,7 +206,7 @@ function orderData() {
     bookingUrl: site.bookingUrl,
     mailInUrl: site.mailInUrl,
     bundle: { knives: site.bundle.knives, percent: num(site.bundle.discount) },
-    pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: curlText(site.pickup.area) },
+    pickup: { fee: site.pickup.fee, freeFrom: site.pickup.freeFromKnives, area: curlText(site.pickup.area), city: site.city },
     mailIn: { shipping: site.mailIn.returnShipping, minimum: site.mailIn.minimumKnives },
     dropOffLabel: curlText(`Drop-off at ${site.dropOffPlace}`),
   });
@@ -820,7 +820,7 @@ fs.writeFileSync(path.join(OUT, 'assets/ruler.js'), rulerJs);
 fs.copyFileSync(path.join(ROOT, 'src/order-client.js'), path.join(OUT, 'assets/order.js'));
 fs.copyFileSync(path.join(ROOT, 'src/quote-client.js'), path.join(OUT, 'assets/quote.js'));
 const siteJs = fs.readFileSync(path.join(ROOT, 'src/site-client.js'), 'utf8')
-  .replace('/*SITE_URL*/', `var SITE_URL = ${JSON.stringify(String(site.url).replace(/\/$/, ''))};`);
+  .replace('/*SITE_URL*/', `var SITE_URL = ${JSON.stringify(String(site.url).replace(/\/$/, ''))}, SITE_NAME = ${JSON.stringify(site.name)};`);
 fs.writeFileSync(path.join(OUT, 'assets/site.js'), siteJs);
 
 const urls = [];

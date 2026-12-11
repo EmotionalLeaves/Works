@@ -141,7 +141,9 @@ const problems = [];
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const f = path.join(d, e.name);
       if (e.isDirectory()) { walk(f); continue; }
-      if (!/\.(html|webmanifest|xml)$/.test(f)) continue;
+      // scripts and styles too: the calendar reminder is written by a script, and named the
+      // old business in a file a customer keeps for three months
+      if (!/\.(html|webmanifest|xml|js|css)$/.test(f)) continue;
       const text = fs.readFileSync(f, 'utf8');
       for (const name of oldNames) {
         const i = text.indexOf(name);

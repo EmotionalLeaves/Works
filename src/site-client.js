@@ -71,11 +71,14 @@ var announce = (function () {
     // so it always carries the real site address — not location.origin, which is
     // "file://" for the offline copy and a preview host on a preview.
     var site = SITE_URL;
+    // The entry is read three months on, in a calendar, with nothing around it: it has to say
+    // whose reminder it is. Commas, semicolons and backslashes are separators in this format.
+    var icsText = function (t) { return String(t).replace(/[\\;,]/g, function (c) { return '\\' + c; }); };
     var ics = [
-      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sotera Works//Reminder//EN',
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + icsText(SITE_NAME) + '//Reminder//EN',
       'BEGIN:VEVENT', 'UID:' + stamp + '-reminder@' + site.replace(/^https?:\/\//, ''), 'DTSTAMP:' + stamp,
       'DTSTART;VALUE=DATE:' + day, 'DTEND;VALUE=DATE:' + dayEnd,
-      'SUMMARY:Get your knives sharpened', 'DESCRIPTION:Book at ' + site + '/book/',
+      'SUMMARY:Knives due for sharpening (' + icsText(SITE_NAME) + ')', 'DESCRIPTION:Book at ' + site + '/book/',
       'END:VEVENT', 'END:VCALENDAR'
     ].join('\r\n');
     // Say the date either way. A browser inside another app may quietly refuse the

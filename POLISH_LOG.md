@@ -2514,3 +2514,15 @@ sheet, mail-in sheet and price list were looked at after the change.
 
 Also read the order email as it arrives, for a mail-in and a drop-off order: subject,
 items, total, how, name, contact and notes all read cleanly. Nothing to change.
+
+## 226 — Two places a renamed, moved business would still say Sotera Works and Lincoln
+
+Read the calendar reminder file as a phone shows it. Its title was "Get your knives
+sharpened", with nothing to say whose reminder it was three months later, and the file
+named its maker as "Sotera Works" in a script, not from the settings. The title is now
+"Knives due for sharpening (Sotera Works)", with the name taken from `data/site.json`.
+
+The check that rebuilds the site as a renamed business in another city only read pages,
+not scripts, which is how that got through. Widened to scripts and styles, it found a
+second one straight away: the order form's pickup card says "Lincoln only" from a script
+with the city typed in. Both now follow the settings, and the check covers every script.
