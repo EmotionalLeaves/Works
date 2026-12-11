@@ -880,6 +880,25 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// A hint inside a field has to fit the field on the narrowest phone, or it reads as a
+// sentence that stops half-way ("e.g. Thursday after 5, Saturday m"). Single-line inputs
+// only: a textarea wraps its hint.
+{
+  const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
+  for (const p of ['book/index.html', 'business/index.html', 'contact/index.html']) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    const cut = await page.evaluate(() => [...document.querySelectorAll('main input[placeholder]')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => {
+      const c = getComputedStyle(e), ctx = document.createElement('canvas').getContext('2d');
+      ctx.font = `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+      const need = ctx.measureText(e.placeholder).width + (parseFloat(c.letterSpacing) || 0) * e.placeholder.length;
+      const room = e.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight);
+      return need > room ? `the hint "${e.placeholder}" needs ${Math.round(need)}px and its field has ${Math.round(room)}px` : '';
+    }).filter(Boolean));
+    for (const c of cut) problems.push(`${p} at 320px: ${c}`);
+  }
+  await page.close();
+}
+
 // A customer printing a page of the site gets no blank or near-blank last sheet. Two ways
 // that happened: a footer line that printed last and went over on its own whenever the text
 // ended within a line of a sheet's foot, and the last section's padding spilling 16px onto

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A hint that stopped half-way on a small phone
+
+Order form: the times field's hint fits on a 320px phone. New check that every field hint fits its field.
+
 ## 2026-12-10: How it works printed a picture of a sheet you could print
 
 The packing sheet's thumbnail no longer prints with the How it works page, which is now three sheets instead of four.

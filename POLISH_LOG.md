@@ -2479,3 +2479,11 @@ On paper the page showed the packing sheet's thumbnail: an invitation to print, 
 printout, and an empty box whenever the image hadn't loaded before printing. It no longer
 prints (the sentence linking to the sheet still does). The page is three sheets instead
 of four.
+
+## 222 — A hint that stopped half-way on a small phone
+
+Looked at six pages at 320px wide. Everything holds except the order form's "Times that
+suit you" field, whose hint read "e.g. Thursday after 5, Saturday m". It is now
+"e.g. Thu after 5, Sat morning", which fits. `check-graphics.mjs` measures every
+single-line field's hint against the field at 320px and fails if it doesn't fit, which
+also covers an owner's own `availability` wording, since that replaces the hint.

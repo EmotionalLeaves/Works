@@ -110,7 +110,7 @@ const faqItems = (s) => faqGroups(s).flatMap(([, items]) => items);
 
 // The example beside "Times that suit you". The owner's own availability line wins if
 // there is one; otherwise a weekday and a weekend example, since drop-off is either.
-const timesHint = (s) => (s.availability ? 'e.g. ' + s.availability : 'e.g. Thursday after 5, Saturday morning');
+const timesHint = (s) => (s.availability ? 'e.g. ' + s.availability : 'e.g. Thu after 5, Sat morning');
 
 // In the hero's facts, the number carries the weight and the unit word sits small beside it.
 // turnaround comes from settings as one string ("2 to 4 days"), so split the trailing unit off.
