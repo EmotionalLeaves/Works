@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The site told Nebraskans to post their knives
+
+American wording throughout: ship and mail instead of post, practiced, grays. One apostrophe curled.
+
 ## 2026-12-10: Read every promise against every other; one needs the owner
 
 Docs only: the going-live checklist now spells out the same-day promise made to kitchens, for the owner to confirm.

@@ -2612,3 +2612,14 @@ sheet say "collect and return the same day" where everything else says 2 to 4 da
 may be exactly the service intended for kitchens, but it was on the going-live checklist
 only as "collect on a schedule". The checklist item now names the promise and what it
 commits to. Not changed on the site: it is the owner's to confirm, not mine to rewrite.
+
+## 234 — The site told Nebraskans to "post" their knives
+
+Scanned every page and sheet for spelling and punctuation. Punctuation is clean (no straight
+quotes but one, no doubled spaces or words). The spelling is American throughout except
+where I had written British: customers were asked to pay "before you post them", the
+packing sheet said "Please don't post:" and "Tell me before you post it", the terms said
+"before you post the knives", the care page had "practised hands" and the accessibility
+page "greys". In Lincoln a knife is shipped or mailed. All now are, on the pages, the
+mail-in sheet and the owner guide, and the one straight apostrophe is curled. Every alt
+text and label was read as a list: they say what the thing is.

@@ -100,7 +100,7 @@ const faqGroups = (s) => [
     ['How long does it take?', `Usually ${s.turnaround} from drop-off. Pickups come back on a weekend, and mail-in adds shipping time both ways. If you need them sooner than that, say so when you send your order and I'll tell you what's possible.`],
   ]],
   ['Paying, and if it isn\'t right', [
-    ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you post them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
+    ['How do I pay?', 'Drop-off and pickup orders are paid when your knives come back, by card or cash. For mail-in, you pay the sharpening and return shipping before you ship them. If I find a knife needs repair beyond sharpening, I tell you the price and wait for your yes before I start, and that part is billed separately.'],
     ['Is sales tax added?', 'Yes. Prices on this site are before sales tax, which is added when you pay.'],
     ['What if I\'m not happy with the edge?', `Bring the knife back within ${s.retouchDays} days and I'll redo it free. ${redoMailIn(s)}`],
   ]],
@@ -133,13 +133,13 @@ const redoMailIn = (s, formal) => {
   const v = s.mailIn && s.mailIn.redoShipping;
   if (v === 'owner') {
     return formal
-      ? `For a mail-in order, post the item back and ${s.name} pays the return shipping.`
-      : `Mailed in? Post it back and I'll cover the return shipping.`;
+      ? `For a mail-in order, mail the item back and ${s.name} pays the return shipping.`
+      : `Mailed in? Mail it back and I'll cover the return shipping.`;
   }
   if (v === 'customer') {
     return formal
       ? 'For a mail-in order, the redo is free and you pay the postage in both directions.'
-      : `Mailed in? Post it back and I'll redo it free; you cover the postage each way.`;
+      : `Mailed in? Mail it back and I'll redo it free; you cover the postage each way.`;
   }
   return formal
     ? 'For a mail-in order, the redo itself is free and the return postage is agreed case by case.'
@@ -465,7 +465,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <p><a href="${h.link('print/mail-in-sheet')}">Print the packing sheet</a> and put it in the box.</p>
     </div>
     <figure class="pack-sheet">
-      <a href="${h.link('print/mail-in-sheet')}"><img src="${h.root}print/mail-in-sheet/preview.png" width="278" height="360" alt="The printable packing sheet: the same five steps, the address to post to, and a space for your name and what is in the box." loading="lazy" decoding="async"></a>
+      <a href="${h.link('print/mail-in-sheet')}"><img src="${h.root}print/mail-in-sheet/preview.png" width="278" height="360" alt="The printable packing sheet: the same five steps, the address to ship to, and a space for your name and what is in the box." loading="lazy" decoding="async"></a>
       <figcaption>The sheet that goes in the box. It repeats these steps and leaves room for your name, so the box can be matched to your order at this end.</figcaption>
     </figure>
     </div>
@@ -638,7 +638,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
           <button class="btn btn-ghost" data-act="copy" type="button">Copy order</button>
         </div>
         <p class="order-status small" role="status" aria-live="polite"></p>
-        <p class="order-next">After you send, I'll reply within a day with a time and the final total. You pay when your knives are ready &mdash; for mail-in, before you post them. Any repair beyond sharpening is agreed with you first and billed separately. Nothing is charged here.</p>
+        <p class="order-next">After you send, I'll reply within a day with a time and the final total. You pay when your knives are ready &mdash; for mail-in, before you ship them. Any repair beyond sharpening is agreed with you first and billed separately. Nothing is charged here.</p>
         ${s.bookingUrl ? `<p class="order-square" data-for="drop-off pickup"><a class="btn btn-ghost" href="${h.esc(s.bookingUrl)}">Pick a time on the booking page</a></p>` : ''}
         ${s.mailInUrl ? `<p class="order-square" data-for="mail-in"><a class="btn btn-ghost" href="${h.esc(s.mailInUrl)}">Pay for mail-in online</a></p>` : ''}
         <button class="link-btn" data-act="clear" type="button">Clear order</button>
@@ -816,7 +816,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     was ground at.</p>
     </div>
     <div class="care-item">
-    <p>A belt grinder is fast and makes a very sharp edge in practised hands. It removes more
+    <p>A belt grinder is fast and makes a very sharp edge in practiced hands. It removes more
     steel than a stone does, and a belt moving quickly makes heat, which a thin tip has nowhere
     to lose.</p>
     <p>A stone, or a stone held at a set angle on a guided system, is the slow one. It takes the
@@ -941,7 +941,7 @@ ${s.googleReviewUrl ? '' : `
       <li>Every page still works with JavaScript switched off, and on a browser too old to run it: anything that needs scripting is hidden until the page has checked it can run, with a plain alternative in its place.</li>
       <li>Nothing relies on color alone to make its point, and text meets the contrast levels the guidelines set.</li>
       <li>The order builder says its running total out loud as you change it, so the figure that matters isn't something you have to go and look for.</li>
-      <li>If your system is set to ask for more contrast, the greys used for secondary text darken to meet the guidelines' strictest level rather than their minimum.</li>
+      <li>If your system is set to ask for more contrast, the grays used for secondary text darken to meet the guidelines\u2019 strictest level rather than their minimum.</li>
     </ul>
     <h2>What that doesn't cover</h2>
     <p>Automated testing catches a fraction of what matters. It can tell you a button has a name; it can't tell you the name makes sense. The site hasn't been tested by someone who uses a screen reader daily, and that is the gap I'd most like to close.</p>
@@ -971,7 +971,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Weekend pickup</h2>
     <p>Pickup is available for ${h.esc(s.pickup.area)} only. Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
-    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before you post the knives, once the final total is confirmed. Prices are shown before sales tax, which is added at payment.</p>
+    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before you ship the knives, once the final total is confirmed. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
     <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s, true)} Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
@@ -1053,8 +1053,8 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
   <div class="box">
     <strong>Ship to:</strong> ${s.shipTo ? h.esc(s.shipTo) : 'the address I sent you when I confirmed your order.'}
     Keep your tracking number. Your knives come back by insured USPS Priority Mail.
-    <span class="mi-value"><b>Please don't post:</b> ${h.esc(s.notTaken.map((t) => t.replace(/\s*\(ask first\)/, '').replace(/, for now$/, '')).join('; ').toLowerCase())}. If one turns up I'll sharpen the rest and write to you about it.</span>
-    <span class="mi-value">Worth more than $${s.liabilityCapPerItem}? Tell me before you post it, so the value goes in writing. Without that the terms cover up to $${s.liabilityCapPerItem} an item.</span>
+    <span class="mi-value"><b>Please don't send:</b> ${h.esc(s.notTaken.map((t) => t.replace(/\s*\(ask first\)/, '').replace(/, for now$/, '')).join('; ').toLowerCase())}. If one turns up I'll sharpen the rest and write to you about it.</span>
+    <span class="mi-value">Worth more than $${s.liabilityCapPerItem}? Tell me before you send it, so the value goes in writing. Without that the terms cover up to $${s.liabilityCapPerItem} an item.</span>
   </div>
   <div class="foot"><span>${h.esc(s.legalName)}</span><span>${h.esc(s.email)}${s.phone ? ' · ' + h.esc(s.phone) : ''}</span><span>${h.esc(h.host)}</span></div>
 </div>`,
