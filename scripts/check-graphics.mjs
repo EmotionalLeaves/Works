@@ -880,6 +880,36 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// No line of running text longer than about 90 characters. Past that the eye loses its
+// place coming back to the left edge; the care page had a 109-character caption and a
+// 97-character paragraph, both in a block widened for a drawing. Width over half the font
+// size is a fair count of characters for these two typefaces.
+{
+  const all = fs.readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'print' && fs.existsSync(path.join(DIR, d.name, 'index.html'))).map((d) => `${d.name}/index.html`).concat('index.html');
+  for (const w of [1280, 1920]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 860 } });
+    for (const p of all) {
+      await page.goto(pathToFileURL(path.join(DIR, p)).href);
+      const long = await page.evaluate(() => {
+        const out = [];
+        for (const el of document.querySelectorAll('main p, main li, main dd, main figcaption')) {
+          if (!el.getBoundingClientRect().height || el.closest('details:not([open])') || el.querySelector('input, select, textarea, label, svg')) continue;
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const lines = {};
+          for (const r of range.getClientRects()) { const k = Math.round(r.top / 4); lines[k] = lines[k] || [1e9, -1e9]; lines[k][0] = Math.min(lines[k][0], r.left); lines[k][1] = Math.max(lines[k][1], r.right); }
+          if (Object.keys(lines).length < 2) continue;
+          const chars = Math.max(...Object.values(lines).map((l) => l[1] - l[0])) / (parseFloat(getComputedStyle(el).fontSize) * 0.5);
+          if (chars > 92) out.push(`about ${Math.round(chars)} characters to a line in "${el.textContent.trim().slice(0, 36)}…"`);
+        }
+        return out;
+      });
+      for (const l of long) problems.push(`${p} at ${w}px: ${l}`);
+    }
+    await page.close();
+  }
+}
+
 // One field height. A line of text to type into is the same height on every form: the
 // order form's fields were set a pixel-size smaller than the others, and the quote form's
 // select was 5px shorter than the inputs beside it.

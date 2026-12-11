@@ -2420,3 +2420,17 @@ only installs Chromium, so that part runs here, not there.
 
 Also: the quote form's empty status line no longer holds 24px of margin open under the
 form before anything has been sent.
+
+## 217 — Two lines of 97 and 109 characters, and a radio Safari sized its own way
+
+Compared every page's layout in Safari's and Firefox's engines against Chrome's, element by
+element. One difference: the invisible radio buttons behind the three hand-over cards on
+the order form fill their card in Chrome and Firefox and are 12px square in Safari. The
+card is a label, so tapping it worked either way, but the input now has an explicit size
+and is the same in all three.
+
+Then measured line length. Everything is under 90 characters except two lines on the care
+page, in the block widened to hold the edge drawing: its caption (109) and the sentence
+under it (97). Both keep the drawing's left edge and stop at a readable measure.
+`check-graphics.mjs` fails on any running text over about 92 characters a line, on every
+page at 1280 and 1920px; it failed on those two before the fix.

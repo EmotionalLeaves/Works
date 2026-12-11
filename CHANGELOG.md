@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Two lines of 97 and 109 characters
+
+Knife care: the edge drawing's caption and the sentence under it are a readable width. Order form: the hidden radios are sized the same in Safari. New line-length check.
+
 ## 2026-12-10: The select fix was right in one browser
 
 Quote form: the How often select is now the fields' height in Safari and Firefox as well as Chrome, and the field check runs in all three engines.
