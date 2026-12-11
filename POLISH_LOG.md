@@ -2599,3 +2599,16 @@ scripting the fields now give way too, leaving the sentence that was already the
 `check-flow.mjs` already failed on a visible button that does nothing without scripting;
 it now also fails on visible fields in a form with no visible way to send it, on every
 page. It failed on both forms before the fix.
+
+## 233 — Read every promise on the site against every other; one needs the owner
+
+Gathered every sentence about payment, postage, the redo, timing, minimums and fees from
+all pages and all eleven printed sheets and read them side by side. They agree: when each
+kind of order is paid, who pays what postage, 30 days, 2 to 4 days, $15 and free from 10,
+$25 and 3 knives, 10% from 5. Nothing contradicts and nothing needed changing.
+
+One promise stands apart rather than contradicting: the restaurants page and the kitchen
+sheet say "collect and return the same day" where everything else says 2 to 4 days. That
+may be exactly the service intended for kitchens, but it was on the going-live checklist
+only as "collect on a schedule". The checklist item now names the promise and what it
+commits to. Not changed on the site: it is the owner's to confirm, not mine to rewrite.

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Read every promise against every other; one needs the owner
+
+Docs only: the going-live checklist now spells out the same-day promise made to kitchens, for the owner to confirm.
+
 ## 2026-12-10: With scripting off, two forms could be filled in and not sent
 
 Contact and quote forms: without JavaScript their fields no longer appear without a send button; the email sentence stands in. Checked on every page.

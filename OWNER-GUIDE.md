@@ -32,7 +32,7 @@ The site states these as facts. Each one was a reasonable guess; change any that
 - [ ] Payment "by card or cash": you'll need a card reader (Square's free app with a reader, for example) to take cards
 - [ ] Terms of service: $150 per-item liability cap (`liabilityCapPerItem`), unclaimed items kept 90 days. Worth one look from a lawyer (`src/pages.mjs`, search "Liability")
 - [ ] About page: "run by a cook" and "most of my day is spent at a cutting board"
-- [ ] Restaurants page: collect on a schedule, one monthly invoice, paid by card or bank transfer
+- [ ] **Restaurants page and kitchen sheet: "collect and return the same day".** This is the biggest promise on the site and the one most at odds with everything else, which says 2 to 4 days. It means a kitchen's knives leave and come back sharp within one day, every round. If you'd run it another way (a spare set that swaps, or back the next morning), say so and the wording changes on the page and the printed sheet together. Also there: one monthly invoice, paid by card or bank transfer
 - [ ] What every knife gets: "honing and a cut test" and "a wrapped edge for the trip home" (home page), and the questions page answer on wrapping knives to bring them
 - [ ] Mail-in return by "insured USPS Priority Mail" with tracking
 
