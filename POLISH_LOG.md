@@ -2390,3 +2390,12 @@ the check measured between answers nobody can see. It now skips anything inside 
 Measuring the gap under every section heading on every page to look for the next thing:
 all headings on the care page sit 8px above their text except the one fixed in 212, which
 I had set to 12. Now 8.
+
+## 214 — Three pages started 30 to 36px lower than the rest
+
+Measured the room above the first line of every section on every page. The standard is the
+section's own padding: 102px on a desktop, 56 on a phone. Privacy, Prices and Knife care
+started 36, 32 and 30px below that, because their first heading or figure brought its own
+top margin. A first heading or figure in a section now has none, and
+`check-graphics.mjs` fails if any section's content starts more than 6px below its
+padding. It failed on those three pages, at both widths, before the fix.

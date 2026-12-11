@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Three pages started 30 to 36px lower than the rest
+
+Privacy, Prices and Knife care now start their first section at the same height as every other page. Checked on every page from now on.
+
 ## 2026-12-10: One heading sat 4px off the others
 
 Knife care: the sharpening explainer's heading now sits the same 8px above its text as every other heading on the page. Log for the CI fix to 212's check.

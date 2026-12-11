@@ -661,6 +661,11 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .care-pair { display: grid; gap: 0 clamp(2rem, 5vw, 4rem); }
 @media (min-width: 900px) { .care-pair { grid-template-columns: 1fr 1fr; } }
 .care-item > :first-child { margin-top: 1.9rem; }
+/* A section's padding is the space above its first line. Three pages added a heading's or
+   a figure's own top margin to it, and started 30 to 36px lower than every other page. */
+.care-split > .care-pair:first-child > .care-item:first-child > :first-child { margin-top: 0; }
+@media (min-width: 900px) { .care-split > .care-pair:first-child > .care-item > :first-child { margin-top: 0; } }
+.band > .wrap > :first-child:is(h2, h3, figure) { margin-top: 0; }
 .care-head { margin-top: 2.6rem; }
 /* One run of paragraphs under one heading, split into two columns where there is room. The
    columns' first lines are paragraphs, not headings, so they take a paragraph's spacing:

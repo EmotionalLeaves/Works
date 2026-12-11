@@ -880,6 +880,27 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// One top margin. A section's padding is the room above its first line; a first heading or
+// figure that brings its own top margin starts the page lower than its neighbours (privacy,
+// prices and knife care all did, by 30 to 36px).
+{
+  const all = fs.readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'print' && fs.existsSync(path.join(DIR, d.name, 'index.html'))).map((d) => `${d.name}/index.html`).concat('index.html');
+  for (const w of [390, 1280]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 860 } });
+    for (const p of all) {
+      await page.goto(pathToFileURL(path.join(DIR, p)).href);
+      const low = await page.evaluate(() => [...document.querySelectorAll('main > section.band')].map((sec, i) => {
+        const tops = [...sec.querySelectorAll('p, h2, h3, li, svg, img, input, label, table, summary, .btn, button')].map((e) => e.getBoundingClientRect()).filter((r) => r.height > 0).map((r) => r.top);
+        if (!tops.length) return '';
+        const extra = Math.min(...tops) - sec.getBoundingClientRect().top - parseFloat(getComputedStyle(sec).paddingTop);
+        return extra > 6 ? `section ${i + 1} starts ${Math.round(extra)}px below its own padding` : '';
+      }).filter(Boolean));
+      for (const l of low) problems.push(`${p} at ${w}px: ${l} — its first heading or figure is adding a top margin`);
+    }
+    await page.close();
+  }
+}
+
 // One paragraph gap. Two paragraphs of the same kind, one straight after the other, are
 // the same distance apart wherever they are. Where a run of text is split into columns that
 // stack on a phone, the seam between the columns is the place this breaks: the care page
