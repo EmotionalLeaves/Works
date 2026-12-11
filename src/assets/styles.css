@@ -326,8 +326,12 @@ html:not(.js) .ruler label, html:not(.js) .ruler input { display: none; }
   font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #9aa0a5; border-radius: 2px; background: var(--paper); color: var(--ink); width: 100%;
 }
 /* Browsers give a select its own line height whatever it is told to inherit, which left
-   "How often?" 5px shorter than the fields either side of it. Give it the fields' height. */
-.quote select { min-height: calc(1.7em + 1.4rem + 2px); }
+   "How often?" 5px shorter than the fields either side of it in Chromium and, with a minimum
+   height, 3px taller in Safari. Give it exactly the fields' height. */
+.quote select { height: calc(1.7em + 1.4rem + 2px); }
+/* The status line is empty until something is sent; its margins were still 24px of nothing
+   under the form. It stays in the page (a live region has to exist before it speaks). */
+.quote-status:empty { margin: 0; }
 .quote textarea { resize: vertical; }
 .quote .btn { justify-self: start; margin-top: 1.5rem; cursor: pointer; }
 .quote .small { margin-top: 0.5rem; }

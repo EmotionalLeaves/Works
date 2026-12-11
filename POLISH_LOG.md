@@ -2409,3 +2409,14 @@ shorter than the inputs on either side of it. The order form's fields were set o
 size smaller than the page's text for no reason that survives; the select was given its own
 line height by the browser. All are 53.3px now, and `check-graphics.mjs` fails if any
 text field or select on the three forms is more than 1px off the others.
+
+## 216 — The select fix was right in one browser
+
+215 gave the quote form's select a minimum height and checked it in Chromium. In Safari's
+engine the select came out 56.4px against the fields' 53.3: taller instead of shorter. It
+has an exact height now and is 53.3px in all three engines, and the field-height check
+runs in every engine installed (it failed in WebKit before the fix). GitHub's workflow
+only installs Chromium, so that part runs here, not there.
+
+Also: the quote form's empty status line no longer holds 24px of margin open under the
+form before anything has been sent.

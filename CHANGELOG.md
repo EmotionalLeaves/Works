@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The select fix was right in one browser
+
+Quote form: the How often select is now the fields' height in Safari and Firefox as well as Chrome, and the field check runs in all three engines.
+
 ## 2026-12-10: Form fields were three different heights
 
 Order, contact and quote forms: every text field and the How often select are now the same height. Checked from now on.

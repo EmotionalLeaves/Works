@@ -9,7 +9,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { chromium, webkit, firefox } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.resolve(process.argv[2] || 'dist-offline');
@@ -884,7 +884,11 @@ for (const root of ['24px', '32px']) {
 // order form's fields were set a pixel-size smaller than the others, and the quote form's
 // select was 5px shorter than the inputs beside it.
 {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+  // In every engine installed: a select is the one field each browser sizes its own way.
+  for (const engine of [chromium, webkit, firefox]) {
+  let eb;
+  try { eb = engine === chromium ? browser : await engine.launch(); } catch { continue; }
+  const page = await eb.newPage({ viewport: { width: 1280, height: 860 } });
   const seen = [];
   for (const p of ['book/index.html', 'business/index.html', 'contact/index.html']) {
     await page.goto(pathToFileURL(path.join(DIR, p)).href);
@@ -893,8 +897,10 @@ for (const root of ['24px', '32px']) {
     for (const h of hs) seen.push({ p, ...h });
   }
   const base = seen.length ? seen[0].h : 0;
-  for (const f of seen) if (Math.abs(f.h - base) > 1) problems.push(`${f.p}: the field "${f.id}" is ${f.h.toFixed(1)}px tall where ${seen[0].p}'s "${seen[0].id}" is ${base.toFixed(1)}px`);
+  for (const f of seen) if (Math.abs(f.h - base) > 1) problems.push(`${f.p} (${engine.name()}): the field "${f.id}" is ${f.h.toFixed(1)}px tall where ${seen[0].p}'s "${seen[0].id}" is ${base.toFixed(1)}px`);
   await page.close();
+  if (eb !== browser) await eb.close();
+  }
 }
 
 // One top margin. A section's padding is the room above its first line; a first heading or
