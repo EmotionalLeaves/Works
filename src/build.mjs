@@ -705,6 +705,7 @@ ${site.notice ? `<div class="notice" role="status"><div class="wrap"><p>${esc(si
 <!-- tabindex="-1" so the skip link moves focus here, not just the scroll position. Without
      it, activating "Skip to content" scrolls the page and leaves focus at the top of the
      document, so the next Tab goes back into the header — which is the thing being skipped. -->
+<p class="print-brand"><b>${esc(site.name)}</b> <span>${esc(h.host)} \u00b7 <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></span></p>
 <main id="main" tabindex="-1">
 ${page.body(site, h)}
 </main>

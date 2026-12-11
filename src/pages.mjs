@@ -651,7 +651,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
 </section>
 <section class="band band-grey">
   <div class="wrap two-col">
-    <div>
+    <div class="no-print">
       <h2>Rather write it yourself?</h2>
       <p>Email me how many knives you have, how you'd like to hand them over, and a few times that suit you.</p>
       <p class="contact-line"><span>Email</span> ${h.contact.email} <button class="copy-btn" type="button" hidden data-copy="${h.esc(s.email)}">Copy</button></p>

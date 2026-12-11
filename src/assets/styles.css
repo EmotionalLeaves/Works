@@ -55,6 +55,7 @@ html { scroll-padding-top: 2rem; }
    sees it. The steppers announce their own counts; without this the total is the one
    thing that changes on every tap and is never spoken. */
 .spoken { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.print-brand { display: none; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--paper); color: var(--ink); padding: 0.75rem 1rem; z-index: 10; }
 .skip:focus { left: 1rem; }
 
@@ -572,6 +573,12 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .est { display: none !important; }
   .est-noscript { display: block !important; margin: 0 0 1.5rem; padding: 0; border: 0; }
 
+  /* The header is navigation and doesn't print, which left a printed page with no name on
+     it: an order slip in a box of knives that didn't say whose it was for. One line, paper only. */
+  .print-brand { display: flex !important; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 clamp(1.25rem, 4vw, 2.5rem) 1rem; padding: 0 0 0.5rem; border-bottom: 1px solid #000; font-size: 0.9375rem; }
+  .print-brand b { font: 400 1.25rem/1 var(--serif); }
+  .print-brand a { color: inherit; text-decoration: none; }
+  .no-print { display: none !important; }
   /* .ruler-offer is an invitation to print a sheet, which is noise on a printed sheet. */
   .site-header, .site-footer, .actions, .ruler, .ruler-offer, .skip, .hero-knife { display: none !important; }
   /* A heading at the foot of a sheet with its section on the next one reads as a mistake,

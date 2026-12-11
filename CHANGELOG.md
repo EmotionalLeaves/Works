@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A printed order had no name at the top
+
+Every page printed from the site now starts with the business name, site and email; the printed order no longer carries the write-it-yourself block.
+
 ## 2026-12-10: One button, two names
 
 The button to the prices page now says See prices on every page.

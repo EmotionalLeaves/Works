@@ -2443,3 +2443,12 @@ one button, two names. It is "See prices" everywhere. ("Single-knife prices" on 
 restaurants page stays: there it is distinguishing itself from the quote.) Also walked the
 order form by keyboard: focus runs down the form and then to the summary beside it, in the
 order it reads.
+
+## 219 — A printed order had no name at the top
+
+Printed the Book page with an order on it, the way a mail-in customer is told to. The
+header is navigation and doesn't print, so the slip that goes in the box with the knives
+opened with the word "Book"; the business's name was only in the small print at the foot.
+Every printed page now starts with one line, on paper only: the name, the site and the
+email. The "Rather write it yourself?" block, which is an alternative to the order the
+customer has just built, no longer prints under it.
