@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The estimate a kitchen built never reached the quote email
+
+Restaurants page: the quote email now carries the knives counted by size and the estimate shown on screen.
+
 ## 2026-12-10: Two places a renamed, moved business would still say Sotera Works and Lincoln
 
 The calendar reminder now carries the business name from settings, the order form's pickup card takes its city from settings, and the renamed-business check reads scripts as well as pages.

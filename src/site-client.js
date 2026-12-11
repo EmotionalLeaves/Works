@@ -141,7 +141,9 @@ var announce = (function () {
         if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
         if (!el.labels || !el.labels[0]) return;
         // A label that already ends in a question mark would read "How often?: Weekly".
-        var label = el.labels[0].textContent.replace(/\s+/g, ' ').trim().replace(/[?:\s]+$/, '');
+        // "Your name" is right on the form and wrong in the email, where the person reading
+        // it is the one being written to.
+        var label = el.getAttribute('data-email-label') || el.labels[0].textContent.replace(/\s+/g, ' ').trim().replace(/[?:\s]+$/, '');
         lines.push(label + ': ' + el.value);
       });
       var to = f.getAttribute('data-mailto');
@@ -150,7 +152,10 @@ var announce = (function () {
       // The person filling this in sees the draft in their mail app before they send it, and
       // a bare list of labelled fields reads like a form dump rather than a message from them.
       var intro = f.getAttribute('data-intro');
-      var text = (intro ? intro + '\n\n' : '') + lines.join('\n');
+      // Anything else the page worked out with the person, such as the kitchen estimate
+      // they built beside the quote form, goes under their answers.
+      var extra = f.getAttribute('data-extra');
+      var text = (intro ? intro + '\n\n' : '') + lines.join('\n') + (extra ? '\n\n' + extra : '');
       window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       var st = f.querySelector('.quote-status');
       if (st) st.textContent = 'Your email app should open with this filled in. If it doesn’t, copy the details and send them to ' + to + '.';

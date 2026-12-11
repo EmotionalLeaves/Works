@@ -2526,3 +2526,21 @@ The check that rebuilds the site as a renamed business in another city only read
 not scripts, which is how that got through. Widened to scripts and styles, it found a
 second one straight away: the order form's pickup card says "Lincoln only" from a script
 with the city typed in. Both now follow the settings, and the check covers every script.
+
+## 227 — The estimate a kitchen built never reached the quote email
+
+Read the quote email as it arrives. A chef who counts 2 small and 10 chef's knives on the
+restaurants page sees "$144 a round" with the discount and the monthly figure worked out,
+sends the form beside it, and the email said: "About how many knives: 12". The count by
+size and the figure they were shown were thrown away, so the reply would have had to ask
+again. The email now ends with what was counted and the site's estimate, exactly as shown:
+
+    Counted on the site:
+    - 2 × Knives, up to 5 in
+    - 10 × Knives, 5½ to 9 in
+    Site estimate: $144 a round ($16 off at 5+, pickup free at 10+, about $312 a month)
+
+Also in the email: "Your name: Ana" is now "Name: Ana" (the label was written for the
+person filling in the form, not the one reading it), and the apostrophe matches the order
+email's. `check-flow.mjs` asserts that the count and the figure on screen are both in what
+will be sent.

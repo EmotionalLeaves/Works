@@ -718,11 +718,11 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
       <div class="quote-split">
       ${h.estimator()}
       ${s.email ? `
-      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I'd like a quote for my kitchen:">
+      <form class="quote" data-mailto="${h.esc(s.email)}" data-subject="Sharpening quote" data-intro="Hello, I\u2019d like a quote for my kitchen:">
         <div class="f"><label for="q-business">Business name</label>
         <input type="text" id="q-business" name="business" autocomplete="organization" required></div>
         <div class="f"><label for="q-name">Your name</label>
-        <input type="text" id="q-name" name="name" autocomplete="name"></div>
+        <input type="text" id="q-name" name="name" autocomplete="name" data-email-label="Name"></div>
         <div class="f"><label for="q-contact">Phone or email</label>
         <input type="text" id="q-contact" name="contact" required></div>
         <div class="f"><label for="q-knives">About how many knives?</label>

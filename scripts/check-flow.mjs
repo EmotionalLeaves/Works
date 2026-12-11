@@ -340,7 +340,7 @@ const quoteText = await pg.evaluate(async () => {
   return navigator.clipboard.readText().catch(() => '');
 });
 if (quoteText) {
-  check('quote email opens as a sentence', quoteText.startsWith("Hello, I'd like a quote"), quoteText.slice(0, 40));
+  check('quote email opens as a sentence', quoteText.startsWith("Hello, I\u2019d like a quote"), quoteText.slice(0, 40));
   check('quote email carries the business name', /Business name: X\b/.test(quoteText), quoteText);
   // The intro line ends in a colon of its own, so only the field lines are checked.
   const quoteFields = quoteText.split('\n\n').slice(1).join('\n').split('\n').filter(Boolean);
@@ -529,6 +529,14 @@ if (ENGINE === 'chromium') {
 
   check('the estimate fills in the knife count for the quote',
     (await pg.inputValue('#q-knives')) === String(s.pickup.freeFromKnives), await pg.inputValue('#q-knives'));
+  // The estimate itself has to travel with the quote: a chef who counted their knives and
+  // read a figure should not have the email say only "about 10 knives".
+  {
+    const extra = await pg.evaluate(() => document.querySelector('form.quote').getAttribute('data-extra') || '');
+    const figure = (await pg.innerText('.est-figure')).trim();
+    check('the quote email will carry what was counted', extra.includes(`${s.pickup.freeFromKnives} \u00d7 `), extra);
+    check('the quote email will carry the estimate shown', extra.includes('Site estimate: ' + figure), `${figure} | ${extra}`);
+  }
   await pg.fill('#q-knives', '40');
   await pg.fill('#est-b0', String(paring > 0 ? 1 : 1));
   check('a hand-typed knife count is left alone', (await pg.inputValue('#q-knives')) === '40', await pg.inputValue('#q-knives'));

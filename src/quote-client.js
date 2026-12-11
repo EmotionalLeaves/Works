@@ -30,8 +30,10 @@
       if (el.value !== '' && String(n) !== el.value) el.value = String(n);
       knives += n; gross += n * r.price;
     });
+    var form = knivesField && knivesField.form;
     if (!knives) {
       out.textContent = 'Add a few knives to see a figure.';
+      if (form) form.removeAttribute('data-extra');
       return;
     }
     var off = knives >= d.bundle.knives ? gross * d.bundle.percent / 100 : 0;
@@ -49,6 +51,16 @@
     sub.textContent = work.join(' \u00b7 ');
     out.appendChild(fig); out.appendChild(sub);
     if (knivesField && !knivesField.dataset.touched) knivesField.value = String(knives);
+    // The count and the figure go into the quote email. Without them the chef builds an
+    // estimate, sends the form, and the email says only "about 12 knives".
+    if (form) {
+      var counted = [];
+      d.rows.forEach(function (r) {
+        var n = parseInt(root.querySelector('input[data-id="' + r.id + '"]').value, 10) || 0;
+        if (n) counted.push(n + ' \u00d7 ' + r.label);
+      });
+      form.setAttribute('data-extra', 'Counted on the site:\n- ' + counted.join('\n- ') + '\nSite estimate: ' + money(round) + ' a round (' + work.slice(1).join(', ') + ')');
+    }
   }
 
   root.querySelectorAll('input[data-id]').forEach(function (el) {
