@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: One heading sat 4px off the others
+
+Knife care: the sharpening explainer's heading now sits the same 8px above its text as every other heading on the page. Log for the CI fix to 212's check.
+
 ## 2026-12-10: A two-line hole in the middle of an explanation, on phones only
 
 Knife care: the sharpening explainer's paragraphs are evenly spaced on phones and start flush under their heading. New check for uneven gaps inside a run of text.

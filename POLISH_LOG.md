@@ -2379,3 +2379,14 @@ of running text now start flush, and the four paragraphs are 16px apart everywhe
 `check-graphics.mjs` measures the gap between consecutive like paragraphs in one run of
 text on every page at 390 and 1280px, including across a column seam, and fails on more
 than a paragraph's gap. It fails on the care page as it was and passes on every other page.
+
+## 213 — The new check failed on GitHub and passed here; and one heading sat 4px off
+
+212's paragraph-gap check failed on GitHub's runner on the Questions page. Its Chromium is
+newer than the one here and keeps a closed answer's paragraphs laid out with a height, so
+the check measured between answers nobody can see. It now skips anything inside a closed
+`<details>` by name. (Pushed on its own first so the build went green.)
+
+Measuring the gap under every section heading on every page to look for the next thing:
+all headings on the care page sit 8px above their text except the one fixed in 212, which
+I had set to 12. Now 8.
