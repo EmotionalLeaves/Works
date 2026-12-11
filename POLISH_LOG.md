@@ -2623,3 +2623,29 @@ packing sheet said "Please don't post:" and "Tell me before you post it", the te
 page "greys". In Lincoln a knife is shipped or mailed. All now are, on the pages, the
 mail-in sheet and the owner guide, and the one straight apostrophe is curled. Every alt
 text and label was read as a list: they say what the thing is.
+
+## 235 — A paring knife is not a small chef's knife, and the ruler now glides between them
+
+The owner: "I want the transition from paring size to the long size to be smoother and the
+blade/handle should change." Until now the ruler drew one knife, the logo's chef's knife,
+scaled: at 3 in it was a miniature chef's knife, and moving the slider snapped it from one
+size to the next, with the depth hitting its ceiling at one length and the handle its limits
+at another.
+
+Every proportion is now a blended function of length (`knifeShape()` in
+`src/ruler-geometry.mjs`), with nothing switching at a threshold:
+
+- up to 3 in it is a paring knife: slim (0.24 as deep as long), almost no heel, the point
+  about half-way down the blade, a shorter and plainer handle with only a hint of the
+  logo's swell and hook;
+- by 6 in it is exactly the logo's knife, still held to the traced outline by the check;
+- past that the blade keeps lengthening while its depth eases into the ceiling instead of
+  hitting it, so a 12 in knife reads as a slicer.
+
+And the drawing glides: the slider still moves in half inches, but the knife eases from one
+setting to the next over about a third of a second (not at all for anyone who has asked
+their device for less motion). The price and the readout change at once, as before.
+
+`check-knife.mjs` sweeps the whole range in twentieths of an inch at both ruler scales and
+fails if any proportion jumps, and fails if a 3 in knife is drawn like a small chef's
+knife. The flow check waits for the glide before measuring the drawing.

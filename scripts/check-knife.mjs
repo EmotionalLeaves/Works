@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bladePath, handleShapes, edgePath, spinePath } from '../src/ruler-geometry.mjs';
+import { bladePath, handleShapes, edgePath, spinePath, knifeShape } from '../src/ruler-geometry.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const trace = JSON.parse(fs.readFileSync(path.join(here, 'fixtures/logo-knife.json'), 'utf8'));
@@ -71,6 +71,30 @@ if (offBlade(spinePath(LEN, X0, PX)) > 0.6) fails.push('the spine highlight is n
   const e = sample(edgePath(LEN, X0, PX)), first = e[0], last = e[e.length - 1];
   if (Math.abs(first[0] - X0) > 0.2) fails.push(`the heel is drawn ${(Math.abs(first[0] - X0) / PX).toFixed(2)} in away from the ruler's zero`);
   if (Math.abs(last[0] - (X0 + L)) > 0.2) fails.push(`a ${LEN} in knife is drawn ${((last[0] - X0) / PX).toFixed(2)} in from heel to tip`);
+}
+
+// The knife changes kind with its length, and it has to do it without a jump: the owner
+// asked for the move from paring size to the long sizes to be smooth, with the blade and
+// the handle both changing. Sweep the slider's whole range in twentieths of an inch at both
+// ruler scales and hold every proportion to a small change per step; then hold the two ends
+// to being different knives.
+for (const px of [52, 32]) {
+  let prev = null;
+  for (let i = 0; i <= 220; i++) {
+    const len = 2 + i * 0.05, k = knifeShape(len, px);
+    if (prev) {
+      const step = px * 0.05;
+      const jumps = [['blade depth', Math.abs(k.H - prev.H) / step, 1.2], ['handle depth', Math.abs(k.N - prev.N) / step, 0.7],
+        ['tip position', Math.abs(k.tipG - prev.tipG), 0.02], ['handle shape', Math.abs(k.amp - prev.amp), 0.03], ['handle length', Math.abs(k.handleLen - prev.handleLen), 0.02]];
+      for (const [what, got, max] of jumps) if (got > max) { fails.push(`the ${what} jumps at ${len.toFixed(2)} in (scale ${px}): ${got.toFixed(3)} against ${max} allowed`); i = 999; break; }
+    }
+    prev = k;
+  }
+}
+{
+  const p = knifeShape(3, 52), c = knifeShape(8, 52);
+  if (!(p.H / p.L < 0.27 && p.tipG > c.tipG + 0.15 && p.amp < 0.5 && p.handleLen < 0.85 && p.N / p.H > 0.8))
+    fails.push('a 3 in knife is drawn as a small chef\'s knife: it should be slimmer, with its point lower, almost no heel and a plainer, shorter handle');
 }
 
 const hs = handleShapes(hx, X0, LEN, PX);

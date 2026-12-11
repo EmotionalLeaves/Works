@@ -11,10 +11,25 @@
     var svgs = fig.querySelectorAll('.r-svg');
     var groups = fig.querySelectorAll('.r-band');
     function fmt(n) { return (n % 1 ? Math.floor(n) + '½' : String(n)); }
-    function update() {
-      var len = parseFloat(input.value);
-      var i = bands.findIndex(function (b) { return len <= b.to; });
-      if (i < 0) i = bands.length - 1;
+    // The slider moves in half inches and the knife changes kind along the way (a paring
+    // knife is not a short chef's knife), so the drawing glides between settings instead of
+    // jumping: `shown` is the length currently drawn, eased towards the slider's value.
+    var shown = null, frame = 0;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function glide(target) {
+      if (frame) cancelAnimationFrame(frame);
+      if (shown === null || still || !window.requestAnimationFrame) { shown = target; draw(shown); return; }
+      var from = shown, t0 = null, ms = Math.min(320, 140 + Math.abs(target - from) * 40);
+      var step = function (now) {
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+        shown = from + (target - from) * e;
+        draw(shown);
+        frame = p < 1 ? requestAnimationFrame(step) : 0;
+      };
+      frame = requestAnimationFrame(step);
+    }
+    function draw(len) {
       svgs.forEach(function (svg) {
         var X0 = Number(svg.getAttribute('data-x0')), PX = Number(svg.getAttribute('data-px'));
         svg.querySelector('.r-blade').setAttribute('d', bladePath(len, X0, PX));
@@ -38,6 +53,12 @@
         var tip = svg.querySelector('.r-tip'), xTip = X0 + len * PX;
         tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip); tip.setAttribute('y1', tipY(len, PX));
       });
+    }
+    function update() {
+      var len = parseFloat(input.value);
+      var i = bands.findIndex(function (b) { return len <= b.to; });
+      if (i < 0) i = bands.length - 1;
+      glide(len);
       groups.forEach(function (g) { g.classList.toggle('is-on', Number(g.getAttribute('data-i')) === i); });
       var strong = document.createElement('strong');
       strong.textContent = fmt(len) + ' in blade: $' + bands[i].price;

@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A paring knife is not a small chef's knife, and the ruler glides between them
+
+Blade ruler: the knife changes kind smoothly with length (paring, then the logo's chef's knife, then a slicer), blade and handle both, and the drawing eases between slider settings.
+
 ## 2026-12-10: The site told Nebraskans to post their knives
 
 American wording throughout: ship and mail instead of post, practiced, grays. One apostrophe curled.

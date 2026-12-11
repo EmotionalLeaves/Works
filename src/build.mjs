@@ -4,7 +4,7 @@ import { execSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bladePath, edgePath, bevelPath, sheenPath, handleShapes, tipY, EDGE_Y, spinePath } from './ruler-geometry.mjs';
+import { bladePath, edgePath, bevelPath, sheenPath, handleShapes, tipY, EDGE_Y, spinePath, knifeShape } from './ruler-geometry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // OFFLINE=1 builds a copy whose links point at index.html files, so it works opened straight from a folder.
@@ -515,7 +515,7 @@ function heroKnife() {
 function printKnife(cls = 'fl-knife') {
   const PX = 52, X0 = 255, len = 8, hx = 22;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.34));
+  const H = knifeShape(len, PX).H;
   const top = Math.round(EDGE_Y - H - 7), bot = EDGE_Y + 7;
   const x1 = hx - 7, x2 = Math.round(X0 + len * PX + 7);
   return `<svg class="${cls}" viewBox="${x1} ${top} ${x2 - x1} ${bot - top}" aria-hidden="true" focusable="false">
@@ -537,7 +537,7 @@ function stageKnife(stage) {
   // 136 to keep the logo's proportions; at 104 it came out stubby with its rivets crowded.
   const PX = 30, X0 = 150, len = 8, hx = 14;
   const hs = handleShapes(hx, X0, len, PX);
-  const H = Math.min(114, Math.max(30, len * PX * 0.34));
+  const H = knifeShape(len, PX).H;
   const spine = EDGE_Y - H, right = X0 + len * PX;
   const knife = `<g class="sk-knife">
       <path class="sk-handle" d="${hs.handle}"/>
@@ -807,7 +807,7 @@ if (OFFLINE) {
 }
 // The browser script reuses the exact blade drawing the build uses.
 const rulerJs = fs.readFileSync(path.join(ROOT, 'src/ruler-client.js'), 'utf8')
-  .replace('/*BLADE_PATH*/', `const bladePath = ${bladePath.toString()};`)
+  .replace('/*BLADE_PATH*/', `const knifeShape = ${knifeShape.toString()};\n  const bladePath = ${bladePath.toString()};`)
   .replace('/*GEOMETRY*/', [
     `const EDGE_Y = ${EDGE_Y};`,
     `const edgePath = ${edgePath.toString()};`,

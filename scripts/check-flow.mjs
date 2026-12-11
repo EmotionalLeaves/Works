@@ -41,7 +41,9 @@ pg.on('console', (m) => {
 // Every price the builder knows about, read off the page, so the storage check below can
 // look for any of them rather than a number typed in here.
 let orderPrices = [];
-const setLen = (v) => pg.$eval('#ruler-prices-len', (e, val) => { e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+// The drawing glides to a new length over a third of a second; the readout changes at once.
+// Wait for the glide so anything measured on the drawing is measured where it comes to rest.
+const setLen = async (v) => { await pg.$eval('#ruler-prices-len', (e, val) => { e.value = val; e.dispatchEvent(new Event('input', { bubbles: true })); }, v); await pg.waitForTimeout(420); };
 const summary = () => pg.innerText('.order-summary');
 
 // --- the ruler reads out the right band ---
