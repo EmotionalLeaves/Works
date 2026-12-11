@@ -419,7 +419,7 @@ function guidedSystem() {
   // held by its spine, and the stone comes down to the edge along a rod from a pivot. Drawn
   // side-on, as it was, the blade is a bar and the angle — the whole point — is the angle of
   // nothing in particular.
-  return `<svg class="gs" viewBox="0 0 420 240" role="img" aria-labelledby="gs-t">
+  return `<svg class="gs" viewBox="0 62 420 150" role="img" aria-labelledby="gs-t">
     <title id="gs-t">A knife seen from its tip, clamped by the spine with the edge pointing out, and a sharpening stone on a rod that pivots from a post and comes down onto the edge at a shallow fixed angle</title>
     <g class="gs-line">
       <path class="gs-base" d="M24,200 H396"/>
@@ -432,7 +432,7 @@ function guidedSystem() {
       <path class="gs-arc" d="M248,166 A70,70 0 0 1 251.2,145"/>
       <path class="gs-stone" d="M213.1,132.9 L329.4,169.6 L333.6,156.3 L217.3,119.5 Z"/>
       <path class="gs-edge" d="M262,159 L318,166 L262,173"/>
-      <text class="gs-t gs-mid" x="247" y="192">one fixed angle</text>
+      <text class="gs-t gs-mid" x="262" y="192">one fixed angle</text>
       <text class="gs-t gs-mid" x="155" y="139">clamp</text>
       <text class="gs-t gs-mid" x="285" y="124">stone</text>
       <text class="gs-t" x="106" y="92">pivot</text>

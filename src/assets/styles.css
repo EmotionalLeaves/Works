@@ -681,7 +681,8 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .gs-mid { text-anchor: middle; }
 .gs-end { text-anchor: end; }
 .gs-fig figcaption { font-size: 0.9375rem; color: var(--muted); margin-top: 0.7rem; }
-@media (max-width: 560px) { .gs-t { font-size: 15px; } }
+/* On a phone the drawing is 280px wide or less: 15 units of type came out 9px tall. */
+@media (max-width: 560px) { .gs-line .gs-t { font-size: 19px; } }
 .pack-split { display: grid; gap: 1.5rem clamp(2rem, 5vw, 3.5rem); align-items: start; }
 @media (min-width: 820px) { .pack-split { grid-template-columns: minmax(0, 34rem) minmax(0, 17rem); justify-content: start; gap: 1.5rem clamp(2rem, 6vw, 5rem); } }
 .pack-split > div > :first-child { margin-top: 0; }

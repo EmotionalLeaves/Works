@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The About drawing's labels were 9px tall on a phone
+
+About: the sharpening-system drawing loses its empty top margin and its labels are readable on phones.
+
 ## 2026-12-10: The estimate a kitchen built never reached the quote email
 
 Restaurants page: the quote email now carries the knives counted by size and the estimate shown on screen.

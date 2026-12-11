@@ -2544,3 +2544,14 @@ Also in the email: "Your name: Ana" is now "Name: Ana" (the label was written fo
 person filling in the form, not the one reading it), and the apostrophe matches the order
 email's. `check-flow.mjs` asserts that the count and the figure on screen are both in what
 will be sent.
+
+## 228 — The About drawing's labels were 9px tall on a phone
+
+Looked at the remaining pages at 320px (Knife care, Questions with answers open, About,
+Review, Terms, 404). All hold. The About page's drawing did not read: its labels came out
+about 9px tall, under 50px of empty space that was part of the drawing itself. The empty
+top is cropped (on every screen) and the labels are 19 units on phones, which is 13 to
+14px as drawn.
+
+Also read, with nothing to change: the contact form's email, a weekend-pickup order's
+email, what the Book page says after sending and when the order is resumed.
