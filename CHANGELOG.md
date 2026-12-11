@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: They don't all look like knives, and it doesn't feel smooth
+
+Blade ruler: small knives come to a real point and keep the handle's character; dragging the slider or the drawing now moves the knife continuously with the pointer and settles on the nearest half inch.
+
 ## 2026-12-10: The phone's ruler drew a 12 in knife as a cleaver
 
 The blade depth ceiling now scales with each drawing, so the phone ruler, stage drawings and home page draw long knives with the same proportions as the desktop ruler.

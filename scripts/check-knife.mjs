@@ -93,7 +93,7 @@ for (const px of [52, 32]) {
 }
 {
   const p = knifeShape(3, 52), c = knifeShape(8, 52);
-  if (!(p.H / p.L < 0.27 && p.tipG > c.tipG + 0.15 && p.amp < 0.5 && p.handleLen < 0.85 && p.N / p.H > 0.8))
+  if (!(p.H / p.L < 0.27 && p.tipG > c.tipG + 0.15 && p.amp < 0.75 && p.handleLen < 0.85 && p.N / p.H > 0.7))
     fails.push('a 3 in knife is drawn as a small chef\'s knife: it should be slimmer, with its point lower, almost no heel and a plainer, shorter handle');
 }
 

@@ -2657,3 +2657,38 @@ is 2.2 in on the desktop ruler and 3.6 in on the phone's, so the phone drew long
 half as tall again as the desktop did. The ceiling is now 2.19 in at each drawing's own
 scale. The desktop ruler and the printed knife are unchanged; the phone's ruler, the four
 stage drawings and the home page's knife now draw the same proportions as they do.
+
+## 237 — A few more phrases an American wouldn't say
+
+Second pass over my own wording, after "post". "Dry straight away" (a heading, the care
+card, and one sentence) is "right away" in Nebraska; "paid when you collect them" and "I
+collect them on the weekend" are "pick them up", which is also what the service is called
+on every page. Left alone where it reads naturally in American English ("for collection",
+"what I collect" on the privacy page, and the kitchens promise the owner has been asked
+about).
+
+Also checked after 235: at every length from 2 to 13 in, in quarter inches, at both ruler
+scales, the grind line and the highlight stay inside the blade and the rivets inside the
+handle; and the in-between knives from 3 to 5.5 in were looked at one by one.
+
+## 238 — "They don't all look like knives, and it doesn't feel smooth"
+
+The owner, on 235. Both true.
+
+The small knives had a blunt, beaked nose: the spine ran flat almost to the end and
+dropped, and the edge barely rose. A paring knife comes to a point. The spine now starts
+falling at 38% of the blade and the edge rises to meet it, so the tip is an acute point;
+the paring handle keeps the logo handle's character at a lower amplitude instead of
+flattening into lumps. Ten lengths from 2 to 13 in were drawn side by side and looked at.
+
+It did not feel smooth because the slider moved in half inches and each step set off a
+short animation, so a drag was a string of small catch-ups. Under a finger or a mouse the
+drawing now follows the pointer exactly: the slider counts in twentieths of an inch while
+it is being dragged (the thumb moves with the finger, not in hops), dragging on the
+drawing does the same, and letting go settles on the nearest half inch. Keys and screen
+readers still move in half inches and glide. Measured with a real pointer in Chrome,
+Safari's and Firefox's engines: 40 pointer moves give 40 distinct knives, and release
+lands on a half inch with the price to match.
+
+Also in this release, held back by the interruption: the wording changes from 237
+("right away", "pick them up").

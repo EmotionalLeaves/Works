@@ -41,7 +41,7 @@ const pickupSteps = (s, h) => `
 <ol class="steps">
   <li><strong>Ask for a pickup.</strong> <a href="${h.bookHref}">Send your order</a> and tell me where to collect: ${h.esc(s.pickup.from)}. ${h.esc(s.pickup.area)} only for now.</li>
   <li><strong>Leave them ready.</strong> Every blade wrapped and reasonably clean, in a bag or box with your name and phone number on it.</li>
-  <li><strong>I collect them on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
+  <li><strong>I pick them up on the weekend.</strong> Pickups and returns happen on ${h.esc(s.pickup.days)} only.</li>
   <li><strong>I bring them back the same way.</strong> To the same spot or to you. Pay by card, or cash if we meet.</li>
 </ol>
 <p class="small">${pickupFee(s)}.</p>`;
@@ -494,7 +494,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <p class="lead-dark">I'm J. Ledbetter, the cook behind ${h.esc(s.name)}, here in ${h.esc(s.city)}.</p>
     <p>Most of my day is spent at a cutting board, so I know what a kitchen knife goes through: hours of prep, hard boards, the odd trip through a dishwasher. I sharpen for an edge that holds up to that, not one that only looks good on the first tomato.</p>
     <p>Right now I do one thing, sharpening, and I take my time over it: by hand, on a guided system rather than a grinder. Every knife is checked before I start, and if it needs more than you asked for, I check with you before doing anything. Repairs and restoration will come later, once I can do them to the same standard.</p>
-    <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me collect them on a weekend if you're in ${h.esc(s.city)}, or mail them in from anywhere in the US.</p>
+    <p>You can drop knives off with me outside ${h.esc(s.dropOffPlace)}, have me pick them up on a weekend if you're in ${h.esc(s.city)}, or mail them in from anywhere in the US.</p>
     <p class="signature">J. Ledbetter</p>
     <p class="fine">${h.esc(s.legalName)} is a registered ${h.esc(h.state)} limited liability company.</p>
     ${ctaRow(h)}
@@ -660,7 +660,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <div>
       <h2>Good to know</h2>
       <ul class="plain">
-        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>).${s.availability ? ` Usually free ${h.esc(s.availability)}.` : ''} I'll tell you exactly where to meet when I confirm the time. Pay by card or cash when you collect them.</li>
+        <li>Drop-off is outside ${h.esc(s.dropOffPlace)} (<a href="${h.mapsHref}">map</a>).${s.availability ? ` Usually free ${h.esc(s.availability)}.` : ''} I'll tell you exactly where to meet when I confirm the time. Pay by card or cash when you pick them up.</li>
         <li>Pickups and returns are for ${h.esc(s.pickup.area)}, on ${h.esc(s.pickup.days)}: ${pickupFee(s)}.</li>
         <li>Mail-in works from anywhere in the US, minimum ${s.mailIn.minimumKnives} knives. <a href="${h.link('print/mail-in-sheet')}">Printable packing sheet</a>, and printing this page gives you the order itself to go in the box.</li>
         <li>Usually ready in ${h.esc(s.turnaround)}. <a href="${h.link('how-it-works')}">How each way works</a>.</li>
@@ -765,7 +765,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <div class="care-pair">
     <div class="care-item">
     <h2 id="dull">How to tell a knife is dull</h2>
-    <p>Try slicing a ripe tomato with no downward pressure. A sharp knife bites into the skin straight away. A dull one slides, then squashes. Another test: hold a sheet of printer paper by one corner and slice down through it. A sharp edge cuts cleanly; a dull one tears or snags.</p>
+    <p>Try slicing a ripe tomato with no downward pressure. A sharp knife bites into the skin right away. A dull one slides, then squashes. Another test: hold a sheet of printer paper by one corner and slice down through it. A sharp edge cuts cleanly; a dull one tears or snags.</p>
     </div>
     <div class="care-item">
     <h2 id="honing">Honing is not sharpening</h2>
@@ -832,7 +832,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <p>Wood and plastic boards give a little under the edge. Glass, stone, slate, marble and plates don't, and they dull a knife in a few cuts. Scrape food off the board with the spine, not the edge.</p>
     </div>
     <div class="care-item">
-    <h2 id="washing">Wash by hand, dry straight away</h2>
+    <h2 id="washing">Wash by hand, dry right away</h2>
     <p>Dishwashers knock knives against other things and the heat and detergent are hard on handles. Wash by hand with soap, rinse, and dry right away. Never leave knives soaking in a sink: under the suds you can't see them, and neither can the next person to reach in.</p>
     </div>
     <div class="care-item">
@@ -971,7 +971,7 @@ ${s.googleReviewUrl ? '' : `
     <h2>Weekend pickup</h2>
     <p>Pickup is available for ${h.esc(s.pickup.area)} only. Pickups and returns happen on ${h.esc(s.pickup.days)} only. Knives left in a mailbox or mail room for collection are your responsibility until they are collected, and are returned to the same place at your risk unless you ask for an in-person handover.</p>
     <h2>Payment</h2>
-    <p>Drop-off orders are paid when you collect them. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before you ship the knives, once the final total is confirmed. Prices are shown before sales tax, which is added at payment.</p>
+    <p>Drop-off orders are paid when you pick them up. Weekend pickup orders are paid when the knives are returned. Mail-in orders are paid before you ship the knives, once the final total is confirmed. Prices are shown before sales tax, which is added at payment.</p>
     <h2>Redo guarantee</h2>
     <p>If you're not satisfied with an edge, return the item within ${s.retouchDays} days of getting it back for a free redo. ${redoMailIn(s, true)} Refunds are given only for work that wasn't done.</p>
     <h2>Unclaimed items</h2>
@@ -1549,7 +1549,7 @@ ol { margin: 0; padding-left: 0.25in; } li { margin-bottom: 0.035in; }
   <h2>Keep that edge.</h2>
   <ul>
     <li>Cut on wood or plastic, never glass, stone or plates.</li>
-    <li>Wash by hand and dry straight away. No dishwasher.</li>
+    <li>Wash by hand and dry right away. No dishwasher.</li>
     <li>Store it in a block, on a magnet or in a guard, not loose in a drawer.</li>
     <li>A few light strokes on a honing rod before cooking keeps it sharp for longer.</li>
   </ul>

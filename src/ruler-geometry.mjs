@@ -42,22 +42,24 @@ export function knifeShape(len, PX) {
   const L = len * PX;
   const u = Math.max(0, Math.min(1, (len - 3) / 3)), s = u * u * (3 - 2 * u); // 0 paring, 1 chef
   const mix = (a, b) => a + (b - a) * s;
-  const raw = L * mix(0.24, 0.34);
+  const raw = L * mix(0.22, 0.34);
   // Eases into a ceiling of 2.19 in of depth instead of hitting it. The ceiling is in inches
   // at the drawing's own scale (114 units on the wide ruler), so the phone's ruler, the
   // stage drawings and the home page all draw a 12 in knife as the same slicer.
   const cap = PX * 2.19, ease = PX * 0.19, knee = cap - ease;
   const H = Math.max(PX * 0.5, raw < knee ? raw : cap - ease * Math.exp(-(raw - knee) / ease));
-  const N = Math.min(PX * 0.92, Math.max(PX * 0.42, H * mix(0.9, 0.42)));
+  const N = Math.min(PX * 0.92, Math.max(PX * 0.42, H * mix(0.8, 0.42)));
   return {
     L, H, N, s,
     spineY: 215 - H,
-    spineFlat: mix(0.6, 0.51),   // how far the spine runs straight
-    tipG: mix(0.55, 0.305),      // how far down the blade the point sits
-    bellyFrom: mix(0.3, 0.13),   // how far the edge runs flat before it rises
-    e1x: mix(0.62, 0.51), e2x: mix(0.9, 0.85), e2y: mix(0.9, 0.82),
-    amp: mix(0.3, 1),            // how much of the logo handle's swell and hook
-    handleLen: mix(0.74, 1),     // share of the space behind the blade the handle takes
+    spineFlat: mix(0.38, 0.51),  // how far the spine runs straight
+    c1: mix(0.3, 0.25),          // how gently it starts to fall
+    c2x: mix(0.84, 0.92), c2g: mix(0.52, 0.393), // how it arrives at the point
+    tipG: mix(0.62, 0.305),      // how far down the blade the point sits
+    bellyFrom: mix(0.18, 0.13),  // how far the edge runs flat before it rises
+    e1x: mix(0.55, 0.51), e2x: mix(0.84, 0.85), e2y: mix(0.95, 0.82),
+    amp: mix(0.6, 1),            // how much of the logo handle's swell and hook
+    handleLen: mix(0.8, 1),      // share of the space behind the blade the handle takes
   };
 }
 
@@ -66,7 +68,7 @@ export function bladePath(len, X0, PX) {
   const x = (f) => r(X0 + k.L * f), y = (g) => r(k.spineY + k.H * g), nx = (m) => r(X0 - k.N * m);
   const drop = k.H - k.N;
   return `M${nx(0.65)},${r(k.spineY)} H${x(k.spineFlat)}`
-    + ` C${x(k.spineFlat + 0.25)},${r(k.spineY)} ${x(0.92)},${y(k.tipG * 0.393)} ${x(1)},${y(k.tipG)}`
+    + ` C${x(k.spineFlat + k.c1)},${r(k.spineY)} ${x(k.c2x)},${y(k.tipG * k.c2g)} ${x(1)},${y(k.tipG)}`
     + ` C${x(k.e2x)},${y(k.e2y)} ${x(k.e1x)},215 ${x(k.bellyFrom)},215 H${X0}`
     + ` C${nx(0.02)},${r(k.spineY + k.N + drop * 0.48)} ${nx(0.19)},${r(k.spineY + k.N + drop * 0.1)} ${nx(0.65)},${r(k.spineY + k.N)}Z`;
 }
@@ -112,7 +114,7 @@ export function handleShapes(hx, X0, len, PX) {
 export function spinePath(len, X0, PX) {
   const r = (n) => Math.round(n * 10) / 10, k = knifeShape(len, PX);
   const x = (f) => r(X0 + k.L * f), y = (g) => r(k.spineY + k.H * g);
-  return `M${r(X0 - k.N * 0.65)},${r(k.spineY)} H${x(k.spineFlat)} C${x(k.spineFlat + 0.25)},${r(k.spineY)} ${x(0.92)},${y(k.tipG * 0.393)} ${x(1)},${y(k.tipG)}`;
+  return `M${r(X0 - k.N * 0.65)},${r(k.spineY)} H${x(k.spineFlat)} C${x(k.spineFlat + k.c1)},${r(k.spineY)} ${x(k.c2x)},${y(k.tipG * k.c2g)} ${x(1)},${y(k.tipG)}`;
 }
 
 // Soft highlight down the flat of the blade.

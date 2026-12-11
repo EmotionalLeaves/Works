@@ -54,11 +54,23 @@
         tip.setAttribute('x1', xTip); tip.setAttribute('x2', xTip); tip.setAttribute('y1', tipY(len, PX));
       });
     }
-    function update() {
-      var len = parseFloat(input.value);
+    // Two ways the drawing moves. While a finger or a mouse is dragging, it follows the
+    // pointer exactly, at whatever length that is: nothing to wait for and nothing to catch
+    // up, which is the only thing that feels smooth under a thumb. When the value changes
+    // any other way (a key, a tap, a screen reader), it glides to the new setting. The
+    // price and the readout always speak in half inches, the way the price list does.
+    var half = function (v) { return Math.round(v * 2) / 2; };
+    function follow(raw) {
+      if (frame) { cancelAnimationFrame(frame); frame = 0; }
+      shown = raw; draw(raw); readout(half(raw));
+    }
+    function update() { var len = half(parseFloat(input.value)); readout(len); glide(len); }
+    var lastRead = null;
+    function readout(len) {
+      if (len === lastRead) return;   // a drag passes through the same half inch many times
+      lastRead = len;
       var i = bands.findIndex(function (b) { return len <= b.to; });
       if (i < 0) i = bands.length - 1;
-      glide(len);
       groups.forEach(function (g) { g.classList.toggle('is-on', Number(g.getAttribute('data-i')) === i); });
       var strong = document.createElement('strong');
       strong.textContent = fmt(len) + ' in blade: $' + bands[i].price;
@@ -84,7 +96,25 @@
         localStorage.setItem(key, JSON.stringify(o));
       } catch (err) { /* storage unavailable: the Book page still opens */ }
     });
-    input.addEventListener('input', update);
+    // The slider itself counts in half inches for a keyboard or a screen reader. Under a
+    // pointer it counts in twentieths, so the thumb and the knife move with the finger and
+    // not in nine-pixel hops; letting go settles it on the nearest half inch.
+    var fine = false, firstMove = false, coarse = input.step || '0.5';
+    input.addEventListener('pointerdown', function () { fine = true; firstMove = true; input.step = '0.05'; });
+    var release = function () {
+      if (!fine) return;
+      fine = false;
+      var v = half(parseFloat(input.value));
+      input.step = coarse; input.value = v;
+      update();
+    };
+    ['pointerup', 'pointercancel', 'change', 'blur'].forEach(function (ev) { input.addEventListener(ev, release); });
+    input.addEventListener('input', function () {
+      if (!fine) { update(); return; }
+      var raw = parseFloat(input.value);
+      // a tap on the track is a jump, so glide to it; after that, follow
+      if (firstMove) { firstMove = false; readout(half(raw)); glide(raw); } else follow(raw);
+    });
     // Touch or drag anywhere on the drawing to set the length directly.
     svgs.forEach(function (svg) {
       var dragging = false;
@@ -93,16 +123,18 @@
         var vbW = svg.viewBox.baseVal.width;
         var X0 = Number(svg.getAttribute('data-x0')), PX = Number(svg.getAttribute('data-px'));
         var units = (e.clientX - box.left) / box.width * vbW;
-        var len = Math.round(((units - X0) / PX) * 2) / 2;
-        len = Math.max(Number(input.min), Math.min(Number(input.max), len));
-        if (String(len) !== input.value) { input.value = len; update(); }
+        var raw = Math.max(Number(input.min), Math.min(Number(input.max), (units - X0) / PX));
+        input.value = half(raw);
+        if (first) { first = false; readout(half(raw)); glide(raw); } else follow(raw);
       };
+      var first = false;
       svg.style.touchAction = 'pan-y';
       svg.style.cursor = 'ew-resize';
-      svg.addEventListener('pointerdown', function (e) { dragging = true; svg.setPointerCapture(e.pointerId); setFrom(e); });
+      svg.addEventListener('pointerdown', function (e) { dragging = true; first = true; svg.setPointerCapture(e.pointerId); setFrom(e); });
       svg.addEventListener('pointermove', function (e) { if (dragging) setFrom(e); });
-      svg.addEventListener('pointerup', function () { dragging = false; });
-      svg.addEventListener('pointercancel', function () { dragging = false; });
+      var drop = function () { if (dragging) { dragging = false; update(); } };
+      svg.addEventListener('pointerup', drop);
+      svg.addEventListener('pointercancel', drop);
     });
     fig.classList.add('is-live');
     update();
