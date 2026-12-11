@@ -2472,3 +2472,10 @@ Three causes, three fixes:
 Prices is three full sheets, Terms two, Contact one. `check-graphics.mjs` prints every page
 and fails if a last sheet holds fewer than 40 characters (where the PDF tools exist, which
 is here and not on GitHub's runner).
+
+## 221 — How it works printed a picture of a sheet you could print
+
+On paper the page showed the packing sheet's thumbnail: an invitation to print, on a
+printout, and an empty box whenever the image hadn't loaded before printing. It no longer
+prints (the sentence linking to the sheet still does). The page is three sheets instead
+of four.

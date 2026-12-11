@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: How it works printed a picture of a sheet you could print
+
+The packing sheet's thumbnail no longer prints with the How it works page, which is now three sheets instead of four.
+
 ## 2026-12-10: Printed pages wasted sheets
 
 Pages printed from the site break across sheets properly: Prices is three full sheets instead of four, Terms no longer ends on a blank one, and a check prints every page to catch it.

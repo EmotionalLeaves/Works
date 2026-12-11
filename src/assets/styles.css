@@ -635,6 +635,11 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
      spill onto one more sheet: Terms printed a blank third page for 16px of it. */
   main > section:last-of-type { padding-bottom: 0 !important; }
   main > section:last-of-type > .wrap > :last-child, main > section:last-of-type > .wrap > :last-child > :last-child { margin-bottom: 0 !important; }
+  /* A picture of a sheet you could print is an invitation, like the ruler offer: noise on a
+     sheet that has already been printed, and it printed as an empty box when it hadn't loaded. */
+  .pack-sheet { display: none !important; }
+  /* Three columns of steps become one on paper; let that one use the sheet's width. */
+  .steps-cols > *, .steps-cols .steps, .pack-split > * { max-width: none !important; }
   /* The tables' top margin is the gap under the ruler, and the ruler doesn't print. */
   .price-tables { margin-top: 0 !important; }
   details.qa > p { display: block; }
