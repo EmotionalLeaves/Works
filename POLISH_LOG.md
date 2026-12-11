@@ -2564,3 +2564,10 @@ the chef was shown, quoted in the guide so the owner knows what to expect); it q
 estimator's small print in wording that changed some releases ago; and it described the
 printed order slip without the name line it now opens with. The README lists the
 consistency measurements `check-graphics.mjs` has gained since 200.
+
+## 230 — One dead style rule, and the reply template now knows about the estimate
+
+Audited the stylesheet's 222 class names against every page and script after the last
+thirty releases: one is unused (`.gs-end`, left behind when the About drawing was redrawn),
+now removed. The restaurant-quote reply template gains a note that the customer's email
+ends with the figure the site showed them, so the reply should match or beat it.

@@ -679,7 +679,6 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .gs-line .gs-arc { stroke: var(--steel); stroke-width: 1.2; }
 .gs-line .gs-t { font: 400 13px var(--sans); fill: var(--muted); stroke: none; }
 .gs-mid { text-anchor: middle; }
-.gs-end { text-anchor: end; }
 .gs-fig figcaption { font-size: 0.9375rem; color: var(--muted); margin-top: 0.7rem; }
 /* On a phone the drawing is 280px wide or less: 15 units of type came out 9px tall. */
 @media (max-width: 560px) { .gs-line .gs-t { font-size: 19px; } }

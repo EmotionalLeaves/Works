@@ -65,6 +65,10 @@ choose, say it in the same message as the good news about the rest.
 
 ## Restaurant quote
 
+Their email ends with what they counted on the site and the figure it showed them
+("Site estimate: $144 a round…"). That figure is your published rate, so the price you
+reply with should match it or beat it, never exceed it without saying why.
+
 > Hi [name], thanks for asking. For about [number] knives every [week / two weeks / month], I can do $[price] per knife, collected and returned on [day] each round, billed once a month. Want to try a first round on [date]?
 
 ## Away or busy

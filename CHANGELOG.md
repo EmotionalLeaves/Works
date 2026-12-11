@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: One dead style rule, and the reply template knows about the estimate
+
+Removed an unused style rule; the restaurant-quote reply template now mentions the site estimate that arrives in the customer's email.
+
 ## 2026-12-10: The owner guide described the quote email as it used to be
 
 Docs only: the owner guide now shows the quote email as it arrives and the printed order slip as it prints; the README lists the newer checks.
