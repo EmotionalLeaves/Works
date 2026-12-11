@@ -121,6 +121,15 @@ one has to find something.
 
 Each printable PDF is compared with the page size its sheet asks for, and the business card PDF has to be two pages of 3.75 x 2.25in — a 3.5 x 2in card with the eighth-inch bleed the docs promise a print shop, since a print run is the one mistake here that costs money to find out about. `node scripts/check-qr.mjs` reads each QR image back and decodes it — it is a small QR decoder, because none is installed here — and fails if one scans as anything other than the address `data/site.json` gives. The codes are on the flyer and its tear-off tabs, the business cards, the kitchen sheet, the price list, the care cards and the review cards: a wrong one is wrong on paper, in somebody's hand, and nothing on a screen would ever show it. Finally `node scripts/check-flow.mjs`, which drives the blade ruler and the order builder in a real browser and fails if the arithmetic, the rules (mail-in minimum, add-ons alone), the order email or the quote form stop behaving — including with browser storage blocked, as in private browsing. All of these run on every push. `ENGINE=webkit` or `ENGINE=firefox` runs the same behavioural checks in those engines; `check-all.sh` does all three when their browsers are installed, and says so when they aren't.
 
+`check-graphics.mjs` also measures consistency, page by page, because these are the faults
+nobody sees until they are pointed out: every section starts on the logo's left edge and
+at its own padding; like paragraphs in one run of text are evenly spaced; no line of
+running text is longer than about 92 characters; text fields are one height on every form,
+in each browser engine installed; a field's hint fits the field at 320px; every drawn
+handle keeps the logo's proportion; the printed ruler's numerals sit inside its frame; and
+a page printed by a customer never ends on a blank or near-blank sheet (needs the PDF
+tools, so that one runs here and not on GitHub).
+
 `node scripts/check-knife.mjs` holds every drawn knife to the knife in the logo. The
 logo's knife was traced into `scripts/fixtures/logo-knife.json`, and the blade and handle in
 `src/ruler-geometry.mjs` have to sit on that outline, with three rivets and no bolster, and

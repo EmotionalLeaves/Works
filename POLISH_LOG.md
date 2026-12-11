@@ -2555,3 +2555,12 @@ top is cropped (on every screen) and the labels are 19 units on phones, which is
 
 Also read, with nothing to change: the contact form's email, a weekend-pickup order's
 email, what the Book page says after sending and when the order is resumed.
+
+## 229 — The owner guide described the quote email as it used to be
+
+Read the owner guide against releases 198 to 228. Three places were behind: it said the
+quote email carries only a knife count (it now ends with the count by size and the figure
+the chef was shown, quoted in the guide so the owner knows what to expect); it quoted the
+estimator's small print in wording that changed some releases ago; and it described the
+printed order slip without the name line it now opens with. The README lists the
+consistency measurements `check-graphics.mjs` has gained since 200.

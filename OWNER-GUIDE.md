@@ -106,14 +106,22 @@ The For kitchens page now does the arithmetic for them. A chef types how many kn
 each kind they'd hand over in one round, and the page shows what that round costs at your
 published rates, with the discount from five knives and the free pickup from ten already
 taken off, plus a rough monthly figure once they pick how often. Their knife count then
-drops into the quote form, so the mail you get already says how big the job is.
+drops into the quote form, and the email you get ends with exactly what they counted and
+what the page told them:
+
+    Counted on the site:
+    - 2 × Knives, up to 5 in
+    - 10 × Knives, 5½ to 9 in
+    Site estimate: $144 a round ($16 off at 5+, pickup free at 10+, about $312 a month)
+
+So you know the figure they are expecting before you reply.
 
 Two things worth knowing:
 
 - **It can only ever quote your published prices.** It has no separate rate card. If you
   want to charge a kitchen less than the list, the figure they see is the ceiling, and your
   reply beats it — which is a good position to be in.
-- **The page says so.** Underneath the figure: "Send the form below and I'll confirm a
+- **The page says so.** Underneath the figure: "Send the quote form and I'll confirm a
   price for your volume and schedule." Nothing on the page is a binding quote.
 
 If you'd rather kitchens didn't see a number at all, say so and it comes out.
@@ -156,8 +164,8 @@ twice.
 ## Two things customers can do that you should know about
 
 **They can print their own order.** Printing the Book page with an order built on it gives
-a clean slip: the knives they chose with counts, how they're handing them over, their
-details and the full total. The mail-in steps point at it, so expect some boxes to arrive
+a clean slip: your business name, site and email across the top, then the knives they
+chose with counts, how they're handing them over, their details and the full total. The mail-in steps point at it, so expect some boxes to arrive
 with one inside. Nothing to set up; it is just what that page prints.
 
 **They can work out which knife is which.** The prices page draws the difference between a

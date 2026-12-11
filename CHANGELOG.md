@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The owner guide described the quote email as it used to be
+
+Docs only: the owner guide now shows the quote email as it arrives and the printed order slip as it prints; the README lists the newer checks.
+
 ## 2026-12-10: The About drawing's labels were 9px tall on a phone
 
 About: the sharpening-system drawing loses its empty top margin and its labels are readable on phones.
