@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Stranded last words on the printed sheets
+
+Printed sheets: short paragraphs and list items break into even lines instead of leaving one word on the last.
+
 ## 2026-12-10: The line under eight page titles ended on one stranded word
 
 The sentence under each page title now breaks into even lines instead of leaving one word on the last.

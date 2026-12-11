@@ -27,3 +27,8 @@ body { font: 400 10.5pt/1.4 'Hanken Grotesk', Arial, sans-serif; color: #000; ba
 .print-pdf { display: inline-block; background: #000; color: #fff; text-decoration: none; font-weight: 500; padding: 0.55rem 1rem; }
 .print-note { font-size: 0.9rem; margin-top: 0.45rem !important; }
 .print-pdf:focus-visible { outline: 3px solid #27467f; outline-offset: 2px; }
+
+/* Short paragraphs and list items on the sheets are set as even lines: at a fixed paper
+   width a line that ends on one stranded word ("…will be / wrong.") stays that way on
+   every copy printed. Browsers only balance blocks of a few lines, so long text is untouched. */
+.sheet p, .sheet li { text-wrap: balance; }

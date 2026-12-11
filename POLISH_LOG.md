@@ -2502,3 +2502,15 @@ Measured the last line of every heading and lead paragraph at 320, 390 and 1280p
 Headings are fine. The sentence under the page title was not: "…if yours isn't here,
 just / ask." on Questions, "…the same care for every / one." on How it works, and six
 more across the three widths. Those few lines are now set as a block of even lines.
+
+## 225 — Stranded last words on the printed sheets
+
+Ran the same last-line measurement over the eleven printed sheets. Five paragraphs ended
+on one short word: "…will be / wrong." on the blade ruler, "…or / plates." on the care
+card, two steps on the kitchen sheet and the value note on the mail-in sheet. On paper
+that is permanent. Short paragraphs and list items on the sheets are now set in even
+lines; every sheet still fits its page (all sheet checks pass) and the flyer, kitchen
+sheet, mail-in sheet and price list were looked at after the change.
+
+Also read the order email as it arrives, for a mail-in and a drop-off order: subject,
+items, total, how, name, contact and notes all read cleanly. Nothing to change.
