@@ -71,7 +71,7 @@ These are all empty. Nothing breaks while they are — the site simply leaves ou
 - **`phone`** — every other sharpener in Lincoln lists a number, and some people will always ring rather than email. Set it and it appears across the site and on the printed sheets. Left empty, the contact page explains that email is the surest way to reach you, so the absence doesn't read as an oversight.
 - **`instagram`** — your handle, without the @.
 - **`profiles`** — links to the business elsewhere: your Google Business Profile, a BBB listing, a Facebook page. They go into the business record search engines read, which is how Google knows the site and the listing are one business. See "Getting found once you're live".
-- **`shipTo`** — the address mail-in customers post to, printed on the packing sheet. Until it's set, the sheet says "the address I sent you when I confirmed your order".
+- **`shipTo`** — the address mail-in customers ship to, printed on the packing sheet. Until it's set, the sheet says "the address I sent you when I confirmed your order".
 - **`bookingUrl`, `mailInUrl`** — Square links, if you ever set Square up. Until then, both buttons go to the Book page, which works.
 
 ## Change a price, the turnaround, or contact details
@@ -93,7 +93,7 @@ Common fields:
 - `lengthBands`: the three blade-length prices
 - `otherServices`: serrated, shears, extras (an extra's price starts with `+`)
 - `dropOffPlace`, `dropOffStreet`, `dropOffPostalCode`: the drop-off address, as people read it and split up for the map link and the business record. Change all three together.
-- `shipTo`: the address mail-in customers post to, printed on the packing sheet. Left empty, the sheet says "the address I sent you when I confirmed your order" instead.
+- `shipTo`: the address mail-in customers ship to, printed on the packing sheet. Left empty, the sheet says "the address I sent you when I confirmed your order" instead.
 - `instagram`: your handle without the @. Adds a link; leave empty and nothing appears.
 - `dropOff`: where drop-off happens. It is a plain setting, so it can be anywhere that suits you — a parking lot, a coffee shop, outside work — not only home. Change it here and the site, the flyer, the price list and the map link all follow.
 - `pickup`: `fee`, `freeFromKnives`, `days`, `from`
@@ -149,7 +149,7 @@ in one place because the first time is the only time it is hard.
 6. **Sharpen, hone, cut-test, wipe down, wrap.** That is the list the home page gives, in
    that order, and it is what they have been told to expect.
 7. **Tell them they're ready**: "Your knives are ready".
-8. **Hand them over and take payment.** Card or cash in person, before posting for mail-in.
+8. **Hand them over and take payment.** Card or cash in person, before they ship for mail-in.
    Put a care card (`/print/care-card/`) in with them and write a date on the "next
    sharpening, around" line — three months out for a home cook.
 9. **Mark the log paid**, and the day they went back.

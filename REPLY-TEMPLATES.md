@@ -48,7 +48,7 @@ difference. Never sharpen it at the higher price and bill after; ask first, ever
 > add $[amount] for the extra weight / hold it for you to collect].
 
 Decide once what you do here and answer the same way every time — it's the one situation
-where somebody has already paid to post you something you can't work on. Whatever you
+where somebody has already paid to ship you something you can't work on. Whatever you
 choose, say it in the same message as the good news about the rest.
 
 ## Your knives are ready
