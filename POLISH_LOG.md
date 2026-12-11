@@ -2571,3 +2571,18 @@ Audited the stylesheet's 222 class names against every page and script after the
 thirty releases: one is unused (`.gs-end`, left behind when the About drawing was redrawn),
 now removed. The restaurant-quote reply template gains a note that the customer's email
 ends with the figure the site showed them, so the reply should match or beat it.
+
+## 231 — A returning customer could get this week's page with last week's stylesheet
+
+Looked at how the web build loads. Pages asked for `assets/styles.css` and the scripts by
+plain name. A browser (and the host) keeps those for a while, so after a release a
+returning visitor can be served new markup with the old rules: exactly the kind of
+half-styled page nobody can reproduce afterwards. With 230 releases, most of them touching
+the stylesheet, that matters the day the site goes live.
+
+Every stylesheet and script reference in the web build now carries a short hash of the
+file (`styles.css?v=e7563dea`), so a changed file has a new address and an unchanged one
+stays cached. The page's own recorded date ignores the stamp, so the sitemap's dates still
+move only when a page's content does. The offline copy is unchanged. `check.mjs` fails if
+a reference has no stamp or one that doesn't match the file as built (proved by removing
+one). Sitemap and robots were compared with the page list: correct.

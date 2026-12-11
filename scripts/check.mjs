@@ -543,6 +543,23 @@ for (const file of files) {
   }
 })();
 
+// On the web build every stylesheet and script is asked for by an address that changes
+// when the file does, so a browser holding last week's stylesheet can't pair it with this
+// week's page. The stamp has to be there and has to be the hash of the file as built.
+if (path.basename(dir) === 'dist') {
+  const crypto = await import('node:crypto');
+  for (const f of files) {
+    const html = fs.readFileSync(f, 'utf8');
+    for (const m of html.matchAll(/(?:href|src)="([^"]*assets\/([\w-]+\.(?:css|js)))(\?v=([0-9a-f]+))?"/g)) {
+      const file = path.join(dir, 'assets', m[2]);
+      if (!fs.existsSync(file)) continue;
+      const want = crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+      if (!m[4]) errors.push(`${rel(f)}: asks for ${m[2]} with no version stamp, so a returning visitor can get an old copy with a new page`);
+      else if (m[4] !== want) errors.push(`${rel(f)}: asks for ${m[2]}?v=${m[4]} but the file built is ${want}`);
+    }
+  }
+}
+
 if (errors.length) {
   console.error(`${errors.length} problem(s) in ${rel(dir) || dir}:\n` + errors.map((e) => '  - ' + e).join('\n'));
   // Easy mistake to make: the printables link to PDFs that a separate step builds,

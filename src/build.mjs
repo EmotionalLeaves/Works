@@ -823,6 +823,19 @@ const siteJs = fs.readFileSync(path.join(ROOT, 'src/site-client.js'), 'utf8')
   .replace('/*SITE_URL*/', `var SITE_URL = ${JSON.stringify(String(site.url).replace(/\/$/, ''))}, SITE_NAME = ${JSON.stringify(site.name)};`);
 fs.writeFileSync(path.join(OUT, 'assets/site.js'), siteJs);
 
+// A returning customer's browser keeps the stylesheet and the scripts for a while. After a
+// release that can pair a new page with an old stylesheet: new markup, old rules. Each
+// reference carries a short hash of the file it points at, so a changed file is a new
+// address and an unchanged one stays cached. Web build only: the offline copy is opened
+// from a folder, where nothing is cached and a bare file name is the safest thing to ask for.
+const assetStamp = {};
+const stamp = (html) => OFFLINE ? html : html.replace(/assets\/((?:styles|print)\.css|(?:ruler|order|quote|site)\.js)(?=")/g, (m, name) => {
+  if (!(name in assetStamp)) {
+    const f = path.join(OUT, 'assets', name);
+    assetStamp[name] = fs.existsSync(f) ? crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 8) : '';
+  }
+  return assetStamp[name] ? `${m}?v=${assetStamp[name]}` : m;
+});
 const urls = [];
 let built = 0;
 for (const page of pages) {
@@ -835,7 +848,7 @@ for (const page of pages) {
   const file = page.slug === '404' ? path.join(OUT, '404.html')
     : page.slug ? path.join(OUT, page.slug, 'index.html') : path.join(OUT, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, smarten(html));
+  fs.writeFileSync(file, stamp(smarten(html)));
   if (page.slug !== '404' && !page.noindex && !page.print && !page.redirect) {
     // A page's lastmod should move when that page changes, not when anything in the repo
     // does. Hash the page's own markup and keep the date from the last time the hash was

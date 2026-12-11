@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: A returning customer could get this week's page with last week's stylesheet
+
+Web build: stylesheet and script references carry a hash of the file, so browsers fetch a new copy exactly when it changes. Checked.
+
 ## 2026-12-10: One dead style rule, and the reply template knows about the estimate
 
 Removed an unused style rule; the restaurant-quote reply template now mentions the site estimate that arrives in the customer's email.
