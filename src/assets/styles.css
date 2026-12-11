@@ -497,7 +497,6 @@ html:not(.js) .r-add { display: none; }
    rather than a control, so it shouldn't draw a focus ring around the whole page. */
 main[tabindex="-1"]:focus { outline: none; }
 
-.print-footer { display: none; }
 
 /* ---------- typographic finish ---------- */
 h1, h2, h3 { text-wrap: balance; }
@@ -574,7 +573,9 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .est-noscript { display: block !important; margin: 0 0 1.5rem; padding: 0; border: 0; }
 
   /* The header is navigation and doesn't print, which left a printed page with no name on
-     it: an order slip in a box of knives that didn't say whose it was for. One line, paper only. */
+     it: an order slip in a box of knives that didn't say whose it was for. One line, paper only.
+     It replaces a footer line that printed last: whenever the text ended within a line of a
+     sheet's foot, that footer went onto a sheet of its own. */
   .print-brand { display: flex !important; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 clamp(1.25rem, 4vw, 2.5rem) 1rem; padding: 0 0 0.5rem; border-bottom: 1px solid #000; font-size: 0.9375rem; }
   .print-brand b { font: 400 1.25rem/1 var(--serif); }
   .print-brand a { color: inherit; text-decoration: none; }
@@ -608,7 +609,6 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .order-rows .order-sub:last-of-type:not(:has(~ .order-row.is-on)) { display: none; }
   .order-side { position: static !important; border-color: #000 !important; margin-top: 1.5rem; }
   .order { display: block !important; }
-  .print-footer { display: block; margin: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 0; padding-top: 0.6rem; border-top: 1px solid #bbb; font-size: 9pt; color: #333; }
   .hero, .page-head { background: #fff !important; color: #000 !important; padding: 0 0 1rem !important; }
   .hero .lead, .page-head .lead { color: #000 !important; }
   /* The dark bands carry pale text, which turns to a ghost once the background goes
@@ -625,6 +625,18 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
   .closer { background: #fff !important; }
   .hero-facts, .hero-facts > div { border-color: #bbb !important; }
   .band { padding: 1rem 0 !important; }
+  /* A grid can't be split across sheets: a column that doesn't fit the rest of the page is
+     moved whole to the next, leaving half a page blank behind it (Prices printed on four
+     sheets, the last one holding only the footer). At paper width these are single columns
+     anyway, so let them be ordinary blocks that break where the text does. */
+  .about-split, .two-col, .three-col, .care-pair, .faq-cols, .steps-cols, .pack-split, .price-tables, .sb-split, .split { display: block !important; }
+  :is(.about-split, .two-col, .three-col, .care-pair, .faq-cols, .steps-cols, .pack-split, .price-tables, .sb-split, .split) > * + * { margin-top: 1.25rem; }
+  /* Nothing follows the last section on paper, so its bottom padding is only ever a way to
+     spill onto one more sheet: Terms printed a blank third page for 16px of it. */
+  main > section:last-of-type { padding-bottom: 0 !important; }
+  main > section:last-of-type > .wrap > :last-child, main > section:last-of-type > .wrap > :last-child > :last-child { margin-bottom: 0 !important; }
+  /* The tables' top margin is the gap under the ruler, and the ruler doesn't print. */
+  .price-tables { margin-top: 0 !important; }
   details.qa > p { display: block; }
   a { color: #000; }
 }

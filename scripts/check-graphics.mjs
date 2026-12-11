@@ -880,6 +880,27 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// A customer printing a page of the site gets no blank or near-blank last sheet. Two ways
+// that happened: a footer line that printed last and went over on its own whenever the text
+// ended within a line of a sheet's foot, and the last section's padding spilling 16px onto
+// a new sheet. Each page is printed to Letter and the text on its last sheet counted.
+if (hasPoppler) {
+  const all = fs.readdirSync(DIR, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== 'print' && fs.existsSync(path.join(DIR, d.name, 'index.html'))).map((d) => `${d.name}/index.html`).concat('index.html');
+  const page = await browser.newPage();
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet-'));
+  for (const p of all) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    const pdf = path.join(tmp, 'p.pdf');
+    await page.pdf({ path: pdf, format: 'Letter', margin: { top: '0.5in', bottom: '0.5in', left: '0.5in', right: '0.5in' } });
+    const n = Number((execFileSync('pdfinfo', [pdf], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/) || [])[1] || 0);
+    if (n < 2) continue;
+    const last = execFileSync('pdftotext', ['-f', String(n), '-l', String(n), pdf, '-'], { encoding: 'utf8' }).replace(/\s+/g, '');
+    if (last.length < 40) problems.push(`${p}: printed, its ${n}${n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'} and last sheet holds ${last.length ? `only "${last.slice(0, 30)}"` : 'nothing at all'}`);
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+  await page.close();
+}
+
 // No line of running text longer than about 90 characters. Past that the eye loses its
 // place coming back to the left edge; the care page had a 109-character caption and a
 // 97-character paragraph, both in a block widened for a drawing. Width over half the font

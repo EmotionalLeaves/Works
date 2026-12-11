@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Printed pages wasted sheets
+
+Pages printed from the site break across sheets properly: Prices is three full sheets instead of four, Terms no longer ends on a blank one, and a check prints every page to catch it.
+
 ## 2026-12-10: A printed order had no name at the top
 
 Every page printed from the site now starts with the business name, site and email; the printed order no longer carries the write-it-yourself block.

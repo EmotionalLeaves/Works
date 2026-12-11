@@ -2452,3 +2452,23 @@ opened with the word "Book"; the business's name was only in the small print at 
 Every printed page now starts with one line, on paper only: the name, the site and the
 email. The "Rather write it yourself?" block, which is an alternative to the order the
 customer has just built, no longer prints under it.
+
+## 220 — Printed pages wasted sheets: Prices on four, Terms ending on a blank one
+
+Printed every page of the site to Letter, the way a customer would, and looked at the
+sheets. Prices came out on four: the first half-empty, the last holding one line of footer.
+Three causes, three fixes:
+
+- Page sections laid out as grids can't be split across sheets, so a column that didn't fit
+  was moved whole and left a hole behind it. On paper they are single columns anyway; they
+  print as ordinary blocks now.
+- The price tables kept the 56px gap that sits under the ruler on screen. The ruler
+  doesn't print; the gap no longer does either, and "Other work" fits on the first sheet.
+- The footer line that printed last went onto a sheet of its own whenever the text ended
+  within a line of the foot (Terms, Prices). The one-line header added in 219 carries the
+  same name, site and email at the top of the first sheet, so the footer is gone. Then
+  Terms still printed a blank third sheet from 16px of trailing padding; that is gone too.
+
+Prices is three full sheets, Terms two, Contact one. `check-graphics.mjs` prints every page
+and fails if a last sheet holds fewer than 40 characters (where the PDF tools exist, which
+is here and not on GitHub's runner).
