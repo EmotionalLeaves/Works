@@ -2495,3 +2495,10 @@ At 320px the address on the Contact and Book pages wrapped as
 eye, and a full stop at a line end is easy to take for the end of it. The line's size now
 eases down with the screen below 373px (18.9px at 320, unchanged from 373 up), and the
 address sits on one line at 320, 360 and 390.
+
+## 224 — The line under eight page titles ended on one stranded word
+
+Measured the last line of every heading and lead paragraph at 320, 390 and 1280px.
+Headings are fine. The sentence under the page title was not: "…if yours isn't here,
+just / ask." on Questions, "…the same care for every / one." on How it works, and six
+more across the three widths. Those few lines are now set as a block of even lines.

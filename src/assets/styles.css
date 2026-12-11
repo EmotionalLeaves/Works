@@ -507,6 +507,10 @@ h1, h2, h3 { text-wrap: balance; }
    200% text and has nowhere to break, which pushed the whole page sideways. */
 h1, h2, h3 { overflow-wrap: break-word; }
 p, li { text-wrap: pretty; }
+/* The few lines under a page's title are short enough to be set as a block of even lines,
+   and "pretty" alone still left them ending on a single word ("…if yours isn't here, just /
+   ask."). */
+.lead, .lead-dark { text-wrap: balance; }
 
 /* ---------- the About page, once there is a photo to put on it ---------- */
 /* Without a portrait the page is a single measure, like the other prose pages. With one,
