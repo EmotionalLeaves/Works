@@ -2487,3 +2487,11 @@ suit you" field, whose hint read "e.g. Thursday after 5, Saturday m". It is now
 "e.g. Thu after 5, Sat morning", which fits. `check-graphics.mjs` measures every
 single-line field's hint against the field at 320px and fails if it doesn't fit, which
 also covers an owner's own `availability` wording, since that replaces the hint.
+
+## 223 — The email address broke before "com" on small phones
+
+At 320px the address on the Contact and Book pages wrapped as
+"soteraworks@soteraworksllc." / "com". It is the one line on the site a customer copies by
+eye, and a full stop at a line end is easy to take for the end of it. The line's size now
+eases down with the screen below 373px (18.9px at 320, unchanged from 373 up), and the
+address sits on one line at 320, 360 and 390.

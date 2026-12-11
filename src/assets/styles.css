@@ -244,7 +244,7 @@ p { margin: 0 0 1rem; }
 .qa p { margin: 0; max-width: 40rem; }
 
 /* ---------- contact ---------- */
-.contact-line { font: 300 1.375rem/1.3 var(--serif); }
+.contact-line { font: 300 clamp(1.0625rem, 5.9vw, 1.375rem)/1.3 var(--serif); }
 /* Sits under the contact lines, smaller: it explains them rather than being one. */
 .contact-note { margin-top: 1.1rem; max-width: 34rem; color: var(--steel-ink); }
 .contact-line span { display: block; font: 400 0.875rem/1.4 var(--sans); color: var(--muted); }

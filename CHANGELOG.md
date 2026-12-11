@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The email address broke before com on small phones
+
+Contact and Book: the email address stays on one line down to 320px.
+
 ## 2026-12-10: A hint that stopped half-way on a small phone
 
 Order form: the times field's hint fits on a 320px phone. New check that every field hint fits its field.
