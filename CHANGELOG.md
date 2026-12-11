@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: Form fields were three different heights
+
+Order, contact and quote forms: every text field and the How often select are now the same height. Checked from now on.
+
 ## 2026-12-10: Three pages started 30 to 36px lower than the rest
 
 Privacy, Prices and Knife care now start their first section at the same height as every other page. Checked on every page from now on.

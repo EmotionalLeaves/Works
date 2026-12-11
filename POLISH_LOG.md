@@ -2399,3 +2399,13 @@ started 36, 32 and 30px below that, because their first heading or figure brough
 top margin. A first heading or figure in a section now has none, and
 `check-graphics.mjs` fails if any section's content starts more than 6px below its
 padding. It failed on those three pages, at both widths, before the fix.
+
+## 215 — Form fields were three different heights
+
+Tallied every button, field and heading on every page. Buttons and headings fall into the
+sizes the stylesheet names. Fields did not: 51.6px on the order form, 53.3 on the contact
+and quote forms, and 48.4 for the quote form's "How often?" select, which sat visibly
+shorter than the inputs on either side of it. The order form's fields were set one pixel
+size smaller than the page's text for no reason that survives; the select was given its own
+line height by the browser. All are 53.3px now, and `check-graphics.mjs` fails if any
+text field or select on the three forms is more than 1px off the others.

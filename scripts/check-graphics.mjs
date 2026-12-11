@@ -880,6 +880,23 @@ for (const root of ['24px', '32px']) {
   await ctx.close();
 }
 
+// One field height. A line of text to type into is the same height on every form: the
+// order form's fields were set a pixel-size smaller than the others, and the quote form's
+// select was 5px shorter than the inputs beside it.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+  const seen = [];
+  for (const p of ['book/index.html', 'business/index.html', 'contact/index.html']) {
+    await page.goto(pathToFileURL(path.join(DIR, p)).href);
+    const hs = await page.evaluate(() => [...document.querySelectorAll('main input:not([type=range]):not([type=radio]):not([type=checkbox]):not([type=number]), main select')].filter((e) => e.getBoundingClientRect().height > 0 && !e.closest('.est, .estimator')).map((e) => ({ id: e.id || e.name, h: e.getBoundingClientRect().height })));
+    if (!hs.length) problems.push(`${p}: no form fields found to measure`);
+    for (const h of hs) seen.push({ p, ...h });
+  }
+  const base = seen.length ? seen[0].h : 0;
+  for (const f of seen) if (Math.abs(f.h - base) > 1) problems.push(`${f.p}: the field "${f.id}" is ${f.h.toFixed(1)}px tall where ${seen[0].p}'s "${seen[0].id}" is ${base.toFixed(1)}px`);
+  await page.close();
+}
+
 // One top margin. A section's padding is the room above its first line; a first heading or
 // figure that brings its own top margin starts the page lower than its neighbours (privacy,
 // prices and knife care all did, by 30 to 36px).

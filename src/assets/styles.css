@@ -325,6 +325,9 @@ html:not(.js) .ruler label, html:not(.js) .ruler input { display: none; }
 .quote input, .quote select, .quote textarea {
   font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #9aa0a5; border-radius: 2px; background: var(--paper); color: var(--ink); width: 100%;
 }
+/* Browsers give a select its own line height whatever it is told to inherit, which left
+   "How often?" 5px shorter than the fields either side of it. Give it the fields' height. */
+.quote select { min-height: calc(1.7em + 1.4rem + 2px); }
 .quote textarea { resize: vertical; }
 .quote .btn { justify-self: start; margin-top: 1.5rem; cursor: pointer; }
 .quote .small { margin-top: 0.5rem; }
@@ -718,7 +721,7 @@ details.qa p { padding: 0 2.5rem 1.4rem 0; }
 .od-wide { grid-column: 1 / -1; }
 .od-grid label { display: block; font-weight: 500; font-size: 0.9375rem; margin-bottom: 0.35rem; }
 .od-why { font-weight: 400; color: var(--muted); }
-.od-grid input, .od-grid textarea { width: 100%; font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: 1px solid #9aa0a5; border-radius: 2px; background: var(--paper); color: var(--ink); }
+.od-grid input, .od-grid textarea { width: 100%; font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #9aa0a5; border-radius: 2px; background: var(--paper); color: var(--ink); }
 .od-grid textarea { resize: vertical; }
 .od-grid ::placeholder { color: #666b70; }
 @media (max-width: 560px) { .od-grid { grid-template-columns: minmax(0, 1fr); } }
