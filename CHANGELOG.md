@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: One button, two names
+
+The button to the prices page now says See prices on every page.
+
 ## 2026-12-10: Two lines of 97 and 109 characters
 
 Knife care: the edge drawing's caption and the sentence under it are a readable width. Order form: the hidden radios are sized the same in Safari. New line-length check.

@@ -2434,3 +2434,12 @@ page, in the block widened to hold the edge drawing: its caption (109) and the s
 under it (97). Both keep the drawing's left edge and stop at a readable measure.
 `check-graphics.mjs` fails on any running text over about 92 characters a line, on every
 page at 1280 and 1920px; it failed on those two before the fix.
+
+## 218 — The same button said "See prices" on three pages and "See all prices" on two
+
+Tallied every button by where it goes. The prices page was reached by "See prices" from
+Home, Knife care and the review page and by "See all prices" from About and How it works:
+one button, two names. It is "See prices" everywhere. ("Single-knife prices" on the
+restaurants page stays: there it is distinguishing itself from the quote.) Also walked the
+order form by keyboard: focus runs down the form and then to the summary beside it, in the
+order it reads.

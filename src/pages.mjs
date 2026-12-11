@@ -24,7 +24,7 @@ const contactLines = (s, h) => {
   return lines.join('');
 };
 
-const ctaRow = (h, second = ['sharpening', 'See all prices']) =>
+const ctaRow = (h, second = ['sharpening', 'See prices']) =>
   `<p class="actions"><a class="btn" href="${h.bookHref}">Book sharpening</a> <a class="btn btn-ghost" href="${h.link(second[0])}">${second[1]}</a></p>`;
 
 const dropOffSteps = (s, h) => `
@@ -849,7 +849,7 @@ ${s.otherServices.some((o) => /single.?bevel/i.test(o.name)) ? `<section class="
     <p class="remind" hidden><button class="btn btn-ghost" type="button" data-remind="90">Remind me in 3 months</button> <span class="small">Adds a reminder to your phone's calendar.</span></p>
     </div>
     </div>
-    ${ctaRow(h, ['sharpening', 'See prices'])}
+    ${ctaRow(h)}
   </div>
 </section>`,
   },
@@ -1649,7 +1649,7 @@ ${(() => {
       <li><a href="${h.link('care')}">Knife care</a> — how to keep an edge between sharpenings.</li>
       <li><a href="${h.link('contact')}">Contact</a> — email me and I'll point you at the right page.</li>
     </ul>
-    ${ctaRow(h, ['sharpening', 'See prices'])}
+    ${ctaRow(h)}
   </div>
 </section>`,
   },
