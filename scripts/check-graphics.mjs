@@ -893,7 +893,9 @@ for (const root of ['24px', '32px']) {
       await page.goto(pathToFileURL(path.join(DIR, p)).href);
       const holes = await page.evaluate(() => {
         const out = [];
-        const ps = [...document.querySelectorAll('main p')].filter((el) => el.getBoundingClientRect().height > 0);
+        // a closed <details> keeps its contents laid out in newer Chromium (they still have a
+        // height), so being hidden has to be asked for by name, not inferred from the box
+        const ps = [...document.querySelectorAll('main p')].filter((el) => el.getBoundingClientRect().height > 0 && !el.closest('details:not([open])'));
         const blocks = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main figure, main svg, main ul, main ol, main form, main .actions, main hr')].map((e) => e.getBoundingClientRect());
         for (let i = 1; i < ps.length; i++) {
           const a = ps[i - 1], c = ps[i];
