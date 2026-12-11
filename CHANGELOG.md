@@ -1,5 +1,9 @@
 # Changes to the Sotera Works website
 
+## 2026-12-10: The phone's ruler drew a 12 in knife as a cleaver
+
+The blade depth ceiling now scales with each drawing, so the phone ruler, stage drawings and home page draw long knives with the same proportions as the desktop ruler.
+
 ## 2026-12-10: A paring knife is not a small chef's knife, and the ruler glides between them
 
 Blade ruler: the knife changes kind smoothly with length (paring, then the logo's chef's knife, then a slicer), blade and handle both, and the drawing eases between slider settings.

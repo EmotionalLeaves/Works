@@ -2649,3 +2649,11 @@ their device for less motion). The price and the readout change at once, as befo
 `check-knife.mjs` sweeps the whole range in twentieths of an inch at both ruler scales and
 fails if any proportion jumps, and fails if a 3 in knife is drawn like a small chef's
 knife. The flow check waits for the glide before measuring the drawing.
+
+## 236 — The phone's ruler drew a 12 in knife as a cleaver
+
+Looking at 235 on a phone: the blade's depth ceiling was 114 units on every drawing, which
+is 2.2 in on the desktop ruler and 3.6 in on the phone's, so the phone drew long knives
+half as tall again as the desktop did. The ceiling is now 2.19 in at each drawing's own
+scale. The desktop ruler and the printed knife are unchanged; the phone's ruler, the four
+stage drawings and the home page's knife now draw the same proportions as they do.

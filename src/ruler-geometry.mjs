@@ -43,8 +43,11 @@ export function knifeShape(len, PX) {
   const u = Math.max(0, Math.min(1, (len - 3) / 3)), s = u * u * (3 - 2 * u); // 0 paring, 1 chef
   const mix = (a, b) => a + (b - a) * s;
   const raw = L * mix(0.24, 0.34);
-  // eases into the 114-unit ceiling from 104 instead of hitting it
-  const H = Math.max(26, raw < 104 ? raw : 114 - 10 * Math.exp(-(raw - 104) / 10));
+  // Eases into a ceiling of 2.19 in of depth instead of hitting it. The ceiling is in inches
+  // at the drawing's own scale (114 units on the wide ruler), so the phone's ruler, the
+  // stage drawings and the home page all draw a 12 in knife as the same slicer.
+  const cap = PX * 2.19, ease = PX * 0.19, knee = cap - ease;
+  const H = Math.max(PX * 0.5, raw < knee ? raw : cap - ease * Math.exp(-(raw - knee) / ease));
   const N = Math.min(PX * 0.92, Math.max(PX * 0.42, H * mix(0.9, 0.42)));
   return {
     L, H, N, s,
